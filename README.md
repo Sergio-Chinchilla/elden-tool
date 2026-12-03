@@ -82,7 +82,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 ### 8. Otras características
 
 - **Modo sin spoilers**: oculta nombres de bosses, zonas y eventos que todavía no has alcanzado.
-- **Español** por defecto, con los nombres oficiales de la traducción del juego. **Inglés** como alternativa.
+- **Catalán** por defecto, con **español** e **inglés** como alternativas. Los nombres del juego usan la traducción oficial de cada idioma; como el juego no está traducido al catalán, en catalán se muestran los nombres oficiales en español.
 - Diseño pensado para el **móvil**, para consultarlo mientras juegas.
 
 ---
@@ -92,7 +92,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 | Versión | Contenido |
 | --- | --- |
 | 1.0 | Progreso, ruta sugerida, próximos bosses, avisos de bloqueo, guía de finales, catálogo con etiquetas, constructor de builds, guardar/cargar JSON |
-| 1.x | Calculadora de daño (AR) completa, más builds predefinidas, inglés |
+| 1.x | Calculadora de daño (AR) completa, más builds predefinidas |
 | 2.0 | *Shadow of the Erdtree*: nuevas zonas, bosses, misiones, armas y la Bendición del Scaduárbol |
 | 3.0 | Cuentas de usuario y sincronización |
 

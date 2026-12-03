@@ -44,3 +44,16 @@ describe("partida guardada", () => {
     expect(exportFileName(new Date("2026-12-03T10:00:00Z"))).toBe("elden-tool-2026-12-03.json");
   });
 });
+
+describe("idiomas", () => {
+  it("una partida nueva empieza en catalán", () => {
+    expect(createEmptySave("0.1.0").settings.language).toBe("ca");
+  });
+
+  it("las partidas guardadas en español o inglés siguen siendo válidas", () => {
+    for (const language of ["es", "en"] as const) {
+      const save = createEmptySave("0.1.0");
+      expect(parseSave({ ...save, settings: { ...save.settings, language } }).ok).toBe(true);
+    }
+  });
+});

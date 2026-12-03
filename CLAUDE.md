@@ -24,7 +24,7 @@ npm run format         # Prettier
 - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
 - `data/generated/*.json` — salida normalizada de erdb. No se edita a mano.
 - `data/schemas/` — JSON Schema generados. No se editan a mano.
-- `data/i18n/{es,en}.json` — textos de la interfaz.
+- `data/i18n/{ca,es,en}.json` — textos de la interfaz. Catalán por defecto; `ca.json` es la referencia de claves.
 - `scripts/` — import-erdb, build-data, validate-data, export-schemas.
 - `public/data/` — generado, ignorado por git.
 
@@ -33,7 +33,7 @@ npm run format         # Prettier
 - **Ids**: kebab-case en inglés, únicos en todo el proyecto, nunca se renombran ni se reutilizan (las partidas guardadas los referencian).
 - Si cambias `src/model`, ejecuta `npm run data:schemas` (la CI falla si `data/schemas` no está al día).
 - Si cambias el formato de la partida guardada, sube `SAVE_SCHEMA_VERSION` y añade la migración en `src/storage/migrations.ts`.
-- Todo texto visible va en `data/i18n/es.json` y `en.json` (el compilador avisa si falta una clave en inglés). Los nombres del juego usan la traducción oficial de cada idioma.
+- Todo texto visible va en `data/i18n/ca.json`, `es.json` y `en.json` (el compilador y un test avisan si falta una clave). Los nombres del juego usan la traducción oficial en `es` y `en`; `ca` es opcional y, si falta, se muestra el español (el juego no tiene traducción oficial al catalán).
 - Un `requires` simple (un solo id) ya se da por hecho al completar el nodo; no lo repitas en `implies` (la validación detecta el ciclo).
 - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
 - No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: erdb y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.

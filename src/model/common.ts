@@ -10,14 +10,22 @@ export const IdSchema = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "El id debe estar en kebab-case: minúsculas, números y guiones");
 export type Id = z.infer<typeof IdSchema>;
 
-export const LANGUAGES = ["es", "en"] as const;
+/** Idiomas de la interfaz. El primero es el idioma por defecto. */
+export const LANGUAGES = ["ca", "es", "en"] as const;
+export const DEFAULT_LANGUAGE = LANGUAGES[0];
 export const LanguageSchema = z.enum(LANGUAGES);
 export type Language = z.infer<typeof LanguageSchema>;
 
-/** Texto traducido. Ambos idiomas son obligatorios y no pueden estar vacíos. */
+/**
+ * Texto traducido de los datos del juego.
+ * Español e inglés son obligatorios (nombres oficiales del juego).
+ * El catalán es opcional: el juego no tiene traducción oficial al catalán,
+ * así que si falta se muestra el nombre oficial en español.
+ */
 export const LocalizedSchema = z.object({
   es: z.string().trim().min(1, "Falta la traducción al español"),
   en: z.string().trim().min(1, "Falta la traducción al inglés"),
+  ca: z.string().trim().min(1, "La traducción al catalán no puede estar vacía").optional(),
 });
 export type Localized = z.infer<typeof LocalizedSchema>;
 

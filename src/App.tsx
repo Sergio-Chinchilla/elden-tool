@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { loadGameData, type GameData } from "./data/load";
 import { I18nProvider, translate } from "./i18n";
+import { DEFAULT_LANGUAGE } from "./model";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
@@ -26,7 +27,7 @@ export function App() {
   if (state.status !== "ready") {
     return (
       <main className="centered" aria-live="polite">
-        {translate("es", state.status === "loading" ? "common.loading" : "common.loadError")}
+        {translate(DEFAULT_LANGUAGE, state.status === "loading" ? "common.loading" : "common.loadError")}
       </main>
     );
   }

@@ -18,7 +18,7 @@ Este documento describe la arquitectura, el modelo de datos, el motor de progres
 | Estado del usuario | `localStorage` + exportar/importar JSON | Funciona sin cuentas; `localStorage` admite ~5 MB frente a ~4 KB de una cookie |
 | Datos numéricos | [erdb](https://github.com/EldenRingDatabase/erdb) (MIT) | Extraídos de los ficheros del juego, ~99 % autogenerados |
 | Datos de progresión | Curados a mano | No existen en ninguna fuente estructurada |
-| Idiomas | Español (por defecto) e inglés | Nombres oficiales de cada idioma |
+| Idiomas | Catalán (por defecto), español e inglés | Nombres del juego oficiales en español e inglés; en catalán, el nombre en español salvo que se añada `ca` |
 | Tests | Vitest (motor y calculadora), Playwright (flujos clave) | — |
 
 Si en el futuro se añaden cuentas (v3.0), se valorará un backend gestionado (por ejemplo Supabase o Firebase) solo para el progreso de usuario; el catálogo seguirá siendo estático.
@@ -59,7 +59,8 @@ elden-tool/
 │  │  └─ builds.yaml            # Builds predefinidas
 │  ├─ schemas/                  # JSON Schema generados desde Zod (autocompletado en el editor)
 │  └─ i18n/
-│     ├─ es.json                # Textos de la interfaz
+│     ├─ ca.json                # Textos de la interfaz (idioma por defecto y referencia de claves)
+│     ├─ es.json
 │     └─ en.json
 ├─ scripts/
 │  ├─ lib/data.ts               # Carga y valida data/curated y data/generated
@@ -96,7 +97,7 @@ Los esquemas Zod de `src/model/` son la fuente de verdad: los tipos de TypeScrip
 
 ```ts
 type Id = string;                       // "maliketh", "leyndell-royal-capital"
-type Localized = { es: string; en: string };
+type Localized = { es: string; en: string; ca?: string }; // sin ca → se muestra es
 type Stat = "vig" | "min" | "end" | "str" | "dex" | "int" | "fai" | "arc";
 type Dlc = "base" | "sote";             // v1 solo usa "base"
 ```
@@ -399,7 +400,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
   "npcStates": { "ranni": "alive", "fia": "quest-failed" },
   "targetEnding": "age-of-stars",
   "build": { "items": ["meteorite-staff", "rock-sling"], "affinities": {} },
-  "settings": { "spoilerMode": true, "language": "es" }
+  "settings": { "spoilerMode": true, "language": "ca" }
 }
 ```
 
@@ -443,7 +444,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
 | `/#/missables` | Lo que se pierde si no se hace a tiempo |
 | `/#/builds` | Catálogo con etiquetas y constructor de builds |
-| `/#/settings` | Idioma, modo sin spoilers, exportar/importar |
+| `/#/settings` | Idioma (catalán, español, inglés), modo sin spoilers, exportar/importar |
 
 - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
 - **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???".
@@ -490,7 +491,7 @@ npm run build           # build de producción
 | 2 | Resto de regiones del juego base, bosses, eventos, objetos clave, coleccionables |
 | 3 | NPC, misiones y los 6 finales; guía de finales y lista de cosas que se pierden |
 | 4 | Catálogo importado de erdb, etiquetas, constructor de builds y builds predefinidas |
-| 5 | Pulido: modo sin spoilers, inglés, accesibilidad → **v1.0** |
+| 5 | Pulido: modo sin spoilers, revisión de traducciones, accesibilidad → **v1.0** |
 | 2.0 | *Shadow of the Erdtree* (incluye Bendición del Scaduárbol como eje de progresión) |
 
 ---

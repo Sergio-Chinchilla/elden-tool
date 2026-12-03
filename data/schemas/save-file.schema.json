@@ -129,7 +129,7 @@
         },
         "language": {
           "type": "string",
-          "enum": ["es", "en"]
+          "enum": ["ca", "es", "en"]
         }
       },
       "required": ["spoilerMode", "language"]

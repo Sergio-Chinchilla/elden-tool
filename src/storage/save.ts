@@ -1,4 +1,4 @@
-import { SAVE_SCHEMA_VERSION, SaveFileSchema, type SaveFile } from "../model";
+import { DEFAULT_LANGUAGE, SAVE_SCHEMA_VERSION, SaveFileSchema, type SaveFile } from "../model";
 import { migrate } from "./migrations";
 
 export const STORAGE_KEY = "elden-tool:save:v1";
@@ -13,7 +13,7 @@ export function createEmptySave(dataVersion: string): SaveFile {
     completed: [],
     npcStates: {},
     build: { items: [], affinities: {} },
-    settings: { spoilerMode: true, language: "es" },
+    settings: { spoilerMode: true, language: DEFAULT_LANGUAGE },
   };
 }
 

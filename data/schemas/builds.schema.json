@@ -19,6 +19,10 @@
           "en": {
             "type": "string",
             "minLength": 1
+          },
+          "ca": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": ["es", "en"]
@@ -31,6 +35,10 @@
             "minLength": 1
           },
           "en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ca": {
             "type": "string",
             "minLength": 1
           }

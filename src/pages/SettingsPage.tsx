@@ -5,7 +5,7 @@ import { exportFileName, parseSave } from "../storage/save";
 import { useGameData } from "../state/GameDataContext";
 import { useSave } from "../state/SaveContext";
 
-const LANGUAGE_NAMES: Record<Language, string> = { es: "Español", en: "English" };
+const LANGUAGE_NAMES: Record<Language, string> = { ca: "Català", es: "Español", en: "English" };
 
 export function SettingsPage() {
   const { t } = useI18n();

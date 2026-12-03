@@ -1,23 +1,8 @@
-import { createContext, useContext, type ReactNode } from "react";
-import es from "../../data/i18n/es.json";
-import en from "../../data/i18n/en.json";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import type { Language, Localized } from "../model";
+import { localize, translate, type MessageKey } from "./translate";
 
-export type MessageKey = keyof typeof es;
-
-// Si falta una clave en inglés, el compilador lo marca aquí.
-const messages: Record<Language, Record<MessageKey, string>> = { es, en };
-
-export function translate(
-  language: Language,
-  key: MessageKey,
-  params: Record<string, string | number> = {},
-): string {
-  const template = messages[language][key] ?? messages.es[key] ?? key;
-  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
-    name in params ? String(params[name]) : match,
-  );
-}
+export { localize, translate, type MessageKey };
 
 export interface I18n {
   language: Language;
@@ -29,10 +14,14 @@ export interface I18n {
 const I18nContext = createContext<I18n | null>(null);
 
 export function I18nProvider({ language, children }: { language: Language; children: ReactNode }) {
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const value: I18n = {
     language,
     t: (key, params) => translate(language, key, params),
-    l: (text) => text[language],
+    l: (text) => localize(text, language),
   };
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

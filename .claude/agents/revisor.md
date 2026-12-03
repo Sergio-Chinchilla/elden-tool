@@ -21,7 +21,7 @@ Eres el **revisor** del proyecto Elden Tool. No has escrito este código: revís
    - **Modelo**: los esquemas Zod siguen siendo la fuente de verdad; `data/schemas` regenerado; ids estables; migración si cambia la partida guardada.
    - **Tests**: cubren los casos límite del plan y fallarían si el código estuviera mal.
    - **Datos de juego**: nada inventado presentado como cierto; lo dudoso marcado para verificar.
-   - **Interfaz**: textos en `data/i18n/es.json` y `en.json`, sin cadenas sueltas; accesible; sin recursos del juego.
+   - **Interfaz**: textos en `data/i18n/ca.json`, `es.json` y `en.json`, sin cadenas sueltas; accesible; sin recursos del juego.
    - **Alcance**: nada fuera del plan, nada del plan sin hacer.
 5. Distingue problemas reales de preferencias de estilo. Solo los problemas reales bloquean.
 
