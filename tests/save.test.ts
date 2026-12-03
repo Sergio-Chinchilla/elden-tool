@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { createEmptySave, exportFileName, parseSave } from "../src/storage/save";
+
+describe("partida guardada", () => {
+  it("una partida vacía es válida", () => {
+    const result = parseSave(createEmptySave("0.1.0"));
+    expect(result.ok).toBe(true);
+  });
+
+  it("acepta el ejemplo de la documentación", () => {
+    const example = {
+      schemaVersion: 1,
+      app: "elden-tool",
+      dataVersion: "1.0.0",
+      updatedAt: "2026-11-19T15:00:00+01:00",
+      player: {
+        name: "Mi partida",
+        level: 72,
+        startingClass: "astrologer",
+        stats: { vig: 30, min: 20, end: 15, str: 12, dex: 14, int: 40, fai: 7, arc: 9 },
+      },
+      completed: ["margit", "godrick", "rennala", "erdtree-burned"],
+      npcStates: { ranni: "alive", fia: "quest-failed" },
+      targetEnding: "age-of-stars",
+      build: { items: ["meteorite-staff", "rock-sling"], affinities: {} },
+      settings: { spoilerMode: true, language: "es" },
+    };
+    expect(parseSave(example).ok).toBe(true);
+  });
+
+  it("descarta ids desconocidos y los informa", () => {
+    const save = { ...createEmptySave("0.1.0"), completed: ["margit", "removed-boss"] };
+    const result = parseSave(save, new Set(["margit"]));
+    expect(result.ok && result.save.completed).toEqual(["margit"]);
+    expect(result.ok && result.discardedIds).toEqual(["removed-boss"]);
+  });
+
+  it("rechaza ficheros de otra aplicación", () => {
+    expect(parseSave({ ...createEmptySave("0.1.0"), app: "otra" }).ok).toBe(false);
+    expect(parseSave(null).ok).toBe(false);
+  });
+
+  it("nombra el fichero exportado con la fecha", () => {
+    expect(exportFileName(new Date("2026-12-03T10:00:00Z"))).toBe("elden-tool-2026-12-03.json");
+  });
+});

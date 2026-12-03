@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run data:build)",
+      "Bash(npm run data:validate)",
+      "Bash(npm run data:schemas)",
+      "Bash(npm run check)",
+      "Bash(npm run build)",
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npx vitest run *)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)"
+    ],
+    "deny": ["Bash(git push *)", "Read(./.env)", "Read(./.env.*)"]
+  }
+}

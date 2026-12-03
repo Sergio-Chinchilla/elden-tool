@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schemas/key-items.schema.json
+# Datos semilla de la fase 0.
+- id: godricks-great-rune
+  kind: key-item
+  name: { es: "Gran Runa de Godrick", en: "Godrick's Great Rune" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  # Un requires simple (un solo id) ya se da por hecho al marcar este nodo: no hace falta implies.
+  requires: godrick
+  tags: [great-rune]
+  spoilerTier: 1

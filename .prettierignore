@@ -1,0 +1,6 @@
+dist
+node_modules
+public/data
+data/generated
+package-lock.json
+*.md

@@ -1,0 +1,134 @@
+{
+  "title": "Elden Tool · data/generated/*.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "category": {
+        "type": "string",
+        "enum": ["weapon", "shield", "catalyst", "sorcery", "incantation", "ash-of-war"]
+      },
+      "name": {
+        "type": "object",
+        "properties": {
+          "es": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["es", "en"]
+      },
+      "dlc": {
+        "type": "string",
+        "enum": ["base", "sote"]
+      },
+      "subtype": {
+        "type": "string"
+      },
+      "requirements": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "scaling": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+        },
+        "additionalProperties": {
+          "type": "string",
+          "enum": ["S", "A", "B", "C", "D", "E", "-"]
+        }
+      },
+      "scalingByAffinity": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "heavy",
+            "keen",
+            "quality",
+            "fire",
+            "flame-art",
+            "lightning",
+            "sacred",
+            "magic",
+            "cold",
+            "poison",
+            "blood",
+            "occult"
+          ]
+        },
+        "additionalProperties": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["S", "A", "B", "C", "D", "E", "-"]
+          }
+        }
+      },
+      "canInfuse": {
+        "type": "boolean"
+      },
+      "upgrade": {
+        "type": "string",
+        "enum": ["smithing", "somber"]
+      },
+      "baseDamage": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": ["physical", "magic", "fire", "lightning", "holy"]
+        },
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "statusBuildup": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": ["bleed", "frost", "poison", "rot", "sleep", "madness", "death"]
+        },
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "fpCost": {
+        "type": "number",
+        "minimum": 0
+      },
+      "slots": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "required": ["id", "category", "name", "dlc", "requirements"],
+    "additionalProperties": false
+  }
+}

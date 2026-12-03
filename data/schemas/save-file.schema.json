@@ -1,0 +1,149 @@
+{
+  "title": "Elden Tool · partida guardada",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "app": {
+      "type": "string",
+      "const": "elden-tool"
+    },
+    "dataVersion": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "player": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 713
+        },
+        "startingClass": {
+          "type": "string",
+          "enum": [
+            "vagabond",
+            "warrior",
+            "hero",
+            "bandit",
+            "astrologer",
+            "prophet",
+            "samurai",
+            "prisoner",
+            "confessor",
+            "wretch"
+          ]
+        },
+        "stats": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        }
+      },
+      "required": ["name", "level", "stats"]
+    },
+    "completed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "npcStates": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["alive", "dead", "quest-failed", "quest-completed"]
+      }
+    },
+    "targetEnding": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "affinities": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "heavy",
+              "keen",
+              "quality",
+              "fire",
+              "flame-art",
+              "lightning",
+              "sacred",
+              "magic",
+              "cold",
+              "poison",
+              "blood",
+              "occult"
+            ]
+          }
+        }
+      },
+      "required": ["items", "affinities"]
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "spoilerMode": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["es", "en"]
+        }
+      },
+      "required": ["spoilerMode", "language"]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "app",
+    "dataVersion",
+    "updatedAt",
+    "player",
+    "completed",
+    "npcStates",
+    "build",
+    "settings"
+  ]
+}

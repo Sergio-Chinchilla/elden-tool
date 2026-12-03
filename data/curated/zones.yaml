@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schemas/zones.schema.json
+# Datos semilla de la fase 0. Niveles ilustrativos: se revisan en la fase 1.
+- id: limgrave-overworld
+  kind: zone
+  name: { es: "Necrolimbo", en: "Limgrave" }
+  dlc: base
+  region: limgrave
+  recommendedLevel: [1, 20]
+  spoilerTier: 0
+
+- id: stormveil-castle
+  kind: zone
+  name: { es: "Castillo de Velo Tormentoso", en: "Stormveil Castle" }
+  dlc: base
+  region: limgrave
+  recommendedLevel: [20, 35]
+  requires: margit
+  spoilerTier: 1

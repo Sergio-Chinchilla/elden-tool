@@ -1,0 +1,20 @@
+node_modules
+dist
+*.tsbuildinfo
+
+# Datos compilados: se generan con `npm run data:build`
+public/data
+
+# Salida en bruto de erdb (la normalizada va en data/generated)
+data/raw
+
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+
+# Planes de trabajo de /tarea
+.claude/work

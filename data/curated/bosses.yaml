@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schemas/bosses.schema.json
+# Datos semilla de la fase 0. Niveles y requisitos ilustrativos: se revisan en la fase 1.
+- id: margit
+  kind: boss
+  name: { es: "Margit, el Augurio Caído", en: "Margit, the Fell Omen" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-overworld
+  mandatory: true
+  remembrance: false
+  recommendedLevel: [20, 30]
+  spoilerTier: 1
+
+- id: godrick
+  kind: boss
+  name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  mandatory: false
+  remembrance: true
+  recommendedLevel: [25, 40]
+  requires: stormveil-castle
+  implies: [godricks-great-rune]
+  tags: [remembrance]
+  spoilerTier: 1

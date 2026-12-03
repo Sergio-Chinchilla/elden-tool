@@ -1,0 +1,47 @@
+import { z } from "zod";
+
+/**
+ * Identificador estable de cualquier registro.
+ * kebab-case en inglés ("maliketh", "leyndell-royal-capital").
+ * Nunca se renombra ni se reutiliza: las partidas guardadas lo referencian.
+ */
+export const IdSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "El id debe estar en kebab-case: minúsculas, números y guiones");
+export type Id = z.infer<typeof IdSchema>;
+
+export const LANGUAGES = ["es", "en"] as const;
+export const LanguageSchema = z.enum(LANGUAGES);
+export type Language = z.infer<typeof LanguageSchema>;
+
+/** Texto traducido. Ambos idiomas son obligatorios y no pueden estar vacíos. */
+export const LocalizedSchema = z.object({
+  es: z.string().trim().min(1, "Falta la traducción al español"),
+  en: z.string().trim().min(1, "Falta la traducción al inglés"),
+});
+export type Localized = z.infer<typeof LocalizedSchema>;
+
+/** Atributos del personaje: VIG, MEN, RES, FUE, DES, INT, FE, ARC. */
+export const STATS = ["vig", "min", "end", "str", "dex", "int", "fai", "arc"] as const;
+export const StatSchema = z.enum(STATS);
+export type Stat = z.infer<typeof StatSchema>;
+
+/** Contenido al que pertenece un registro. La v1 solo usa "base". */
+export const DlcSchema = z.enum(["base", "sote"]);
+export type Dlc = z.infer<typeof DlcSchema>;
+
+/** Nivel de spoiler: 0 = nada, 3 = final del juego. */
+export const SpoilerTierSchema = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]);
+export type SpoilerTier = z.infer<typeof SpoilerTierSchema>;
+
+/** Rango de nivel recomendado [mínimo, máximo]. */
+export const LevelRangeSchema = z
+  .tuple([z.number().int().min(1).max(713), z.number().int().min(1).max(713)])
+  .refine(([min, max]) => min <= max, "El nivel mínimo no puede ser mayor que el máximo");
+export type LevelRange = z.infer<typeof LevelRangeSchema>;
+
+export const UrlSchema = z.url();
+
+export const NPC_STATES = ["alive", "dead", "quest-failed", "quest-completed"] as const;
+export const NpcStateSchema = z.enum(NPC_STATES);
+export type NpcState = z.infer<typeof NpcStateSchema>;

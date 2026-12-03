@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schemas/regions.schema.json
+# Datos semilla de la fase 0 para probar el pipeline. Se completan y revisan en la fase 1.
+- id: limgrave
+  name: { es: "Necrolimbo", en: "Limgrave" }
+  dlc: base
+  order: 1
+  spoilerTier: 0

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schemas/tags.schema.json
+# kind: progress (agrupa nodos de progresión) | mechanic | theme | type | stat (catálogo de builds)
+
+# --- Progresión ---
+- { id: great-rune, kind: progress, name: { es: "Gran Runa", en: "Great Rune" } }
+- { id: remembrance, kind: progress, name: { es: "Recuerdo", en: "Remembrance" } }
+- { id: golden-seed, kind: progress, name: { es: "Semilla Dorada", en: "Golden Seed" } }
+- { id: sacred-tear, kind: progress, name: { es: "Lágrima Sagrada", en: "Sacred Tear" } }
+
+# --- Mecánicas ---
+- { id: lightning, kind: mechanic, name: { es: "Rayo", en: "Lightning" } }
+- { id: fire, kind: mechanic, name: { es: "Fuego", en: "Fire" } }
+- { id: magic, kind: mechanic, name: { es: "Magia", en: "Magic" } }
+- { id: holy, kind: mechanic, name: { es: "Sagrado", en: "Holy" } }
+- { id: bleed, kind: mechanic, name: { es: "Sangrado", en: "Bleed" } }
+- { id: frost, kind: mechanic, name: { es: "Congelación", en: "Frostbite" } }
+- { id: poison, kind: mechanic, name: { es: "Veneno", en: "Poison" } }
+- { id: scarlet-rot, kind: mechanic, name: { es: "Podredumbre escarlata", en: "Scarlet Rot" } }
+- { id: sleep, kind: mechanic, name: { es: "Sueño", en: "Sleep" } }
+- { id: madness, kind: mechanic, name: { es: "Locura", en: "Madness" } }
+- { id: death-blight, kind: mechanic, name: { es: "Mortalidad", en: "Death Blight" } }
+
+# --- Temáticas (se asignan a mano) ---
+- { id: death, kind: theme, name: { es: "Muerte", en: "Death" } }
+
+# --- Atributos ---
+- { id: stat-str, kind: stat, name: { es: "FUE", en: "STR" } }
+- { id: stat-dex, kind: stat, name: { es: "DES", en: "DEX" } }
+- { id: stat-int, kind: stat, name: { es: "INT", en: "INT" } }
+- { id: stat-fai, kind: stat, name: { es: "FE", en: "FAI" } }
+- { id: stat-arc, kind: stat, name: { es: "ARC", en: "ARC" } }

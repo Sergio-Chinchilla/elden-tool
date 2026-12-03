@@ -1,0 +1,124 @@
+import { z } from "zod";
+import { DlcSchema, IdSchema, LocalizedSchema, StatSchema, UrlSchema } from "./common";
+import { ConditionSchema } from "./condition";
+
+export const ITEM_CATEGORIES = [
+  "weapon",
+  "shield",
+  "catalyst",
+  "sorcery",
+  "incantation",
+  "ash-of-war",
+] as const;
+export const ItemCategorySchema = z.enum(ITEM_CATEGORIES);
+export type ItemCategory = z.infer<typeof ItemCategorySchema>;
+
+export const GradeSchema = z.enum(["S", "A", "B", "C", "D", "E", "-"]);
+export type Grade = z.infer<typeof GradeSchema>;
+
+export const AFFINITIES = [
+  "standard",
+  "heavy",
+  "keen",
+  "quality",
+  "fire",
+  "flame-art",
+  "lightning",
+  "sacred",
+  "magic",
+  "cold",
+  "poison",
+  "blood",
+  "occult",
+] as const;
+export const AffinitySchema = z.enum(AFFINITIES);
+export type Affinity = z.infer<typeof AffinitySchema>;
+
+export const DamageTypeSchema = z.enum(["physical", "magic", "fire", "lightning", "holy"]);
+export type DamageType = z.infer<typeof DamageTypeSchema>;
+
+export const StatusEffectSchema = z.enum(["bleed", "frost", "poison", "rot", "sleep", "madness", "death"]);
+export type StatusEffect = z.infer<typeof StatusEffectSchema>;
+
+const nonNegative = z.number().min(0);
+const StatRequirementsSchema = z.partialRecord(StatSchema, z.number().int().min(0).max(99));
+const ScalingSchema = z.partialRecord(StatSchema, GradeSchema);
+
+/** Cómo conseguir un objeto. `requires`/`lostIf` reutilizan el motor de progresión. */
+export const AcquisitionSchema = z.strictObject({
+  description: LocalizedSchema,
+  zone: IdSchema.optional(),
+  requires: ConditionSchema.optional(),
+  lostIf: ConditionSchema.optional(),
+  videoUrl: UrlSchema.optional(),
+  wikiUrl: UrlSchema.optional(),
+});
+export type Acquisition = z.infer<typeof AcquisitionSchema>;
+
+/**
+ * Parte numérica de un objeto: sale de erdb (data/generated) y no se edita a mano.
+ */
+export const GeneratedItemSchema = z.strictObject({
+  id: IdSchema,
+  category: ItemCategorySchema,
+  name: LocalizedSchema,
+  dlc: DlcSchema,
+  /** "straight-sword", "colossal-weapon"… */
+  subtype: z.string().optional(),
+  requirements: StatRequirementsSchema,
+  // Armas, escudos y catalizadores
+  /** Con mejora +0 y afinidad estándar. */
+  scaling: ScalingSchema.optional(),
+  scalingByAffinity: z.partialRecord(AffinitySchema, ScalingSchema).optional(),
+  canInfuse: z.boolean().optional(),
+  upgrade: z.enum(["smithing", "somber"]).optional(),
+  baseDamage: z.partialRecord(DamageTypeSchema, nonNegative).optional(),
+  statusBuildup: z.partialRecord(StatusEffectSchema, nonNegative).optional(),
+  // Hechizos
+  fpCost: nonNegative.optional(),
+  slots: z.number().int().min(1).max(3).optional(),
+});
+export type GeneratedItem = z.infer<typeof GeneratedItemSchema>;
+
+/**
+ * Parte editorial de un objeto: data/curated/item-extras.yaml, se une por `id`.
+ */
+export const ItemExtraSchema = z.strictObject({
+  id: IdSchema,
+  tags: z.array(IdSchema).min(1),
+  acquisition: AcquisitionSchema,
+});
+export type ItemExtra = z.infer<typeof ItemExtraSchema>;
+
+/** Objeto completo tal como lo descarga la web (public/data/items.json). */
+export const CatalogItemSchema = z.strictObject({
+  ...GeneratedItemSchema.shape,
+  tags: z.array(IdSchema),
+  acquisition: AcquisitionSchema.optional(),
+});
+export type CatalogItem = z.infer<typeof CatalogItemSchema>;
+
+export const TAG_KINDS = ["mechanic", "theme", "type", "stat", "progress"] as const;
+export const TagKindSchema = z.enum(TAG_KINDS);
+export type TagKind = z.infer<typeof TagKindSchema>;
+
+/**
+ * Etiqueta. `mechanic`, `theme`, `type` y `stat` se usan en el catálogo de builds;
+ * `progress` agrupa nodos de progresión ("great-rune", "golden-seed"…).
+ */
+export const TagSchema = z.strictObject({
+  id: IdSchema,
+  name: LocalizedSchema,
+  kind: TagKindSchema,
+});
+export type Tag = z.infer<typeof TagSchema>;
+
+export const PresetBuildSchema = z.strictObject({
+  id: IdSchema,
+  name: LocalizedSchema,
+  description: LocalizedSchema,
+  tags: z.array(IdSchema),
+  items: z.array(IdSchema).min(1),
+  suggestedStats: z.partialRecord(StatSchema, z.number().int().min(1).max(99)).optional(),
+});
+export type PresetBuild = z.infer<typeof PresetBuildSchema>;

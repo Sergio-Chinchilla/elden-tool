@@ -28,11 +28,14 @@ Si en el futuro se añaden cuentas (v3.0), se valorará un backend gestionado (p
 ## 2. Estructura del repositorio
 
 ```
-EldenTool/
+elden-tool/
 ├─ README.md
 ├─ DOCUMENTATION.md
+├─ CLAUDE.md                    # Guía para Claude Code
+├─ docs/modelo-de-datos.drawio  # Esquema visual del modelo de datos
 ├─ LICENSE                      # MIT (código)
 ├─ LICENSE-DATA                 # CC BY-SA 4.0 (data/curated)
+├─ .claude/                     # Equipo de agentes (sección 12)
 ├─ data/
 │  ├─ generated/                # Salida de erdb importada (no se edita a mano)
 │  │  ├─ weapons.json
@@ -48,23 +51,29 @@ EldenTool/
 │  │  ├─ events.yaml
 │  │  ├─ key-items.yaml
 │  │  ├─ collectibles.yaml      # Semillas Doradas, Lágrimas Sagradas
-│  │  ├─ npcs.yaml              # NPC y pasos de sus misiones
+│  │  ├─ npcs.yaml              # NPC (lista ordenada de pasos de misión)
+│  │  ├─ quest-steps.yaml       # Pasos de misión (nodos kind: quest-step)
 │  │  ├─ endings.yaml
 │  │  ├─ tags.yaml
 │  │  ├─ item-extras.yaml       # Etiquetas, cómo conseguirlo, vídeo, por id de objeto
 │  │  └─ builds.yaml            # Builds predefinidas
+│  ├─ schemas/                  # JSON Schema generados desde Zod (autocompletado en el editor)
 │  └─ i18n/
 │     ├─ es.json                # Textos de la interfaz
 │     └─ en.json
 ├─ scripts/
-│  ├─ import-erdb.ts            # Normaliza la salida de erdb → data/generated
+│  ├─ lib/data.ts               # Carga y valida data/curated y data/generated
+│  ├─ import-erdb.ts            # Normaliza la salida de erdb → data/generated (fase 4)
 │  ├─ build-data.ts             # Une generated + curated → public/data/*.json
-│  └─ validate-data.ts          # Esquemas + integridad referencial + grafo
+│  ├─ validate-data.ts          # Esquemas + integridad referencial + grafo
+│  └─ export-schemas.ts         # Zod → data/schemas/*.schema.json
 ├─ src/
-│  ├─ model/                    # Tipos y esquemas Zod
+│  ├─ model/                    # Tipos, esquemas Zod e integridad (fuente de verdad)
 │  ├─ engine/                   # Motor de progresión (puro, sin React)
 │  ├─ builds/                   # Cálculo de requisitos, escalado y AR
 │  ├─ storage/                  # localStorage, export/import, migraciones
+│  ├─ data/                     # Descarga de public/data
+│  ├─ state/                    # Contextos de React (datos y partida)
 │  ├─ i18n/
 │  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Builds, Ajustes
 │  └─ components/
@@ -79,7 +88,11 @@ EldenTool/
 
 ## 3. Modelo de datos
 
-Todos los registros tienen un `id` estable en *kebab-case* (en inglés, para no depender del idioma) y un campo `name` con traducciones. Los ids nunca se reutilizan ni se renombran, porque las partidas guardadas los referencian.
+Esquema visual: [`docs/modelo-de-datos.drawio`](docs/modelo-de-datos.drawio) (dos páginas: progresión, y catálogo y partida guardada). Se abre con [draw.io](https://app.diagrams.net/) o con la extensión *Draw.io Integration* de VS Code. Si cambias `src/model`, actualízalo también.
+
+Todos los registros tienen un `id` estable en *kebab-case* (en inglés, para no depender del idioma) y un campo `name` con traducciones. Los ids son **únicos en todo el proyecto** (no solo dentro de su fichero) y nunca se reutilizan ni se renombran, porque las partidas guardadas los referencian.
+
+Los esquemas Zod de `src/model/` son la fuente de verdad: los tipos de TypeScript se derivan de ellos (`z.infer`) y `npm run data:schemas` los exporta a JSON Schema en `data/schemas/`. Cada YAML enlaza su esquema en la primera línea (`# yaml-language-server: $schema=…`), así que VS Code con la extensión YAML autocompleta y marca errores al escribir. Los esquemas son estrictos: un campo desconocido (por ejemplo, una errata) es un error.
 
 ```ts
 type Id = string;                       // "maliketh", "leyndell-royal-capital"
@@ -198,7 +211,7 @@ interface Npc {
 }
 ```
 
-Cada paso de misión es un `ProgressNode` con `requires` (paso anterior + condiciones) y `lostIf` (punto de no retorno).
+Cada paso de misión es un `ProgressNode` (`kind: "quest-step"`, en `quest-steps.yaml`) con un campo `npc`, `requires` (paso anterior + condiciones) y `lostIf` (punto de no retorno). La validación comprueba que cada paso aparece en `questSteps` de su NPC y viceversa.
 
 ### 3.4 Finales
 
@@ -266,7 +279,7 @@ interface Acquisition {
 interface Tag {
   id: Id;
   name: Localized;
-  kind: "mechanic" | "theme" | "type" | "stat";
+  kind: "progress" | "mechanic" | "theme" | "type" | "stat";
 }
 
 interface PresetBuild {
@@ -279,7 +292,7 @@ interface PresetBuild {
 }
 ```
 
-Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de erdb). Las *theme* se asignan siempre a mano.
+Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se usan en nodos de progresión; las demás, solo en el catálogo. Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de erdb). Las *theme* se asignan siempre a mano.
 
 ---
 
@@ -326,10 +339,13 @@ Para el final elegido:
 `validate-data.ts` falla el build si:
 
 - Una condición referencia un `id` inexistente.
-- Hay ciclos en `requires`/`implies`.
+- Hay ciclos en `requires` o en `implies` (se revisan por separado: "A implica B" y "B requiere A" es legítimo).
+- Hay ids duplicados, un paso de misión no cuadra con su NPC o una etiqueta es de un tipo que no corresponde.
 - Un nodo nunca puede llegar a estar disponible partiendo de una partida vacía.
 - Algún final no se puede completar desde una partida vacía (se simula siguiendo sus `steps`).
 - Faltan traducciones en `name`.
+
+Las dos comprobaciones que necesitan el motor (nodos inalcanzables y finales imposibles) se añaden en la fase 1; el resto ya está en `src/model/integrity.ts`.
 
 ---
 
@@ -407,7 +423,7 @@ Solo se guardan los nodos marcados por el usuario; los deducidos se recalculan a
 1. **erdb** genera JSON a partir de los ficheros del juego (o se usa su API pública `api.erdb.wiki`). Se fija la versión del juego usada.
 2. `scripts/import-erdb.ts` normaliza nombres de campos, ids y traducciones → `data/generated/`.
 3. Los datos curados se escriben a mano en `data/curated/*.yaml`, usando como referencia la [Elden Ring Wiki de wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0). Los textos se redactan con palabras propias y se enlaza a la fuente.
-4. `scripts/build-data.ts` une ambas partes y escribe `public/data/*.json` (un fichero por colección, minificado; con hash en el nombre para la caché).
+4. `scripts/build-data.ts` une ambas partes y escribe `public/data/*.json` (un fichero por colección, minificado, con hash en el nombre para la caché) y `public/data/manifest.json`, que indica la versión de datos y el nombre de cada fichero. Colecciones: `regions`, `nodes` (todos los nodos de progresión), `npcs`, `endings`, `tags`, `items` (catálogo ya unido) y `builds`.
 5. `scripts/validate-data.ts` valida todo (sección 4.6).
 
 **No se usa** contenido de Fextralife (licencia propia, no abierta) ni se redistribuyen ficheros del juego. No se scrapea wiki.gg sin permiso de sus administradores.
@@ -440,15 +456,17 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 
 ```bash
 npm install
-npm run data:build      # genera public/data
-npm run data:validate
-npm run dev             # servidor local
+npm run dev             # genera public/data y arranca el servidor local
+npm run data:validate   # esquemas + integridad
+npm run data:schemas    # regenera data/schemas tras cambiar src/model
 npm test                # Vitest
+npm run check           # lint + typecheck + data:validate + tests
 npm run build           # build de producción
 ```
 
-- **ci.yml** (en cada pull request): lint (ESLint + Prettier), `tsc --noEmit`, `data:validate`, tests.
-- **deploy.yml** (en cada push a `main`): build y publicación con `actions/deploy-pages`. En `vite.config.ts`, `base: "/EldenTool/"` (nombre del repositorio).
+- **ci.yml** (en cada pull request y push a `main`): lint (ESLint + Prettier), `tsc -b`, `data:validate`, comprobación de que `data/schemas` está al día, tests y build.
+- **deploy.yml** (en cada push a `main`): build y publicación con `actions/deploy-pages`. En `vite.config.ts`, `base: "/elden-tool/"` (nombre del repositorio). Hay que activar Pages en el repositorio con *Source: GitHub Actions*.
+- Versiones: Node 22, Vite 8, React 19, Zod 4, Vitest 5, ESLint 10, TypeScript 5.9.
 - Versionado semántico; `dataVersion` en el JSON del usuario indica con qué datos se guardó.
 
 ---
@@ -474,3 +492,20 @@ npm run build           # build de producción
 | 4 | Catálogo importado de erdb, etiquetas, constructor de builds y builds predefinidas |
 | 5 | Pulido: modo sin spoilers, inglés, accesibilidad → **v1.0** |
 | 2.0 | *Shadow of the Erdtree* (incluye Bendición del Scaduárbol como eje de progresión) |
+
+---
+
+## 12. Equipo de agentes (Claude Code)
+
+El comando `/tarea <descripción>` ejecuta una tarea de principio a fin con cuatro subagentes definidos en `.claude/agents/`:
+
+| Agente | Modelo | Papel | Herramientas |
+| --- | --- | --- | --- |
+| `explorador` | Haiku | Lee el proyecto y devuelve ficheros, tipos y convenciones relevantes | Solo lectura |
+| `planificador` | Opus | Diseña el plan con pasos, tests y criterios de aceptación; lo guarda en `.claude/work/<slug>/plan.md` | Lectura + escribir el plan |
+| `implementador` | Sonnet | Aplica el plan y deja `npm run check` en verde | Lectura, edición y terminal |
+| `revisor` | Opus | Revisa el diff contra el plan y las reglas; veredicto APROBADO o CAMBIOS | Lectura y terminal, no edita |
+
+El orquestador (`.claude/commands/tarea.md`) solo coordina: si el plan tiene preguntas para el usuario se detiene a preguntar; si el revisor pide cambios, vuelve al implementador, con un máximo de 3 rondas. Nunca hace commit. Las reglas que todos siguen están en `CLAUDE.md`.
+
+Los agentes también se pueden invocar por separado (por ejemplo, "usa el revisor para revisar mis cambios").

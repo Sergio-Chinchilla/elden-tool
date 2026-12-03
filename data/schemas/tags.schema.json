@@ -1,0 +1,34 @@
+{
+  "title": "Elden Tool · data/curated/tags.yaml",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "object",
+        "properties": {
+          "es": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["es", "en"]
+      },
+      "kind": {
+        "type": "string",
+        "enum": ["mechanic", "theme", "type", "stat", "progress"]
+      }
+    },
+    "required": ["id", "name", "kind"],
+    "additionalProperties": false
+  }
+}
