@@ -1,15 +1,11 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useI18n, type MessageKey } from "../i18n";
 import { APP_AUTHOR, APP_VERSION } from "../appInfo";
+import { SECTIONS } from "../sections";
 
 const NAV: { to: string; key: MessageKey }[] = [
   { to: "/", key: "nav.home" },
-  { to: "/progress", key: "nav.progress" },
-  { to: "/route", key: "nav.route" },
-  { to: "/bosses", key: "nav.bosses" },
-  { to: "/endings", key: "nav.endings" },
-  { to: "/missables", key: "nav.missables" },
-  { to: "/builds", key: "nav.builds" },
+  ...SECTIONS.map(({ path, titleKey }) => ({ to: `/${path}`, key: titleKey })),
   { to: "/settings", key: "nav.settings" },
 ];
 
@@ -17,9 +13,25 @@ export function Layout() {
   const { t } = useI18n();
   return (
     <div className="layout">
+      <a
+        className="skip-link"
+        href="#content"
+        // HashRouter usa el # para las rutas: movemos el foco a mano en vez de navegar.
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("content")?.focus();
+        }}
+      >
+        {t("nav.skip")}
+      </a>
       <header className="header">
-        <h1 className="brand">{t("app.title")}</h1>
-        <nav aria-label="Principal">
+        <h1 className="brand">
+          <NavLink to="/" className="brand-link">
+            <span className="brand-mark" aria-hidden="true" />
+            {t("app.title")}
+          </NavLink>
+        </h1>
+        <nav aria-label={t("nav.label")}>
           <ul className="nav">
             {NAV.map(({ to, key }) => (
               <li key={to}>
@@ -31,7 +43,7 @@ export function Layout() {
           </ul>
         </nav>
       </header>
-      <main className="content">
+      <main id="content" className="content" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="footer">

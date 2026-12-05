@@ -59,8 +59,8 @@ export function SettingsPage() {
   };
 
   return (
-    <section className="stack">
-      <h2>{t("nav.settings")}</h2>
+    <section className="page stack">
+      <h2 className="page-title">{t("nav.settings")}</h2>
 
       {!storageAvailable && <p role="alert">{t("settings.storageUnavailable")}</p>}
 

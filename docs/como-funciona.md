@@ -41,7 +41,7 @@ Solo lo que aparece en este proyecto.
 
 - **Componente**: una función que devuelve lo que se pinta. Su nombre empieza por mayúscula (`function Layout() { … }`).
 - **JSX**: el HTML dentro del código (`<p>{texto}</p>`). Lo que va entre `{}` es JavaScript. Se usa `className` en vez de `class`.
-- **Props**: los parámetros de un componente (`<PlaceholderPage titleKey="nav.progress" />`).
+- **Props**: los parámetros de un componente (`<PlaceholderPage titleKey="nav.progress" descriptionKey="section.progress" />`).
 - **Estado** (`useState`): una variable que, al cambiar con su función `set…`, hace que React vuelva a pintar el componente.
 - **Efecto** (`useEffect`): código que se ejecuta *después* de pintar (descargar datos, guardar en `localStorage`…). La lista final `[x]` dice "repítelo cuando cambie `x`"; `[]` significa "solo una vez".
 - **Contexto** (`createContext` + `<X.Provider value={…}>` + `useContext`): una forma de pasar un valor a todos los componentes de dentro sin ir pasándolo de mano en mano. Aquí hay tres: datos del juego, partida guardada e idioma.
@@ -91,9 +91,9 @@ tests/                  Tests
    - `GameDataContext.Provider` (`App.tsx:36`): pone los datos del juego al alcance de toda la app (`useGameData()`).
    - `SaveProvider` (`App.tsx:37`, código en `src/state/SaveContext.tsx:21`): carga la partida. `initialSave` (`SaveContext.tsx:16-19`) lee `localStorage` con `loadFromStorage` (`src/storage/save.ts:53`) y la valida con `parseSave` (`save.ts:26`). Si no hay partida o no es válida, crea una vacía con `createEmptySave` (`save.ts:6`), con el idioma por defecto (catalán).
    - `LocalizedApp` (`App.tsx:44`) → `I18nProvider` (`App.tsx:47`, código en `src/i18n/index.tsx:16`) con el idioma de la partida. Además pone `<html lang="ca">` (`index.tsx:18`) para lectores de pantalla y buscadores.
-9. `HashRouter` + `Routes` (`App.tsx:49-59`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
-10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:50`): `src/components/Layout.tsx:15` pinta cabecera, menú (`NAV`, `Layout.tsx:4`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:34`), que es "aquí va la página de la ruta actual".
-11. `src/pages/HomePage.tsx:6` usa `useGameData()` y pinta "Dades carregades: 5 nodes de progrés, 0 objectes" (`HomePage.tsx:10`) con `t("home.summary", { nodes, items })`.
+9. `HashRouter` + `Routes` (`App.tsx:50-63`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
+10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:51`); las de las secciones salen de la lista `SECTIONS` de `src/sections.ts` (`App.tsx:53`), la misma que usan el menú y las tarjetas de la portada. `src/components/Layout.tsx:12` pinta cabecera, menú (`NAV`, `Layout.tsx:6`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:47`), que es "aquí va la página de la ruta actual".
+11. `src/pages/HomePage.tsx:6` usa `useGameData()` y pinta "Dades carregades: 5 nodes de progrés, 0 objectes" (`HomePage.tsx:18`) con `t("home.summary", { nodes, items })`.
 12. **Traducción**: `t` viene de `useI18n()` → `index.tsx:23` → `translate()` (`src/i18n/translate.ts:11`). Busca la clave en el idioma actual, si falta en catalán (`translate.ts:16`), y sustituye `{nodes}` por el número (`translate.ts:17`).
 
 ## 6. Flujo C — Cambiar el idioma (y el guardado automático)

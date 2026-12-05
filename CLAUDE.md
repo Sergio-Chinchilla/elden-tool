@@ -21,7 +21,7 @@ npm run format         # Prettier
 - `src/builds/` — calculadora de builds (fase 4). Funciones puras, sin React.
 - `src/storage/` — partida guardada, localStorage, export/import, migraciones.
 - `src/data/load.ts` — descarga `public/data` (manifest con hash + una colección por fichero).
-- `src/state/`, `src/pages/`, `src/components/`, `src/i18n/` — interfaz React.
+- `src/state/`, `src/pages/`, `src/components/`, `src/i18n/` — interfaz React. `src/sections.ts` es la lista única de secciones (menú, rutas y portada).
 - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
 - `data/generated/*.json` — salida normalizada de erdb. No se edita a mano.
 - `data/schemas/` — JSON Schema generados. No se editan a mano.

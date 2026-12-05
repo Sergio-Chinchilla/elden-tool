@@ -6,6 +6,7 @@ import { DEFAULT_LANGUAGE } from "./model";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { SECTIONS } from "./sections";
 import { SettingsPage } from "./pages/SettingsPage";
 import { GameDataContext } from "./state/GameDataContext";
 import { SaveProvider, useSave } from "./state/SaveContext";
@@ -49,12 +50,13 @@ function LocalizedApp() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="progress" element={<PlaceholderPage titleKey="nav.progress" />} />
-            <Route path="route" element={<PlaceholderPage titleKey="nav.route" />} />
-            <Route path="bosses" element={<PlaceholderPage titleKey="nav.bosses" />} />
-            <Route path="endings" element={<PlaceholderPage titleKey="nav.endings" />} />
-            <Route path="missables" element={<PlaceholderPage titleKey="nav.missables" />} />
-            <Route path="builds" element={<PlaceholderPage titleKey="nav.builds" />} />
+            {SECTIONS.map(({ path, titleKey, descriptionKey }) => (
+              <Route
+                key={path}
+                path={path}
+                element={<PlaceholderPage titleKey={titleKey} descriptionKey={descriptionKey} />}
+              />
+            ))}
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<HomePage />} />
           </Route>

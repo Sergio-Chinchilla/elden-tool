@@ -24,5 +24,17 @@
   "footer.disclaimer": "Proyecto de fans sin ánimo de lucro. ELDEN RING es una marca de FromSoftware, Inc. / Bandai Namco Entertainment Inc. Este proyecto no está afiliado a ninguna de ellas.",
   "footer.credits": "Datos numéricos: erdb (MIT). Referencia: Elden Ring Wiki en wiki.gg (CC BY-SA 4.0).",
   "footer.authorLabel": "Creado por",
-  "footer.version": "Versión {version}"
+  "footer.version": "Versión {version}",
+  "nav.label": "Navegación principal",
+  "home.eyebrow": "Guía de fans de Elden Ring",
+  "home.ctaProgress": "Marca tu progreso",
+  "home.ctaRoute": "Ver la ruta",
+  "home.sectionsTitle": "Qué encontrarás",
+  "section.progress": "Marca bosses, zonas y eventos y mira qué se ha desbloqueado.",
+  "section.route": "El siguiente paso recomendado según dónde estás en la partida.",
+  "section.bosses": "Los próximos bosses a los que puedes enfrentarte, con filtros.",
+  "section.endings": "Los finales y qué hacer (y evitar) para llegar a cada uno.",
+  "section.missables": "Misiones y objetos que se pierden si avanzas demasiado.",
+  "section.builds": "Monta tu build y comprueba estadísticas y requisitos.",
+  "nav.skip": "Saltar al contenido"
 }
