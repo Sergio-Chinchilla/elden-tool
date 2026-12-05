@@ -6,7 +6,11 @@
   dlc: base
   region: limgrave
   zone: stormveil-castle
-  # Un requires simple (un solo id) ya se da por hecho al marcar este nodo: no hace falta implies.
-  requires: godrick
+  # Un requisito simple (una sola comprobación positiva) ya se da por hecho al marcar este nodo:
+  # no hace falta repetirlo en implies.
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godrick, state: defeated }
   tags: [great-rune]
   spoilerTier: 1

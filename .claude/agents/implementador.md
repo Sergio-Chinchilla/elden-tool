@@ -35,5 +35,8 @@ Si un paso es imposible o contradice el código real, **no improvises un diseño
 ## Tests añadidos
 ## Resultado de `npm run check`
 (última parte de la salida, literal)
+## Explicación para principiantes
+## Traza del flujo
+(ver "Explicaciones para el usuario" en CLAUDE.md)
 ## Pendiente
 ```

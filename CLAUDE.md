@@ -8,6 +8,7 @@ Guía web de Elden Ring (progreso, ruta, bosses, finales, builds). Descripción 
 npm run dev            # genera public/data y arranca Vite
 npm run data:validate  # esquemas + integridad referencial + ciclos
 npm run data:schemas   # regenera data/schemas desde los esquemas Zod
+npm run cms:config     # regenera public/admin/config.yml (editor visual)
 npm run data:build     # compila data/ → public/data
 npm run check          # lint + typecheck + data:validate + tests (debe quedar en verde)
 npm run format         # Prettier
@@ -24,22 +25,39 @@ npm run format         # Prettier
 - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
 - `data/generated/*.json` — salida normalizada de erdb. No se edita a mano.
 - `data/schemas/` — JSON Schema generados. No se editan a mano.
+- `docs/como-funciona.md` — explicación del código para principiantes, con trazas.
+- `docs/guia-colaborador.md` — guía del editor para colaboradores (pensada para pasarla a un chatbot).
+- `docs/modelo-de-datos.drawio` — esquema visual del modelo (un solo diagrama). Actualízalo si cambias `src/model`.
 - `data/i18n/{ca,es,en}.json` — textos de la interfaz. Catalán por defecto; `ca.json` es la referencia de claves.
-- `scripts/` — import-erdb, build-data, validate-data, export-schemas.
+- `scripts/` — import-erdb, build-data, validate-data, export-schemas, build-cms-config.
+- `public/admin/` — editor visual (Sveltia CMS). `config.yml` es generado. Guía: `docs/editor-visual.md`.
 - `public/data/` — generado, ignorado por git.
 
 ## Reglas
 
 - **Ids**: kebab-case en inglés, únicos en todo el proyecto, nunca se renombran ni se reutilizan (las partidas guardadas los referencian).
-- Si cambias `src/model`, ejecuta `npm run data:schemas` (la CI falla si `data/schemas` no está al día).
+- Si cambias `src/model`, ejecuta `npm run data:schemas` y `npm run cms:config`, y añade el campo nuevo al editor en `scripts/build-cms-config.ts` (la CI falla si `data/schemas` o `public/admin/config.yml` no están al día).
 - Si cambias el formato de la partida guardada, sube `SAVE_SCHEMA_VERSION` y añade la migración en `src/storage/migrations.ts`.
 - Todo texto visible va en `data/i18n/ca.json`, `es.json` y `en.json` (el compilador y un test avisan si falta una clave). Los nombres del juego usan la traducción oficial en `es` y `en`; `ca` es opcional y, si falta, se muestra el español (el juego no tiene traducción oficial al catalán).
-- Un `requires` simple (un solo id) ya se da por hecho al completar el nodo; no lo repitas en `implies` (la validación detecta el ciclo).
+- Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Un requisito simple (modo `all` con una sola comprobación positiva) ya se da por hecho al completar el nodo: no lo repitas en `implies`.
 - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
 - No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: erdb y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
 - Sin imágenes, iconos, mapas ni música del juego. Vídeos enlazados, no incrustados.
 - TypeScript estricto (`noUncheckedIndexedAccess`); localStorage siempre en `try/catch`.
 - Interfaz mobile first y accesible (contraste AA, teclado, `aria-live` para mensajes).
+
+## Explicaciones para el usuario
+
+El usuario sabe programar, pero no conoce TypeScript, React ni Vite. **Cada vez que se genere o edite código**, la respuesta final debe incluir:
+
+1. **Explicación para principiantes**: qué hace cada fichero tocado y por qué, sin dar por sabida la sintaxis de TypeScript/React. Si aparece algo propio del lenguaje o del framework (tipos, `z.infer`, `useState`, `useEffect`, JSX, `import type`…), explicarlo en una frase la primera vez.
+2. **Traza del flujo**: el recorrido del código paso a paso, en orden de ejecución (qué se llama primero, qué recibe, qué devuelve y quién lo usa después), con rutas `fichero:línea`, para que el usuario pueda seguirlo y comprobar que le cuadra.
+
+Los esquemas en draw.io van en un único diagrama dentro de un solo fichero.
+
+## Tareas
+
+Las tareas de implementación están en `tareas/TAREA-NNN-*.md` (formato en `tareas/README.md`). Están especificadas para seguirlas al pie de la letra: no rediseñes; si un paso no encaja con el código real, para y explícalo. Al terminar, marca la tarea como `Estado: hecha (fecha)` solo si el usuario lo pide.
 
 ## Equipo de agentes
 

@@ -100,6 +100,10 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 
 La web se publica en GitHub Pages: *(enlace pendiente)*.
 
+## Editor de datos
+
+Los colaboradores pueden corregir y ampliar los datos (bosses, zonas, NPC, condiciones…) desde un editor web con formularios, sin saber programar: **/admin/** en la propia web. Cada cambio se revisa antes de publicarse. Ver [`docs/editor-visual.md`](docs/editor-visual.md).
+
 ## Contribuir
 
 Las contribuciones son bienvenidas, sobre todo para revisar datos (requisitos, bloqueos, pasos de misiones) y añadir enlaces a vídeos. Los detalles técnicos, el modelo de datos y cómo ejecutar el proyecto están en [DOCUMENTATION.md](DOCUMENTATION.md).

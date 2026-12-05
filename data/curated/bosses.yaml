@@ -20,7 +20,10 @@
   mandatory: false
   remembrance: true
   recommendedLevel: [25, 40]
-  requires: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: stormveil-castle, state: reached }
   implies: [godricks-great-rune]
   tags: [remembrance]
   spoilerTier: 1

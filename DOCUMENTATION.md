@@ -33,6 +33,10 @@ elden-tool/
 ├─ DOCUMENTATION.md
 ├─ CLAUDE.md                    # Guía para Claude Code
 ├─ docs/modelo-de-datos.drawio  # Esquema visual del modelo de datos
+├─ docs/editor-visual.md        # Puesta en marcha y uso del editor visual
+├─ docs/guia-colaborador.md     # Guía del editor para colaboradores
+├─ docs/como-funciona.md        # Explicación del código para principiantes
+├─ tareas/                      # Tareas especificadas para Claude Code
 ├─ LICENSE                      # MIT (código)
 ├─ LICENSE-DATA                 # CC BY-SA 4.0 (data/curated)
 ├─ .claude/                     # Equipo de agentes (sección 12)
@@ -67,7 +71,8 @@ elden-tool/
 │  ├─ import-erdb.ts            # Normaliza la salida de erdb → data/generated (fase 4)
 │  ├─ build-data.ts             # Une generated + curated → public/data/*.json
 │  ├─ validate-data.ts          # Esquemas + integridad referencial + grafo
-│  └─ export-schemas.ts         # Zod → data/schemas/*.schema.json
+│  ├─ export-schemas.ts         # Zod → data/schemas/*.schema.json
+│  └─ build-cms-config.ts       # Genera public/admin/config.yml (editor visual)
 ├─ src/
 │  ├─ model/                    # Tipos, esquemas Zod e integridad (fuente de verdad)
 │  ├─ engine/                   # Motor de progresión (puro, sin React)
@@ -89,7 +94,7 @@ elden-tool/
 
 ## 3. Modelo de datos
 
-Esquema visual: [`docs/modelo-de-datos.drawio`](docs/modelo-de-datos.drawio) (dos páginas: progresión, y catálogo y partida guardada). Se abre con [draw.io](https://app.diagrams.net/) o con la extensión *Draw.io Integration* de VS Code. Si cambias `src/model`, actualízalo también.
+Esquema visual: [`docs/modelo-de-datos.drawio`](docs/modelo-de-datos.drawio) (un solo diagrama con dos secciones: progresión, y catálogo y partida guardada). Se abre con [draw.io](https://app.diagrams.net/) o con la extensión *Draw.io Integration* de VS Code. Si cambias `src/model`, actualízalo también.
 
 Todos los registros tienen un `id` estable en *kebab-case* (en inglés, para no depender del idioma) y un campo `name` con traducciones. Los ids son **únicos en todo el proyecto** (no solo dentro de su fichero) y nunca se reutilizan ni se renombran, porque las partidas guardadas los referencian.
 
@@ -104,27 +109,58 @@ type Dlc = "base" | "sote";             // v1 solo usa "base"
 
 ### 3.1 Condiciones
 
-Las condiciones son la pieza central: describen requisitos, bloqueos y pasos de finales.
+Las condiciones son la pieza central: describen requisitos (`requires`), bloqueos (`lostIf`, `failsIf`, `blockedIf`) y lo que hay que evitar en los finales. Están pensadas para editarse con desplegables en el editor visual (sección 13), así que tienen una forma fija:
+
+- Una **condición** es un grupo: un `mode` (`all`, se cumplen todas; `any`, basta una) y una lista `conditions`.
+- Cada elemento de la lista es una **comprobación** con un `type` que decide qué otros campos lleva, o un **subgrupo** (`type: group`) con su propio `mode` y su lista.
 
 ```ts
-type Condition =
-  | Id                                         // el nodo está completado
-  | { all: Condition[] }
-  | { any: Condition[] }
-  | { not: Condition }
-  | { count: { tag: Id; gte: number } }        // p. ej. 2 Grandes Runas
-  | { npc: Id; state: NpcState }               // estado de un NPC
-  | { level: { gte: number } };
+type Condition = { mode: "all" | "any"; conditions: (Check | Group)[] };
+type Group = Condition & { type: "group" };
+
+type Check =
+  | { type: "boss"; boss: Id; state: "defeated" | "alive" }
+  | { type: "zone"; zone: Id; state: "reached" | "not-reached" }
+  | { type: "event"; event: Id; state: "happened" | "not-happened" }
+  | { type: "item"; item: Id; state: "obtained" | "not-obtained" }        // objeto clave
+  | { type: "quest-step"; step: Id; state: "done" | "not-done" }
+  | { type: "npc"; npc: Id; state: NpcState }
+  | { type: "count"; tag: Id; gte: number }                               // p. ej. 2 Grandes Runas
+  | { type: "level"; gte: number };
+
+type NpcState = "alive" | "hostile" | "dead" | "quest-completed" | "quest-failed";
 ```
 
-Ejemplo en YAML:
+Ejemplo en YAML: Leyndell se puede visitar con 2 Grandes Runas y deja de ser posible al quemar el Árbol Áureo.
 
 ```yaml
 requires:
-  all:
-    - { count: { tag: great-rune, gte: 2 } }
-    - margit
+  mode: all
+  conditions:
+    - { type: count, tag: great-rune, gte: 2 }
+lostIf:
+  mode: any
+  conditions:
+    - { type: event, event: erdtree-burned, state: happened }
 ```
+
+**De dónde salen los tipos.** Revisando guías y foros sobre cómo avanzan y se rompen las misiones, los desencadenantes que aparecen son siempre de esta familia; la tabla dice cómo se modela cada uno:
+
+| En el juego | Ejemplo | Cómo se modela |
+| --- | --- | --- |
+| Derrotar a un boss | Matar a Radahn adelanta las misiones de Sellen y Blaidd; matar a Rykard cierra los encargos del Volcano Manor | `type: boss` |
+| Llegar a una zona (o descansar en su primer lugar de gracia) | Llegar a la Meseta Altus adelanta o cierra muchas misiones tempranas; entrar en Liurnia mueve a varios NPC | `type: zone` |
+| Un evento del mundo | Quemar el Árbol Áureo; el Festival de Radahn; quemar el Árbol Sellado (DLC); Leyndell convertida en Capital Ceniza | `type: event` |
+| Tener un objeto clave | Medallón de Dectus, Grandes Runas | `type: item` o `type: count` |
+| Hablar hasta agotar el diálogo, dar o usar un objeto, elegir en un diálogo, invadir o invocar | Dar el Recuerdo de la Crisálida a Roderika; aceptar la oferta de Ranni; invadir para Varré | Un **paso de misión** (`quest-steps.yaml`) y `type: quest-step` |
+| Estado de un NPC | Matar a un NPC; volverlo hostil al atacarlo; misión terminada | `type: npc` |
+| Nivel del personaje | Recomendaciones de nivel | `type: level` |
+
+Notas sobre los estados de NPC:
+
+- `hostile` se puede revertir con la absolución (Rocío Celestial en la Iglesia de los Votos), así que el motor no lo trata como pérdida definitiva, solo como aviso.
+- `dead` se trata como definitivo. Las fuentes no se ponen de acuerdo en si la absolución resucita a NPC muertos: queda como **dato a verificar** antes de cambiarlo.
+- Muchas misiones solo avanzan si vuelves a hablar con el NPC después de un evento: eso es un paso de misión más, con el evento en su `requires`.
 
 ### 3.2 Nodos de progresión
 
@@ -171,8 +207,10 @@ Ejemplos:
 - id: erdtree-burned
   kind: event
   name: { es: "Quemar el Árbol Áureo", en: "Burn the Erdtree" }
-  requires: fire-giant
-  implies: [fire-giant]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: fire-giant, state: defeated }
   spoilerTier: 3
 
 # zones.yaml
@@ -180,8 +218,14 @@ Ejemplos:
   kind: zone
   name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" }
   recommendedLevel: [70, 90]
-  requires: { count: { tag: great-rune, gte: 2 } }
-  lostIf: erdtree-burned
+  requires:
+    mode: all
+    conditions:
+      - { type: count, tag: great-rune, gte: 2 }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: erdtree-burned, state: happened }
   spoilerTier: 2
 
 # bosses.yaml
@@ -192,8 +236,10 @@ Ejemplos:
   mandatory: true
   remembrance: true
   recommendedLevel: [110, 130]
-  requires: erdtree-burned
-  implies: [erdtree-burned]
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: erdtree-burned, state: happened }
   spoilerTier: 3
 ```
 
@@ -308,7 +354,7 @@ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tes
 
 ### 4.2 Cierre de implicaciones
 
-Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` (y los `requires` simples de tipo `Id`) hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
+Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
 
 ### 4.3 Estado de cada nodo
 
@@ -340,7 +386,8 @@ Para el final elegido:
 `validate-data.ts` falla el build si:
 
 - Una condición referencia un `id` inexistente.
-- Hay ciclos en `requires` o en `implies` (se revisan por separado: "A implica B" y "B requiere A" es legítimo).
+- Hay ciclos en `requires` o en `implies` (se revisan por separado: "A implica B" y "B requiere A" es legítimo; en `requires` solo cuentan las comprobaciones positivas).
+- Una comprobación apunta a un registro que no existe o que no es del tipo indicado (por ejemplo, `type: boss` con el id de una zona).
 - Hay ids duplicados, un paso de misión no cuadra con su NPC o una etiqueta es de un tipo que no corresponde.
 - Un nodo nunca puede llegar a estar disponible partiendo de una partida vacía.
 - Algún final no se puede completar desde una partida vacía (se simula siguiendo sus `steps`).
@@ -510,3 +557,16 @@ El comando `/tarea <descripción>` ejecuta una tarea de principio a fin con cuat
 El orquestador (`.claude/commands/tarea.md`) solo coordina: si el plan tiene preguntas para el usuario se detiene a preguntar; si el revisor pide cambios, vuelve al implementador, con un máximo de 3 rondas. Nunca hace commit. Las reglas que todos siguen están en `CLAUDE.md`.
 
 Los agentes también se pueden invocar por separado (por ejemplo, "usa el revisor para revisar mis cambios").
+
+---
+
+## 13. Editor visual de datos
+
+Para que colaboradores sin conocimientos de programación puedan editar `data/curated`, la web incluye un editor en `/admin/` hecho con [Sveltia CMS](https://sveltiacms.app/) (versión fijada en `public/admin/index.html`). Guía completa de puesta en marcha y uso: [`docs/editor-visual.md`](docs/editor-visual.md).
+
+- **Sin servidor propio**: el editor lee y escribe los YAML en el repositorio de GitHub con la cuenta de quien edita. Solo pueden guardar los colaboradores con permiso de escritura.
+- **Revisión obligatoria**: `publish_mode: editorial_workflow` guarda cada cambio como pull request; con la rama `main` protegida (1 aprobación + CI en verde), nada se publica sin el visto bueno del responsable.
+- **Inicio de sesión**: con token personal de GitHub (sin infraestructura) o con OAuth mediante Sveltia CMS Authenticator en Cloudflare Workers (el secreto vive en Cloudflare, nunca en el repositorio).
+- **Condiciones con desplegables**: cada condición es un grupo (`mode` + lista); el botón (+) ofrece los tipos de la sección 3.1, y cada tipo muestra solo sus campos (por ejemplo, *NPC* → lista de NPC → estado). Admite un nivel de subgrupo.
+- **Configuración generada**: `public/admin/config.yml` sale de `scripts/build-cms-config.ts` (`npm run cms:config`), que toma las opciones de las constantes de `src/model`; así el editor no se desincroniza del modelo. La CI comprueba que está al día.
+- **Limitaciones**: el editor reescribe los YAML y elimina sus comentarios; `item-extras.yaml` y `builds.yaml` se incorporan en la fase 4.

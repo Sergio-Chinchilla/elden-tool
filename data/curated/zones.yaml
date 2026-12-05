@@ -14,5 +14,8 @@
   dlc: base
   region: limgrave
   recommendedLevel: [20, 35]
-  requires: margit
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: margit, state: defeated }
   spoilerTier: 1

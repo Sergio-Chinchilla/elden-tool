@@ -32,3 +32,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Configuración del editor visual al día
+        run: |
+          npm run cms:config
+          git diff --exit-code public/admin/config.yml || (echo "Ejecuta 'npm run cms:config' y sube los cambios" && exit 1)

@@ -28,6 +28,11 @@ const emptyGenerated: GeneratedData = {
   "ashes-of-war": [],
 };
 
+const happened = (event: string) => ({
+  mode: "all" as const,
+  conditions: [{ type: "event" as const, event, state: "happened" as const }],
+});
+
 function baseData(): CuratedData {
   const data = emptyCurated();
   data.regions.push({ id: "limgrave", name, dlc: "base", order: 1, spoilerTier: 0 });
@@ -56,11 +61,17 @@ describe("checkIntegrity", () => {
       kind: "event",
       name,
       dlc: "base",
-      requires: { all: ["fire-giant", { count: { tag: "nope", gte: 1 } }] },
+      requires: {
+        mode: "all",
+        conditions: [
+          { type: "boss", boss: "fire-giant", state: "defeated" },
+          { type: "count", tag: "nope", gte: 1 },
+        ],
+      },
       spoilerTier: 3,
     });
     const messages = checkIntegrity(data, emptyGenerated).map((i) => i.message);
-    expect(messages).toContain('requires: el nodo "fire-giant" no existe');
+    expect(messages).toContain('requires: el boss "fire-giant" no existe');
     expect(messages).toContain('requires: la etiqueta "nope" no existe');
   });
 
@@ -73,8 +84,15 @@ describe("checkIntegrity", () => {
   it("detecta ciclos en requires", () => {
     const data = baseData();
     data.events.push(
-      { id: "a", kind: "event", name, dlc: "base", requires: "b", spoilerTier: 0 },
-      { id: "b", kind: "event", name, dlc: "base", requires: { any: ["a"] }, spoilerTier: 0 },
+      { id: "a", kind: "event", name, dlc: "base", requires: happened("b"), spoilerTier: 0 },
+      {
+        id: "b",
+        kind: "event",
+        name,
+        dlc: "base",
+        requires: { mode: "any", conditions: [{ type: "event", event: "a", state: "happened" }] },
+        spoilerTier: 0,
+      },
     );
     expect(checkIntegrity(data, emptyGenerated).some((i) => i.message.startsWith("ciclo en requires"))).toBe(
       true,
@@ -100,7 +118,7 @@ describe("checkIntegrity", () => {
       kind: "key-item",
       name,
       dlc: "base",
-      requires: "godrick",
+      requires: { mode: "all", conditions: [{ type: "boss", boss: "godrick", state: "defeated" }] },
       tags: ["great-rune"],
       spoilerTier: 1,
     });
@@ -129,6 +147,53 @@ describe("checkIntegrity", () => {
     data.tags.push({ id: "fire", name, kind: "mechanic" });
     data.events.push({ id: "e", kind: "event", name, dlc: "base", tags: ["fire"], spoilerTier: 0 });
     expect(checkIntegrity(data, emptyGenerated)[0]?.message).toMatch(/es de tipo "mechanic"/);
+  });
+});
+
+describe("referencias de las condiciones", () => {
+  it("exige que cada id sea del tipo que indica la comprobación", () => {
+    const data = baseData();
+    data.events.push({
+      id: "e",
+      kind: "event",
+      name,
+      dlc: "base",
+      // "stormveil" es una zona, no un boss
+      requires: { mode: "all", conditions: [{ type: "boss", boss: "stormveil", state: "defeated" }] },
+      spoilerTier: 0,
+    });
+    expect(checkIntegrity(data, emptyGenerated)[0]?.message).toBe(
+      'requires: el boss "stormveil" es un nodo de tipo "zone"',
+    );
+  });
+
+  it("no cuenta las comprobaciones negativas como dependencias (no hay ciclo)", () => {
+    const data = baseData();
+    data.events.push(
+      { id: "a", kind: "event", name, dlc: "base", requires: happened("b"), spoilerTier: 0 },
+      {
+        id: "b",
+        kind: "event",
+        name,
+        dlc: "base",
+        requires: { mode: "all", conditions: [{ type: "event", event: "a", state: "not-happened" }] },
+        spoilerTier: 0,
+      },
+    );
+    expect(checkIntegrity(data, emptyGenerated)).toEqual([]);
+  });
+
+  it("comprueba que los NPC de las condiciones existen", () => {
+    const data = baseData();
+    data.events.push({
+      id: "e",
+      kind: "event",
+      name,
+      dlc: "base",
+      lostIf: { mode: "any", conditions: [{ type: "npc", npc: "ghost", state: "dead" }] },
+      spoilerTier: 0,
+    });
+    expect(checkIntegrity(data, emptyGenerated)[0]?.message).toBe('lostIf: el NPC "ghost" no existe');
   });
 });
 

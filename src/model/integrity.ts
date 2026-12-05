@@ -1,4 +1,4 @@
-import type { Condition } from "./condition";
+import type { Condition, ConditionRefKind } from "./condition";
 import { collectConditionRefs } from "./condition";
 import type { CuratedData, GeneratedData } from "./collections";
 import type { ProgressNode } from "./progress";
@@ -30,14 +30,22 @@ export function progressNodes(data: CuratedData): ProgressNode[] {
   ];
 }
 
-/** Referencias a nodos en positivo (fuera de `not`): son las que crean dependencias. */
+/** Referencias a nodos en positivo ("está completado"): son las que crean dependencias. */
 function positiveNodeRefs(condition: Condition | undefined): string[] {
-  if (condition === undefined) return [];
-  if (typeof condition === "string") return [condition];
-  if ("all" in condition) return condition.all.flatMap(positiveNodeRefs);
-  if ("any" in condition) return condition.any.flatMap(positiveNodeRefs);
-  return [];
+  return collectConditionRefs(condition)
+    .filter((ref) => ref.positive)
+    .map((ref) => ref.id);
 }
+
+const REF_LABEL: Record<ConditionRefKind, string> = {
+  boss: "el boss",
+  zone: "la zona",
+  event: "el evento",
+  "key-item": "el objeto clave",
+  "quest-step": "el paso de misión",
+  npc: "el NPC",
+  tag: "la etiqueta",
+};
 
 export function checkIntegrity(curated: CuratedData, generated: GeneratedData): IntegrityIssue[] {
   const issues: IntegrityIssue[] = [];
@@ -68,14 +76,24 @@ export function checkIntegrity(curated: CuratedData, generated: GeneratedData): 
   const items = Object.values(generated).flat();
   const itemIds = new Set(items.map((i) => i.id));
 
+  // Cada referencia de una condición tiene que existir y ser del tipo correcto
+  // (en `type: boss` solo vale el id de un boss, en `type: npc` el de un NPC…).
   const checkCondition = (collection: string, id: string, field: string, c?: Condition) => {
-    if (c === undefined) return;
-    const refs = collectConditionRefs(c);
-    for (const n of refs.nodes)
-      if (!nodeById.has(n)) issue(collection, id, `${field}: el nodo "${n}" no existe`);
-    for (const t of refs.tags)
-      if (!tagById.has(t)) issue(collection, id, `${field}: la etiqueta "${t}" no existe`);
-    for (const p of refs.npcs) if (!npcIds.has(p)) issue(collection, id, `${field}: el NPC "${p}" no existe`);
+    for (const ref of collectConditionRefs(c)) {
+      const what = `${field}: ${REF_LABEL[ref.kind]} "${ref.id}"`;
+      if (ref.kind === "npc") {
+        if (!npcIds.has(ref.id)) issue(collection, id, `${what} no existe`);
+      } else if (ref.kind === "tag") {
+        const tag = tagById.get(ref.id);
+        if (!tag) issue(collection, id, `${what} no existe`);
+        else if (tag.kind !== "progress")
+          issue(collection, id, `${what} es de tipo "${tag.kind}"; en condiciones solo vale "progress"`);
+      } else {
+        const node = nodeById.get(ref.id);
+        if (!node) issue(collection, id, `${what} no existe`);
+        else if (node.kind !== ref.kind) issue(collection, id, `${what} es un nodo de tipo "${node.kind}"`);
+      }
+    }
   };
   const checkTags = (collection: string, id: string, tags: string[] | undefined, allowed: string[]) => {
     for (const t of tags ?? []) {

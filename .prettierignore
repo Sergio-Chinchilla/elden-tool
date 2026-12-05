@@ -4,3 +4,6 @@ public/data
 data/generated
 package-lock.json
 *.md
+data/curated
+public/admin/config.yml
+data/schemas

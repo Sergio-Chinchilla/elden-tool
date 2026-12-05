@@ -16,6 +16,7 @@
     "data:build": "tsx scripts/build-data.ts",
     "data:validate": "tsx scripts/validate-data.ts",
     "data:schemas": "tsx scripts/export-schemas.ts",
+    "cms:config": "tsx scripts/build-cms-config.ts",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc -b",

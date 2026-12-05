@@ -48,5 +48,6 @@ En español y breve:
 - Veredicto final del revisor y número de rondas.
 - Datos de juego marcados para verificar, si los hay.
 - Qué queda pendiente o qué decisión necesita el usuario.
+- La explicación para principiantes y la traza del flujo del implementador, revisadas si hubo correcciones.
 
 No hagas commit: el usuario revisa los cambios y decide.

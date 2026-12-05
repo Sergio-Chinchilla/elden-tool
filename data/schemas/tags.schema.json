@@ -25,14 +25,27 @@
             "minLength": 1
           }
         },
-        "required": ["es", "en"]
+        "required": [
+          "es",
+          "en"
+        ]
       },
       "kind": {
         "type": "string",
-        "enum": ["mechanic", "theme", "type", "stat", "progress"]
+        "enum": [
+          "mechanic",
+          "theme",
+          "type",
+          "stat",
+          "progress"
+        ]
       }
     },
-    "required": ["id", "name", "kind"],
+    "required": [
+      "id",
+      "name",
+      "kind"
+    ],
     "additionalProperties": false
   }
 }

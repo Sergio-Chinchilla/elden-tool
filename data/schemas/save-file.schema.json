@@ -50,7 +50,16 @@
           "type": "object",
           "propertyNames": {
             "type": "string",
-            "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+            "enum": [
+              "vig",
+              "min",
+              "end",
+              "str",
+              "dex",
+              "int",
+              "fai",
+              "arc"
+            ]
           },
           "additionalProperties": {
             "type": "integer",
@@ -59,7 +68,11 @@
           }
         }
       },
-      "required": ["name", "level", "stats"]
+      "required": [
+        "name",
+        "level",
+        "stats"
+      ]
     },
     "completed": {
       "type": "array",
@@ -76,7 +89,13 @@
       },
       "additionalProperties": {
         "type": "string",
-        "enum": ["alive", "dead", "quest-failed", "quest-completed"]
+        "enum": [
+          "alive",
+          "hostile",
+          "dead",
+          "quest-completed",
+          "quest-failed"
+        ]
       }
     },
     "targetEnding": {
@@ -119,7 +138,10 @@
           }
         }
       },
-      "required": ["items", "affinities"]
+      "required": [
+        "items",
+        "affinities"
+      ]
     },
     "settings": {
       "type": "object",
@@ -129,10 +151,17 @@
         },
         "language": {
           "type": "string",
-          "enum": ["ca", "es", "en"]
+          "enum": [
+            "ca",
+            "es",
+            "en"
+          ]
         }
       },
-      "required": ["spoilerMode", "language"]
+      "required": [
+        "spoilerMode",
+        "language"
+      ]
     }
   },
   "required": [

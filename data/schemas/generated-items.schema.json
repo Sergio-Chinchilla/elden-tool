@@ -11,7 +11,14 @@
       },
       "category": {
         "type": "string",
-        "enum": ["weapon", "shield", "catalyst", "sorcery", "incantation", "ash-of-war"]
+        "enum": [
+          "weapon",
+          "shield",
+          "catalyst",
+          "sorcery",
+          "incantation",
+          "ash-of-war"
+        ]
       },
       "name": {
         "type": "object",
@@ -29,11 +36,17 @@
             "minLength": 1
           }
         },
-        "required": ["es", "en"]
+        "required": [
+          "es",
+          "en"
+        ]
       },
       "dlc": {
         "type": "string",
-        "enum": ["base", "sote"]
+        "enum": [
+          "base",
+          "sote"
+        ]
       },
       "subtype": {
         "type": "string"
@@ -42,7 +55,16 @@
         "type": "object",
         "propertyNames": {
           "type": "string",
-          "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+          "enum": [
+            "vig",
+            "min",
+            "end",
+            "str",
+            "dex",
+            "int",
+            "fai",
+            "arc"
+          ]
         },
         "additionalProperties": {
           "type": "integer",
@@ -54,11 +76,28 @@
         "type": "object",
         "propertyNames": {
           "type": "string",
-          "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+          "enum": [
+            "vig",
+            "min",
+            "end",
+            "str",
+            "dex",
+            "int",
+            "fai",
+            "arc"
+          ]
         },
         "additionalProperties": {
           "type": "string",
-          "enum": ["S", "A", "B", "C", "D", "E", "-"]
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "-"
+          ]
         }
       },
       "scalingByAffinity": {
@@ -85,11 +124,28 @@
           "type": "object",
           "propertyNames": {
             "type": "string",
-            "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+            "enum": [
+              "vig",
+              "min",
+              "end",
+              "str",
+              "dex",
+              "int",
+              "fai",
+              "arc"
+            ]
           },
           "additionalProperties": {
             "type": "string",
-            "enum": ["S", "A", "B", "C", "D", "E", "-"]
+            "enum": [
+              "S",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "-"
+            ]
           }
         }
       },
@@ -98,13 +154,22 @@
       },
       "upgrade": {
         "type": "string",
-        "enum": ["smithing", "somber"]
+        "enum": [
+          "smithing",
+          "somber"
+        ]
       },
       "baseDamage": {
         "type": "object",
         "propertyNames": {
           "type": "string",
-          "enum": ["physical", "magic", "fire", "lightning", "holy"]
+          "enum": [
+            "physical",
+            "magic",
+            "fire",
+            "lightning",
+            "holy"
+          ]
         },
         "additionalProperties": {
           "type": "number",
@@ -115,7 +180,15 @@
         "type": "object",
         "propertyNames": {
           "type": "string",
-          "enum": ["bleed", "frost", "poison", "rot", "sleep", "madness", "death"]
+          "enum": [
+            "bleed",
+            "frost",
+            "poison",
+            "rot",
+            "sleep",
+            "madness",
+            "death"
+          ]
         },
         "additionalProperties": {
           "type": "number",
@@ -132,7 +205,13 @@
         "maximum": 3
       }
     },
-    "required": ["id", "category", "name", "dlc", "requirements"],
+    "required": [
+      "id",
+      "category",
+      "name",
+      "dlc",
+      "requirements"
+    ],
     "additionalProperties": false
   }
 }

@@ -25,7 +25,10 @@
             "minLength": 1
           }
         },
-        "required": ["es", "en"]
+        "required": [
+          "es",
+          "en"
+        ]
       },
       "description": {
         "type": "object",
@@ -43,7 +46,10 @@
             "minLength": 1
           }
         },
-        "required": ["es", "en"]
+        "required": [
+          "es",
+          "en"
+        ]
       },
       "tags": {
         "type": "array",
@@ -64,7 +70,16 @@
         "type": "object",
         "propertyNames": {
           "type": "string",
-          "enum": ["vig", "min", "end", "str", "dex", "int", "fai", "arc"]
+          "enum": [
+            "vig",
+            "min",
+            "end",
+            "str",
+            "dex",
+            "int",
+            "fai",
+            "arc"
+          ]
         },
         "additionalProperties": {
           "type": "integer",
@@ -73,7 +88,13 @@
         }
       }
     },
-    "required": ["id", "name", "description", "tags", "items"],
+    "required": [
+      "id",
+      "name",
+      "description",
+      "tags",
+      "items"
+    ],
     "additionalProperties": false
   }
 }

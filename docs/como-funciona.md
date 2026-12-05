@@ -1,0 +1,143 @@
+# Cómo funciona Elden Tool (explicación para principiantes)
+
+Este documento explica el código del proyecto a alguien que sabe programar pero no conoce TypeScript, React ni Vite. Primero da el vocabulario mínimo y después recorre, paso a paso y con `fichero:línea`, qué se ejecuta en cada situación.
+
+Estado a diciembre de 2026: **fase 0 terminada**. Hay esqueleto, modelo de datos, pipeline de datos, guardado de partida, traducciones, editor visual y CI/despliegue. Las funciones de la guía (progreso, ruta, bosses, finales, builds) llegan a partir de la fase 1; por eso las páginas dicen "En construcció".
+
+---
+
+## 1. Qué tipo de aplicación es
+
+Una **web estática**: no hay servidor propio ni base de datos. GitHub Pages sirve unos ficheros (HTML, JavaScript, CSS y JSON) y **todo se ejecuta en el navegador** del visitante. La partida del usuario se guarda en su propio navegador (`localStorage`) y se puede exportar a un fichero.
+
+| Herramienta | Para qué | Equivalente si vienes de otro lenguaje |
+| --- | --- | --- |
+| **Node.js / npm** | Ejecutar herramientas y scripts en tu ordenador; `npm` instala librerías | `pip`, `maven`, `cargo` |
+| **TypeScript** | JavaScript con tipos; se comprueba antes de ejecutar y se convierte en JavaScript | Java/C# en tipado, pero sin máquina virtual |
+| **Vite** | Servidor de desarrollo (`npm run dev`) y empaquetador para producción (`npm run build`) | El "compilador + servidor local" |
+| **React** | Construir la interfaz con componentes que se redibujan solos cuando cambian los datos | Plantillas reactivas |
+| **Zod** | Describir la forma de los datos y validarlos al leerlos | Esquemas de validación / DTO con validación |
+| **Vitest** | Tests | JUnit, pytest |
+
+## 2. Vocabulario mínimo de TypeScript y React
+
+Solo lo que aparece en este proyecto.
+
+**TypeScript / JavaScript moderno**
+
+- `import { a } from "./b"` / `export function a()` — módulos: cada fichero exporta lo que otros pueden usar.
+- `import type { X }` — importa solo un tipo; desaparece al compilar.
+- `const x = …` (no se reasigna) / `let x = …` (sí). Siempre `const` salvo necesidad.
+- `(a, b) => a + b` — función flecha (función anónima).
+- `{ ...obj, campo: 1 }` — copia un objeto cambiando un campo. Se usa mucho porque en React **no se modifican objetos, se crean copias**.
+- `obj?.campo` — "si `obj` existe, dame `campo`; si no, `undefined`". `a ?? b` — "`a`, o `b` si `a` es `null`/`undefined`".
+- `async function f()` / `await promesa` — código asíncrono (esperar una descarga sin bloquear). `Promise.all([...])` espera varias a la vez.
+- `type X = …` e `interface X { … }` — describen formas de datos. **Solo existen para el compilador**: no generan código.
+- `z.infer<typeof Esquema>` — "el tipo TypeScript que corresponde a este esquema Zod". Así el tipo y la validación nunca se contradicen.
+- `as const` — "trata esta lista como valores fijos", para que `["ca", "es", "en"]` dé el tipo `"ca" | "es" | "en"`.
+- `x!` — "confía en mí, no es `null`".
+
+**React**
+
+- **Componente**: una función que devuelve lo que se pinta. Su nombre empieza por mayúscula (`function Layout() { … }`).
+- **JSX**: el HTML dentro del código (`<p>{texto}</p>`). Lo que va entre `{}` es JavaScript. Se usa `className` en vez de `class`.
+- **Props**: los parámetros de un componente (`<PlaceholderPage titleKey="nav.progress" />`).
+- **Estado** (`useState`): una variable que, al cambiar con su función `set…`, hace que React vuelva a pintar el componente.
+- **Efecto** (`useEffect`): código que se ejecuta *después* de pintar (descargar datos, guardar en `localStorage`…). La lista final `[x]` dice "repítelo cuando cambie `x`"; `[]` significa "solo una vez".
+- **Contexto** (`createContext` + `<X.Provider value={…}>` + `useContext`): una forma de pasar un valor a todos los componentes de dentro sin ir pasándolo de mano en mano. Aquí hay tres: datos del juego, partida guardada e idioma.
+- **Hook**: función que empieza por `use…` (`useState`, `useSave`, `useI18n`…). Solo se llama dentro de componentes.
+
+## 3. Mapa de carpetas
+
+```
+data/curated/*.yaml     Datos escritos a mano (bosses, zonas…)        ← los editas tú o el editor visual
+data/generated/*.json   Datos numéricos de erdb (fase 4)
+data/i18n/*.json        Textos de la interfaz en ca / es / en
+data/schemas/           JSON Schema generados (autocompletado en VS Code)
+scripts/                Programas que se ejecutan en tu ordenador (no en la web)
+src/model/              Esquemas Zod: la "ley" de cómo son los datos
+src/data/load.ts        Descarga los datos en el navegador
+src/state/              Contextos de React (datos del juego, partida)
+src/storage/            Guardar / cargar / migrar la partida
+src/i18n/               Traducciones
+src/components/, pages/ Interfaz
+public/                 Se copia tal cual a la web (public/data se genera; public/admin es el editor)
+tests/                  Tests
+```
+
+## 4. Flujo A — De los YAML a la web: `npm run dev`
+
+`package.json:12` define `"dev": "npm run data:build && vite"`: primero prepara los datos y, si salen bien, arranca Vite.
+
+1. **`npm run data:build`** ejecuta `scripts/build-data.ts` en tu ordenador.
+2. `build-data.ts:13` llama a `loadCurated()` (`scripts/lib/data.ts:60`), que lee cada `data/curated/<nombre>.yaml`, lo convierte de YAML a objetos y lo pasa por `loadList` (`data.ts:40`). Allí `safeParse` (`data.ts:51`) valida cada registro con su esquema de `src/model`. Si algo no encaja, se guarda un error con el id del registro y el campo.
+3. `build-data.ts:14` hace lo mismo con `data/generated` (hoy vacío).
+4. `build-data.ts:18` llama a `checkIntegrity` (`src/model/integrity.ts`): ids repetidos, referencias a ids que no existen, ciclos… Si hay errores, `build-data.ts:20-23` los imprime y **para** (`process.exit(1)`); Vite no llega a arrancar.
+5. `build-data.ts:26-42` monta las colecciones finales: une los objetos generados con sus extras y junta todos los nodos de progresión en `nodes`.
+6. `build-data.ts:46` borra `public/data/`, y en el bucle siguiente escribe un JSON por colección con un **hash** del contenido en el nombre (`nodes.3fa2c91b0e.json`). Si el contenido cambia, cambia el nombre, y el navegador no usa una copia vieja de su caché.
+7. `build-data.ts:58-59` escribe `public/data/manifest.json`: la versión de datos y qué fichero corresponde a cada colección.
+8. **`vite`** arranca el servidor en `http://localhost:5173`. Por la opción `base: "/elden-tool/"` de `vite.config.ts` (la misma ruta que en GitHub Pages), la web está en **`http://localhost:5173/elden-tool/`**.
+
+## 5. Flujo B — Abrir la web en el navegador
+
+1. El navegador pide `index.html`: un `<div id="root">` vacío y un `<script src="/src/main.tsx">`.
+2. `src/main.tsx:6` — `createRoot(document.getElementById("root")!).render(<App />)`: React toma el control de ese `div` y pinta el componente `App`.
+3. `src/App.tsx:16` — `App` empieza con el estado `{ status: "loading" }`, y `App.tsx:27-32` pinta "Carregant dades…".
+4. `App.tsx:18-25` — un efecto (solo una vez, por el `[]`) llama a `loadGameData()`.
+5. `src/data/load.ts:40` — `loadGameData` descarga `manifest.json` (`load.ts:41`). La dirección sale de `load.ts:31`: `BASE_URL` (`/elden-tool/`) + `data/`.
+6. `load.ts:43-51` — con el manifiesto descarga **a la vez** (`Promise.all`) las siete colecciones, y **valida cada una con Zod** (`fetchJson`, `load.ts:33`). Si el servidor devolviera algo con otra forma, fallaría aquí en vez de romper la interfaz más tarde.
+7. `load.ts:52` devuelve todo junto. De vuelta en `App.tsx:20`, el estado pasa a `{ status: "ready", data }` y React vuelve a pintar `App`.
+8. Ahora `App` pinta tres "envoltorios" de contexto, uno dentro de otro:
+   - `GameDataContext.Provider` (`App.tsx:36`): pone los datos del juego al alcance de toda la app (`useGameData()`).
+   - `SaveProvider` (`App.tsx:37`, código en `src/state/SaveContext.tsx:21`): carga la partida. `initialSave` (`SaveContext.tsx:16-19`) lee `localStorage` con `loadFromStorage` (`src/storage/save.ts:53`) y la valida con `parseSave` (`save.ts:26`). Si no hay partida o no es válida, crea una vacía con `createEmptySave` (`save.ts:6`), con el idioma por defecto (catalán).
+   - `LocalizedApp` (`App.tsx:44`) → `I18nProvider` (`App.tsx:47`, código en `src/i18n/index.tsx:16`) con el idioma de la partida. Además pone `<html lang="ca">` (`index.tsx:18`) para lectores de pantalla y buscadores.
+9. `HashRouter` + `Routes` (`App.tsx:49-59`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
+10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:50`): `src/components/Layout.tsx:15` pinta cabecera, menú (`NAV`, `Layout.tsx:4`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:34`), que es "aquí va la página de la ruta actual".
+11. `src/pages/HomePage.tsx:6` usa `useGameData()` y pinta "Dades carregades: 5 nodes de progrés, 0 objectes" (`HomePage.tsx:10`) con `t("home.summary", { nodes, items })`.
+12. **Traducción**: `t` viene de `useI18n()` → `index.tsx:23` → `translate()` (`src/i18n/translate.ts:11`). Busca la clave en el idioma actual, si falta en catalán (`translate.ts:16`), y sustituye `{nodes}` por el número (`translate.ts:17`).
+
+## 6. Flujo C — Cambiar el idioma (y el guardado automático)
+
+1. En `#/settings`, el `<select>` de idioma (`src/pages/SettingsPage.tsx:69`) tiene un `onChange` (`SettingsPage.tsx:71-72`) que llama a `update(...)` con una función: "copia la partida cambiando `settings.language`".
+2. `update` está en `SaveContext.tsx:39-40`: llama a `setSave` con esa copia y actualiza `updatedAt`. **No se modifica la partida: se sustituye por una nueva.**
+3. Como el estado `save` ha cambiado, React vuelve a pintar todo lo que depende de él: `LocalizedApp` pasa el nuevo idioma a `I18nProvider`, y todos los `t(...)` devuelven ya los textos en el idioma elegido.
+4. El efecto de `SaveContext.tsx:27-34` se dispara porque cambió `save`. La primera vez no hace nada (`first`, para no guardar nada más cargar). Las demás programa un guardado a los 400 ms (`setTimeout`). Si hay otro cambio antes, el `return () => clearTimeout(timer)` cancela el anterior (*debounce*: un solo guardado tras una ráfaga de cambios).
+5. `saveToStorage` (`save.ts:63`) escribe la partida en `localStorage` dentro de un `try/catch`. Si el navegador no deja guardar (modo privado, cuota llena), devuelve `false` y la página de ajustes muestra un aviso para exportar.
+
+## 7. Flujo D — Exportar e importar la partida
+
+- **Exportar**: `exportSave` (`SettingsPage.tsx:27`) convierte la partida a JSON, crea un enlace temporal y simula un clic para descargar `elden-tool-AAAA-MM-DD.json` (`exportFileName`, `save.ts:72`).
+- **Importar**: el `<input type="file">` (`SettingsPage.tsx:100`) llama a `importSave` (`SettingsPage.tsx:37`):
+  1. Lee el fichero y lo interpreta como JSON (`SettingsPage.tsx:43`). Si no es JSON, muestra un error.
+  2. `parseSave(raw, knownIds)` (`save.ts:26`) primero aplica las **migraciones** (`src/storage/migrations.ts:13`: si el fichero es de una versión antigua del formato, lo va convirtiendo versión a versión, `migrations.ts:17-20`) y después valida con Zod.
+  3. Descarta los ids que ya no existen en los datos (`save.ts:33-36`), por ejemplo un boss renombrado, y devuelve cuántos ha descartado.
+  4. `replace(result.save)` (`SettingsPage.tsx:53`) sustituye la partida; el guardado automático del flujo C la escribe en `localStorage`.
+
+## 8. Flujo E — Comprobaciones, CI y despliegue
+
+- **`npm run check`** (`package.json:25`) ejecuta en orden:
+  1. `lint`: ESLint (errores típicos) y Prettier (formato).
+  2. `typecheck`: `tsc -b` comprueba los tipos de todo el proyecto sin generar nada.
+  3. `data:validate`: `scripts/validate-data.ts`, los mismos pasos 2–4 del flujo A, pero mostrando *todos* los errores.
+  4. `test`: Vitest ejecuta `tests/*.test.ts`.
+- **CI** (`.github/workflows/ci.yml`): en cada pull request y cada push a `main`, GitHub ejecuta lo mismo en una máquina limpia, y además comprueba que `data/schemas` y `public/admin/config.yml` están regenerados, y que `npm run build` funciona.
+- **Despliegue** (`.github/workflows/deploy.yml`): en cada push a `main` ejecuta `npm ci` y `npm run build` (`package.json:13`: datos, tipos y `vite build`, que deja la web en `dist/`), y publica `dist/` en GitHub Pages.
+
+## 9. Lo nuevo de diciembre: condiciones y editor visual
+
+Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` §3.1 y §13. En resumen:
+
+- Una condición es `{ mode: all|any, conditions: [...] }` y cada elemento tiene un `type` (boss, npc, zone…) que decide sus campos (`src/model/condition.ts`).
+- `integrity.ts` comprueba que cada id existe y es del tipo que dice la comprobación.
+- El editor `/admin/` (Sveltia CMS) lee `public/admin/config.yml`, generado por `scripts/build-cms-config.ts` a partir de las constantes del modelo; cada cambio se guarda como pull request.
+
+## 10. Dónde ver cada cosa con `npm run dev`
+
+| Qué | Dirección |
+| --- | --- |
+| La web | http://localhost:5173/elden-tool/ |
+| Ajustes (idioma, exportar/importar) | http://localhost:5173/elden-tool/#/settings |
+| Editor visual (en Chrome o Edge: *Work with Local Repository* → carpeta `elden-tool`) | http://localhost:5173/elden-tool/admin/index.html (en local hace falta el `index.html` final) |
+| Los datos ya compilados | http://localhost:5173/elden-tool/data/manifest.json |
+
+`http://localhost:5173/` a secas no muestra la web: falta `/elden-tool/`.

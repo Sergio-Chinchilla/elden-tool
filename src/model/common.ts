@@ -50,6 +50,14 @@ export type LevelRange = z.infer<typeof LevelRangeSchema>;
 
 export const UrlSchema = z.url();
 
-export const NPC_STATES = ["alive", "dead", "quest-failed", "quest-completed"] as const;
+/**
+ * Estados de un NPC que importan para las misiones:
+ * - alive: vivo y amistoso (estado inicial).
+ * - hostile: le has atacado y se ha vuelto hostil. Se puede revertir con la absolución
+ *   (Rocío Celestial en la Iglesia de los Votos), así que no se trata como pérdida definitiva.
+ * - dead: muerto.
+ * - quest-completed / quest-failed: su misión ha terminado bien o mal.
+ */
+export const NPC_STATES = ["alive", "hostile", "dead", "quest-completed", "quest-failed"] as const;
 export const NpcStateSchema = z.enum(NPC_STATES);
 export type NpcState = z.infer<typeof NpcStateSchema>;

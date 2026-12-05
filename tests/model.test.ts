@@ -6,6 +6,7 @@ import {
   ProgressNodeSchema,
   ZoneSchema,
   collectConditionRefs,
+  simpleRequirement,
 } from "../src/model";
 
 describe("IdSchema", () => {
@@ -18,24 +19,74 @@ describe("IdSchema", () => {
 });
 
 describe("ConditionSchema", () => {
-  it("acepta condiciones anidadas", () => {
+  it("acepta un grupo con comprobaciones de varios tipos y un subgrupo", () => {
     const condition = {
-      all: [{ count: { tag: "great-rune", gte: 2 } }, "margit", { not: { npc: "ranni", state: "dead" } }],
+      mode: "all",
+      conditions: [
+        { type: "count", tag: "great-rune", gte: 2 },
+        { type: "boss", boss: "margit", state: "defeated" },
+        {
+          type: "group",
+          mode: "any",
+          conditions: [
+            { type: "npc", npc: "ranni", state: "alive" },
+            { type: "level", gte: 40 },
+          ],
+        },
+      ],
     };
     expect(ConditionSchema.safeParse(condition).success).toBe(true);
   });
 
-  it("rechaza claves desconocidas y listas vacías", () => {
-    expect(ConditionSchema.safeParse({ every: ["margit"] }).success).toBe(false);
-    expect(ConditionSchema.safeParse({ all: [] }).success).toBe(false);
-    expect(ConditionSchema.safeParse({ npc: "ranni", state: "sleeping" }).success).toBe(false);
+  it("rechaza tipos y estados que no existen, campos que no tocan y grupos vacíos", () => {
+    const one = (check: object) => ({ mode: "all", conditions: [check] });
+    expect(ConditionSchema.safeParse(one({ type: "weapon", weapon: "x" })).success).toBe(false);
+    expect(ConditionSchema.safeParse(one({ type: "npc", npc: "ranni", state: "sleeping" })).success).toBe(
+      false,
+    );
+    expect(ConditionSchema.safeParse(one({ type: "boss", boss: "margit", state: "dead" })).success).toBe(
+      false,
+    );
+    expect(ConditionSchema.safeParse(one({ type: "boss", npc: "margit", state: "defeated" })).success).toBe(
+      false,
+    );
+    expect(ConditionSchema.safeParse({ mode: "all", conditions: [] }).success).toBe(false);
+    expect(ConditionSchema.safeParse({ mode: "some", conditions: [{ type: "level", gte: 5 }] }).success).toBe(
+      false,
+    );
   });
 
-  it("recoge las referencias", () => {
+  it("acepta el estado hostil de un NPC", () => {
+    const c = { mode: "any", conditions: [{ type: "npc", npc: "boc", state: "hostile" }] };
+    expect(ConditionSchema.safeParse(c).success).toBe(true);
+  });
+
+  it("recoge las referencias, con su tipo y si son positivas", () => {
     const refs = collectConditionRefs({
-      any: ["a", { not: "b" }, { count: { tag: "t", gte: 1 } }, { npc: "n", state: "alive" }],
+      mode: "any",
+      conditions: [
+        { type: "boss", boss: "radahn", state: "defeated" },
+        { type: "zone", zone: "altus-plateau", state: "not-reached" },
+        { type: "group", mode: "all", conditions: [{ type: "npc", npc: "ranni", state: "dead" }] },
+        { type: "count", tag: "great-rune", gte: 2 },
+        { type: "level", gte: 10 },
+      ],
     });
-    expect(refs).toEqual({ nodes: ["a", "b"], tags: ["t"], npcs: ["n"] });
+    expect(refs).toEqual([
+      { kind: "boss", id: "radahn", positive: true },
+      { kind: "zone", id: "altus-plateau", positive: false },
+      { kind: "npc", id: "ranni", positive: false },
+      { kind: "tag", id: "great-rune", positive: false },
+    ]);
+  });
+
+  it("detecta los requisitos simples", () => {
+    const boss = { type: "boss", boss: "godrick", state: "defeated" } as const;
+    expect(simpleRequirement({ mode: "all", conditions: [boss] })).toBe("godrick");
+    expect(simpleRequirement({ mode: "any", conditions: [boss] })).toBeNull();
+    expect(simpleRequirement({ mode: "all", conditions: [{ ...boss, state: "alive" }] })).toBeNull();
+    expect(simpleRequirement({ mode: "all", conditions: [boss, { type: "level", gte: 5 }] })).toBeNull();
+    expect(simpleRequirement(undefined)).toBeNull();
   });
 });
 
@@ -47,8 +98,8 @@ describe("nodos de progresión", () => {
     dlc: "base",
     region: "altus-plateau",
     recommendedLevel: [70, 90],
-    requires: { count: { tag: "great-rune", gte: 2 } },
-    lostIf: "erdtree-burned",
+    requires: { mode: "all", conditions: [{ type: "count", tag: "great-rune", gte: 2 }] },
+    lostIf: { mode: "any", conditions: [{ type: "event", event: "erdtree-burned", state: "happened" }] },
     spoilerTier: 2,
   };
 

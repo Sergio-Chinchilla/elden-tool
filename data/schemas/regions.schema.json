@@ -25,11 +25,17 @@
             "minLength": 1
           }
         },
-        "required": ["es", "en"]
+        "required": [
+          "es",
+          "en"
+        ]
       },
       "dlc": {
         "type": "string",
-        "enum": ["base", "sote"]
+        "enum": [
+          "base",
+          "sote"
+        ]
       },
       "order": {
         "type": "integer",
@@ -57,7 +63,13 @@
         ]
       }
     },
-    "required": ["id", "name", "dlc", "order", "spoilerTier"],
+    "required": [
+      "id",
+      "name",
+      "dlc",
+      "order",
+      "spoilerTier"
+    ],
     "additionalProperties": false
   }
 }
