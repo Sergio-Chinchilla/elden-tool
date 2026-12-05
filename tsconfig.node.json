@@ -17,5 +17,5 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["vite.config.ts", "scripts", "tests"]
+  "include": ["vite.config.ts", "scripts", "tests", "src/vite-env.d.ts"]
 }

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useI18n, type MessageKey } from "../i18n";
+import { APP_AUTHOR, APP_VERSION } from "../appInfo";
 
 const NAV: { to: string; key: MessageKey }[] = [
   { to: "/", key: "nav.home" },
@@ -36,6 +37,14 @@ export function Layout() {
       <footer className="footer">
         <p>{t("footer.disclaimer")}</p>
         <p>{t("footer.credits")}</p>
+        <p className="footer-meta">
+          {t("footer.authorLabel")}{" "}
+          <a href={APP_AUTHOR.url} target="_blank" rel="noopener noreferrer">
+            {APP_AUTHOR.name}
+          </a>
+          {" · "}
+          {t("footer.version", { version: APP_VERSION })}
+        </p>
       </footer>
     </div>
   );

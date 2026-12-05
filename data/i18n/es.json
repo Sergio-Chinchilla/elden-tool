@@ -22,5 +22,7 @@
   "settings.importUnknownIds": "Se han descartado {count} ids que ya no existen.",
   "settings.storageUnavailable": "Tu navegador no permite guardar datos: exporta la partida para no perderla.",
   "footer.disclaimer": "Proyecto de fans sin ánimo de lucro. ELDEN RING es una marca de FromSoftware, Inc. / Bandai Namco Entertainment Inc. Este proyecto no está afiliado a ninguna de ellas.",
-  "footer.credits": "Datos numéricos: erdb (MIT). Referencia: Elden Ring Wiki en wiki.gg (CC BY-SA 4.0)."
+  "footer.credits": "Datos numéricos: erdb (MIT). Referencia: Elden Ring Wiki en wiki.gg (CC BY-SA 4.0).",
+  "footer.authorLabel": "Creado por",
+  "footer.version": "Versión {version}"
 }

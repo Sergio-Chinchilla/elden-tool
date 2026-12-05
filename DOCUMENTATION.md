@@ -512,6 +512,8 @@ npm run check           # lint + typecheck + data:validate + tests
 npm run build           # build de producción
 ```
 
+**Versión de la aplicación.** El número que se ve en el pie sale del campo `"version"` de `package.json` (Vite lo inyecta como `__APP_VERSION__` y se lee desde `src/appInfo.ts`). Para publicar una versión nueva: `npm version patch` (correcciones), `npm version minor` (funciones nuevas) o `npm version major` (cambios incompatibles). Ese comando cambia `package.json` y crea un commit y una etiqueta de git.
+
 - **ci.yml** (en cada pull request y push a `main`): lint (ESLint + Prettier), `tsc -b`, `data:validate`, comprobación de que `data/schemas` está al día, tests y build.
 - **deploy.yml** (en cada push a `main`): build y publicación con `actions/deploy-pages`. En `vite.config.ts`, `base: "/elden-tool/"` (nombre del repositorio). Hay que activar Pages en el repositorio con *Source: GitHub Actions*.
 - Versiones: Node 22, Vite 8, React 19, Zod 4, Vitest 5, ESLint 10, TypeScript 5.9.

@@ -22,5 +22,7 @@
   "settings.importUnknownIds": "{count} ids that no longer exist were discarded.",
   "settings.storageUnavailable": "Your browser does not allow saving data: export your save so you don't lose it.",
   "footer.disclaimer": "Non-profit fan project. ELDEN RING is a trademark of FromSoftware, Inc. / Bandai Namco Entertainment Inc. This project is not affiliated with either.",
-  "footer.credits": "Numeric data: erdb (MIT). Reference: Elden Ring Wiki on wiki.gg (CC BY-SA 4.0)."
+  "footer.credits": "Numeric data: erdb (MIT). Reference: Elden Ring Wiki on wiki.gg (CC BY-SA 4.0).",
+  "footer.authorLabel": "Made by",
+  "footer.version": "Version {version}"
 }
