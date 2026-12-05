@@ -30,6 +30,8 @@ Al terminar, Claude Code debe dar la **explicación para principiantes** y la **
 | TAREA-004 · Bosses y misiones de Necrolimbo | Datos de progresión de las primeras zonas (solo YAML) | — |
 | TAREA-005 · Sección «Catàleg» | Página para listar y filtrar armas, escudos y catalizadores | 002 |
 | TAREA-006 · Rediseño de «Armes» | Barra lateral de filtros con chips, tabla legible y tarjetas en el móvil | 005 |
+| TAREA-007 · Importar hechizos | 84 hechizos y 129 encantamientos con requisitos, PF y familia | 006 |
+| TAREA-008 · Tarjetas y ficha de hechizo | Componente de tarjeta, hechizos que potencia cada catalizador y ficha de hechizo | 007 |
 
 La 004 no toca código y se puede lanzar en paralelo con las demás.
 

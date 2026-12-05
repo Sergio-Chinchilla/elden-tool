@@ -100,7 +100,8 @@
     "id": "ancient-meteoric-ore-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Ancient Meteoric Ore Greatsword"
+      "en": "Ancient Meteoric Ore Greatsword",
+      "es": "Espadón de meteorito ancestral"
     },
     "dlc": "sote",
     "subtype": "colossal-sword",
@@ -125,7 +126,8 @@
     "id": "ansbachs-longbow",
     "category": "weapon",
     "name": {
-      "en": "Ansbach's Longbow"
+      "en": "Ansbach's Longbow",
+      "es": "Arco largo de Ansbach"
     },
     "dlc": "sote",
     "subtype": "bow",
@@ -233,7 +235,8 @@
     "id": "anvil-hammer",
     "category": "weapon",
     "name": {
-      "en": "Anvil Hammer"
+      "en": "Anvil Hammer",
+      "es": "Martillo de yunque"
     },
     "dlc": "sote",
     "subtype": "colossal-weapon",
@@ -372,7 +375,8 @@
     "id": "backhand-blade",
     "category": "weapon",
     "name": {
-      "en": "Backhand Blade"
+      "en": "Backhand Blade",
+      "es": "Hoja de revés"
     },
     "dlc": "sote",
     "subtype": "backhand-blade",
@@ -703,7 +707,8 @@
     "id": "barbed-staff-spear",
     "category": "weapon",
     "name": {
-      "en": "Barbed Staff-Spear"
+      "en": "Barbed Staff-Spear",
+      "es": "Lanza bastón con pinchos"
     },
     "dlc": "sote",
     "subtype": "great-spear",
@@ -1006,7 +1011,8 @@
     "id": "beast-claw",
     "category": "weapon",
     "name": {
-      "en": "Beast Claw"
+      "en": "Beast Claw",
+      "es": "Garra de bestia"
     },
     "dlc": "sote",
     "subtype": "beast-claw",
@@ -1347,7 +1353,8 @@
     "id": "black-steel-greathammer",
     "category": "weapon",
     "name": {
-      "en": "Black Steel Greathammer"
+      "en": "Black Steel Greathammer",
+      "es": "Martillo de acero negro"
     },
     "dlc": "sote",
     "subtype": "great-hammer",
@@ -1443,7 +1450,8 @@
     "id": "black-steel-twinblade",
     "category": "weapon",
     "name": {
-      "en": "Black Steel Twinblade"
+      "en": "Black Steel Twinblade",
+      "es": "Hoja doble de acero negro"
     },
     "dlc": "sote",
     "subtype": "twinblade",
@@ -1591,7 +1599,8 @@
     "id": "bloodfiends-arm",
     "category": "weapon",
     "name": {
-      "en": "Bloodfiend's Arm"
+      "en": "Bloodfiend's Arm",
+      "es": "Brazo de sanguinemigo"
     },
     "dlc": "sote",
     "subtype": "colossal-weapon",
@@ -1685,7 +1694,8 @@
     "id": "bloodfiends-fork",
     "category": "weapon",
     "name": {
-      "en": "Bloodfiend's Fork"
+      "en": "Bloodfiend's Fork",
+      "es": "Tridente de sanguinemigo"
     },
     "dlc": "sote",
     "subtype": "spear",
@@ -1779,7 +1789,8 @@
     "id": "bloodfiends-sacred-spear",
     "category": "weapon",
     "name": {
-      "en": "Bloodfiend's Sacred Spear"
+      "en": "Bloodfiend's Sacred Spear",
+      "es": "Lanza de sanguinemigo sagrada"
     },
     "dlc": "sote",
     "subtype": "great-spear",
@@ -2056,7 +2067,8 @@
     "id": "bone-bow",
     "category": "weapon",
     "name": {
-      "en": "Bone Bow"
+      "en": "Bone Bow",
+      "es": "Arco de hueso"
     },
     "dlc": "sote",
     "subtype": "light-bow",
@@ -2078,7 +2090,8 @@
     "id": "bonny-butchering-knife",
     "category": "weapon",
     "name": {
-      "en": "Bonny Butchering Knife"
+      "en": "Bonny Butchering Knife",
+      "es": "Cuchillo de carnicero de Bonny"
     },
     "dlc": "sote",
     "subtype": "greataxe",
@@ -2614,7 +2627,8 @@
     "id": "carian-sorcery-sword",
     "category": "catalyst",
     "name": {
-      "en": "Carian Sorcery Sword"
+      "en": "Carian Sorcery Sword",
+      "es": "Espada de hechicería cariana"
     },
     "dlc": "sote",
     "subtype": "thrusting-sword",
@@ -3057,7 +3071,8 @@
     "id": "chilling-perfume-bottle",
     "category": "weapon",
     "name": {
-      "en": "Chilling Perfume Bottle"
+      "en": "Chilling Perfume Bottle",
+      "es": "Botella de perfume gélido"
     },
     "dlc": "sote",
     "subtype": "perfume-bottle",
@@ -3153,7 +3168,8 @@
     "id": "claws-of-night",
     "category": "weapon",
     "name": {
-      "en": "Claws of Night"
+      "en": "Claws of Night",
+      "es": "Garras de la noche"
     },
     "dlc": "sote",
     "subtype": "claw",
@@ -3952,7 +3968,8 @@
     "id": "curseblades-cirque",
     "category": "weapon",
     "name": {
-      "en": "Curseblade's Cirque"
+      "en": "Curseblade's Cirque",
+      "es": "Chakram de hojamaldita"
     },
     "dlc": "sote",
     "subtype": "backhand-blade",
@@ -4226,7 +4243,8 @@
     "id": "dancing-blade-of-ranah",
     "category": "weapon",
     "name": {
-      "en": "Dancing Blade of Ranah"
+      "en": "Dancing Blade of Ranah",
+      "es": "Filo danzante de Ranah"
     },
     "dlc": "sote",
     "subtype": "curved-sword",
@@ -4247,7 +4265,8 @@
     "id": "danes-footwork",
     "category": "weapon",
     "name": {
-      "en": "Dane's Footwork"
+      "en": "Dane's Footwork",
+      "es": "Patada de Dane"
     },
     "dlc": "sote",
     "subtype": "hand-to-hand",
@@ -4358,7 +4377,8 @@
     "id": "deadly-poison-perfume-bottle",
     "category": "weapon",
     "name": {
-      "en": "Deadly Poison Perfume Bottle"
+      "en": "Deadly Poison Perfume Bottle",
+      "es": "Botella de perfume de veneno mortal"
     },
     "dlc": "sote",
     "subtype": "perfume-bottle",
@@ -4384,7 +4404,8 @@
     "id": "death-knights-longhaft-axe",
     "category": "weapon",
     "name": {
-      "en": "Death Knight's Longhaft Axe"
+      "en": "Death Knight's Longhaft Axe",
+      "es": "Hacha larga del Caballero de la Muerte"
     },
     "dlc": "sote",
     "subtype": "greataxe",
@@ -4409,7 +4430,8 @@
     "id": "death-knights-twin-axes",
     "category": "weapon",
     "name": {
-      "en": "Death Knight's Twin Axes"
+      "en": "Death Knight's Twin Axes",
+      "es": "Hachas gemelas del Caballero de la Muerte"
     },
     "dlc": "sote",
     "subtype": "axe",
@@ -4512,7 +4534,8 @@
     "id": "devonias-hammer",
     "category": "weapon",
     "name": {
-      "en": "Devonia's Hammer"
+      "en": "Devonia's Hammer",
+      "es": "Martillo de Devonia"
     },
     "dlc": "sote",
     "subtype": "colossal-weapon",
@@ -4745,7 +4768,8 @@
     "id": "dragon-hunters-great-katana",
     "category": "weapon",
     "name": {
-      "en": "Dragon-Hunter's Great Katana"
+      "en": "Dragon-Hunter's Great Katana",
+      "es": "Gran catana cazadragones"
     },
     "dlc": "sote",
     "subtype": "great-katana",
@@ -4817,7 +4841,8 @@
     "id": "dryleaf-arts",
     "category": "weapon",
     "name": {
-      "en": "Dryleaf Arts"
+      "en": "Dryleaf Arts",
+      "es": "Artes marciales de hojaseca"
     },
     "dlc": "sote",
     "subtype": "hand-to-hand",
@@ -4899,7 +4924,8 @@
     "id": "dryleaf-seal",
     "category": "catalyst",
     "name": {
-      "en": "Dryleaf Seal"
+      "en": "Dryleaf Seal",
+      "es": "Sello de hojaseca"
     },
     "dlc": "sote",
     "subtype": "sacred-seal",
@@ -5393,7 +5419,8 @@
     "id": "euporia",
     "category": "weapon",
     "name": {
-      "en": "Euporia"
+      "en": "Euporia",
+      "es": "Euporia"
     },
     "dlc": "sote",
     "subtype": "twinblade",
@@ -5610,7 +5637,8 @@
     "id": "falx",
     "category": "weapon",
     "name": {
-      "en": "Falx"
+      "en": "Falx",
+      "es": "Falx"
     },
     "dlc": "sote",
     "subtype": "curved-sword",
@@ -5684,7 +5712,8 @@
     "id": "fire-knights-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Fire Knight's Greatsword"
+      "en": "Fire Knight's Greatsword",
+      "es": "Espadón de Caballero de Fuego"
     },
     "dlc": "sote",
     "subtype": "colossal-sword",
@@ -5780,7 +5809,8 @@
     "id": "fire-knights-seal",
     "category": "catalyst",
     "name": {
-      "en": "Fire Knight's Seal"
+      "en": "Fire Knight's Seal",
+      "es": "Sello de Caballero de Fuego"
     },
     "dlc": "sote",
     "subtype": "sacred-seal",
@@ -5901,7 +5931,8 @@
     "id": "firespark-perfume-bottle",
     "category": "weapon",
     "name": {
-      "en": "Firespark Perfume Bottle"
+      "en": "Firespark Perfume Bottle",
+      "es": "Botella de perfume ígneo"
     },
     "dlc": "sote",
     "subtype": "perfume-bottle",
@@ -6094,7 +6125,8 @@
     "id": "flowerstone-gavel",
     "category": "weapon",
     "name": {
-      "en": "Flowerstone Gavel"
+      "en": "Flowerstone Gavel",
+      "es": "Maza de flor pétrea"
     },
     "dlc": "sote",
     "subtype": "hammer",
@@ -6373,7 +6405,8 @@
     "id": "forked-tongue-hatchet",
     "category": "weapon",
     "name": {
-      "en": "Forked-Tongue Hatchet"
+      "en": "Forked-Tongue Hatchet",
+      "es": "Destral de lengua bífida"
     },
     "dlc": "sote",
     "subtype": "axe",
@@ -6426,7 +6459,8 @@
     "id": "frenzyflame-perfume-bottle",
     "category": "weapon",
     "name": {
-      "en": "Frenzyflame Perfume Bottle"
+      "en": "Frenzyflame Perfume Bottle",
+      "es": "Botella de perfume de llama frenética"
     },
     "dlc": "sote",
     "subtype": "perfume-bottle",
@@ -6455,7 +6489,8 @@
     "id": "freyjas-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Freyja's Greatsword"
+      "en": "Freyja's Greatsword",
+      "es": "Espadón de Freyja"
     },
     "dlc": "sote",
     "subtype": "curved-greatsword",
@@ -7021,7 +7056,8 @@
     "id": "gazing-finger",
     "category": "weapon",
     "name": {
-      "en": "Gazing Finger"
+      "en": "Gazing Finger",
+      "es": "Dedo observador"
     },
     "dlc": "sote",
     "subtype": "colossal-weapon",
@@ -7657,7 +7693,8 @@
     "id": "golden-order-flail",
     "category": "weapon",
     "name": {
-      "en": "Golden Order Flail"
+      "en": "Golden Order Flail",
+      "es": "Mayal de la Orden Dorada"
     },
     "dlc": "base",
     "subtype": "flail",
@@ -7734,7 +7771,8 @@
     "id": "golem-fist",
     "category": "weapon",
     "name": {
-      "en": "Golem Fist"
+      "en": "Golem Fist",
+      "es": "Puño de gólem"
     },
     "dlc": "sote",
     "subtype": "fist",
@@ -8215,7 +8253,8 @@
     "id": "great-katana",
     "category": "weapon",
     "name": {
-      "en": "Great Katana"
+      "en": "Great Katana",
+      "es": "Gran catana"
     },
     "dlc": "sote",
     "subtype": "great-katana",
@@ -8902,7 +8941,8 @@
     "id": "greatsword-of-damnation",
     "category": "weapon",
     "name": {
-      "en": "Greatsword of Damnation"
+      "en": "Greatsword of Damnation",
+      "es": "Espadón de Maldición"
     },
     "dlc": "sote",
     "subtype": "greatsword",
@@ -8927,7 +8967,8 @@
     "id": "greatsword-of-radahn-light",
     "category": "weapon",
     "name": {
-      "en": "Greatsword of Radahn (Light)"
+      "en": "Greatsword of Radahn (Light)",
+      "es": "Espadón de Radahn (luz)"
     },
     "dlc": "sote",
     "subtype": "colossal-sword",
@@ -8952,7 +8993,8 @@
     "id": "greatsword-of-radahn-lord",
     "category": "weapon",
     "name": {
-      "en": "Greatsword of Radahn (Lord)"
+      "en": "Greatsword of Radahn (Lord)",
+      "es": "Espadón de Radahn (señor)"
     },
     "dlc": "sote",
     "subtype": "colossal-sword",
@@ -8977,7 +9019,8 @@
     "id": "greatsword-of-solitude",
     "category": "weapon",
     "name": {
-      "en": "Greatsword of Solitude"
+      "en": "Greatsword of Solitude",
+      "es": "Espadón de la soledad"
     },
     "dlc": "sote",
     "subtype": "greatsword",
@@ -9834,7 +9877,8 @@
     "id": "horned-warriors-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Horned Warrior's Greatsword"
+      "en": "Horned Warrior's Greatsword",
+      "es": "Espadón de guerrero astado"
     },
     "dlc": "sote",
     "subtype": "curved-greatsword",
@@ -9858,7 +9902,8 @@
     "id": "horned-warriors-sword",
     "category": "weapon",
     "name": {
-      "en": "Horned Warrior's Sword"
+      "en": "Horned Warrior's Sword",
+      "es": "Espada de guerrero astado"
     },
     "dlc": "sote",
     "subtype": "curved-sword",
@@ -9994,7 +10039,8 @@
     "id": "idus-sword",
     "category": "weapon",
     "name": {
-      "en": "Idus Sword"
+      "en": "Idus Sword",
+      "es": "Espada de Idus"
     },
     "dlc": "base",
     "subtype": "light-greatsword",
@@ -10076,7 +10122,8 @@
     "id": "igons-greatbow",
     "category": "weapon",
     "name": {
-      "en": "Igon's Greatbow"
+      "en": "Igon's Greatbow",
+      "es": "Arco grande de Igon"
     },
     "dlc": "sote",
     "subtype": "greatbow",
@@ -10780,7 +10827,8 @@
     "id": "lamenting-visage",
     "category": "weapon",
     "name": {
-      "en": "Lamenting Visage"
+      "en": "Lamenting Visage",
+      "es": "Rostro de lamento"
     },
     "dlc": "sote",
     "subtype": "torch",
@@ -10982,7 +11030,8 @@
     "id": "ledas-sword",
     "category": "weapon",
     "name": {
-      "en": "Leda's Sword"
+      "en": "Leda's Sword",
+      "es": "Espada de Leda"
     },
     "dlc": "sote",
     "subtype": "light-greatsword",
@@ -11007,7 +11056,8 @@
     "id": "leontiels-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Leontiel's Greatsword"
+      "en": "Leontiel's Greatsword",
+      "es": "Espadón de Leontiel"
     },
     "dlc": "base",
     "subtype": "greatsword",
@@ -11049,7 +11099,8 @@
     "id": "lightning-perfume-bottle",
     "category": "weapon",
     "name": {
-      "en": "Lightning Perfume Bottle"
+      "en": "Lightning Perfume Bottle",
+      "es": "Botella de perfume fulgurante"
     },
     "dlc": "sote",
     "subtype": "perfume-bottle",
@@ -11095,7 +11146,8 @@
     "id": "lizard-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Lizard Greatsword"
+      "en": "Lizard Greatsword",
+      "es": "Espadón de lagarto"
     },
     "dlc": "sote",
     "subtype": "greatsword",
@@ -11747,7 +11799,8 @@
     "id": "madding-hand",
     "category": "weapon",
     "name": {
-      "en": "Madding Hand"
+      "en": "Madding Hand",
+      "es": "Mano enloquecida"
     },
     "dlc": "sote",
     "subtype": "fist",
@@ -11855,7 +11908,8 @@
     "id": "main-gauche",
     "category": "weapon",
     "name": {
-      "en": "Main-gauche"
+      "en": "Main-gauche",
+      "es": "Daga izquierda"
     },
     "dlc": "sote",
     "subtype": "dagger",
@@ -12098,7 +12152,8 @@
     "id": "maternal-staff",
     "category": "catalyst",
     "name": {
-      "en": "Maternal Staff"
+      "en": "Maternal Staff",
+      "es": "Bastón materno"
     },
     "dlc": "sote",
     "subtype": "glintstone-staff",
@@ -12125,7 +12180,8 @@
     "id": "messmer-soldiers-axe",
     "category": "weapon",
     "name": {
-      "en": "Messmer Soldier's Axe"
+      "en": "Messmer Soldier's Axe",
+      "es": "Hacha de soldado de Messmer"
     },
     "dlc": "sote",
     "subtype": "axe",
@@ -12207,7 +12263,8 @@
     "id": "messmer-soldiers-spear",
     "category": "weapon",
     "name": {
-      "en": "Messmer Soldier's Spear"
+      "en": "Messmer Soldier's Spear",
+      "es": "Lanza de soldado de Messmer"
     },
     "dlc": "sote",
     "subtype": "great-spear",
@@ -12343,7 +12400,8 @@
     "id": "milady",
     "category": "weapon",
     "name": {
-      "en": "Milady"
+      "en": "Milady",
+      "es": "Milady"
     },
     "dlc": "sote",
     "subtype": "light-greatsword",
@@ -12752,7 +12810,8 @@
     "id": "moonrithylls-knight-sword",
     "category": "weapon",
     "name": {
-      "en": "Moonrithyll's Knight Sword"
+      "en": "Moonrithyll's Knight Sword",
+      "es": "Espada caballera de Moonrithyll"
     },
     "dlc": "sote",
     "subtype": "colossal-sword",
@@ -13006,7 +13065,8 @@
     "id": "nanayas-torch",
     "category": "weapon",
     "name": {
-      "en": "Nanaya's Torch"
+      "en": "Nanaya's Torch",
+      "es": "Antorcha de Nanaya"
     },
     "dlc": "sote",
     "subtype": "torch",
@@ -13417,7 +13477,8 @@
     "id": "obsidian-lamina",
     "category": "weapon",
     "name": {
-      "en": "Obsidian Lamina"
+      "en": "Obsidian Lamina",
+      "es": "Guadaña de obsidiana"
     },
     "dlc": "sote",
     "subtype": "reaper",
@@ -14099,7 +14160,8 @@
     "id": "poisoned-hand",
     "category": "weapon",
     "name": {
-      "en": "Poisoned Hand"
+      "en": "Poisoned Hand",
+      "es": "Mano envenenada"
     },
     "dlc": "sote",
     "subtype": "fist",
@@ -14125,7 +14187,8 @@
     "id": "poleblade-of-the-bud",
     "category": "weapon",
     "name": {
-      "en": "Poleblade of the Bud"
+      "en": "Poleblade of the Bud",
+      "es": "Hoja enastada del Brote"
     },
     "dlc": "sote",
     "subtype": "halberd",
@@ -14333,7 +14396,8 @@
     "id": "queeligns-greatsword",
     "category": "weapon",
     "name": {
-      "en": "Queelign's Greatsword"
+      "en": "Queelign's Greatsword",
+      "es": "Espadón de Queelign"
     },
     "dlc": "sote",
     "subtype": "heavy-thrusting-sword",
@@ -14429,7 +14493,8 @@
     "id": "rabbaths-cannon",
     "category": "weapon",
     "name": {
-      "en": "Rabbath's Cannon"
+      "en": "Rabbath's Cannon",
+      "es": "Cañón de Rabbath"
     },
     "dlc": "sote",
     "subtype": "ballista",
@@ -14449,7 +14514,8 @@
     "id": "rakshasas-great-katana",
     "category": "weapon",
     "name": {
-      "en": "Rakshasa's Great Katana"
+      "en": "Rakshasa's Great Katana",
+      "es": "Gran catana de Rakshasa"
     },
     "dlc": "sote",
     "subtype": "great-katana",
@@ -14643,7 +14709,8 @@
     "id": "red-bears-claw",
     "category": "weapon",
     "name": {
-      "en": "Red Bear's Claw"
+      "en": "Red Bear's Claw",
+      "es": "Garra de Oso Rojo"
     },
     "dlc": "sote",
     "subtype": "beast-claw",
@@ -14719,7 +14786,8 @@
     "id": "reed-great-katana",
     "category": "weapon",
     "name": {
-      "en": "Reed Great Katana"
+      "en": "Reed Great Katana",
+      "es": "Gran catana del cañaveral"
     },
     "dlc": "base",
     "subtype": "great-katana",
@@ -14830,7 +14898,8 @@
     "id": "rellanas-twin-blades",
     "category": "weapon",
     "name": {
-      "en": "Rellana's Twin Blades"
+      "en": "Rellana's Twin Blades",
+      "es": "Espadas gemelas de Rellana"
     },
     "dlc": "sote",
     "subtype": "light-greatsword",
@@ -14858,7 +14927,8 @@
     "id": "repeating-crossbow",
     "category": "weapon",
     "name": {
-      "en": "Repeating Crossbow"
+      "en": "Repeating Crossbow",
+      "es": "Ballesta de repetición"
     },
     "dlc": "sote",
     "subtype": "crossbow",
@@ -14877,7 +14947,8 @@
     "id": "reverse-bladed-sword",
     "category": "weapon",
     "name": {
-      "en": "Reverse-Bladed Sword"
+      "en": "Reverse-Bladed Sword",
+      "es": "Espada de filo invertido"
     },
     "dlc": "base",
     "subtype": "backhand-blade",
@@ -16051,7 +16122,8 @@
     "id": "serpent-flail",
     "category": "weapon",
     "name": {
-      "en": "Serpent Flail"
+      "en": "Serpent Flail",
+      "es": "Mayal de serpiente"
     },
     "dlc": "sote",
     "subtype": "flail",
@@ -16205,7 +16277,8 @@
     "id": "shadow-sunflower-blossom",
     "category": "weapon",
     "name": {
-      "en": "Shadow Sunflower Blossom"
+      "en": "Shadow Sunflower Blossom",
+      "es": "Florecer de girasol sombrío"
     },
     "dlc": "sote",
     "subtype": "colossal-weapon",
@@ -16611,7 +16684,8 @@
     "id": "smithscript-axe",
     "category": "weapon",
     "name": {
-      "en": "Smithscript Axe"
+      "en": "Smithscript Axe",
+      "es": "Hacha de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "axe",
@@ -16719,7 +16793,8 @@
     "id": "smithscript-cirque",
     "category": "weapon",
     "name": {
-      "en": "Smithscript Cirque"
+      "en": "Smithscript Cirque",
+      "es": "Chakram de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "backhand-blade",
@@ -16827,7 +16902,8 @@
     "id": "smithscript-dagger",
     "category": "weapon",
     "name": {
-      "en": "Smithscript Dagger"
+      "en": "Smithscript Dagger",
+      "es": "Daga de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "throwing-blade",
@@ -16935,7 +17011,8 @@
     "id": "smithscript-greathammer",
     "category": "weapon",
     "name": {
-      "en": "Smithscript Greathammer"
+      "en": "Smithscript Greathammer",
+      "es": "Martillo de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "great-hammer",
@@ -17043,7 +17120,8 @@
     "id": "smithscript-spear",
     "category": "weapon",
     "name": {
-      "en": "Smithscript Spear"
+      "en": "Smithscript Spear",
+      "es": "Lanza de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "spear",
@@ -17254,7 +17332,8 @@
     "id": "spear-of-the-impaler",
     "category": "weapon",
     "name": {
-      "en": "Spear of the Impaler"
+      "en": "Spear of the Impaler",
+      "es": "Lanza del Empalador"
     },
     "dlc": "sote",
     "subtype": "great-spear",
@@ -17537,7 +17616,8 @@
     "id": "spiraltree-seal",
     "category": "catalyst",
     "name": {
-      "en": "Spiraltree Seal"
+      "en": "Spiraltree Seal",
+      "es": "Sello del Árbol Espiral"
     },
     "dlc": "sote",
     "subtype": "sacred-seal",
@@ -17562,7 +17642,8 @@
     "id": "spirit-glaive",
     "category": "weapon",
     "name": {
-      "en": "Spirit Glaive"
+      "en": "Spirit Glaive",
+      "es": "Guja espiritual"
     },
     "dlc": "sote",
     "subtype": "halberd",
@@ -17587,7 +17668,8 @@
     "id": "spirit-sword",
     "category": "weapon",
     "name": {
-      "en": "Spirit Sword"
+      "en": "Spirit Sword",
+      "es": "Espada espiritual"
     },
     "dlc": "sote",
     "subtype": "curved-sword",
@@ -17612,7 +17694,8 @@
     "id": "spread-crossbow",
     "category": "weapon",
     "name": {
-      "en": "Spread Crossbow"
+      "en": "Spread Crossbow",
+      "es": "Ballesta de extensión"
     },
     "dlc": "sote",
     "subtype": "crossbow",
@@ -17714,7 +17797,8 @@
     "id": "staff-of-the-great-beyond",
     "category": "catalyst",
     "name": {
-      "en": "Staff of the Great Beyond"
+      "en": "Staff of the Great Beyond",
+      "es": "Bastón del más allá"
     },
     "dlc": "sote",
     "subtype": "glintstone-staff",
@@ -17853,7 +17937,8 @@
     "id": "star-lined-sword",
     "category": "weapon",
     "name": {
-      "en": "Star-Lined Sword"
+      "en": "Star-Lined Sword",
+      "es": "Espada de alineación estelar"
     },
     "dlc": "sote",
     "subtype": "katana",
@@ -18014,7 +18099,8 @@
     "id": "stone-sheathed-sword",
     "category": "weapon",
     "name": {
-      "en": "Stone-Sheathed Sword"
+      "en": "Stone-Sheathed Sword",
+      "es": "Espada en funda de piedra"
     },
     "dlc": "sote",
     "subtype": "straight-sword",
@@ -18059,7 +18145,8 @@
     "id": "swift-spear",
     "category": "weapon",
     "name": {
-      "en": "Swift Spear"
+      "en": "Swift Spear",
+      "es": "Lanza veloz"
     },
     "dlc": "sote",
     "subtype": "spear",
@@ -18131,7 +18218,8 @@
     "id": "sword-lance",
     "category": "weapon",
     "name": {
-      "en": "Sword Lance"
+      "en": "Sword Lance",
+      "es": "Lanza espada"
     },
     "dlc": "sote",
     "subtype": "heavy-thrusting-sword",
@@ -18213,7 +18301,8 @@
     "id": "sword-of-darkness",
     "category": "weapon",
     "name": {
-      "en": "Sword of Darkness"
+      "en": "Sword of Darkness",
+      "es": "Espada de la oscuridad"
     },
     "dlc": "sote",
     "subtype": "straight-sword",
@@ -18238,7 +18327,8 @@
     "id": "sword-of-light",
     "category": "weapon",
     "name": {
-      "en": "Sword of Light"
+      "en": "Sword of Light",
+      "es": "Espada de la luz"
     },
     "dlc": "sote",
     "subtype": "straight-sword",
@@ -18289,7 +18379,8 @@
     "id": "sword-of-night",
     "category": "weapon",
     "name": {
-      "en": "Sword of Night"
+      "en": "Sword of Night",
+      "es": "Espada de la Noche"
     },
     "dlc": "sote",
     "subtype": "katana",
@@ -18372,7 +18463,8 @@
     "id": "thiolliers-hidden-needle",
     "category": "weapon",
     "name": {
-      "en": "Thiollier's Hidden Needle"
+      "en": "Thiollier's Hidden Needle",
+      "es": "Aguja oculta de Thiollier"
     },
     "dlc": "sote",
     "subtype": "fist",
@@ -18486,7 +18578,8 @@
     "id": "tooth-whip",
     "category": "weapon",
     "name": {
-      "en": "Tooth Whip"
+      "en": "Tooth Whip",
+      "es": "Látigo de diente"
     },
     "dlc": "sote",
     "subtype": "whip",

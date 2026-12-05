@@ -392,7 +392,8 @@
     "id": "black-steel-greatshield",
     "category": "shield",
     "name": {
-      "en": "Black Steel Greatshield"
+      "en": "Black Steel Greatshield",
+      "es": "Pavés de acero negro"
     },
     "dlc": "sote",
     "subtype": "greatshield",
@@ -1075,7 +1076,8 @@
     "id": "carian-thrusting-shield",
     "category": "shield",
     "name": {
-      "en": "Carian Thrusting Shield"
+      "en": "Carian Thrusting Shield",
+      "es": "Escudo de embestida cariano"
     },
     "dlc": "sote",
     "subtype": "thrusting-shield",
@@ -1533,7 +1535,8 @@
     "id": "dueling-shield",
     "category": "shield",
     "name": {
-      "en": "Dueling Shield"
+      "en": "Dueling Shield",
+      "es": "Escudo de duelo"
     },
     "dlc": "sote",
     "subtype": "thrusting-shield",
@@ -2226,7 +2229,8 @@
     "id": "golden-lion-shield",
     "category": "shield",
     "name": {
-      "en": "Golden Lion Shield"
+      "en": "Golden Lion Shield",
+      "es": "Escudo de león dorado"
     },
     "dlc": "sote",
     "subtype": "medium-shield",
@@ -3463,7 +3467,8 @@
     "id": "messmer-soldier-shield",
     "category": "shield",
     "name": {
-      "en": "Messmer Soldier Shield"
+      "en": "Messmer Soldier Shield",
+      "es": "Escudo de soldado de Messmer"
     },
     "dlc": "sote",
     "subtype": "medium-shield",
@@ -4067,7 +4072,8 @@
     "id": "ritual-thrusting-shield",
     "category": "shield",
     "name": {
-      "en": "Ritual Thrusting Shield"
+      "en": "Ritual Thrusting Shield",
+      "es": "Escudo de embestida ritual"
     },
     "dlc": "base",
     "subtype": "thrusting-shield",
@@ -4441,7 +4447,8 @@
     "id": "serpent-crest-shield",
     "category": "shield",
     "name": {
-      "en": "Serpent Crest Shield"
+      "en": "Serpent Crest Shield",
+      "es": "Escudo con blasón de serpiente"
     },
     "dlc": "sote",
     "subtype": "medium-shield",
@@ -4513,7 +4520,8 @@
     "id": "shield-of-night",
     "category": "shield",
     "name": {
-      "en": "Shield of Night"
+      "en": "Shield of Night",
+      "es": "Escudo de la noche"
     },
     "dlc": "sote",
     "subtype": "small-shield",
@@ -4611,7 +4619,8 @@
     "id": "silver-grooved-shield",
     "category": "shield",
     "name": {
-      "en": "Silver Grooved Shield"
+      "en": "Silver Grooved Shield",
+      "es": "Escudo estriado de plata"
     },
     "dlc": "base",
     "subtype": "medium-shield",
@@ -4709,7 +4718,8 @@
     "id": "smithscript-shield",
     "category": "shield",
     "name": {
-      "en": "Smithscript Shield"
+      "en": "Smithscript Shield",
+      "es": "Escudo de letra herrérica"
     },
     "dlc": "sote",
     "subtype": "small-shield",
@@ -5059,7 +5069,8 @@
     "id": "verdigris-greatshield",
     "category": "shield",
     "name": {
-      "en": "Verdigris Greatshield"
+      "en": "Verdigris Greatshield",
+      "es": "Escudo grande de verdín"
     },
     "dlc": "sote",
     "subtype": "greatshield",
@@ -5100,7 +5111,8 @@
     "id": "wolf-crest-shield",
     "category": "shield",
     "name": {
-      "en": "Wolf Crest Shield"
+      "en": "Wolf Crest Shield",
+      "es": "Escudo con blasón de lobo"
     },
     "dlc": "sote",
     "subtype": "medium-shield",

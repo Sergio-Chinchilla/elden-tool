@@ -1,9 +1,10 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import { labelKey } from "../catalog/labels";
 import { boostersOf, isSpell } from "../catalog/spells";
+import { ItemCard, ItemCardList } from "../components/ItemCard";
+import { StatList } from "../components/weapons/values";
 import { useI18n } from "../i18n";
 import { useGameData } from "../state/GameDataContext";
-import { StatList } from "./WeaponsPage";
 
 export function SpellPage() {
   const { t, n } = useI18n();
@@ -50,21 +51,24 @@ export function SpellPage() {
         <dd>{spell.fpCost}</dd>
         <dt>{t("catalog.col.slots")}</dt>
         <dd>{spell.slots}</dd>
-        {boosters.length > 0 && (
-          <>
-            <dt>{t("catalog.detail.boostedBy")}</dt>
-            <dd>
-              <ul className="catalog-links">
-                {boosters.map((w) => (
-                  <li key={w.id}>
-                    <Link to={`/weapons/${w.id}`}>{n(w.name)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </>
-        )}
       </dl>
+
+      {boosters.length > 0 && (
+        <section className="stack boosted-spells" aria-labelledby="boosters-title">
+          <h3 id="boosters-title">{t("catalog.detail.boostedBy")}</h3>
+          <ItemCardList label={t("catalog.detail.boostedBy")}>
+            {boosters.map((w) => (
+              <ItemCard
+                key={w.id}
+                to={`/weapons/${w.id}`}
+                name={n(w.name)}
+                badge={w.dlc === "sote" ? t("catalog.dlcBadge") : undefined}
+                meta={w.subtype ? t(labelKey("subtype", w.subtype)) : undefined}
+              />
+            ))}
+          </ItemCardList>
+        </section>
+      )}
     </article>
   );
 }

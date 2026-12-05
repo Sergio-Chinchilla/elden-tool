@@ -13,6 +13,7 @@ const groups: [LabelGroup, readonly string[]][] = [
   ["damage", DamageTypeSchema.options],
   ["status", StatusEffectSchema.options],
   ["boost", BOOSTED_SPELLS],
+  ["family", BOOSTED_SPELLS],
   ["spellKind", SPELL_KINDS],
   ["category", ["sorcery", "incantation"]],
   ["category", CATEGORY_FILTERS],

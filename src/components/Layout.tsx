@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useI18n, type MessageKey } from "../i18n";
 import { APP_AUTHOR, APP_VERSION } from "../appInfo";
 import { SECTIONS } from "../sections";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV: { to: string; key: MessageKey }[] = [
   { to: "/", key: "nav.home" },
@@ -25,12 +26,15 @@ export function Layout() {
         {t("nav.skip")}
       </a>
       <header className="header">
-        <h1 className="brand">
-          <NavLink to="/" className="brand-link">
-            <span className="brand-mark" aria-hidden="true" />
-            {t("app.title")}
-          </NavLink>
-        </h1>
+        <div className="header-top">
+          <h1 className="brand">
+            <NavLink to="/" className="brand-link">
+              <span className="brand-mark" aria-hidden="true" />
+              {t("app.title")}
+            </NavLink>
+          </h1>
+          <ThemeToggle />
+        </div>
         <nav aria-label={t("nav.label")}>
           <ul className="nav">
             {NAV.map(({ to, key }) => (

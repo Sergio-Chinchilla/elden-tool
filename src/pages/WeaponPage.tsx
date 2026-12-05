@@ -2,10 +2,11 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { WEAPON_STATS } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell, spellsInGroup } from "../catalog/spells";
+import { ItemCard, ItemCardList } from "../components/ItemCard";
+import { StatList, ValuePills } from "../components/weapons/values";
 import { useI18n } from "../i18n";
 import { AFFINITIES } from "../model";
 import { useGameData } from "../state/GameDataContext";
-import { StatList, ValueList } from "./WeaponsPage";
 
 export function WeaponPage() {
   const { t, n, l, language } = useI18n();
@@ -58,30 +59,16 @@ export function WeaponPage() {
         </dd>
         <dt>{t("catalog.detail.baseDamage")}</dt>
         <dd>
-          <ValueList group="damage" values={item.baseDamage ?? {}} />
+          <ValuePills group="damage" values={item.baseDamage ?? {}} />
         </dd>
         <dt>{t("catalog.detail.statusBuildup")}</dt>
         <dd>
-          <ValueList group="status" values={item.statusBuildup ?? {}} />
+          <ValuePills group="status" values={item.statusBuildup ?? {}} />
         </dd>
         {item.boosts && (
           <>
             <dt>{t("catalog.detail.boosts")}</dt>
-            <dd className="stack">
-              {item.boosts.map((b) => (
-                <div key={b}>
-                  <p>{t(labelKey("boost", b))}</p>
-                  {/* Debajo del efecto, los hechizos que potencia, para asociarlos de un vistazo. */}
-                  <ul className="catalog-links">
-                    {spellsInGroup(items, b, language).map((s) => (
-                      <li key={s.id}>
-                        <Link to={`/spells/${s.id}`}>{n(s.name)}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </dd>
+            <dd>{item.boosts.map((b) => t(labelKey("boost", b))).join(" · ")}</dd>
           </>
         )}
         {itemTags.length > 0 && (
@@ -97,6 +84,34 @@ export function WeaponPage() {
           </>
         )}
       </dl>
+
+      {item.boosts && (
+        <section className="stack boosted-spells" aria-labelledby="boosted-title">
+          <h3 id="boosted-title">{t("catalog.detail.boostedSpells")}</h3>
+          {item.boosts.map((family) => {
+            const spells = spellsInGroup(items, family, language);
+            const title = t(labelKey("family", family));
+            return (
+              <div key={family} className="boosted-family">
+                <h4>
+                  {title} <span className="muted">({spells.length})</span>
+                </h4>
+                <ItemCardList label={title}>
+                  {spells.map((spell) => (
+                    <ItemCard
+                      key={spell.id}
+                      to={`/spells/${spell.id}`}
+                      name={n(spell.name)}
+                      badge={spell.dlc === "sote" ? t("catalog.dlcBadge") : undefined}
+                      meta={t("catalog.card.fp", { fp: spell.fpCost ?? 0 })}
+                    />
+                  ))}
+                </ItemCardList>
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       {affinities.length > 0 && (
         <section>

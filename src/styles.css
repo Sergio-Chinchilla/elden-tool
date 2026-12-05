@@ -1,6 +1,6 @@
-/* Tema: oscuro y dorado por defecto, claro si el sistema lo pide. Sin imágenes: todo es CSS. */
+/* Tema: oscuro y dorado por defecto; claro con <html data-theme="light"> (botón arriba a la derecha). Sin imágenes: todo es CSS. */
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --bg: #0e0d0b;
   --surface: #191712;
   --surface-2: #221f18;
@@ -10,6 +10,8 @@
   --accent-strong: #f0d58a;
   --on-accent: #17120a;
   --border: #36322a;
+  /* Bordes de controles (chips, tarjetas): al menos 3:1 contra el fondo (WCAG 1.4.11). */
+  --border-strong: #857e6c;
   --glow: rgb(217 185 90 / 0.18);
   --radius: 0.625rem;
   --font-display: "Cinzel Variable", "Cinzel", Georgia, "Times New Roman", serif;
@@ -25,19 +27,19 @@
   color: var(--text);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f7f3e8;
-    --surface: #fffdf7;
-    --surface-2: #f1ead8;
-    --text: #1d1b16;
-    --muted: #5a5343;
-    --accent: #7a5d00;
-    --accent-strong: #5c4600;
-    --on-accent: #ffffff;
-    --border: #d9cfb6;
-    --glow: rgb(160 120 20 / 0.16);
-  }
+:root[data-theme="light"] {
+  --bg: #f7f3e8;
+  --surface: #fffdf7;
+  --surface-2: #f1ead8;
+  --text: #1d1b16;
+  --muted: #5a5343;
+  --accent: #7a5d00;
+  --accent-strong: #5c4600;
+  --on-accent: #ffffff;
+  --border: #d9cfb6;
+  --glow: rgb(160 120 20 / 0.16);
+  --border-strong: #8c8268;
+  color-scheme: light;
 }
 
 * {
@@ -491,91 +493,728 @@ button:active,
   }
 }
 
-/* --- Catálogo --- */
-.catalog {
-  align-items: stretch;
+/* ---------- Utilidades ---------- */
+
+/* Oculto a la vista pero leído por los lectores de pantalla. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.catalog-filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 0.75rem 1rem;
-  align-items: end;
-}
-
-.catalog-search,
-.catalog-more {
-  grid-column: 1 / -1;
-}
-
-.catalog-more summary {
-  cursor: pointer;
-  padding: 0.5rem 0;
-}
-
-@media (min-width: 40rem) {
-  .catalog-scaling {
-    grid-column: span 2;
-  }
-}
-
-.catalog-filters fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.5rem;
-  margin: 0;
+.faint {
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
 }
 
 input[type="search"] {
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.875rem;
   min-height: 2.75rem;
 }
 
+input[type="search"]:hover,
+input[type="search"]:focus {
+  border-color: var(--accent);
+}
+
+.link-button {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link-button:hover {
+  transform: none;
+  color: var(--accent-strong);
+}
+
+.link-button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+  opacity: 0.6;
+}
+
+.icon-button {
+  min-width: 2.75rem;
+  padding: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+/* ---------- Armas: estructura ---------- */
+
+/* La página de armas usa más ancho que el resto para que quepan la barra lateral y la tabla. */
+.content:has(.catalog-page) {
+  max-width: 82rem;
+}
+
+.layout:has(.catalog-page) .header > * {
+  max-width: 80rem;
+}
+
+.catalog-header .page-lead {
+  max-width: 60ch;
+}
+
+.catalog-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 72rem) {
+  .catalog-layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.catalog-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* ---------- Armas: filtros ---------- */
+
+.filter-panel {
+  position: sticky;
+  /* Debajo de la cabecera fija. */
+  top: 7.5rem;
+  max-height: calc(100dvh - 8.5rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.filter-panel-head h3 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.filter-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter-label {
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Opciones que dependen de otra (letra mínima y afinidades bajo «Escalat»). */
+.filter-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: -0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border);
+}
+
+.filter-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  position: relative;
+}
+
+/* El botón de radio queda invisible encima del chip: sigue funcionando con teclado y ratón. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  transition:
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+
+.chip:hover span {
+  border-color: var(--accent);
+}
+
+.chip input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Punto de color delante de los tipos de daño y alteraciones. */
+.chip-dot span::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pill);
+}
+
+/* Interruptor (checkbox con aspecto de botón deslizante). */
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 2.5rem;
+  height: 1.4rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch span::before {
+  content: "";
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  width: 2.5rem;
+  height: 1.4rem;
+  margin-right: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at 0.7rem 50%, var(--muted) 0.45rem, transparent 0.5rem), var(--surface-2);
+  transition: background 0.2s var(--ease);
+}
+
+.switch input:checked + span::before {
+  border-color: var(--accent);
+  background:
+    radial-gradient(circle at 1.8rem 50%, var(--on-accent) 0.45rem, transparent 0.5rem), var(--accent);
+}
+
+.switch input:focus-visible + span::before {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Ventana de filtros en el móvil: ocupa la pantalla entera y entra desde abajo. */
+.filter-dialog {
+  width: 100%;
+  max-width: 32rem;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 1rem 1rem 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  overflow-y: auto;
+}
+
+.filter-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: slide-in 0.25s var(--ease);
+}
+
+.filter-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.filter-dialog-foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 1rem 0;
+  background: linear-gradient(to top, var(--surface) 75%, transparent);
+}
+
+.filter-dialog-foot .button-primary {
+  width: 100%;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Armas: barra de búsqueda y resultados ---------- */
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1 1 16rem;
+}
+
+.filters-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Letras de escalado: las seis en una fila, del mismo ancho. */
+.chips:has(.chip-grade) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.chip-grade span {
+  justify-content: center;
+  width: 100%;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.results-count {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.active-chip {
+  min-height: 2rem;
+  padding: 0.15rem 0.7rem;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+/* Si la tabla no cabe, se desplaza en horizontal y aparece una sombra en el borde que tiene más contenido. */
 .table-scroll {
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(to right, var(--surface), transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface), transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.45), transparent) left / 0.9rem 100% no-repeat
+      scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.45), transparent) right / 0.9rem 100% no-repeat
+      scroll,
+    var(--surface);
 }
+
+.weapon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.weapon-table thead th {
+  position: sticky;
+  top: 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.weapon-table abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
+.weapon-table td,
+.weapon-table tbody th {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  text-align: left;
+  font-weight: normal;
+}
+
+.weapon-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.weapon-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.cell-name a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cell-name a:hover {
+  text-decoration: underline;
+}
+
+.cell-name .badge {
+  margin-left: 0.4rem;
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.col-stat,
+.cell-stat {
+  width: 4.25rem;
+  white-space: nowrap;
+}
+
+.cell-stat {
+  font-variant-numeric: tabular-nums;
+}
+
+.req {
+  display: inline-block;
+  min-width: 1.4rem;
+}
+
+.grade {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-left: 0.25rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.grade-s,
+.grade-a {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.grade-b,
+.grade-c {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--pill) 55%, transparent);
+  background: color-mix(in srgb, var(--pill) 16%, transparent);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.pill strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Colores por tipo de daño y alteración (solo de apoyo: el texto siempre dice el tipo). */
+.pill-physical {
+  --pill: #a8a08c;
+}
+.pill-magic {
+  --pill: #5b8def;
+}
+.pill-fire {
+  --pill: #e8743b;
+}
+.pill-lightning {
+  --pill: #e3c93b;
+}
+.pill-holy {
+  --pill: #f0e2a8;
+}
+.pill-bleed {
+  --pill: #d1394a;
+}
+.pill-frost {
+  --pill: #6fd0e8;
+}
+.pill-poison {
+  --pill: #6fbf4a;
+}
+.pill-rot {
+  --pill: #d9662b;
+}
+.pill-sleep {
+  --pill: #9b7ce0;
+}
+.pill-madness {
+  --pill: #f0a020;
+}
+.pill-death {
+  --pill: #8a7aa0;
+}
+
+:root[data-theme="light"] .pill-holy {
+  --pill: #b8962e;
+}
+:root[data-theme="light"] .pill-lightning {
+  --pill: #b59a10;
+}
+
+/* En el móvil: búsqueda arriba; debajo, «Filtres» y el orden lado a lado. */
+@media (max-width: 47.99rem) {
+  .search-input {
+    flex-basis: 100%;
+  }
+
+  .filters-button,
+  .sort-field {
+    flex: 1 1 0;
+  }
+
+  .sort-field select {
+    width: 100%;
+  }
+
+  .sort-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* En el móvil cada fila es una tarjeta: nombre arriba, los cinco atributos en fila y luego daño y alteración. */
+@media (max-width: 47.99rem) {
+  .table-scroll {
+    border: 0;
+    background: none;
+  }
+
+  .weapon-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .weapon-table,
+  .weapon-table tbody {
+    display: block;
+  }
+
+  .weapon-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem 0.25rem;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .weapon-table td,
+  .weapon-table tbody th {
+    padding: 0;
+    border: 0;
+  }
+
+  .cell-name,
+  .cell-damage,
+  .cell-status {
+    grid-column: 1 / -1;
+  }
+
+  .cell-status:has(.faint) {
+    display: none;
+  }
+
+  .cell-stat {
+    width: auto;
+    text-align: center;
+    padding: 0.35rem 0;
+    border-radius: 0.4rem;
+    background: var(--surface-2);
+  }
+
+  .weapon-table .cell-stat {
+    text-align: center;
+  }
+
+  .cell-stat::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+}
+
+/* ---------- Ficha del arma ---------- */
 
 .catalog-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .catalog-table th,
 .catalog-table td {
   text-align: left;
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .catalog-table thead th {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-td .badge {
-  margin-left: 0.4rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0 0.4rem;
   font-size: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .catalog-facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.4rem 1rem;
+  gap: 0.5rem 1rem;
   margin: 0;
 }
 
@@ -587,7 +1226,24 @@ td .badge {
   margin: 0;
 }
 
-/* Listas de enlaces de una ficha (hechizos que potencia un arma, armas que potencian un hechizo). */
+/* ---------- Lista y ficha de hechizos ---------- */
+
+.catalog {
+  align-items: stretch;
+}
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.catalog-search {
+  grid-column: 1 / -1;
+}
+
+/* Listas de enlaces de una ficha (armas que potencian un hechizo). */
 .catalog-links {
   display: flex;
   flex-wrap: wrap;
@@ -611,4 +1267,151 @@ td .badge {
   .catalog-facts dd + dt {
     margin-top: 0.6rem;
   }
+}
+
+/* ---------- Tarjetas de objetos ---------- */
+
+.item-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.item-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px var(--glow);
+}
+
+.item-card-media {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.item-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Sin foto: el mismo aro de luz de la portada, en pequeño. */
+.item-card-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  box-shadow:
+    0 0 14px var(--glow),
+    inset 0 0 14px var(--glow);
+}
+
+.item-card-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.item-card-name {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.item-card-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* La ficha usa .stack (elementos a su ancho mínimo): las secciones de tarjetas ocupan todo el ancho. */
+.boosted-spells {
+  align-self: stretch;
+  align-items: stretch;
+}
+
+.boosted-spells h3 {
+  margin: 0.5rem 0 0;
+}
+
+.boosted-family h4 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+/* Etiqueta DLC en la esquina de la tarjeta. */
+.item-card-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* Cabecera: marca a la izquierda, botón noche/día a la derecha. */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.theme-toggle svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+}
+
+/* El modo actual queda resaltado en dorado. */
+.theme-toggle[data-theme-active="dark"] .theme-moon,
+.theme-toggle[data-theme-active="light"] .theme-sun {
+  background: var(--accent);
+  color: var(--on-accent);
 }

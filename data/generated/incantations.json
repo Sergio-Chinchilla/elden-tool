@@ -55,7 +55,8 @@
     "id": "aspects-of-the-crucible-bloom",
     "category": "incantation",
     "name": {
-      "en": "Aspects of the Crucible: Bloom"
+      "en": "Aspects of the Crucible: Bloom",
+      "es": "Características del crisol: Florecer"
     },
     "dlc": "sote",
     "requirements": {
@@ -110,7 +111,8 @@
     "id": "aspects-of-the-crucible-thorns",
     "category": "incantation",
     "name": {
-      "en": "Aspects of the Crucible: Thorns"
+      "en": "Aspects of the Crucible: Thorns",
+      "es": "Características del crisol: Espinas"
     },
     "dlc": "sote",
     "requirements": {
@@ -151,7 +153,8 @@
     "id": "bayles-flame-lightning",
     "category": "incantation",
     "name": {
-      "en": "Bayle's Flame Lightning"
+      "en": "Bayle's Flame Lightning",
+      "es": "Rayo llameante de Bayle"
     },
     "dlc": "sote",
     "requirements": {
@@ -167,7 +170,8 @@
     "id": "bayles-tyranny",
     "category": "incantation",
     "name": {
-      "en": "Bayle's Tyranny"
+      "en": "Bayle's Tyranny",
+      "es": "Tiranía de Bayle"
     },
     "dlc": "sote",
     "requirements": {
@@ -519,7 +523,8 @@
     "id": "divine-beast-tornado",
     "category": "incantation",
     "name": {
-      "en": "Divine Beast Tornado"
+      "en": "Divine Beast Tornado",
+      "es": "Tornado de bestia divina"
     },
     "dlc": "sote",
     "requirements": {
@@ -532,7 +537,8 @@
     "id": "divine-bird-feathers",
     "category": "incantation",
     "name": {
-      "en": "Divine Bird Feathers"
+      "en": "Divine Bird Feathers",
+      "es": "Plumas del Pájaro Divino"
     },
     "dlc": "sote",
     "requirements": {
@@ -576,7 +582,8 @@
     "id": "dragonbolt-of-florissax",
     "category": "incantation",
     "name": {
-      "en": "Dragonbolt of Florissax"
+      "en": "Dragonbolt of Florissax",
+      "es": "Dracorrayo de Florissax"
     },
     "dlc": "sote",
     "requirements": {
@@ -713,7 +720,8 @@
     "id": "electrocharge",
     "category": "incantation",
     "name": {
-      "en": "Electrocharge"
+      "en": "Electrocharge",
+      "es": "Electrocarga"
     },
     "dlc": "sote",
     "requirements": {
@@ -743,7 +751,8 @@
     "id": "fire-serpent",
     "category": "incantation",
     "name": {
-      "en": "Fire Serpent"
+      "en": "Fire Serpent",
+      "es": "Serpiente de fuego"
     },
     "dlc": "sote",
     "requirements": {
@@ -937,7 +946,8 @@
     "id": "furious-blade-of-ansbach",
     "category": "incantation",
     "name": {
-      "en": "Furious Blade of Ansbach"
+      "en": "Furious Blade of Ansbach",
+      "es": "Espada furiosa de Ansbach"
     },
     "dlc": "sote",
     "requirements": {
@@ -951,7 +961,8 @@
     "id": "ghostflame-breath",
     "category": "incantation",
     "name": {
-      "en": "Ghostflame Breath"
+      "en": "Ghostflame Breath",
+      "es": "Aliento de llama espectral"
     },
     "dlc": "sote",
     "requirements": {
@@ -968,7 +979,8 @@
     "id": "giant-golden-arc",
     "category": "incantation",
     "name": {
-      "en": "Giant Golden Arc"
+      "en": "Giant Golden Arc",
+      "es": "Arco dorado gigante"
     },
     "dlc": "sote",
     "requirements": {
@@ -1019,7 +1031,8 @@
     "id": "golden-arcs",
     "category": "incantation",
     "name": {
-      "en": "Golden Arcs"
+      "en": "Golden Arcs",
+      "es": "Arcos dorados"
     },
     "dlc": "sote",
     "requirements": {
@@ -1126,7 +1139,8 @@
     "id": "heal-from-afar",
     "category": "incantation",
     "name": {
-      "en": "Heal from Afar"
+      "en": "Heal from Afar",
+      "es": "Curación a distancia"
     },
     "dlc": "sote",
     "requirements": {
@@ -1208,7 +1222,8 @@
     "id": "knights-lightning-spear",
     "category": "incantation",
     "name": {
-      "en": "Knight's Lightning Spear"
+      "en": "Knight's Lightning Spear",
+      "es": "Lanza fulgurante del caballero"
     },
     "dlc": "sote",
     "requirements": {
@@ -1224,7 +1239,8 @@
     "id": "land-of-shadow",
     "category": "incantation",
     "name": {
-      "en": "Land of Shadow"
+      "en": "Land of Shadow",
+      "es": "Territorios de sombras"
     },
     "dlc": "sote",
     "requirements": {
@@ -1288,7 +1304,8 @@
     "id": "light-of-miquella",
     "category": "incantation",
     "name": {
-      "en": "Light of Miquella"
+      "en": "Light of Miquella",
+      "es": "Luz de Miquella"
     },
     "dlc": "sote",
     "requirements": {
@@ -1441,7 +1458,8 @@
     "id": "messmers-orb",
     "category": "incantation",
     "name": {
-      "en": "Messmer's Orb"
+      "en": "Messmer's Orb",
+      "es": "Orbe de Messmer"
     },
     "dlc": "sote",
     "requirements": {
@@ -1457,7 +1475,8 @@
     "id": "midras-flame-of-frenzy",
     "category": "incantation",
     "name": {
-      "en": "Midra's Flame of Frenzy"
+      "en": "Midra's Flame of Frenzy",
+      "es": "La llama frenética de Midra"
     },
     "dlc": "sote",
     "requirements": {
@@ -1473,7 +1492,8 @@
     "id": "minor-erdtree",
     "category": "incantation",
     "name": {
-      "en": "Minor Erdtree"
+      "en": "Minor Erdtree",
+      "es": "Árbol Áureo pequeño"
     },
     "dlc": "sote",
     "requirements": {
@@ -1486,7 +1506,8 @@
     "id": "multilayered-ring-of-light",
     "category": "incantation",
     "name": {
-      "en": "Multilayered Ring of Light"
+      "en": "Multilayered Ring of Light",
+      "es": "Anillo de luz en capas"
     },
     "dlc": "sote",
     "requirements": {
@@ -1583,7 +1604,8 @@
     "id": "pest-thread-spears",
     "category": "incantation",
     "name": {
-      "en": "Pest-Thread Spears"
+      "en": "Pest-Thread Spears",
+      "es": "Lanzas de plagas"
     },
     "dlc": "sote",
     "requirements": {
@@ -1671,7 +1693,8 @@
     "id": "rain-of-fire",
     "category": "incantation",
     "name": {
-      "en": "Rain of Fire"
+      "en": "Rain of Fire",
+      "es": "Lluvia de fuego"
     },
     "dlc": "sote",
     "requirements": {
@@ -1701,7 +1724,8 @@
     "id": "roar-of-rugalea",
     "category": "incantation",
     "name": {
-      "en": "Roar of Rugalea"
+      "en": "Roar of Rugalea",
+      "es": "Rugido de Rugalea"
     },
     "dlc": "sote",
     "requirements": {
@@ -1732,7 +1756,8 @@
     "id": "rotten-butterflies",
     "category": "incantation",
     "name": {
-      "en": "Rotten Butterflies"
+      "en": "Rotten Butterflies",
+      "es": "Mariposas podridas"
     },
     "dlc": "sote",
     "requirements": {
@@ -1808,7 +1833,8 @@
     "id": "spira",
     "category": "incantation",
     "name": {
-      "en": "Spira"
+      "en": "Spira",
+      "es": "Espiral"
     },
     "dlc": "sote",
     "requirements": {
@@ -1975,7 +2001,8 @@
     "id": "watchful-spirit",
     "category": "incantation",
     "name": {
-      "en": "Watchful Spirit"
+      "en": "Watchful Spirit",
+      "es": "Espíritu vigilante"
     },
     "dlc": "sote",
     "requirements": {
@@ -2005,7 +2032,8 @@
     "id": "wrath-from-afar",
     "category": "incantation",
     "name": {
-      "en": "Wrath from Afar"
+      "en": "Wrath from Afar",
+      "es": "Ira a distancia"
     },
     "dlc": "sote",
     "requirements": {

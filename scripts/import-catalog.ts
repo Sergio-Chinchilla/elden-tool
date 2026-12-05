@@ -19,6 +19,7 @@ import { GeneratedItemSchema } from "../src/model";
 import { GENERATED_DIR, ROOT } from "./lib/data";
 import { addBoosts } from "./lib/boosts";
 import { addSpanishNames, type Fmg } from "./lib/names";
+import { addExtraSpanishNames } from "./lib/names-es-extra";
 import { convertRegulation, type RegulationJson } from "./lib/regulation";
 import { convertSpells } from "./lib/spells";
 
@@ -85,6 +86,9 @@ async function main() {
     new Set([...weapons, ...shields].map((i) => i.id)),
   );
 
+  // Nombres que no están en los textos del juego base (DLC y parches).
+  const extraNamed = addExtraSpanishNames([...weapons, ...shields, ...sorceries, ...incantations]);
+
   // Validar antes de escribir: si algo no cumple el esquema, no se toca data/generated.
   const files = { weapons, shields, sorceries, incantations };
   for (const list of Object.values(files)) z.array(GeneratedItemSchema).parse(list);
@@ -98,7 +102,9 @@ async function main() {
   console.log(
     `✔ ${weapons.length} armas (de ellas ${catalysts} catalizadores) y ${shields.length} escudos importados`,
   );
-  console.log(`  ${named} con nombre oficial en español (el resto, en inglés)`);
+  console.log(
+    `  ${named} con nombre oficial en español (el resto, en inglés); +${extraNamed} del DLC y parches`,
+  );
   console.log(`  ${boosted} potencian algún tipo de hechizo`);
   console.log(`✔ ${sorceries.length} hechicerías y ${incantations.length} encantamientos importados`);
 }

@@ -83,7 +83,8 @@ elden-tool/
 │  ├─ state/                    # Contextos de React (datos y partida)
 │  ├─ i18n/
 │  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Armas, Hechizos, Builds, Ajustes
-│  └─ components/
+│  ├─ hooks/                    # Hooks de React reutilizables (useMediaQuery)
+│  └─ components/               # Layout, ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
 ├─ public/data/                 # JSON compilado que descarga la web (no se edita)
 ├─ tests/
 └─ .github/workflows/

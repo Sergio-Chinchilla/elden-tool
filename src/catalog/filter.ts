@@ -42,8 +42,10 @@ export interface CatalogFilters {
   subtype: string;
   /** "" = sin filtro de escalado. */
   stat: Stat | "";
-  /** Letra mínima de escalado en `stat`. */
+  /** Letra mínima de escalado en `stat` (la peor que se acepta). */
   minGrade: Grade;
+  /** Letra máxima de escalado en `stat` (la mejor que se acepta). Con E–S se acepta cualquiera. */
+  maxGrade: Grade;
   /** Si es true, basta con que alguna afinidad alcance la letra mínima. */
   anyAffinity: boolean;
   damage: DamageType | "";
@@ -61,6 +63,7 @@ export const DEFAULT_FILTERS: CatalogFilters = {
   subtype: "",
   stat: "",
   minGrade: "E",
+  maxGrade: "S",
   anyAffinity: false,
   damage: "",
   status: "",
@@ -85,6 +88,7 @@ export function parseFilters(params: URLSearchParams): CatalogFilters {
     stat,
     // Sin atributo, la letra y «cualquier afinidad» vuelven a su valor por defecto (y salen de la URL).
     minGrade: stat ? oneOf(params.get("minGrade"), GRADE_ORDER, d.minGrade) : d.minGrade,
+    maxGrade: stat ? oneOf(params.get("maxGrade"), GRADE_ORDER, d.maxGrade) : d.maxGrade,
     anyAffinity: stat !== "" && params.get("anyAffinity") === "1",
     damage: oneOf(params.get("damage"), DamageTypeSchema.options, "") as DamageType | "",
     status: oneOf(params.get("status"), StatusEffectSchema.options, "") as StatusEffect | "",
@@ -103,19 +107,43 @@ export function filtersToParams(filters: CatalogFilters): URLSearchParams {
     CatalogFilters[keyof CatalogFilters],
   ][]) {
     if (value === DEFAULT_FILTERS[key]) continue;
-    // Sin atributo, la letra mínima y «cualquier afinidad» no significan nada: no se guardan.
-    if (!filters.stat && (key === "minGrade" || key === "anyAffinity")) continue;
+    // Sin atributo, las letras y «cualquier afinidad» no significan nada: no se guardan.
+    if (!filters.stat && (key === "minGrade" || key === "maxGrade" || key === "anyAffinity")) continue;
     params.set(key, typeof value === "boolean" ? "1" : String(value));
   }
   return params;
 }
 
-/** Filtros de la sección plegable «Más filtros» (todos salvo texto, categoría y tipo). */
-const ADVANCED_KEYS = ["stat", "damage", "status", "upgrade", "infusable", "dlc", "sort"] as const;
+/** Filtros que se muestran como «chips» quitables encima de los resultados (en este orden). */
+export const ACTIVE_FILTER_KEYS = [
+  "category",
+  "subtype",
+  "stat",
+  "damage",
+  "status",
+  "upgrade",
+  "dlc",
+  "infusable",
+] as const;
+export type ActiveFilterKey = (typeof ACTIVE_FILTER_KEYS)[number];
 
-/** Cuántos filtros avanzados están activos (para el resumen de la sección plegable). */
-export function countAdvancedFilters(f: CatalogFilters): number {
-  return ADVANCED_KEYS.filter((k) => f[k] !== DEFAULT_FILTERS[k]).length;
+/** Filtros del panel que no tienen el valor por defecto (la búsqueda y el orden no cuentan). */
+export function activeFilters(f: CatalogFilters): ActiveFilterKey[] {
+  return ACTIVE_FILTER_KEYS.filter((k) => f[k] !== DEFAULT_FILTERS[k]);
+}
+
+/** Devuelve los filtros con `key` a su valor por defecto. Quitar el escalado quita también las letras y las afinidades. */
+export function clearFilter(f: CatalogFilters, key: ActiveFilterKey): CatalogFilters {
+  if (key === "stat") {
+    const { minGrade, maxGrade, anyAffinity } = DEFAULT_FILTERS;
+    return { ...f, stat: "", minGrade, maxGrade, anyAffinity };
+  }
+  return { ...f, [key]: DEFAULT_FILTERS[key] };
+}
+
+/** Quita todos los filtros del panel; conserva la búsqueda y el orden. */
+export function clearAllFilters(f: CatalogFilters): CatalogFilters {
+  return { ...DEFAULT_FILTERS, q: f.q, sort: f.sort };
 }
 
 /** Minúsculas y sin acentos, para buscar "epee" y encontrar "Épée". */
@@ -129,6 +157,34 @@ export function gradeAtLeast(grade: Grade | undefined, min: Grade): boolean {
   return GRADE_ORDER.indexOf(grade) <= GRADE_ORDER.indexOf(min);
 }
 
+/**
+ * true si `grade` está entre las letras `a` y `b`, ambas incluidas.
+ * El orden de `a` y `b` da igual: si el usuario elige mínima A y máxima C, se entiende «de C a A».
+ */
+export function gradeBetween(grade: Grade | undefined, a: Grade, b: Grade): boolean {
+  if (!grade || grade === "-") return false;
+  const [best, worst] = [a, b].sort((x, y) => GRADE_ORDER.indexOf(x) - GRADE_ORDER.indexOf(y)) as [
+    Grade,
+    Grade,
+  ];
+  return gradeAtLeast(grade, worst) && GRADE_ORDER.indexOf(grade) >= GRADE_ORDER.indexOf(best);
+}
+
+/** Cómo resumir el rango de escalado en un chip: «C o millor», «B» o «entre C i A». */
+export type ScalingRange =
+  | { kind: "atLeast"; grade: Grade }
+  | { kind: "exact"; grade: Grade }
+  | { kind: "range"; min: Grade; max: Grade };
+
+export function scalingRange(f: CatalogFilters): ScalingRange {
+  const [max, min] = [f.minGrade, f.maxGrade].sort(
+    (x, y) => GRADE_ORDER.indexOf(x) - GRADE_ORDER.indexOf(y),
+  ) as [Grade, Grade];
+  if (min === max) return { kind: "exact", grade: min };
+  if (max === "S") return { kind: "atLeast", grade: min };
+  return { kind: "range", min, max };
+}
+
 /** Suma del daño base a +0 de todos los tipos. */
 export function totalDamage(item: CatalogItem): number {
   return Object.values(item.baseDamage ?? {}).reduce((sum, v) => sum + v, 0);
@@ -139,10 +195,11 @@ export function totalRequirements(item: CatalogItem): number {
   return Object.values(item.requirements).reduce((sum, v) => sum + v, 0);
 }
 
-function matchesScaling(item: CatalogItem, stat: Stat, min: Grade, anyAffinity: boolean): boolean {
-  if (gradeAtLeast(item.scaling?.[stat], min)) return true;
-  if (!anyAffinity) return false;
-  return AFFINITIES.some((a) => gradeAtLeast(item.scalingByAffinity?.[a]?.[stat], min));
+function matchesScaling(item: CatalogItem, f: CatalogFilters, stat: Stat): boolean {
+  const inRange = (g: Grade | undefined) => gradeBetween(g, f.minGrade, f.maxGrade);
+  if (inRange(item.scaling?.[stat])) return true;
+  if (!f.anyAffinity) return false;
+  return AFFINITIES.some((a) => inRange(item.scalingByAffinity?.[a]?.[stat]));
 }
 
 export function matchesFilters(item: CatalogItem, f: CatalogFilters, language: Language): boolean {
@@ -153,7 +210,7 @@ export function matchesFilters(item: CatalogItem, f: CatalogFilters, language: L
   }
   if (f.category !== "all" && item.category !== f.category) return false;
   if (f.subtype && item.subtype !== f.subtype) return false;
-  if (f.stat && !matchesScaling(item, f.stat, f.minGrade, f.anyAffinity)) return false;
+  if (f.stat && !matchesScaling(item, f, f.stat)) return false;
   if (f.damage && !((item.baseDamage?.[f.damage] ?? 0) > 0)) return false;
   if (f.status && !((item.statusBuildup?.[f.status] ?? 0) > 0)) return false;
   if (f.upgrade === "none" && item.upgrade) return false;

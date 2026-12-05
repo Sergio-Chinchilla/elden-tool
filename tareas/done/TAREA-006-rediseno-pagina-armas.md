@@ -1,6 +1,6 @@
 # TAREA-006 · Rediseño de la página «Armes»: barra lateral de filtros y tabla legible
 
-Estado: pendiente
+Estado: hecha (2026-12-05)
 Depende de: TAREA-005 (hecha). Parte del código **actual** del repositorio: `src/pages/WeaponsPage.tsx`, `src/pages/WeaponPage.tsx`, `src/catalog/filter.ts`.
 
 ## Objetivo
@@ -18,7 +18,7 @@ Diseño de referencia en Claude Design (escritorio, móvil y ventana de filtros)
 - **Izquierda: barra lateral fija «Filtres»** (17rem, se queda quieta al desplazar la página). Tiene un enlace «Netejar filtres» arriba y los grupos en este orden, de lo general a lo concreto:
   - Categoria;
   - Tipus (desplegable, porque son unos 40);
-  - Escalat (atributo; al elegir uno aparecen debajo, sangradas, la letra mínima S–E y el interruptor «amb qualsevol afinitat»);
+  - Escalat: el atributo y, al elegir uno, aparecen debajo, sangradas, la **letra mínima y la letra máxima** (S–E; por ejemplo «INT entre C i A»), una nota «S és la millor i E la pitjor» y el interruptor «amb qualsevol afinitat»;
   - Tipus de dany;
   - Alteració d'estat;
   - Millora;
@@ -28,7 +28,7 @@ Diseño de referencia en Claude Design (escritorio, móvil y ventana de filtros)
   Las opciones son **chips** (botones redondeados; el elegido, en dorado) en lugar de desplegables: se ve de un vistazo qué hay elegido, y se usan con teclado porque por dentro son botones de radio. Los tipos de daño y las alteraciones llevan un **punto de color**.
 - **Derecha:**
   - una barra con la búsqueda y el orden;
-  - debajo, el **recuento de resultados y los filtros activos como chips quitables** («INT B o millor ✕», «Màgic ✕»… y «Netejar filtres»);
+  - debajo, el **recuento de resultados y los filtros activos como chips quitables** («INT B o millor ✕», «INT entre C i A ✕», «Màgic ✕»… y «Netejar filtres»);
   - después, la tabla.
 
 **Pantalla estrecha (< 72rem).** La barra lateral desaparece:
@@ -47,7 +47,7 @@ Diseño de referencia en Claude Design (escritorio, móvil y ventana de filtros)
   - debajo, las etiquetas de daño y de alteración, si las hay.
 
 Ya se ha probado en una copia exacta del repositorio actual:
-- pasan los 78 tests, el lint y el build;
+- pasan los 81 tests, el lint y el build;
 - se ha revisado en el navegador a 1440 px, 1024 px y 390 px, en tema oscuro y claro;
 - se ha comprobado que la ventana se cierra con Escape, que quitar un chip actualiza la URL y que no hay errores en la consola.
 
@@ -61,12 +61,13 @@ Ya se ha probado en una copia exacta del repositorio actual:
   - `hooks/useMediaQuery.ts`: saber si la pantalla es ancha.
 - `StatList` y `ValueList` se exportaban desde `WeaponsPage.tsx` y los usa `WeaponPage.tsx` (la ficha). Pasan a `components/weapons/values.tsx`, y `ValueList` se convierte en `ValuePills`, con etiquetas de color.
 - La lógica sigue siendo pura y está en `src/catalog/filter.ts`. `countAdvancedFilters` desaparece, porque ya no hay sección «Más filtros», y en su lugar están `activeFilters`, `clearFilter` y `clearAllFilters`.
+- **Escalado con mínimo y máximo:** nuevo filtro `maxGrade` (por defecto `S`, en la URL `maxGrade=A`). Un arma pasa si su letra está entre la mínima y la máxima, ambas incluidas (`gradeBetween`). Si el usuario las elige al revés (mínima A, máxima C), se entiende «de C a A». `scalingRange` decide el texto del chip: «C o millor» si la máxima es S, «B» si las dos coinciden y «entre C i A» en los demás casos.
 - **Ancho de la página:** `.content` limita todo a 64rem. Esta página necesita más, y se amplía solo para ella con `.content:has(.catalog-page)` (CSS `:has`, que funciona en todos los navegadores actuales). Así no hay que tocar `Layout.tsx`.
 - Recordatorio (error TS6142): lo que importen los tests no puede importar desde `../i18n` (index.tsx). `filter.ts` no lo hace.
 
 ## Fuera de alcance
 
-- No cambiar el modelo, los datos, la ficha (`WeaponPage.tsx`) salvo el import, ni la lógica de filtrado (`matchesFilters`, `applyFilters`, `parseFilters` y `filtersToParams` no cambian).
+- No cambiar el modelo, los datos ni la ficha (`WeaponPage.tsx`), salvo el import. De la lógica de filtrado solo cambia lo necesario para la letra máxima.
 - Ordenar pulsando en las cabeceras: posible mejora futura.
 - No añadir dependencias ni iconos externos: «✕» es texto.
 
@@ -264,6 +265,13 @@ export function WeaponFilters({ filters, subtypes, set }: Props) {
             onChange={(v) => set("minGrade", v)}
             options={GRADES.map((g) => ({ value: g, label: g, className: "chip-grade" }))}
           />
+          <ChoiceChips
+            legend={t("catalog.filter.maxGrade")}
+            value={filters.maxGrade}
+            onChange={(v) => set("maxGrade", v)}
+            options={GRADES.map((g) => ({ value: g, label: g, className: "chip-grade" }))}
+          />
+          <p className="filter-hint">{t("catalog.filter.gradeHint")}</p>
           <label className="switch">
             <input
               type="checkbox"
@@ -429,6 +437,7 @@ import {
   clearFilter,
   filtersToParams,
   parseFilters,
+  scalingRange,
   subtypesOf,
   type ActiveFilterKey,
   type CatalogFilters,
@@ -475,13 +484,17 @@ export function WeaponsPage() {
         return t(labelKey("category", filters.category));
       case "subtype":
         return t(labelKey("subtype", filters.subtype));
-      case "stat":
-        return (
-          t("catalog.chip.scaling", {
-            stat: t(labelKey("stat", filters.stat)),
-            grade: filters.minGrade,
-          }) + (filters.anyAffinity ? ` (${t("catalog.chip.anyAffinity")})` : "")
-        );
+      case "stat": {
+        const stat = t(labelKey("stat", filters.stat));
+        const range = scalingRange(filters);
+        const text =
+          range.kind === "range"
+            ? t("catalog.chip.scalingRange", { stat, min: range.min, max: range.max })
+            : range.kind === "exact"
+              ? t("catalog.chip.scalingExact", { stat, grade: range.grade })
+              : t("catalog.chip.scaling", { stat, grade: range.grade });
+        return text + (filters.anyAffinity ? ` (${t("catalog.chip.anyAffinity")})` : "");
+      }
       case "damage":
         return t(labelKey("damage", filters.damage));
       case "status":
@@ -638,11 +651,123 @@ export function WeaponsPage() {
 - Línea 7: `import { StatList, ValueList } from "./WeaponsPage";` → `import { StatList, ValuePills } from "../components/weapons/values";`
 - Las dos apariciones de `<ValueList group=` → `<ValuePills group=` (líneas ~60 y ~64).
 
-### 8. `src/catalog/filter.ts`
+### 8. `src/catalog/filter.ts` — sustituir el fichero entero
 
-Sustituir el bloque que va desde el comentario `/** Filtros de la sección plegable «Más filtros»…` hasta el final de la función `countAdvancedFilters` (justo antes de `/** Minúsculas y sin acentos…`) por:
+Cambios respecto al actual: el bloque «Más filtros» se sustituye por los filtros activos; se añade `maxGrade` (interfaz, valor por defecto `S`, lectura de la URL); se añaden `gradeBetween`, `ScalingRange` y `scalingRange`; `clearFilter("stat")` también reinicia `maxGrade`, y `matchesScaling` usa el rango.
 
 ```ts
+/**
+ * Filtros y orden del catálogo. Funciones puras (sin React) para poder testearlas.
+ * Los filtros viven en la URL (?q=…&stat=int…) para poder compartir una búsqueda.
+ */
+import {
+  AFFINITIES,
+  DamageTypeSchema,
+  StatSchema,
+  StatusEffectSchema,
+  type CatalogItem,
+  type DamageType,
+  type Grade,
+  type Language,
+  type Stat,
+  type StatusEffect,
+} from "../model";
+import { localizeName } from "../i18n/translate";
+
+export const CATEGORY_FILTERS = ["all", "weapon", "catalyst", "shield"] as const;
+export type CategoryFilter = (typeof CATEGORY_FILTERS)[number];
+
+export const UPGRADE_FILTERS = ["all", "smithing", "somber", "none"] as const;
+export type UpgradeFilter = (typeof UPGRADE_FILTERS)[number];
+
+export const DLC_FILTERS = ["all", "base", "sote"] as const;
+export type DlcFilter = (typeof DLC_FILTERS)[number];
+
+export const SORTS = ["name", "damage", "requirements"] as const;
+export type Sort = (typeof SORTS)[number];
+
+/** Atributos que pueden pedir y escalar las armas (vigor, mente y resistencia no). */
+export const WEAPON_STATS = ["str", "dex", "int", "fai", "arc"] as const satisfies readonly Stat[];
+
+/** De mejor a peor. */
+const GRADE_ORDER: readonly Grade[] = ["S", "A", "B", "C", "D", "E"];
+
+export interface CatalogFilters {
+  /** Texto libre: busca en el nombre (idioma actual e inglés) y en el id. */
+  q: string;
+  category: CategoryFilter;
+  /** "" = cualquier tipo; si no, un subtipo ("katana"…). */
+  subtype: string;
+  /** "" = sin filtro de escalado. */
+  stat: Stat | "";
+  /** Letra mínima de escalado en `stat` (la peor que se acepta). */
+  minGrade: Grade;
+  /** Letra máxima de escalado en `stat` (la mejor que se acepta). Con E–S se acepta cualquiera. */
+  maxGrade: Grade;
+  /** Si es true, basta con que alguna afinidad alcance la letra mínima. */
+  anyAffinity: boolean;
+  damage: DamageType | "";
+  status: StatusEffect | "";
+  upgrade: UpgradeFilter;
+  /** Solo armas que admiten cenizas de guerra (cambiar afinidad). */
+  infusable: boolean;
+  dlc: DlcFilter;
+  sort: Sort;
+}
+
+export const DEFAULT_FILTERS: CatalogFilters = {
+  q: "",
+  category: "all",
+  subtype: "",
+  stat: "",
+  minGrade: "E",
+  maxGrade: "S",
+  anyAffinity: false,
+  damage: "",
+  status: "",
+  upgrade: "all",
+  infusable: false,
+  dlc: "all",
+  sort: "name",
+};
+
+function oneOf<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
+  return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+/** Lee los filtros de la URL. Cualquier valor desconocido vuelve al valor por defecto. */
+export function parseFilters(params: URLSearchParams): CatalogFilters {
+  const d = DEFAULT_FILTERS;
+  return {
+    q: params.get("q") ?? d.q,
+    category: oneOf(params.get("category"), CATEGORY_FILTERS, d.category),
+    subtype: /^[a-z-]+$/.test(params.get("subtype") ?? "") ? (params.get("subtype") ?? "") : d.subtype,
+    stat: oneOf(params.get("stat"), StatSchema.options, "") as Stat | "",
+    minGrade: oneOf(params.get("minGrade"), GRADE_ORDER, d.minGrade),
+    maxGrade: oneOf(params.get("maxGrade"), GRADE_ORDER, d.maxGrade),
+    anyAffinity: params.get("anyAffinity") === "1",
+    damage: oneOf(params.get("damage"), DamageTypeSchema.options, "") as DamageType | "",
+    status: oneOf(params.get("status"), StatusEffectSchema.options, "") as StatusEffect | "",
+    upgrade: oneOf(params.get("upgrade"), UPGRADE_FILTERS, d.upgrade),
+    infusable: params.get("infusable") === "1",
+    dlc: oneOf(params.get("dlc"), DLC_FILTERS, d.dlc),
+    sort: oneOf(params.get("sort"), SORTS, d.sort),
+  };
+}
+
+/** Escribe en la URL solo los filtros que no tienen el valor por defecto. */
+export function filtersToParams(filters: CatalogFilters): URLSearchParams {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters) as [
+    keyof CatalogFilters,
+    CatalogFilters[keyof CatalogFilters],
+  ][]) {
+    if (value === DEFAULT_FILTERS[key]) continue;
+    params.set(key, typeof value === "boolean" ? "1" : String(value));
+  }
+  return params;
+}
+
 /** Filtros que se muestran como «chips» quitables encima de los resultados (en este orden). */
 export const ACTIVE_FILTER_KEYS = [
   "category",
@@ -661,10 +786,11 @@ export function activeFilters(f: CatalogFilters): ActiveFilterKey[] {
   return ACTIVE_FILTER_KEYS.filter((k) => f[k] !== DEFAULT_FILTERS[k]);
 }
 
-/** Devuelve los filtros con `key` a su valor por defecto. Quitar el escalado quita también la letra y las afinidades. */
+/** Devuelve los filtros con `key` a su valor por defecto. Quitar el escalado quita también las letras y las afinidades. */
 export function clearFilter(f: CatalogFilters, key: ActiveFilterKey): CatalogFilters {
   if (key === "stat") {
-    return { ...f, stat: "", minGrade: DEFAULT_FILTERS.minGrade, anyAffinity: DEFAULT_FILTERS.anyAffinity };
+    const { minGrade, maxGrade, anyAffinity } = DEFAULT_FILTERS;
+    return { ...f, stat: "", minGrade, maxGrade, anyAffinity };
   }
   return { ...f, [key]: DEFAULT_FILTERS[key] };
 }
@@ -673,12 +799,103 @@ export function clearFilter(f: CatalogFilters, key: ActiveFilterKey): CatalogFil
 export function clearAllFilters(f: CatalogFilters): CatalogFilters {
   return { ...DEFAULT_FILTERS, q: f.q, sort: f.sort };
 }
+
+/** Minúsculas y sin acentos, para buscar "epee" y encontrar "Épée". */
+export function normalizeText(text: string): string {
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+
+/** true si `grade` es igual o mejor que `min` (S > A > B > C > D > E). */
+export function gradeAtLeast(grade: Grade | undefined, min: Grade): boolean {
+  if (!grade || grade === "-") return false;
+  return GRADE_ORDER.indexOf(grade) <= GRADE_ORDER.indexOf(min);
+}
+
+/**
+ * true si `grade` está entre las letras `a` y `b`, ambas incluidas.
+ * El orden de `a` y `b` da igual: si el usuario elige mínima A y máxima C, se entiende «de C a A».
+ */
+export function gradeBetween(grade: Grade | undefined, a: Grade, b: Grade): boolean {
+  if (!grade || grade === "-") return false;
+  const [best, worst] = [a, b].sort((x, y) => GRADE_ORDER.indexOf(x) - GRADE_ORDER.indexOf(y)) as [
+    Grade,
+    Grade,
+  ];
+  return gradeAtLeast(grade, worst) && GRADE_ORDER.indexOf(grade) >= GRADE_ORDER.indexOf(best);
+}
+
+/** Cómo resumir el rango de escalado en un chip: «C o millor», «B» o «entre C i A». */
+export type ScalingRange =
+  | { kind: "atLeast"; grade: Grade }
+  | { kind: "exact"; grade: Grade }
+  | { kind: "range"; min: Grade; max: Grade };
+
+export function scalingRange(f: CatalogFilters): ScalingRange {
+  const [max, min] = [f.minGrade, f.maxGrade].sort(
+    (x, y) => GRADE_ORDER.indexOf(x) - GRADE_ORDER.indexOf(y),
+  ) as [Grade, Grade];
+  if (min === max) return { kind: "exact", grade: min };
+  if (max === "S") return { kind: "atLeast", grade: min };
+  return { kind: "range", min, max };
+}
+
+/** Suma del daño base a +0 de todos los tipos. */
+export function totalDamage(item: CatalogItem): number {
+  return Object.values(item.baseDamage ?? {}).reduce((sum, v) => sum + v, 0);
+}
+
+/** Suma de los requisitos de atributos. */
+export function totalRequirements(item: CatalogItem): number {
+  return Object.values(item.requirements).reduce((sum, v) => sum + v, 0);
+}
+
+function matchesScaling(item: CatalogItem, f: CatalogFilters, stat: Stat): boolean {
+  const inRange = (g: Grade | undefined) => gradeBetween(g, f.minGrade, f.maxGrade);
+  if (inRange(item.scaling?.[stat])) return true;
+  if (!f.anyAffinity) return false;
+  return AFFINITIES.some((a) => inRange(item.scalingByAffinity?.[a]?.[stat]));
+}
+
+export function matchesFilters(item: CatalogItem, f: CatalogFilters, language: Language): boolean {
+  if (f.q) {
+    const needle = normalizeText(f.q);
+    const haystack = normalizeText(`${localizeName(item.name, language)} ${item.name.en} ${item.id}`);
+    if (!haystack.includes(needle)) return false;
+  }
+  if (f.category !== "all" && item.category !== f.category) return false;
+  if (f.subtype && item.subtype !== f.subtype) return false;
+  if (f.stat && !matchesScaling(item, f, f.stat)) return false;
+  if (f.damage && !((item.baseDamage?.[f.damage] ?? 0) > 0)) return false;
+  if (f.status && !((item.statusBuildup?.[f.status] ?? 0) > 0)) return false;
+  if (f.upgrade === "none" && item.upgrade) return false;
+  if ((f.upgrade === "smithing" || f.upgrade === "somber") && item.upgrade !== f.upgrade) return false;
+  if (f.infusable && !item.canInfuse) return false;
+  if (f.dlc !== "all" && item.dlc !== f.dlc) return false;
+  return true;
+}
+
+/** Filtra y ordena. Empates: por nombre en el idioma actual. */
+export function applyFilters(items: CatalogItem[], f: CatalogFilters, language: Language): CatalogItem[] {
+  const name = (i: CatalogItem) => localizeName(i.name, language);
+  const byName = (a: CatalogItem, b: CatalogItem) => name(a).localeCompare(name(b), language);
+  const compare: Record<Sort, (a: CatalogItem, b: CatalogItem) => number> = {
+    name: byName,
+    damage: (a, b) => totalDamage(b) - totalDamage(a) || byName(a, b),
+    requirements: (a, b) => totalRequirements(a) - totalRequirements(b) || byName(a, b),
+  };
+  return items.filter((i) => matchesFilters(i, f, language)).sort(compare[f.sort]);
+}
+
+/** Subtipos presentes en los datos, para el desplegable (ordenados por id). */
+export function subtypesOf(items: CatalogItem[]): string[] {
+  return [...new Set(items.map((i) => i.subtype).filter((s): s is string => Boolean(s)))].sort();
+}
 ```
 
 ### 9. Textos — `data/i18n/ca.json`, `es.json`, `en.json`
 
 - **Borrar** estas claves, que ya no se usan, en los tres ficheros: `catalog.filter.scalingStat`, `catalog.filter.gradeOrBetter`, `catalog.col.type`, `catalog.col.upgrade`, `catalog.moreFilters`.
-- **Añadir** las nuevas al final y **cambiar el valor** de `catalog.filter.minGrade`:
+- **Añadir** al final estas claves nuevas (`catalog.filter.minGrade` ya existe con el valor correcto y no cambia):
 
 | Clave | ca | es | en |
 | --- | --- | --- | --- |
@@ -694,7 +911,10 @@ export function clearAllFilters(f: CatalogFilters): CatalogFilters {
 | `catalog.chip.scaling` | {stat} {grade} o millor | {stat} {grade} o mejor | {stat} {grade} or better |
 | `catalog.chip.anyAffinity` | amb afinitats | con afinidades | with affinities |
 | `catalog.chip.infusable` | Admet cendres de guerra | Admite cenizas de guerra | Accepts Ashes of War |
-| `catalog.filter.minGrade` | Lletra mínima (o millor) | Letra mínima (o mejor) | Minimum grade (or better) |
+| `catalog.filter.maxGrade` | Lletra màxima | Letra máxima | Maximum grade |
+| `catalog.filter.gradeHint` | S és la millor i E la pitjor. | S es la mejor y E la peor. | S is the best and E the worst. |
+| `catalog.chip.scalingExact` | {stat} {grade} | {stat} {grade} | {stat} {grade} |
+| `catalog.chip.scalingRange` | {stat} entre {min} i {max} | {stat} entre {min} y {max} | {stat} {min} to {max} |
 
 ### 10. Estilos — `src/styles.css`
 
@@ -866,6 +1086,12 @@ input[type="search"]:focus {
   margin-top: -0.5rem;
   padding-left: 0.75rem;
   border-left: 2px solid var(--border);
+}
+
+.filter-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .chips {
@@ -1049,10 +1275,15 @@ input[type="search"]:focus {
   font-weight: 700;
 }
 
-/* Letras de escalado: chips cuadrados del mismo ancho. */
+/* Letras de escalado: las seis en una fila, del mismo ancho. */
+.chips:has(.chip-grade) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
 .chip-grade span {
   justify-content: center;
-  min-width: 2.25rem;
+  width: 100%;
   padding: 0.25rem;
   border-radius: 0.5rem;
   font-weight: 600;
@@ -1435,11 +1666,205 @@ El resto del fichero (tema, cabecera, portada, botones…) no cambia. Las variab
 
 ## Tests
 
-`tests/catalog-filter.test.ts`:
-- en el import de `../src/catalog/filter`, sustituir `countAdvancedFilters` por `activeFilters`, `clearAllFilters` y `clearFilter`;
-- sustituir el bloque `describe("countAdvancedFilters", …)` por:
+`tests/catalog-filter.test.ts` — sustituir el fichero entero. Respecto al actual: fuera `countAdvancedFilters`; tests nuevos de `activeFilters`, `clearFilter`, `clearAllFilters`, `gradeBetween`, `scalingRange` y del filtro de letra máxima.
 
 ```ts
+import { describe, expect, it } from "vitest";
+import {
+  DEFAULT_FILTERS,
+  applyFilters,
+  activeFilters,
+  clearAllFilters,
+  clearFilter,
+  filtersToParams,
+  gradeAtLeast,
+  gradeBetween,
+  normalizeText,
+  parseFilters,
+  scalingRange,
+  subtypesOf,
+  type CatalogFilters,
+} from "../src/catalog/filter";
+import type { CatalogItem } from "../src/model";
+
+const longsword: CatalogItem = {
+  id: "longsword",
+  category: "weapon",
+  name: { en: "Longsword", es: "Espada larga" },
+  dlc: "base",
+  subtype: "straight-sword",
+  requirements: { str: 10, dex: 10 },
+  scaling: { str: "D", dex: "D" },
+  scalingByAffinity: { standard: { str: "D", dex: "D" }, magic: { str: "E", dex: "E", int: "D" } },
+  canInfuse: true,
+  upgrade: "smithing",
+  baseDamage: { physical: 110 },
+  tags: [],
+};
+
+const moonveil: CatalogItem = {
+  id: "moonveil",
+  category: "weapon",
+  name: { en: "Moonveil" },
+  dlc: "base",
+  subtype: "katana",
+  requirements: { str: 12, dex: 18, int: 23 },
+  scaling: { str: "E", dex: "D", int: "C" },
+  canInfuse: false,
+  upgrade: "somber",
+  baseDamage: { physical: 73, magic: 87 },
+  statusBuildup: { bleed: 50 },
+  tags: [],
+};
+
+const epee: CatalogItem = {
+  id: "great-epee",
+  category: "weapon",
+  name: { en: "Great Épée" },
+  dlc: "sote",
+  subtype: "heavy-thrusting-sword",
+  requirements: { str: 15, dex: 16 },
+  scaling: { str: "D", dex: "D" },
+  canInfuse: true,
+  upgrade: "smithing",
+  baseDamage: { physical: 124 },
+  tags: [],
+};
+
+const staff: CatalogItem = {
+  id: "meteorite-staff",
+  category: "catalyst",
+  name: { en: "Meteorite Staff" },
+  dlc: "base",
+  subtype: "glintstone-staff",
+  requirements: { str: 6, int: 18 },
+  scaling: { str: "D", int: "S" },
+  canInfuse: false,
+  baseDamage: { physical: 39 },
+  tags: [],
+};
+
+const items = [longsword, moonveil, epee, staff];
+const ids = (f: Partial<CatalogFilters>, language: "ca" | "es" | "en" = "en") =>
+  applyFilters(items, { ...DEFAULT_FILTERS, ...f }, language).map((i) => i.id);
+
+describe("utilidades", () => {
+  it("normalizeText quita acentos y mayúsculas", () => {
+    expect(normalizeText("  Great Épée ")).toBe("great epee");
+  });
+
+  it("gradeAtLeast compara letras (S es la mejor)", () => {
+    expect(gradeAtLeast("C", "C")).toBe(true);
+    expect(gradeAtLeast("S", "C")).toBe(true);
+    expect(gradeAtLeast("D", "C")).toBe(false);
+    expect(gradeAtLeast(undefined, "E")).toBe(false);
+    expect(gradeAtLeast("-", "E")).toBe(false);
+  });
+
+  it("gradeBetween acepta el rango en cualquier orden, con los extremos incluidos", () => {
+    expect(gradeBetween("C", "C", "A")).toBe(true);
+    expect(gradeBetween("A", "C", "A")).toBe(true);
+    expect(gradeBetween("B", "A", "C")).toBe(true);
+    expect(gradeBetween("S", "C", "A")).toBe(false);
+    expect(gradeBetween("D", "C", "A")).toBe(false);
+    expect(gradeBetween(undefined, "E", "S")).toBe(false);
+  });
+
+  it("scalingRange resume el rango para el chip", () => {
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "C" })).toEqual({ kind: "atLeast", grade: "C" });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "B", maxGrade: "B" })).toEqual({
+      kind: "exact",
+      grade: "B",
+    });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "C", maxGrade: "A" })).toEqual({
+      kind: "range",
+      min: "C",
+      max: "A",
+    });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "A", maxGrade: "C" })).toEqual({
+      kind: "range",
+      min: "C",
+      max: "A",
+    });
+  });
+
+  it("subtypesOf lista los subtipos sin repetir y ordenados", () => {
+    expect(subtypesOf(items)).toEqual([
+      "glintstone-staff",
+      "heavy-thrusting-sword",
+      "katana",
+      "straight-sword",
+    ]);
+  });
+});
+
+describe("applyFilters", () => {
+  it("sin filtros devuelve todo ordenado por nombre", () => {
+    expect(ids({})).toEqual(["great-epee", "longsword", "meteorite-staff", "moonveil"]);
+  });
+
+  it("busca sin acentos, en el nombre traducido, en inglés y en el id", () => {
+    expect(ids({ q: "epee" })).toEqual(["great-epee"]);
+    expect(ids({ q: "espada larga" }, "es")).toEqual(["longsword"]);
+    expect(ids({ q: "longsword" }, "es")).toEqual(["longsword"]);
+    expect(ids({ q: "meteorite-staff" })).toEqual(["meteorite-staff"]);
+  });
+
+  it("filtra por categoría y subtipo", () => {
+    expect(ids({ category: "catalyst" })).toEqual(["meteorite-staff"]);
+    expect(ids({ subtype: "katana" })).toEqual(["moonveil"]);
+  });
+
+  it("filtra por escalado mínimo, con o sin afinidades", () => {
+    expect(ids({ stat: "int", minGrade: "C" })).toEqual(["meteorite-staff", "moonveil"]);
+    expect(ids({ stat: "int", minGrade: "D" })).toEqual(["meteorite-staff", "moonveil"]);
+    expect(ids({ stat: "int", minGrade: "D", anyAffinity: true })).toEqual([
+      "longsword",
+      "meteorite-staff",
+      "moonveil",
+    ]);
+  });
+
+  it("filtra por escalado máximo (INT entre D y C deja fuera la S del bastón)", () => {
+    expect(ids({ stat: "int", minGrade: "D", maxGrade: "C" })).toEqual(["moonveil"]);
+    expect(ids({ stat: "int", minGrade: "S", maxGrade: "S" })).toEqual(["meteorite-staff"]);
+  });
+
+  it("filtra por daño, estado, mejora, cenizas y DLC", () => {
+    expect(ids({ damage: "magic" })).toEqual(["moonveil"]);
+    expect(ids({ status: "bleed" })).toEqual(["moonveil"]);
+    expect(ids({ upgrade: "somber" })).toEqual(["moonveil"]);
+    expect(ids({ upgrade: "none" })).toEqual(["meteorite-staff"]);
+    expect(ids({ infusable: true })).toEqual(["great-epee", "longsword"]);
+    expect(ids({ dlc: "sote" })).toEqual(["great-epee"]);
+  });
+
+  it("ordena por daño (de más a menos) y por requisitos (de menos a más)", () => {
+    expect(ids({ sort: "damage" })).toEqual(["moonveil", "great-epee", "longsword", "meteorite-staff"]);
+    expect(ids({ sort: "requirements" })).toEqual(["longsword", "meteorite-staff", "great-epee", "moonveil"]);
+  });
+});
+
+describe("filtros en la URL", () => {
+  it("solo escribe lo que no es por defecto y se puede leer de vuelta", () => {
+    const filters: CatalogFilters = {
+      ...DEFAULT_FILTERS,
+      q: "moon",
+      stat: "int",
+      minGrade: "C",
+      anyAffinity: true,
+    };
+    const params = filtersToParams(filters);
+    expect(params.toString()).toBe("q=moon&stat=int&minGrade=C&anyAffinity=1");
+    expect(parseFilters(params)).toEqual(filters);
+  });
+
+  it("ignora valores desconocidos", () => {
+    const f = parseFilters(new URLSearchParams("category=potato&stat=luck&sort=x&subtype=<b>&maxGrade=Z"));
+    expect(f).toEqual(DEFAULT_FILTERS);
+  });
+});
+
 describe("filtros activos", () => {
   it("lista los filtros del panel que no son por defecto, sin búsqueda ni orden", () => {
     expect(activeFilters(DEFAULT_FILTERS)).toEqual([]);
@@ -1449,11 +1874,12 @@ describe("filtros activos", () => {
     ).toEqual(["category", "stat", "infusable"]);
   });
 
-  it("quitar el escalado quita también la letra mínima y las afinidades", () => {
+  it("quitar el escalado quita también las letras y las afinidades", () => {
     const f: CatalogFilters = {
       ...DEFAULT_FILTERS,
       stat: "int",
       minGrade: "B",
+      maxGrade: "A",
       anyAffinity: true,
       damage: "magic",
     };
@@ -1472,12 +1898,14 @@ No se añaden tests de componentes: el proyecto no tiene testing-library y la l�
 
 ## Criterios de aceptación
 
-- [ ] `npm run check` (78 tests) y `npm run build` en verde.
+- [ ] `npm run check` (81 tests) y `npm run build` en verde.
 - [ ] **Escritorio, a 1440 px:**
   - [ ] barra lateral a la izquierda, que se queda fija al bajar;
   - [ ] la tabla cabe entera, sin desplazamiento horizontal;
   - [ ] `/#/weapons?category=catalyst&stat=int&minGrade=B&upgrade=somber` da 5 resultados y los chips «Catalitzadors ✕», «INT B o millor ✕» y «Pedres de forja ombrívoles ✕»;
-  - [ ] al pulsar una ✕ se quita ese filtro y la URL cambia.
+  - [ ] al pulsar una ✕ se quita ese filtro y la URL cambia;
+  - [ ] `/#/weapons?category=catalyst&stat=int&minGrade=C&maxGrade=A` da 13 resultados y el chip «INT entre C i A ✕»; ninguno tiene INT S (el Bastón de meteorito no sale);
+  - [ ] las seis letras de «Lletra mínima» y de «Lletra màxima» caben en una sola fila.
 - [ ] **A 1024 px:** no hay barra lateral; aparece el botón «Filtres» con el número de filtros activos y la tabla ocupa todo el ancho.
 - [ ] **Móvil, a 390 px:**
   - [ ] cada arma es una tarjeta con los cinco atributos en fila;
@@ -1491,8 +1919,9 @@ No se añaden tests de componentes: el proyecto no tiene testing-library y la l�
 ## Explicación esperada
 
 - Por qué chips en lugar de desplegables, y por qué por dentro son botones de radio (accesibilidad sin escribir código de teclado).
+- Cómo funciona el rango de escalado: `gradeBetween` y por qué da igual el orden de mínima y máxima.
 - Qué hace `useMediaQuery` con `useSyncExternalStore`, y por qué se pinta la barra lateral **o** la ventana, nunca las dos.
 - Cómo funciona `<dialog>` con `showModal()` y el efecto que lo abre y cierra según el estado `dialogOpen`.
 - El truco CSS de la tabla que se convierte en tarjetas en el móvil (`display: grid` en cada `tr`, y `data-label` + `::before` para el nombre del atributo).
 - La sombra de desplazamiento horizontal (`background-attachment: local` frente a `scroll`).
-- Traza con `fichero:línea`: clic en el chip «INT» → `ChoiceChips` `onChange` → `set("stat", "int")` en `WeaponsPage.tsx` → `replace` → `filtersToParams` → la URL cambia → `parseFilters` → `applyFilters` → `WeaponResults` vuelve a pintar → `activeFilters` muestra el chip «INT E o millor ✕» → clic en la ✕ → `clearFilter(filters, "stat")` → la URL vuelve a estar sin filtros.
+- Traza con `fichero:línea`: clic en el chip «INT» → `ChoiceChips` `onChange` → `set("stat", "int")` en `WeaponsPage.tsx` → `replace` → `filtersToParams` → la URL cambia → `parseFilters` → `applyFilters` → `WeaponResults` vuelve a pintar → `activeFilters` + `scalingRange` muestran el chip «INT E o millor ✕» → clic en «A» de «Lletra màxima» → el chip pasa a «INT entre E i A ✕» → clic en la ✕ → `clearFilter(filters, "stat")` → la URL vuelve a estar sin filtros.

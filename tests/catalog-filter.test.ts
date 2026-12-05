@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_FILTERS,
   applyFilters,
-  countAdvancedFilters,
+  activeFilters,
+  clearAllFilters,
+  clearFilter,
   filtersToParams,
   gradeAtLeast,
+  gradeBetween,
   normalizeText,
   parseFilters,
+  scalingRange,
   subtypesOf,
   type CatalogFilters,
 } from "../src/catalog/filter";
@@ -86,6 +90,33 @@ describe("utilidades", () => {
     expect(gradeAtLeast("-", "E")).toBe(false);
   });
 
+  it("gradeBetween acepta el rango en cualquier orden, con los extremos incluidos", () => {
+    expect(gradeBetween("C", "C", "A")).toBe(true);
+    expect(gradeBetween("A", "C", "A")).toBe(true);
+    expect(gradeBetween("B", "A", "C")).toBe(true);
+    expect(gradeBetween("S", "C", "A")).toBe(false);
+    expect(gradeBetween("D", "C", "A")).toBe(false);
+    expect(gradeBetween(undefined, "E", "S")).toBe(false);
+  });
+
+  it("scalingRange resume el rango para el chip", () => {
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "C" })).toEqual({ kind: "atLeast", grade: "C" });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "B", maxGrade: "B" })).toEqual({
+      kind: "exact",
+      grade: "B",
+    });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "C", maxGrade: "A" })).toEqual({
+      kind: "range",
+      min: "C",
+      max: "A",
+    });
+    expect(scalingRange({ ...DEFAULT_FILTERS, minGrade: "A", maxGrade: "C" })).toEqual({
+      kind: "range",
+      min: "C",
+      max: "A",
+    });
+  });
+
   it("subtypesOf lista los subtipos sin repetir y ordenados", () => {
     expect(subtypesOf(items)).toEqual([
       "glintstone-staff",
@@ -123,6 +154,11 @@ describe("applyFilters", () => {
     ]);
   });
 
+  it("filtra por escalado máximo (INT entre D y C deja fuera la S del bastón)", () => {
+    expect(ids({ stat: "int", minGrade: "D", maxGrade: "C" })).toEqual(["moonveil"]);
+    expect(ids({ stat: "int", minGrade: "S", maxGrade: "S" })).toEqual(["meteorite-staff"]);
+  });
+
   it("filtra por daño, estado, mejora, cenizas y DLC", () => {
     expect(ids({ damage: "magic" })).toEqual(["moonveil"]);
     expect(ids({ status: "bleed" })).toEqual(["moonveil"]);
@@ -152,27 +188,72 @@ describe("filtros en la URL", () => {
     expect(parseFilters(params)).toEqual(filters);
   });
 
-  it("sin atributo, la letra y «cualquier afinidad» vuelven al valor por defecto", () => {
-    const f = parseFilters(new URLSearchParams("minGrade=A&anyAffinity=1"));
+  it("sin atributo, las letras y «cualquier afinidad» vuelven al valor por defecto", () => {
+    const f = parseFilters(new URLSearchParams("minGrade=A&maxGrade=B&anyAffinity=1"));
     expect(f.minGrade).toBe("E");
+    expect(f.maxGrade).toBe("S");
     expect(f.anyAffinity).toBe(false);
     expect(filtersToParams(f).toString()).toBe("");
-    // Al quitar el atributo desde la interfaz, la letra anterior tampoco se queda en la URL.
-    expect(filtersToParams({ ...DEFAULT_FILTERS, minGrade: "A", anyAffinity: true }).toString()).toBe("");
+    // Al quitar el atributo desde la interfaz, las letras anteriores tampoco se quedan en la URL.
+    expect(
+      filtersToParams({ ...DEFAULT_FILTERS, minGrade: "A", maxGrade: "B", anyAffinity: true }).toString(),
+    ).toBe("");
+  });
+
+  it("lee y escribe la letra máxima", () => {
+    const f = parseFilters(new URLSearchParams("stat=int&minGrade=C&maxGrade=A"));
+    expect(f.maxGrade).toBe("A");
+    expect(filtersToParams(f).toString()).toBe("stat=int&minGrade=C&maxGrade=A");
+  });
+
+  it("sin atributo, las letras y «cualquier afinidad» vuelven al valor por defecto", () => {
+    const f = parseFilters(new URLSearchParams("minGrade=A&maxGrade=B&anyAffinity=1"));
+    expect(f.minGrade).toBe("E");
+    expect(f.maxGrade).toBe("S");
+    expect(f.anyAffinity).toBe(false);
+    expect(filtersToParams(f).toString()).toBe("");
+    // Al quitar el atributo desde la interfaz, las letras anteriores tampoco se quedan en la URL.
+    expect(
+      filtersToParams({ ...DEFAULT_FILTERS, minGrade: "A", maxGrade: "B", anyAffinity: true }).toString(),
+    ).toBe("");
+  });
+
+  it("lee y escribe la letra máxima", () => {
+    const f = parseFilters(new URLSearchParams("stat=int&minGrade=C&maxGrade=A"));
+    expect(f.maxGrade).toBe("A");
+    expect(filtersToParams(f).toString()).toBe("stat=int&minGrade=C&maxGrade=A");
   });
 
   it("ignora valores desconocidos", () => {
-    const f = parseFilters(new URLSearchParams("category=potato&stat=luck&sort=x&subtype=<b>"));
+    const f = parseFilters(new URLSearchParams("category=potato&stat=luck&sort=x&subtype=<b>&maxGrade=Z"));
     expect(f).toEqual(DEFAULT_FILTERS);
   });
 });
 
-describe("countAdvancedFilters", () => {
-  it("cuenta solo los filtros de la sección plegable", () => {
-    expect(countAdvancedFilters(DEFAULT_FILTERS)).toBe(0);
-    expect(countAdvancedFilters({ ...DEFAULT_FILTERS, q: "moon", category: "weapon" })).toBe(0);
-    expect(countAdvancedFilters({ ...DEFAULT_FILTERS, stat: "int", infusable: true, sort: "damage" })).toBe(
-      3,
-    );
+describe("filtros activos", () => {
+  it("lista los filtros del panel que no son por defecto, sin búsqueda ni orden", () => {
+    expect(activeFilters(DEFAULT_FILTERS)).toEqual([]);
+    expect(activeFilters({ ...DEFAULT_FILTERS, q: "moon", sort: "damage" })).toEqual([]);
+    expect(
+      activeFilters({ ...DEFAULT_FILTERS, infusable: true, category: "weapon", stat: "int", minGrade: "B" }),
+    ).toEqual(["category", "stat", "infusable"]);
+  });
+
+  it("quitar el escalado quita también las letras y las afinidades", () => {
+    const f: CatalogFilters = {
+      ...DEFAULT_FILTERS,
+      stat: "int",
+      minGrade: "B",
+      maxGrade: "A",
+      anyAffinity: true,
+      damage: "magic",
+    };
+    expect(clearFilter(f, "stat")).toEqual({ ...DEFAULT_FILTERS, damage: "magic" });
+    expect(clearFilter(f, "damage")).toEqual({ ...f, damage: "" });
+  });
+
+  it("quitar todos conserva la búsqueda y el orden", () => {
+    const f: CatalogFilters = { ...DEFAULT_FILTERS, q: "moon", sort: "damage", dlc: "sote", stat: "dex" };
+    expect(clearAllFilters(f)).toEqual({ ...DEFAULT_FILTERS, q: "moon", sort: "damage" });
   });
 });

@@ -1,29 +1,31 @@
-import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
-  CATEGORY_FILTERS,
-  DEFAULT_FILTERS,
-  DLC_FILTERS,
   SORTS,
-  UPGRADE_FILTERS,
-  WEAPON_STATS,
+  activeFilters,
   applyFilters,
-  countAdvancedFilters,
+  clearAllFilters,
+  clearFilter,
   filtersToParams,
   parseFilters,
+  scalingRange,
   subtypesOf,
+  type ActiveFilterKey,
   type CatalogFilters,
 } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell } from "../catalog/spells";
+import { WeaponFilters } from "../components/weapons/WeaponFilters";
+import { WeaponResults } from "../components/weapons/WeaponResults";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useI18n } from "../i18n";
-import { DamageTypeSchema, StatusEffectSchema, type CatalogItem, type Grade } from "../model";
 import { useGameData } from "../state/GameDataContext";
 
-const GRADES: readonly Grade[] = ["S", "A", "B", "C", "D", "E"];
+/** A partir de este ancho los filtros van en una barra lateral fija; por debajo, en una ventana. */
+const WIDE = "(min-width: 72rem)";
 
 export function WeaponsPage() {
-  const { t, n, language } = useI18n();
+  const { t, language } = useI18n();
   const { items: allItems } = useGameData();
   // Esta sección es solo de armas, escudos y catalizadores: los hechizos tienen la suya.
   const items = useMemo(() => allItems.filter((i) => !isSpell(i)), [allItems]);
@@ -31,152 +33,111 @@ export function WeaponsPage() {
   const filters = useMemo(() => parseFilters(params), [params]);
   const results = useMemo(() => applyFilters(items, filters, language), [items, filters, language]);
   const subtypes = useMemo(() => subtypesOf(items), [items]);
-  const advanced = countAdvancedFilters(filters);
-  // La sección «Más filtros» empieza abierta si la URL ya trae alguno.
-  const [showMore, setShowMore] = useState(advanced > 0);
+  const active = activeFilters(filters);
+  const wide = useMediaQuery(WIDE);
 
-  /** Cambia un filtro y actualiza la URL (sin añadir una entrada al historial por cada tecla). */
+  /** Sustituye todos los filtros y actualiza la URL (sin añadir una entrada al historial por cada cambio). */
+  const replace = (next: CatalogFilters) => setParams(filtersToParams(next), { replace: true });
   const set = <K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) =>
-    setParams(filtersToParams({ ...filters, [key]: value }), { replace: true });
+    replace({ ...filters, [key]: value });
+
+  // Ventana de filtros (solo en pantallas estrechas). <dialog> nativo: atrapa el foco y se cierra con Escape.
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (dialogOpen && !wide && !dialog.open) dialog.showModal();
+    if ((!dialogOpen || wide) && dialog.open) dialog.close();
+  }, [dialogOpen, wide]);
+
+  /** Texto del chip de un filtro activo: «INT B o millor», «Màgic»… */
+  const chipLabel = (key: ActiveFilterKey): string => {
+    switch (key) {
+      case "category":
+        return t(labelKey("category", filters.category));
+      case "subtype":
+        return t(labelKey("subtype", filters.subtype));
+      case "stat": {
+        const stat = t(labelKey("stat", filters.stat));
+        const range = scalingRange(filters);
+        const text =
+          range.kind === "range"
+            ? t("catalog.chip.scalingRange", { stat, min: range.min, max: range.max })
+            : range.kind === "exact"
+              ? t("catalog.chip.scalingExact", { stat, grade: range.grade })
+              : t("catalog.chip.scaling", { stat, grade: range.grade });
+        return text + (filters.anyAffinity ? ` (${t("catalog.chip.anyAffinity")})` : "");
+      }
+      case "damage":
+        return t(labelKey("damage", filters.damage));
+      case "status":
+        return t(labelKey("status", filters.status));
+      case "upgrade":
+        return t(labelKey("upgrade", filters.upgrade));
+      case "dlc":
+        return t(labelKey("dlc", filters.dlc));
+      case "infusable":
+        return t("catalog.chip.infusable");
+    }
+  };
+
+  const panel = <WeaponFilters filters={filters} subtypes={subtypes} set={set} />;
+
+  const clearAll = (
+    <button
+      type="button"
+      className="link-button"
+      disabled={active.length === 0}
+      onClick={() => replace(clearAllFilters(filters))}
+    >
+      {t("catalog.reset")}
+    </button>
+  );
 
   return (
-    <section className="stack catalog">
-      <h2 className="page-title">{t("nav.weapons")}</h2>
+    <section className="catalog-page" aria-labelledby="weapons-title">
+      <header className="catalog-header">
+        <h2 id="weapons-title" className="page-title">
+          {t("nav.weapons")}
+        </h2>
+        <p className="page-lead">{t("section.weapons")}</p>
+      </header>
 
-      <form className="catalog-filters" onSubmit={(e) => e.preventDefault()} role="search">
-        <label className="field catalog-search">
-          {t("catalog.search")}
-          <input type="search" value={filters.q} onChange={(e) => set("q", e.target.value)} />
-        </label>
+      <div className="catalog-layout">
+        {wide && (
+          <aside className="filter-panel" aria-labelledby="filters-title">
+            <div className="filter-panel-head">
+              <h3 id="filters-title">{t("catalog.filters")}</h3>
+              {clearAll}
+            </div>
+            {panel}
+          </aside>
+        )}
 
-        <label className="field">
-          {t("catalog.filter.category")}
-          <select
-            value={filters.category}
-            onChange={(e) => set("category", e.target.value as CatalogFilters["category"])}
-          >
-            {CATEGORY_FILTERS.map((c) => (
-              <option key={c} value={c}>
-                {t(labelKey("category", c))}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="field">
-          {t("catalog.filter.subtype")}
-          <select value={filters.subtype} onChange={(e) => set("subtype", e.target.value)}>
-            <option value="">{t("catalog.any")}</option>
-            {subtypes.map((s) => (
-              <option key={s} value={s}>
-                {t(labelKey("subtype", s))}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <details className="catalog-more" open={showMore} onToggle={(e) => setShowMore(e.currentTarget.open)}>
-          <summary>{t("catalog.moreFilters", { count: advanced })}</summary>
-          <div className="catalog-filters">
-            <fieldset className="field catalog-scaling">
-              <legend>{t("catalog.filter.scaling")}</legend>
-              <div className="row">
-                <select
-                  aria-label={t("catalog.filter.scalingStat")}
-                  value={filters.stat}
-                  onChange={(e) => set("stat", e.target.value as CatalogFilters["stat"])}
-                >
-                  <option value="">{t("catalog.any")}</option>
-                  {WEAPON_STATS.map((s) => (
-                    <option key={s} value={s}>
-                      {t(labelKey("stat", s))}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  aria-label={t("catalog.filter.minGrade")}
-                  value={filters.minGrade}
-                  disabled={!filters.stat}
-                  onChange={(e) => set("minGrade", e.target.value as Grade)}
-                >
-                  {GRADES.map((g) => (
-                    <option key={g} value={g}>
-                      {t("catalog.filter.gradeOrBetter", { grade: g })}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <label className="field-inline">
-                <input
-                  type="checkbox"
-                  checked={filters.anyAffinity}
-                  disabled={!filters.stat}
-                  onChange={(e) => set("anyAffinity", e.target.checked)}
-                />
-                {t("catalog.filter.anyAffinity")}
-              </label>
-            </fieldset>
-
-            <label className="field">
-              {t("catalog.filter.damage")}
-              <select
-                value={filters.damage}
-                onChange={(e) => set("damage", e.target.value as CatalogFilters["damage"])}
+        <div className="catalog-main">
+          <div className="catalog-toolbar" role="search">
+            <input
+              type="search"
+              className="search-input"
+              aria-label={t("catalog.search")}
+              placeholder={t("catalog.searchPlaceholder")}
+              value={filters.q}
+              onChange={(e) => set("q", e.target.value)}
+            />
+            {!wide && (
+              <button
+                type="button"
+                className="filters-button"
+                aria-haspopup="dialog"
+                onClick={() => setDialogOpen(true)}
               >
-                <option value="">{t("catalog.any")}</option>
-                {DamageTypeSchema.options.map((d) => (
-                  <option key={d} value={d}>
-                    {t(labelKey("damage", d))}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field">
-              {t("catalog.filter.status")}
-              <select
-                value={filters.status}
-                onChange={(e) => set("status", e.target.value as CatalogFilters["status"])}
-              >
-                <option value="">{t("catalog.any")}</option>
-                {StatusEffectSchema.options.map((s) => (
-                  <option key={s} value={s}>
-                    {t(labelKey("status", s))}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field">
-              {t("catalog.filter.upgrade")}
-              <select
-                value={filters.upgrade}
-                onChange={(e) => set("upgrade", e.target.value as CatalogFilters["upgrade"])}
-              >
-                {UPGRADE_FILTERS.map((u) => (
-                  <option key={u} value={u}>
-                    {t(labelKey("upgrade", u))}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field">
-              {t("catalog.filter.dlc")}
-              <select
-                value={filters.dlc}
-                onChange={(e) => set("dlc", e.target.value as CatalogFilters["dlc"])}
-              >
-                {DLC_FILTERS.map((d) => (
-                  <option key={d} value={d}>
-                    {t(labelKey("dlc", d))}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field">
-              {t("catalog.filter.sort")}
+                {t("catalog.filters")}
+                {active.length > 0 && <span className="count-badge">{active.length}</span>}
+              </button>
+            )}
+            <label className="sort-field">
+              <span className="sort-label">{t("catalog.filter.sort")}</span>
               <select
                 value={filters.sort}
                 onChange={(e) => set("sort", e.target.value as CatalogFilters["sort"])}
@@ -188,100 +149,72 @@ export function WeaponsPage() {
                 ))}
               </select>
             </label>
-
-            <label className="field-inline">
-              <input
-                type="checkbox"
-                checked={filters.infusable}
-                onChange={(e) => set("infusable", e.target.checked)}
-              />
-              {t("catalog.filter.infusable")}
-            </label>
           </div>
-        </details>
 
-        <button type="button" onClick={() => setParams(filtersToParams(DEFAULT_FILTERS), { replace: true })}>
-          {t("catalog.reset")}
-        </button>
-      </form>
+          <div className="results-bar">
+            <p aria-live="polite" className="results-count">
+              {t("catalog.results", { count: results.length, total: items.length })}
+            </p>
+            {active.length > 0 && (
+              <ul className="active-chips" aria-label={t("catalog.activeFilters")}>
+                {active.map((key) => {
+                  const label = chipLabel(key);
+                  return (
+                    <li key={key}>
+                      <button
+                        type="button"
+                        className="active-chip"
+                        aria-label={t("catalog.removeFilter", { filter: label })}
+                        onClick={() => replace(clearFilter(filters, key))}
+                      >
+                        {label} <span aria-hidden="true">✕</span>
+                      </button>
+                    </li>
+                  );
+                })}
+                <li>{clearAll}</li>
+              </ul>
+            )}
+          </div>
 
-      <p aria-live="polite" className="muted">
-        {t("catalog.results", { count: results.length, total: items.length })}
-      </p>
-
-      {results.length === 0 ? (
-        <p>{t("catalog.empty")}</p>
-      ) : (
-        <div className="table-scroll">
-          <table className="catalog-table">
-            <thead>
-              <tr>
-                <th scope="col">{t("catalog.col.name")}</th>
-                <th scope="col">{t("catalog.col.type")}</th>
-                <th scope="col">{t("catalog.col.requirements")}</th>
-                <th scope="col">{t("catalog.col.scaling")}</th>
-                <th scope="col">{t("catalog.col.damage")}</th>
-                <th scope="col">{t("catalog.col.status")}</th>
-                <th scope="col">{t("catalog.col.upgrade")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    <Link to={`/weapons/${item.id}`} state={{ from: params.toString() }}>
-                      {n(item.name)}
-                    </Link>
-                    {item.dlc === "sote" && <span className="badge">{t("catalog.dlcBadge")}</span>}
-                  </td>
-                  <td>{item.subtype ? t(labelKey("subtype", item.subtype)) : "—"}</td>
-                  <td>
-                    <StatList values={item.requirements} />
-                  </td>
-                  <td>
-                    <StatList values={item.scaling ?? {}} />
-                  </td>
-                  <td>
-                    <ValueList group="damage" values={item.baseDamage ?? {}} />
-                  </td>
-                  <td>
-                    <ValueList group="status" values={item.statusBuildup ?? {}} />
-                  </td>
-                  <td>{t(labelKey("upgrade", item.upgrade ?? "none"))}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {results.length === 0 ? (
+            <div className="panel empty-state">
+              <p>{t("catalog.empty")}</p>
+              {active.length > 0 && clearAll}
+            </div>
+          ) : (
+            <div className="table-scroll" role="region" tabIndex={0} aria-label={t("catalog.tableCaption")}>
+              <WeaponResults items={results} from={params.toString()} />
+            </div>
+          )}
         </div>
-      )}
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="filter-dialog"
+        aria-labelledby="filters-dialog-title"
+        onClose={() => setDialogOpen(false)}
+      >
+        {!wide && dialogOpen && (
+          <>
+            <div className="filter-panel-head">
+              <h3 id="filters-dialog-title">{t("catalog.filters")}</h3>
+              {clearAll}
+              <button type="button" className="icon-button" onClick={() => setDialogOpen(false)}>
+                <span aria-hidden="true">✕</span>
+                <span className="visually-hidden">{t("catalog.close")}</span>
+              </button>
+            </div>
+            {panel}
+            <div className="filter-dialog-foot">
+              <button type="button" className="button-primary" onClick={() => setDialogOpen(false)}>
+                {t("catalog.showResults", { count: results.length })}
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </section>
   );
-}
-
-/** "FOR 10 · DES 12" (atributos en orden fijo). */
-export function StatList({
-  values,
-}: {
-  values: CatalogItem["requirements"] | NonNullable<CatalogItem["scaling"]>;
-}) {
-  const { t } = useI18n();
-  const parts = WEAPON_STATS.filter((s) => values[s] !== undefined).map(
-    (s) => `${t(labelKey("stat", s))} ${values[s]}`,
-  );
-  return <>{parts.length > 0 ? parts.join(" · ") : "—"}</>;
-}
-
-/** "Físic 110 · Màgic 87" para daño o acumulación de estados. */
-export function ValueList({
-  group,
-  values,
-}: {
-  group: "damage" | "status";
-  values: Record<string, number | undefined>;
-}) {
-  const { t } = useI18n();
-  const parts = Object.entries(values)
-    .filter((entry): entry is [string, number] => (entry[1] ?? 0) > 0)
-    .map(([k, v]) => `${t(labelKey(group, k))} ${v}`);
-  return <>{parts.length > 0 ? parts.join(" · ") : "—"}</>;
 }

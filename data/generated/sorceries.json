@@ -52,7 +52,8 @@
     "id": "blades-of-stone",
     "category": "sorcery",
     "name": {
-      "en": "Blades of Stone"
+      "en": "Blades of Stone",
+      "es": "Hojas de piedra"
     },
     "dlc": "sote",
     "requirements": {
@@ -201,7 +202,8 @@
     "id": "cherishing-fingers",
     "category": "sorcery",
     "name": {
-      "en": "Cherishing Fingers"
+      "en": "Cherishing Fingers",
+      "es": "Dedos estimados"
     },
     "dlc": "sote",
     "requirements": {
@@ -374,7 +376,8 @@
     "id": "fleeting-microcosm",
     "category": "sorcery",
     "name": {
-      "en": "Fleeting Microcosm"
+      "en": "Fleeting Microcosm",
+      "es": "Microcosmos fugaz"
     },
     "dlc": "sote",
     "requirements": {
@@ -481,7 +484,8 @@
     "id": "glintblade-trio",
     "category": "sorcery",
     "name": {
-      "en": "Glintblade Trio"
+      "en": "Glintblade Trio",
+      "es": "Trío de hojas refulgentes"
     },
     "dlc": "sote",
     "requirements": {
@@ -539,7 +543,8 @@
     "id": "glintstone-nail",
     "category": "sorcery",
     "name": {
-      "en": "Glintstone Nail"
+      "en": "Glintstone Nail",
+      "es": "Uña de piedra refulgente"
     },
     "dlc": "sote",
     "requirements": {
@@ -555,7 +560,8 @@
     "id": "glintstone-nails",
     "category": "sorcery",
     "name": {
-      "en": "Glintstone Nails"
+      "en": "Glintstone Nails",
+      "es": "Uñas de piedra refulgente"
     },
     "dlc": "sote",
     "requirements": {
@@ -599,7 +605,8 @@
     "id": "gravitational-missile",
     "category": "sorcery",
     "name": {
-      "en": "Gravitational Missile"
+      "en": "Gravitational Missile",
+      "es": "Misil gravitatorio"
     },
     "dlc": "sote",
     "requirements": {
@@ -678,7 +685,8 @@
     "id": "impenetrable-thorns",
     "category": "sorcery",
     "name": {
-      "en": "Impenetrable Thorns"
+      "en": "Impenetrable Thorns",
+      "es": "Espinas impenetrables"
     },
     "dlc": "sote",
     "requirements": {
@@ -785,7 +793,8 @@
     "id": "mantle-of-thorns",
     "category": "sorcery",
     "name": {
-      "en": "Mantle of Thorns"
+      "en": "Mantle of Thorns",
+      "es": "Manto de espinas"
     },
     "dlc": "sote",
     "requirements": {
@@ -801,7 +810,8 @@
     "id": "mass-of-putrescence",
     "category": "sorcery",
     "name": {
-      "en": "Mass of Putrescence"
+      "en": "Mass of Putrescence",
+      "es": "Masa de putrefacción"
     },
     "dlc": "sote",
     "requirements": {
@@ -849,7 +859,8 @@
     "id": "miriams-vanishing",
     "category": "sorcery",
     "name": {
-      "en": "Miriam's Vanishing"
+      "en": "Miriam's Vanishing",
+      "es": "Desaparición de Miriam"
     },
     "dlc": "sote",
     "requirements": {
@@ -960,7 +971,8 @@
     "id": "rellanas-twin-moons",
     "category": "sorcery",
     "name": {
-      "en": "Rellana's Twin Moons"
+      "en": "Rellana's Twin Moons",
+      "es": "Lunas gemelas de Rellana"
     },
     "dlc": "sote",
     "requirements": {
@@ -993,7 +1005,8 @@
     "id": "rings-of-spectral-light",
     "category": "sorcery",
     "name": {
-      "en": "Rings of Spectral Light"
+      "en": "Rings of Spectral Light",
+      "es": "Anillos de luz espectral"
     },
     "dlc": "sote",
     "requirements": {
@@ -1289,7 +1302,8 @@
     "id": "vortex-of-putrescence",
     "category": "sorcery",
     "name": {
-      "en": "Vortex of Putrescence"
+      "en": "Vortex of Putrescence",
+      "es": "Vórtice de putrefacción"
     },
     "dlc": "sote",
     "requirements": {

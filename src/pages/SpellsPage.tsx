@@ -2,9 +2,9 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { labelKey } from "../catalog/labels";
 import { SPELL_KINDS, filterSpells, isSpell, parseSpellFilters, type SpellKind } from "../catalog/spells";
+import { StatList } from "../components/weapons/values";
 import { useI18n } from "../i18n";
 import { useGameData } from "../state/GameDataContext";
-import { StatList } from "./WeaponsPage";
 
 export function SpellsPage() {
   const { t, n, language } = useI18n();

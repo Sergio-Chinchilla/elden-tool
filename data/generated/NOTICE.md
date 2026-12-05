@@ -9,6 +9,10 @@ Los nombres en español (`name.es`) son los textos oficiales del juego (`WeaponN
 tomados del volcado https://github.com/elden-ring-data/msg (commit 4bbba47). Son propiedad de
 FromSoftware / Bandai Namco; se usan solo como nombres de los objetos.
 
+Los objetos del DLC y de algunos parches no están en ese volcado: sus nombres en español salen de
+`scripts/lib/names-es-extra.ts` (listados de eliteguias.com, una sola fuente, pendientes de contrastar
+con el juego). Los cinco dudosos se dejan en inglés.
+
 Qué hechizos potencia cada catalizador (`boosts`) sale de las columnas `spEffectMsgId0-2` de
 `EquipParamWeapon` (regulación 1.17.3, exportado con Smithbox), tomado de
 https://github.com/pwalk0119/tarnishedbot (commit 14f0744, `data/processed/EquipParamWeapon.csv`).
