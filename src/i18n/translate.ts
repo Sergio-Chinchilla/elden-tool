@@ -1,7 +1,7 @@
 import ca from "../../data/i18n/ca.json";
 import es from "../../data/i18n/es.json";
 import en from "../../data/i18n/en.json";
-import { DEFAULT_LANGUAGE, type Language, type Localized } from "../model";
+import { DEFAULT_LANGUAGE, type ItemName, type Language, type Localized } from "../model";
 
 /** ca.json es la referencia: si falta una clave en otro idioma, el compilador lo marca aquí. */
 export type MessageKey = keyof typeof ca;
@@ -26,4 +26,11 @@ export function translate(
 export function localize(text: Localized, language: Language): string {
   if (language === "ca") return text.ca ?? text.es;
   return text[language];
+}
+
+/** Nombre de un objeto del catálogo: idioma pedido → español → inglés. */
+export function localizeName(name: ItemName, language: Language): string {
+  if (language === "en") return name.en;
+  if (language === "ca") return name.ca ?? name.es ?? name.en;
+  return name.es ?? name.en;
 }

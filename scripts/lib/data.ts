@@ -76,7 +76,7 @@ export function loadCurated(dir = CURATED_DIR): LoadResult<CuratedData> {
   return { data: data as CuratedData, errors };
 }
 
-/** Lee data/generated/*.json (salida normalizada de erdb). */
+/** Lee data/generated/*.json (salida de scripts/import-catalog.ts). */
 export function loadGenerated(dir = GENERATED_DIR): LoadResult<GeneratedData> {
   const errors: LoadError[] = [];
   const data = {} as Record<GeneratedCollectionName, unknown[]>;

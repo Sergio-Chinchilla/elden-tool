@@ -1,2 +1,10 @@
 # yaml-language-server: $schema=../schemas/events.schema.json
-[]
+# Paso 4 de la ruta recomendada (mapa "Game Progress Route"): no es una zona que explorar,
+# sino un hito. Requisitos pendientes de la fase 1.
+- id: roundtable-hold-reached
+  kind: event
+  name: { es: "Llegar a la Fortaleza de la Mesa Redonda", en: "Reach Roundtable Hold" }
+  dlc: base
+  notes: { es: "Ruta recomendada: paso 4.", en: "Recommended route: step 4." }
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Roundtable+Hold"

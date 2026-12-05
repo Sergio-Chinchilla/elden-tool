@@ -23,11 +23,11 @@
       "name": {
         "type": "object",
         "properties": {
-          "es": {
+          "en": {
             "type": "string",
             "minLength": 1
           },
-          "en": {
+          "es": {
             "type": "string",
             "minLength": 1
           },
@@ -37,7 +37,6 @@
           }
         },
         "required": [
-          "es",
           "en"
         ]
       },
@@ -193,6 +192,66 @@
         "additionalProperties": {
           "type": "number",
           "minimum": 0
+        }
+      },
+      "boosts": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "crystalian-sorcery",
+            "gravity-sorcery",
+            "thorn-sorcery",
+            "death-sorcery",
+            "full-moon-sorcery",
+            "stonedigger-sorcery",
+            "glintblade-sorcery",
+            "carian-sword-sorcery",
+            "invisibility-sorcery",
+            "lava-sorcery",
+            "finger-sorcery",
+            "giants-flame-incantations",
+            "fundamentalist-incantations",
+            "bestial-incantations",
+            "dragon-cult-incantations",
+            "dragon-communion-incantations",
+            "frenzied-flame-incantations",
+            "godslayer-incantations",
+            "miquella-incantations",
+            "messmer-flame-incantations",
+            "spiral-incantations"
+          ]
+        }
+      },
+      "groups": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "crystalian-sorcery",
+            "gravity-sorcery",
+            "thorn-sorcery",
+            "death-sorcery",
+            "full-moon-sorcery",
+            "stonedigger-sorcery",
+            "glintblade-sorcery",
+            "carian-sword-sorcery",
+            "invisibility-sorcery",
+            "lava-sorcery",
+            "finger-sorcery",
+            "giants-flame-incantations",
+            "fundamentalist-incantations",
+            "bestial-incantations",
+            "dragon-cult-incantations",
+            "dragon-communion-incantations",
+            "frenzied-flame-incantations",
+            "godslayer-incantations",
+            "miquella-incantations",
+            "messmer-flame-incantations",
+            "spiral-incantations"
+          ]
         }
       },
       "fpCost": {

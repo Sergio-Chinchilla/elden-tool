@@ -20,6 +20,19 @@ Opciones según cuánta revisión quieras:
 
 Al terminar, Claude Code debe dar la **explicación para principiantes** y la **traza del flujo** (regla de `CLAUDE.md`). No hace commit: lo revisas tú.
 
+## Orden recomendado
+
+| Tarea | Qué hace | Depende de |
+| --- | --- | --- |
+| TAREA-002 · Catálogo de armas | Importa 406 armas y 81 escudos (urgente) | — |
+| TAREA-001 · Pie con autor y versión | Autor y versión en el pie | — |
+| TAREA-003 · Imágenes del juego | Campo de imagen, aviso y retirada | 001 y 002 |
+| TAREA-004 · Bosses y misiones de Necrolimbo | Datos de progresión de las primeras zonas (solo YAML) | — |
+| TAREA-005 · Sección «Catàleg» | Página para listar y filtrar armas, escudos y catalizadores | 002 |
+| TAREA-006 · Rediseño de «Armes» | Barra lateral de filtros con chips, tabla legible y tarjetas en el móvil | 005 |
+
+La 004 no toca código y se puede lanzar en paralelo con las demás.
+
 ## Estados
 
 Cambia la línea `Estado:` de cada tarea a mano: `pendiente` → `en curso` → `hecha` (con la fecha).

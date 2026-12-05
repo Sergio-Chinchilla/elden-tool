@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import ca from "../data/i18n/ca.json";
 import es from "../data/i18n/es.json";
 import en from "../data/i18n/en.json";
-import { localize, translate } from "../src/i18n/translate";
+import { localize, localizeName, translate } from "../src/i18n/translate";
 
 describe("textos de la interfaz", () => {
   it("los tres idiomas tienen exactamente las mismas claves", () => {
@@ -28,5 +28,17 @@ describe("nombres del juego", () => {
   it("usa la traducción al catalán cuando existe", () => {
     expect(localize({ ...name, ca: "Necrolimbo" }, "ca")).toBe("Necrolimbo");
     expect(localize(name, "en")).toBe(name.en);
+  });
+});
+
+describe("localizeName", () => {
+  it("cae al español y luego al inglés", () => {
+    expect(localizeName({ en: "Longsword" }, "ca")).toBe("Longsword");
+    expect(localizeName({ en: "Longsword", es: "Espada larga" }, "ca")).toBe("Espada larga");
+    expect(localizeName({ en: "Longsword", es: "Espada larga", ca: "Espasa llarga" }, "ca")).toBe(
+      "Espasa llarga",
+    );
+    expect(localizeName({ en: "Longsword", es: "Espada larga" }, "en")).toBe("Longsword");
+    expect(localizeName({ en: "Longsword" }, "es")).toBe("Longsword");
   });
 });

@@ -7,5 +7,7 @@ export const SECTIONS: { path: string; titleKey: MessageKey; descriptionKey: Mes
   { path: "bosses", titleKey: "nav.bosses", descriptionKey: "section.bosses" },
   { path: "endings", titleKey: "nav.endings", descriptionKey: "section.endings" },
   { path: "missables", titleKey: "nav.missables", descriptionKey: "section.missables" },
+  { path: "weapons", titleKey: "nav.weapons", descriptionKey: "section.weapons" },
+  { path: "spells", titleKey: "nav.spells", descriptionKey: "section.spells" },
   { path: "builds", titleKey: "nav.builds", descriptionKey: "section.builds" },
 ];

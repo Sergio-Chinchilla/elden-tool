@@ -16,7 +16,7 @@ Este documento describe la arquitectura, el modelo de datos, el motor de progres
 | Base de datos | **Documental (no relacional)**: ficheros JSON/YAML en el repositorio, compilados a JSON estático | Datos de solo lectura, pocos miles de registros, se editan a mano y se revisan en pull requests. Una BD relacional obligaría a tener servidor o a cargar SQLite en el navegador sin ganar nada |
 | Integridad | Esquemas con **Zod** + script de validación en CI | Sustituye a las claves foráneas: comprueba que cada referencia (`id`) exista |
 | Estado del usuario | `localStorage` + exportar/importar JSON | Funciona sin cuentas; `localStorage` admite ~5 MB frente a ~4 KB de una cookie |
-| Datos numéricos | [erdb](https://github.com/EldenRingDatabase/erdb) (MIT) | Extraídos de los ficheros del juego, ~99 % autogenerados |
+| Datos numéricos | [Elden Ring Weapon Calculator](https://github.com/ThomasJClark/elden-ring-weapon-calculator) (MIT) | Extraídos de los ficheros del juego y al día (v1.17). erdb se descartó: sin cambios desde 2023 (v1.10) |
 | Datos de progresión | Curados a mano | No existen en ninguna fuente estructurada |
 | Idiomas | Catalán (por defecto), español e inglés | Nombres del juego oficiales en español e inglés; en catalán, el nombre en español salvo que se añada `ca` |
 | Tests | Vitest (motor y calculadora), Playwright (flujos clave) | — |
@@ -41,7 +41,7 @@ elden-tool/
 ├─ LICENSE-DATA                 # CC BY-SA 4.0 (data/curated)
 ├─ .claude/                     # Equipo de agentes (sección 12)
 ├─ data/
-│  ├─ generated/                # Salida de erdb importada (no se edita a mano)
+│  ├─ generated/                # Armas y escudos importados (no se edita a mano)
 │  │  ├─ weapons.json
 │  │  ├─ shields.json
 │  │  ├─ sorceries.json
@@ -68,7 +68,7 @@ elden-tool/
 │     └─ en.json
 ├─ scripts/
 │  ├─ lib/data.ts               # Carga y valida data/curated y data/generated
-│  ├─ import-erdb.ts            # Normaliza la salida de erdb → data/generated (fase 4)
+│  ├─ import-catalog.ts         # Importa armas y escudos → data/generated
 │  ├─ build-data.ts             # Une generated + curated → public/data/*.json
 │  ├─ validate-data.ts          # Esquemas + integridad referencial + grafo
 │  ├─ export-schemas.ts         # Zod → data/schemas/*.schema.json
@@ -77,11 +77,12 @@ elden-tool/
 │  ├─ model/                    # Tipos, esquemas Zod e integridad (fuente de verdad)
 │  ├─ engine/                   # Motor de progresión (puro, sin React)
 │  ├─ builds/                   # Cálculo de requisitos, escalado y AR
+│  ├─ catalog/                  # Filtros de los catálogos (armas; luego armaduras), puro, sin React
 │  ├─ storage/                  # localStorage, export/import, migraciones
 │  ├─ data/                     # Descarga de public/data
 │  ├─ state/                    # Contextos de React (datos y partida)
 │  ├─ i18n/
-│  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Builds, Ajustes
+│  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Armas, Hechizos, Builds, Ajustes
 │  └─ components/
 ├─ public/data/                 # JSON compilado que descarga la web (no se edita)
 ├─ tests/
@@ -295,7 +296,7 @@ type Affinity = "standard" | "heavy" | "keen" | "quality" | "fire" | "flame-art"
 interface CatalogItem {
   id: Id;
   category: ItemCategory;
-  name: Localized;
+  name: ItemName;
   dlc: Dlc;
   subtype?: string;                         // "straight-sword", "colossal-weapon"…
   requirements: Partial<Record<Stat, number>>;
@@ -306,7 +307,9 @@ interface CatalogItem {
   upgrade?: "smithing" | "somber";
   baseDamage?: Partial<Record<"physical" | "magic" | "fire" | "lightning" | "holy", number>>;
   statusBuildup?: Partial<Record<"bleed" | "frost" | "poison" | "rot" | "sleep" | "madness" | "death", number>>;
+  boosts?: BoostedSpells[];                 // hechizos que potencia: "full-moon-sorcery"…
   // Hechizos
+  groups?: BoostedSpells[];                 // familia: la potencian las armas con ese valor en boosts
   fpCost?: number;
   slots?: number;
   // Datos curados
@@ -339,7 +342,13 @@ interface PresetBuild {
 }
 ```
 
-Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se usan en nodos de progresión; las demás, solo en el catálogo. Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de erdb). Las *theme* se asignan siempre a mano.
+El nombre de los objetos usa `ItemName`: el inglés es obligatorio (la fuente solo trae ese idioma) y `es`/`ca` son opcionales; `localizeName` (`src/i18n/translate.ts`) muestra el idioma pedido, luego el español y, si falta, el inglés. El importador rellena `es` con el nombre oficial del juego (`WeaponName.fmg` de [elden-ring-data/msg](https://github.com/elden-ring-data/msg), cruzado por el nombre inglés en `scripts/lib/names.ts`). Ese volcado es del juego base: los objetos del DLC siguen en inglés hasta que haya una fuente con su texto en español. El buscador del catálogo encuentra por el nombre mostrado, por el inglés y por el id.
+
+`boosts` dice qué familia de hechizos potencia un catalizador (p. ej. el Cetro regio cariano, la hechicería de la luna llena). Sale de `EquipParamWeapon` (columnas `spEffectMsgId0-2`, que eligen la línea de «efecto» del menú del juego) y lo cruza `scripts/lib/boosts.ts`; los textos están en `data/i18n` con la clave `catalog.boost.<valor>`. En español son los del juego (`WeaponEffect.fmg`), salvo los 4 del DLC, que el volcado no trae: están traducidos a mano y hay que verificarlos. La acumulación de alteraciones no se repite aquí: ya está en `statusBuildup`.
+
+Hechicerías y encantamientos (`sorceries.json`, `incantations.json`) salen de `EquipParamGoods` + `Magic` (`scripts/lib/spells.ts`). `groups` es la familia del hechizo según `Magic.subCategory1/2`; la tabla subcategoría → familia (`GROUP_BY_SUBCATEGORY` en `scripts/lib/boosts.ts`) sale de la cadena del juego arma → `residentSpEffectId` → `SpEffectParam.magicSubCategoryChange1`. Un arma potencia un hechizo si comparten valor entre `boosts` y `groups` (`src/catalog/spells.ts`): la ficha del arma lista los hechizos debajo de cada efecto y la del hechizo, las armas que lo potencian. Si el id de un hechizo coincide con el de un arma, se le añade el tipo (`beast-claw-incantation`).
+
+Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se usan en nodos de progresión; las demás, solo en el catálogo. Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de los datos generados). Las *theme* se asignan siempre a mano.
 
 ---
 
@@ -414,7 +423,7 @@ Código en `src/builds/`.
 
 ### 5.3 Daño (AR) (v1.x)
 
-Se implementa la fórmula del juego con los parámetros de erdb: daño base por mejora, coeficientes de escalado por afinidad y curvas `CalcCorrectGraph`. Se validará con una tabla de casos medidos en el juego (`tests/fixtures/ar-cases.json`).
+Se implementa la fórmula del juego con los parámetros de la fuente de datos generados: daño base por mejora, coeficientes de escalado por afinidad y curvas `CalcCorrectGraph`. Se validará con una tabla de casos medidos en el juego (`tests/fixtures/ar-cases.json`).
 
 ### 5.4 Filtros por etiquetas
 
@@ -468,8 +477,8 @@ Solo se guardan los nodos marcados por el usuario; los deducidos se recalculan a
 
 ## 7. Fuentes de datos y pipeline
 
-1. **erdb** genera JSON a partir de los ficheros del juego (o se usa su API pública `api.erdb.wiki`). Se fija la versión del juego usada.
-2. `scripts/import-erdb.ts` normaliza nombres de campos, ids y traducciones → `data/generated/`.
+1. `npm run data:import` descarga el fichero de Elden Ring Weapon Calculator fijado a un commit (copia en `data/raw/`).
+2. `scripts/import-catalog.ts` lo convierte con `scripts/lib/regulation.ts`, añade los nombres oficiales en español (`scripts/lib/names.ts`) y los hechizos que potencia cada catalizador (`scripts/lib/boosts.ts`), lo valida y escribe `data/generated/weapons.json` y `shields.json`. Hechizos y cenizas de guerra: fuente pendiente.
 3. Los datos curados se escriben a mano en `data/curated/*.yaml`, usando como referencia la [Elden Ring Wiki de wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0). Los textos se redactan con palabras propias y se enlaza a la fuente.
 4. `scripts/build-data.ts` une ambas partes y escribe `public/data/*.json` (un fichero por colección, minificado, con hash en el nombre para la caché) y `public/data/manifest.json`, que indica la versión de datos y el nombre de cada fichero. Colecciones: `regions`, `nodes` (todos los nodos de progresión), `npcs`, `endings`, `tags`, `items` (catálogo ya unido) y `builds`.
 5. `scripts/validate-data.ts` valida todo (sección 4.6).
@@ -490,7 +499,11 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/bosses` | Próximos bosses con filtros |
 | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
 | `/#/missables` | Lo que se pierde si no se hace a tiempo |
-| `/#/builds` | Catálogo con etiquetas y constructor de builds |
+| `/#/weapons` | Armas: armas, escudos y catalizadores con filtros en la URL |
+| `/#/weapons/<id>` | Ficha de un arma con escalado por afinidad, efectos y los hechizos que potencia |
+| `/#/spells` | Hechicerías y encantamientos (búsqueda y tipo en la URL) |
+| `/#/spells/<id>` | Ficha de un hechizo con las armas que lo potencian |
+| `/#/builds` | Constructor de builds |
 | `/#/settings` | Idioma (catalán, español, inglés), modo sin spoilers, exportar/importar |
 
 - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
@@ -525,8 +538,8 @@ npm run build           # build de producción
 
 - Código: **MIT** (`LICENSE`).
 - Datos curados (`data/curated`): **CC BY-SA 4.0** (`LICENSE-DATA`), compatible con la wiki de wiki.gg.
-- Datos generados: derivados del juego mediante erdb (MIT); se publican solo los valores necesarios.
-- Pie de la web: aviso de no afiliación con FromSoftware ni Bandai Namco y créditos a erdb y wiki.gg.
+- Datos generados: derivados del juego mediante Elden Ring Weapon Calculator (MIT, aviso en `data/generated/NOTICE.md`); se publican solo los valores necesarios.
+- Pie de la web: aviso de no afiliación con FromSoftware ni Bandai Namco y créditos a Elden Ring Weapon Calculator y wiki.gg.
 - Sin anuncios ni monetización.
 
 ---
@@ -539,7 +552,7 @@ npm run build           # build de producción
 | 1 | Motor de progresión con tests; datos de Necrolimbo como prueba de concepto |
 | 2 | Resto de regiones del juego base, bosses, eventos, objetos clave, coleccionables |
 | 3 | NPC, misiones y los 6 finales; guía de finales y lista de cosas que se pierden |
-| 4 | Catálogo importado de erdb, etiquetas, constructor de builds y builds predefinidas |
+| 4 | Catálogo importado (armas y escudos hechos en TAREA-002), etiquetas, constructor de builds y builds predefinidas |
 | 5 | Pulido: modo sin spoilers, revisión de traducciones, accesibilidad → **v1.0** |
 | 2.0 | *Shadow of the Erdtree* (incluye Bendición del Scaduárbol como eje de progresión) |
 

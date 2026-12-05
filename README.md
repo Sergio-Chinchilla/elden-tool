@@ -98,7 +98,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 
 ## Usarlo
 
-La web se publica en GitHub Pages: *(enlace pendiente)*.
+La web se publica en GitHub Pages: https://sergio-chinchilla.github.io/elden-tool/#/.
 
 ## Editor de datos
 
@@ -112,7 +112,7 @@ Las contribuciones son bienvenidas, sobre todo para revisar datos (requisitos, b
 
 - **Código:** [MIT](LICENSE).
 - **Datos curados:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
-- Datos numéricos de objetos obtenidos con [erdb](https://github.com/EldenRingDatabase/erdb) (MIT).
+- Datos numéricos de armas y escudos de [Elden Ring Weapon Calculator](https://github.com/ThomasJClark/elden-ring-weapon-calculator) (MIT).
 - Referencia de la comunidad: [Elden Ring Wiki en wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0).
 
 *ELDEN RING* es una marca de FromSoftware, Inc. / Bandai Namco Entertainment Inc. Este proyecto no está afiliado a ninguna de ellas ni cuenta con su respaldo.

@@ -1,0 +1,2031 @@
+[
+  {
+    "id": "agheels-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Agheel's Flame",
+      "es": "Llama de Agheel"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 23,
+      "arc": 15
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "ancient-dragons-lightning-spear",
+    "category": "incantation",
+    "name": {
+      "en": "Ancient Dragons' Lightning Spear",
+      "es": "Lanza fulgurante de dragón antiguo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 32
+    },
+    "fpCost": 25,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "ancient-dragons-lightning-strike",
+    "category": "incantation",
+    "name": {
+      "en": "Ancient Dragons' Lightning Strike",
+      "es": "Ataque fulgurante de dragón antiguo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 26
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "aspects-of-the-crucible-bloom",
+    "category": "incantation",
+    "name": {
+      "en": "Aspects of the Crucible: Bloom"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 23,
+    "slots": 1
+  },
+  {
+    "id": "aspects-of-the-crucible-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Aspects of the Crucible: Breath",
+      "es": "Características del crisol: Aliento"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 28,
+    "slots": 1
+  },
+  {
+    "id": "aspects-of-the-crucible-horns",
+    "category": "incantation",
+    "name": {
+      "en": "Aspects of the Crucible: Horns",
+      "es": "Características del crisol: Cuernos"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 18,
+    "slots": 1
+  },
+  {
+    "id": "aspects-of-the-crucible-tail",
+    "category": "incantation",
+    "name": {
+      "en": "Aspects of the Crucible: Tail",
+      "es": "Características del crisol: Cola"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "aspects-of-the-crucible-thorns",
+    "category": "incantation",
+    "name": {
+      "en": "Aspects of the Crucible: Thorns"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "assassins-approach",
+    "category": "incantation",
+    "name": {
+      "en": "Assassin's Approach",
+      "es": "Estrategia del asesino"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "id": "barrier-of-gold",
+    "category": "incantation",
+    "name": {
+      "en": "Barrier of Gold",
+      "es": "Barrera dorada"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "bayles-flame-lightning",
+    "category": "incantation",
+    "name": {
+      "en": "Bayle's Flame Lightning"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "arc": 53
+    },
+    "fpCost": 43,
+    "slots": 2,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "bayles-tyranny",
+    "category": "incantation",
+    "name": {
+      "en": "Bayle's Tyranny"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "arc": 49
+    },
+    "fpCost": 46,
+    "slots": 2,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "beast-claw-incantation",
+    "category": "incantation",
+    "name": {
+      "en": "Beast Claw",
+      "es": "Garra de bestia"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 8
+    },
+    "fpCost": 10,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "bestial-constitution",
+    "category": "incantation",
+    "name": {
+      "en": "Bestial Constitution",
+      "es": "Constitución de bestia"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 9
+    },
+    "fpCost": 10,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "bestial-sling",
+    "category": "incantation",
+    "name": {
+      "en": "Bestial Sling",
+      "es": "Lanzamiento de bestia"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 7,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "bestial-vitality",
+    "category": "incantation",
+    "name": {
+      "en": "Bestial Vitality",
+      "es": "Vitalidad de bestia"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "black-blade",
+    "category": "incantation",
+    "name": {
+      "en": "Black Blade",
+      "es": "Hoja Negra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 46
+    },
+    "fpCost": 26,
+    "slots": 2
+  },
+  {
+    "id": "black-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Black Flame",
+      "es": "Llama negra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 20
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "godslayer-incantations"
+    ]
+  },
+  {
+    "id": "black-flame-blade",
+    "category": "incantation",
+    "name": {
+      "en": "Black Flame Blade",
+      "es": "Hoja de la llama negra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 17
+    },
+    "fpCost": 15,
+    "slots": 1,
+    "groups": [
+      "godslayer-incantations"
+    ]
+  },
+  {
+    "id": "black-flame-ritual",
+    "category": "incantation",
+    "name": {
+      "en": "Black Flame Ritual",
+      "es": "Ritual de la llama negra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 42
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "godslayer-incantations"
+    ]
+  },
+  {
+    "id": "black-flames-protection",
+    "category": "incantation",
+    "name": {
+      "en": "Black Flame's Protection",
+      "es": "Protección de la llama negra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 30
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "godslayer-incantations"
+    ]
+  },
+  {
+    "id": "blessing-of-the-erdtree",
+    "category": "incantation",
+    "name": {
+      "en": "Blessing of the Erdtree",
+      "es": "Bendición del Árbol Áureo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 38
+    },
+    "fpCost": 60,
+    "slots": 1
+  },
+  {
+    "id": "blessings-boon",
+    "category": "incantation",
+    "name": {
+      "en": "Blessing's Boon",
+      "es": "Don de la bendición"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "bloodboon",
+    "category": "incantation",
+    "name": {
+      "en": "Bloodboon",
+      "es": "Favor sanguino"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 14,
+      "arc": 17
+    },
+    "fpCost": 13,
+    "slots": 1
+  },
+  {
+    "id": "bloodflame-blade",
+    "category": "incantation",
+    "name": {
+      "en": "Bloodflame Blade",
+      "es": "Hoja de hemofuego"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12,
+      "arc": 10
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "bloodflame-talons",
+    "category": "incantation",
+    "name": {
+      "en": "Bloodflame Talons",
+      "es": "Garras de hemofuego"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 13,
+      "arc": 15
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "borealiss-mist",
+    "category": "incantation",
+    "name": {
+      "en": "Borealis's Mist",
+      "es": "Niebla de Boreal"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 23,
+      "arc": 15
+    },
+    "fpCost": 48,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "burn-o-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Burn, O Flame!",
+      "es": "Arde, ¡oh, llama!"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 26,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "catch-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Catch Flame",
+      "es": "Chasquido ardiente"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 8
+    },
+    "fpCost": 10,
+    "slots": 1
+  },
+  {
+    "id": "cure-poison",
+    "category": "incantation",
+    "name": {
+      "en": "Cure Poison",
+      "es": "Curar veneno"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 7,
+    "slots": 1
+  },
+  {
+    "id": "darkness",
+    "category": "incantation",
+    "name": {
+      "en": "Darkness",
+      "es": "Oscuridad"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 18
+    },
+    "fpCost": 24,
+    "slots": 1
+  },
+  {
+    "id": "death-lightning",
+    "category": "incantation",
+    "name": {
+      "en": "Death Lightning",
+      "es": "Rayo letal"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 47
+    },
+    "fpCost": 28,
+    "slots": 2,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "discus-of-light",
+    "category": "incantation",
+    "name": {
+      "en": "Discus of Light",
+      "es": "Disco de luz"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 13,
+      "fai": 13
+    },
+    "fpCost": 3,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations",
+      "miquella-incantations"
+    ]
+  },
+  {
+    "id": "divine-beast-tornado",
+    "category": "incantation",
+    "name": {
+      "en": "Divine Beast Tornado"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 28
+    },
+    "fpCost": 24,
+    "slots": 1
+  },
+  {
+    "id": "divine-bird-feathers",
+    "category": "incantation",
+    "name": {
+      "en": "Divine Bird Feathers"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 3,
+    "slots": 1
+  },
+  {
+    "id": "divine-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Divine Fortification",
+      "es": "Fortaleza divina"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "dragonbolt-blessing",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonbolt Blessing",
+      "es": "Bendición del dracorrayo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 21
+    },
+    "fpCost": 20,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "dragonbolt-of-florissax",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonbolt of Florissax"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 52
+    },
+    "fpCost": 35,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "dragonclaw",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonclaw",
+      "es": "Garra de dragón"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 17,
+      "arc": 13
+    },
+    "fpCost": 24,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "dragonfire",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonfire",
+      "es": "Fuego de dragón"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15,
+      "arc": 12
+    },
+    "fpCost": 28,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "dragonice",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonice",
+      "es": "Hielo de dragón"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15,
+      "arc": 12
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "dragonmaw",
+    "category": "incantation",
+    "name": {
+      "en": "Dragonmaw",
+      "es": "Fauces de dragón"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24,
+      "arc": 16
+    },
+    "fpCost": 34,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "ekzykess-decay",
+    "category": "incantation",
+    "name": {
+      "en": "Ekzykes's Decay",
+      "es": "Putrefacción de Ekzykes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 23,
+      "arc": 15
+    },
+    "fpCost": 48,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "elden-stars",
+    "category": "incantation",
+    "name": {
+      "en": "Elden Stars",
+      "es": "Estrellas ancestrales"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 50
+    },
+    "fpCost": 41,
+    "slots": 2
+  },
+  {
+    "id": "electrify-armament",
+    "category": "incantation",
+    "name": {
+      "en": "Electrify Armament",
+      "es": "Electrificar armamento"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15
+    },
+    "fpCost": 27,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "electrocharge",
+    "category": "incantation",
+    "name": {
+      "en": "Electrocharge"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 30
+    },
+    "fpCost": 26,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "erdtree-heal",
+    "category": "incantation",
+    "name": {
+      "en": "Erdtree Heal",
+      "es": "Curación de Árbol Áureo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 42
+    },
+    "fpCost": 65,
+    "slots": 1
+  },
+  {
+    "id": "fire-serpent",
+    "category": "incantation",
+    "name": {
+      "en": "Fire Serpent"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 16
+    },
+    "fpCost": 11,
+    "slots": 1,
+    "groups": [
+      "messmer-flame-incantations"
+    ]
+  },
+  {
+    "id": "fires-deadly-sin",
+    "category": "incantation",
+    "name": {
+      "en": "Fire's Deadly Sin",
+      "es": "Pecado letal de fuego"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 19
+    },
+    "fpCost": 26,
+    "slots": 1
+  },
+  {
+    "id": "flame-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Flame Fortification",
+      "es": "Fortaleza llameante"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "flame-of-the-fell-god",
+    "category": "incantation",
+    "name": {
+      "en": "Flame of the Fell God",
+      "es": "Llama del dios caído"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 41
+    },
+    "fpCost": 34,
+    "slots": 2,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "flame-sling",
+    "category": "incantation",
+    "name": {
+      "en": "Flame Sling",
+      "es": "Llamapulta"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 11,
+    "slots": 1
+  },
+  {
+    "id": "flame-cleanse-me",
+    "category": "incantation",
+    "name": {
+      "en": "Flame, Cleanse Me",
+      "es": "Llama, purifícame"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 14,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "flame-fall-upon-them",
+    "category": "incantation",
+    "name": {
+      "en": "Flame, Fall Upon Them",
+      "es": "Llama, cae sobre ellos"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 28
+    },
+    "fpCost": 16,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "flame-grant-me-strength",
+    "category": "incantation",
+    "name": {
+      "en": "Flame, Grant Me Strength",
+      "es": "Llama, dame fuerza"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15
+    },
+    "fpCost": 28,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "flame-protect-me",
+    "category": "incantation",
+    "name": {
+      "en": "Flame, Protect Me",
+      "es": "Llama, protégeme"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "fortissaxs-lightning-spear",
+    "category": "incantation",
+    "name": {
+      "en": "Fortissax's Lightning Spear",
+      "es": "Lanza fulgurante de Fortissax"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 46
+    },
+    "fpCost": 35,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "frenzied-burst",
+    "category": "incantation",
+    "name": {
+      "en": "Frenzied Burst",
+      "es": "Estallido frenético"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 22
+    },
+    "fpCost": 24,
+    "slots": 1,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "frozen-lightning-spear",
+    "category": "incantation",
+    "name": {
+      "en": "Frozen Lightning Spear",
+      "es": "Lanza fulgurante helada"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 34
+    },
+    "fpCost": 29,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "furious-blade-of-ansbach",
+    "category": "incantation",
+    "name": {
+      "en": "Furious Blade of Ansbach"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 19,
+      "arc": 27
+    },
+    "fpCost": 18,
+    "slots": 1
+  },
+  {
+    "id": "ghostflame-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Ghostflame Breath"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 23,
+      "arc": 15
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "giant-golden-arc",
+    "category": "incantation",
+    "name": {
+      "en": "Giant Golden Arc"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 34
+    },
+    "fpCost": 24,
+    "slots": 1,
+    "groups": [
+      "spiral-incantations"
+    ]
+  },
+  {
+    "id": "giantsflame-take-thee",
+    "category": "incantation",
+    "name": {
+      "en": "Giantsflame Take Thee",
+      "es": "Llama del gigante, álzate"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 30
+    },
+    "fpCost": 30,
+    "slots": 2,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "glintstone-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Glintstone Breath",
+      "es": "Aliento de piedras refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15,
+      "arc": 12
+    },
+    "fpCost": 28,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "golden-arcs",
+    "category": "incantation",
+    "name": {
+      "en": "Golden Arcs"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 22
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "spiral-incantations"
+    ]
+  },
+  {
+    "id": "golden-lightning-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Golden Lightning Fortification",
+      "es": "Fortaleza fulgurante dorada"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "golden-vow",
+    "category": "incantation",
+    "name": {
+      "en": "Golden Vow",
+      "es": "Juramento dorado"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 25
+    },
+    "fpCost": 47,
+    "slots": 1
+  },
+  {
+    "id": "great-heal",
+    "category": "incantation",
+    "name": {
+      "en": "Great Heal",
+      "es": "Curación superior"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15
+    },
+    "fpCost": 45,
+    "slots": 1
+  },
+  {
+    "id": "greyolls-roar",
+    "category": "incantation",
+    "name": {
+      "en": "Greyoll's Roar",
+      "es": "Rugido de Greyoll"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 28,
+      "arc": 17
+    },
+    "fpCost": 50,
+    "slots": 2,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "gurranqs-beast-claw",
+    "category": "incantation",
+    "name": {
+      "en": "Gurranq's Beast Claw",
+      "es": "Garra de la bestia Gurranq"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "heal",
+    "category": "incantation",
+    "name": {
+      "en": "Heal",
+      "es": "Curación"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 32,
+    "slots": 1
+  },
+  {
+    "id": "heal-from-afar",
+    "category": "incantation",
+    "name": {
+      "en": "Heal from Afar"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 18
+    },
+    "fpCost": 45,
+    "slots": 1
+  },
+  {
+    "id": "honed-bolt",
+    "category": "incantation",
+    "name": {
+      "en": "Honed Bolt",
+      "es": "Rayo punzante"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "howl-of-shabriri",
+    "category": "incantation",
+    "name": {
+      "en": "Howl of Shabriri",
+      "es": "Aullido de Shabriri"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 33
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "immutable-shield",
+    "category": "incantation",
+    "name": {
+      "en": "Immutable Shield",
+      "es": "Escudo inalterable"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 19,
+      "fai": 19
+    },
+    "fpCost": 15,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "inescapable-frenzy",
+    "category": "incantation",
+    "name": {
+      "en": "Inescapable Frenzy",
+      "es": "Frenesí ineludible"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 21
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "knights-lightning-spear",
+    "category": "incantation",
+    "name": {
+      "en": "Knight's Lightning Spear"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 36
+    },
+    "fpCost": 29,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "land-of-shadow",
+    "category": "incantation",
+    "name": {
+      "en": "Land of Shadow"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 58
+    },
+    "fpCost": 40,
+    "slots": 1
+  },
+  {
+    "id": "lansseaxs-glaive",
+    "category": "incantation",
+    "name": {
+      "en": "Lansseax's Glaive",
+      "es": "Guja de Lansseax"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 40
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "law-of-causality",
+    "category": "incantation",
+    "name": {
+      "en": "Law of Causality",
+      "es": "Ley de causalidad"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 29
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "law-of-regression",
+    "category": "incantation",
+    "name": {
+      "en": "Law of Regression",
+      "es": "Ley de regresión"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 37
+    },
+    "fpCost": 55,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "light-of-miquella",
+    "category": "incantation",
+    "name": {
+      "en": "Light of Miquella"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 72
+    },
+    "fpCost": 48,
+    "slots": 2
+  },
+  {
+    "id": "lightning-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Lightning Fortification",
+      "es": "Fortaleza fulgurante"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "lightning-spear",
+    "category": "incantation",
+    "name": {
+      "en": "Lightning Spear",
+      "es": "Lanza fulgurante"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 17
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "lightning-strike",
+    "category": "incantation",
+    "name": {
+      "en": "Lightning Strike",
+      "es": "Ataque fulgurante"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 28
+    },
+    "fpCost": 19,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "litany-of-proper-death",
+    "category": "incantation",
+    "name": {
+      "en": "Litany of Proper Death",
+      "es": "Letanía de una muerte digna"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 17,
+      "fai": 17
+    },
+    "fpCost": 17,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "lords-aid",
+    "category": "incantation",
+    "name": {
+      "en": "Lord's Aid",
+      "es": "Ayuda de señor"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "lords-divine-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Lord's Divine Fortification",
+      "es": "Fortaleza divina de señor"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 27
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "lords-heal",
+    "category": "incantation",
+    "name": {
+      "en": "Lord's Heal",
+      "es": "Curación de señor"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 20
+    },
+    "fpCost": 55,
+    "slots": 1
+  },
+  {
+    "id": "magic-fortification",
+    "category": "incantation",
+    "name": {
+      "en": "Magic Fortification",
+      "es": "Fortaleza mágica"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "magma-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Magma Breath",
+      "es": "Aliento de magma"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 14,
+      "arc": 10
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "messmers-orb",
+    "category": "incantation",
+    "name": {
+      "en": "Messmer's Orb"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 60
+    },
+    "fpCost": 31,
+    "slots": 2,
+    "groups": [
+      "messmer-flame-incantations"
+    ]
+  },
+  {
+    "id": "midras-flame-of-frenzy",
+    "category": "incantation",
+    "name": {
+      "en": "Midra's Flame of Frenzy"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 41
+    },
+    "fpCost": 22,
+    "slots": 2,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "minor-erdtree",
+    "category": "incantation",
+    "name": {
+      "en": "Minor Erdtree"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 70
+    },
+    "fpCost": 30,
+    "slots": 2
+  },
+  {
+    "id": "multilayered-ring-of-light",
+    "category": "incantation",
+    "name": {
+      "en": "Multilayered Ring of Light"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 36
+    },
+    "fpCost": 23,
+    "slots": 1,
+    "groups": [
+      "miquella-incantations"
+    ]
+  },
+  {
+    "id": "noble-presence",
+    "category": "incantation",
+    "name": {
+      "en": "Noble Presence",
+      "es": "Presencia noble"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 26
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "o-flame",
+    "category": "incantation",
+    "name": {
+      "en": "O, Flame!",
+      "es": "¡Oh, llama!"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 16
+    },
+    "fpCost": 16,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "order-healing",
+    "category": "incantation",
+    "name": {
+      "en": "Order Healing",
+      "es": "Curación de la Orden"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 11,
+      "fai": 11
+    },
+    "fpCost": 15,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "orders-blade",
+    "category": "incantation",
+    "name": {
+      "en": "Order's Blade",
+      "es": "Hoja de la Orden"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 13,
+      "fai": 13
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations"
+    ]
+  },
+  {
+    "id": "pest-threads",
+    "category": "incantation",
+    "name": {
+      "en": "Pest Threads",
+      "es": "Hilera de la plaga"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 11
+    },
+    "fpCost": 19,
+    "slots": 1
+  },
+  {
+    "id": "pest-thread-spears",
+    "category": "incantation",
+    "name": {
+      "en": "Pest-Thread Spears"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 26
+    },
+    "fpCost": 28,
+    "slots": 1
+  },
+  {
+    "id": "placidusaxs-ruin",
+    "category": "incantation",
+    "name": {
+      "en": "Placidusax's Ruin",
+      "es": "Perdición de Placidusax"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 36
+    },
+    "fpCost": 62,
+    "slots": 3
+  },
+  {
+    "id": "poison-armament",
+    "category": "incantation",
+    "name": {
+      "en": "Poison Armament",
+      "es": "Envenenar armamento"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 10
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "id": "poison-mist",
+    "category": "incantation",
+    "name": {
+      "en": "Poison Mist",
+      "es": "Niebla venenosa"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 18,
+    "slots": 1
+  },
+  {
+    "id": "protection-of-the-erdtree",
+    "category": "incantation",
+    "name": {
+      "en": "Protection of the Erdtree",
+      "es": "Protección del Árbol Áureo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 35
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "radagons-rings-of-light",
+    "category": "incantation",
+    "name": {
+      "en": "Radagon's Rings of Light",
+      "es": "Anillo de luz de Radagon"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 31,
+      "fai": 31
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations",
+      "miquella-incantations"
+    ]
+  },
+  {
+    "id": "rain-of-fire",
+    "category": "incantation",
+    "name": {
+      "en": "Rain of Fire"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 52
+    },
+    "fpCost": 27,
+    "slots": 1,
+    "groups": [
+      "messmer-flame-incantations"
+    ]
+  },
+  {
+    "id": "rejection",
+    "category": "incantation",
+    "name": {
+      "en": "Rejection",
+      "es": "Empuje"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 12
+    },
+    "fpCost": 9,
+    "slots": 1
+  },
+  {
+    "id": "roar-of-rugalea",
+    "category": "incantation",
+    "name": {
+      "en": "Roar of Rugalea"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 14
+    },
+    "fpCost": 17,
+    "slots": 1
+  },
+  {
+    "id": "rotten-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Rotten Breath",
+      "es": "Aliento podrido"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 15,
+      "arc": 12
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "rotten-butterflies",
+    "category": "incantation",
+    "name": {
+      "en": "Rotten Butterflies"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 33
+    },
+    "fpCost": 48,
+    "slots": 1
+  },
+  {
+    "id": "scarlet-aeonia",
+    "category": "incantation",
+    "name": {
+      "en": "Scarlet Aeonia",
+      "es": "Aeonia carmesí"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 35
+    },
+    "fpCost": 48,
+    "slots": 3
+  },
+  {
+    "id": "scouring-black-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Scouring Black Flame",
+      "es": "Llama negra rastreadora"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 28
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "godslayer-incantations"
+    ]
+  },
+  {
+    "id": "shadow-bait",
+    "category": "incantation",
+    "name": {
+      "en": "Shadow Bait",
+      "es": "Cebo sombrío"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 13
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "id": "smarags-glintstone-breath",
+    "category": "incantation",
+    "name": {
+      "en": "Smarag's Glintstone Breath",
+      "es": "Piedra refulgente de Smarag"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 23,
+      "arc": 15
+    },
+    "fpCost": 36,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "spira",
+    "category": "incantation",
+    "name": {
+      "en": "Spira"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 48
+    },
+    "fpCost": 10,
+    "slots": 2,
+    "groups": [
+      "spiral-incantations"
+    ]
+  },
+  {
+    "id": "stone-of-gurranq",
+    "category": "incantation",
+    "name": {
+      "en": "Stone of Gurranq",
+      "es": "Piedra de Gurranq"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 13
+    },
+    "fpCost": 15,
+    "slots": 1,
+    "groups": [
+      "bestial-incantations"
+    ]
+  },
+  {
+    "id": "surge-o-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Surge, O Flame!",
+      "es": "Surge, ¡oh, llama!"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 9
+    },
+    "fpCost": 1,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "swarm-of-flies",
+    "category": "incantation",
+    "name": {
+      "en": "Swarm of Flies",
+      "es": "Enjambre de moscas"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 11,
+      "arc": 16
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "the-flame-of-frenzy",
+    "category": "incantation",
+    "name": {
+      "en": "The Flame of Frenzy",
+      "es": "La llama frenética"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 16
+    },
+    "fpCost": 16,
+    "slots": 1,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "theodorixs-magma",
+    "category": "incantation",
+    "name": {
+      "en": "Theodorix's Magma",
+      "es": "Magma de Theodorix"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 21,
+      "arc": 14
+    },
+    "fpCost": 45,
+    "slots": 1,
+    "groups": [
+      "dragon-communion-incantations"
+    ]
+  },
+  {
+    "id": "triple-rings-of-light",
+    "category": "incantation",
+    "name": {
+      "en": "Triple Rings of Light",
+      "es": "Anillos de luz triples"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 23,
+      "fai": 23
+    },
+    "fpCost": 23,
+    "slots": 1,
+    "groups": [
+      "fundamentalist-incantations",
+      "miquella-incantations"
+    ]
+  },
+  {
+    "id": "unendurable-frenzy",
+    "category": "incantation",
+    "name": {
+      "en": "Unendurable Frenzy",
+      "es": "Frenesí insoportable"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 31
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "frenzied-flame-incantations"
+    ]
+  },
+  {
+    "id": "urgent-heal",
+    "category": "incantation",
+    "name": {
+      "en": "Urgent Heal",
+      "es": "Curación urgente"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 8
+    },
+    "fpCost": 16,
+    "slots": 1
+  },
+  {
+    "id": "vykes-dragonbolt",
+    "category": "incantation",
+    "name": {
+      "en": "Vyke's Dragonbolt",
+      "es": "Dracorrayo de Vyke"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 23
+    },
+    "fpCost": 35,
+    "slots": 1,
+    "groups": [
+      "dragon-cult-incantations"
+    ]
+  },
+  {
+    "id": "watchful-spirit",
+    "category": "incantation",
+    "name": {
+      "en": "Watchful Spirit"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 26
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "whirl-o-flame",
+    "category": "incantation",
+    "name": {
+      "en": "Whirl, O Flame!",
+      "es": "Gira, ¡oh, llama!"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 13
+    },
+    "fpCost": 19,
+    "slots": 1,
+    "groups": [
+      "giants-flame-incantations"
+    ]
+  },
+  {
+    "id": "wrath-from-afar",
+    "category": "incantation",
+    "name": {
+      "en": "Wrath from Afar"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 34
+    },
+    "fpCost": 18,
+    "slots": 1
+  },
+  {
+    "id": "wrath-of-gold",
+    "category": "incantation",
+    "name": {
+      "en": "Wrath of Gold",
+      "es": "Ira dorada"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 32
+    },
+    "fpCost": 40,
+    "slots": 1
+  }
+]

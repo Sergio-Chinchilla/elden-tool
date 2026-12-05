@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "adulas-moonblade",
+    "category": "sorcery",
+    "name": {
+      "en": "Adula's Moonblade",
+      "es": "Hoja lunar de Adula"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 32
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "carian-sword-sorcery"
+    ]
+  },
+  {
+    "id": "ambush-shard",
+    "category": "sorcery",
+    "name": {
+      "en": "Ambush Shard",
+      "es": "Esquirla trampa"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 23
+    },
+    "fpCost": 13,
+    "slots": 1
+  },
+  {
+    "id": "ancient-death-rancor",
+    "category": "sorcery",
+    "name": {
+      "en": "Ancient Death Rancor",
+      "es": "Rencor mortal antiguo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 34,
+      "fai": 24
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "death-sorcery"
+    ]
+  },
+  {
+    "id": "blades-of-stone",
+    "category": "sorcery",
+    "name": {
+      "en": "Blades of Stone"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 48
+    },
+    "fpCost": 18,
+    "slots": 2,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "briars-of-punishment",
+    "category": "sorcery",
+    "name": {
+      "en": "Briars of Punishment",
+      "es": "Zarza de castigo"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 21
+    },
+    "fpCost": 9,
+    "slots": 1,
+    "groups": [
+      "thorn-sorcery"
+    ]
+  },
+  {
+    "id": "briars-of-sin",
+    "category": "sorcery",
+    "name": {
+      "en": "Briars of Sin",
+      "es": "Zarza pecaminosa"
+    },
+    "dlc": "base",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 6,
+    "slots": 1,
+    "groups": [
+      "thorn-sorcery"
+    ]
+  },
+  {
+    "id": "cannon-of-haima",
+    "category": "sorcery",
+    "name": {
+      "en": "Cannon of Haima",
+      "es": "Cañonazo de Haima"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 25
+    },
+    "fpCost": 38,
+    "slots": 1
+  },
+  {
+    "id": "carian-greatsword",
+    "category": "sorcery",
+    "name": {
+      "en": "Carian Greatsword",
+      "es": "Espadón refulgente cariano"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 24
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "carian-sword-sorcery"
+    ]
+  },
+  {
+    "id": "carian-phalanx",
+    "category": "sorcery",
+    "name": {
+      "en": "Carian Phalanx",
+      "es": "Círculo cariano"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 34
+    },
+    "fpCost": 24,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "carian-piercer",
+    "category": "sorcery",
+    "name": {
+      "en": "Carian Piercer",
+      "es": "Punzada cariana"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 27
+    },
+    "fpCost": 17,
+    "slots": 1,
+    "groups": [
+      "carian-sword-sorcery"
+    ]
+  },
+  {
+    "id": "carian-retaliation",
+    "category": "sorcery",
+    "name": {
+      "en": "Carian Retaliation",
+      "es": "Represalia de los Caria"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 17
+    },
+    "fpCost": 8,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "carian-slicer",
+    "category": "sorcery",
+    "name": {
+      "en": "Carian Slicer",
+      "es": "Rebanador cariano"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 14
+    },
+    "fpCost": 4,
+    "slots": 1,
+    "groups": [
+      "carian-sword-sorcery"
+    ]
+  },
+  {
+    "id": "cherishing-fingers",
+    "category": "sorcery",
+    "name": {
+      "en": "Cherishing Fingers"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 36
+    },
+    "fpCost": 20,
+    "slots": 1,
+    "groups": [
+      "finger-sorcery"
+    ]
+  },
+  {
+    "id": "collapsing-stars",
+    "category": "sorcery",
+    "name": {
+      "en": "Collapsing Stars",
+      "es": "Estrellas en colapso"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 36
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "comet",
+    "category": "sorcery",
+    "name": {
+      "en": "Comet",
+      "es": "Cometa"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 52
+    },
+    "fpCost": 24,
+    "slots": 1
+  },
+  {
+    "id": "comet-azur",
+    "category": "sorcery",
+    "name": {
+      "en": "Comet Azur",
+      "es": "Cometa Azur"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 60
+    },
+    "fpCost": 40,
+    "slots": 3
+  },
+  {
+    "id": "crystal-barrage",
+    "category": "sorcery",
+    "name": {
+      "en": "Crystal Barrage",
+      "es": "Aluvión de cristales"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 23
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "crystal-burst",
+    "category": "sorcery",
+    "name": {
+      "en": "Crystal Burst",
+      "es": "Estallido de cristales"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 18
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "crystal-release",
+    "category": "sorcery",
+    "name": {
+      "en": "Crystal Release",
+      "es": "Liberación de cristal"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 41
+    },
+    "fpCost": 34,
+    "slots": 1,
+    "groups": [
+      "crystalian-sorcery"
+    ]
+  },
+  {
+    "id": "crystal-torrent",
+    "category": "sorcery",
+    "name": {
+      "en": "Crystal Torrent",
+      "es": "Torrente de cristal"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 47
+    },
+    "fpCost": 20,
+    "slots": 1,
+    "groups": [
+      "crystalian-sorcery"
+    ]
+  },
+  {
+    "id": "eternal-darkness",
+    "category": "sorcery",
+    "name": {
+      "en": "Eternal Darkness",
+      "es": "Oscuridad eterna"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 35
+    },
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "id": "explosive-ghostflame",
+    "category": "sorcery",
+    "name": {
+      "en": "Explosive Ghostflame",
+      "es": "Llama espectral explosiva"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 42,
+      "fai": 30
+    },
+    "fpCost": 29,
+    "slots": 1,
+    "groups": [
+      "death-sorcery"
+    ]
+  },
+  {
+    "id": "fias-mist",
+    "category": "sorcery",
+    "name": {
+      "en": "Fia's Mist",
+      "es": "Niebla de Fia"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 23,
+      "fai": 18
+    },
+    "fpCost": 25,
+    "slots": 1,
+    "groups": [
+      "death-sorcery"
+    ]
+  },
+  {
+    "id": "fleeting-microcosm",
+    "category": "sorcery",
+    "name": {
+      "en": "Fleeting Microcosm"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 42
+    },
+    "fpCost": 26,
+    "slots": 1,
+    "groups": [
+      "finger-sorcery"
+    ]
+  },
+  {
+    "id": "founding-rain-of-stars",
+    "category": "sorcery",
+    "name": {
+      "en": "Founding Rain of Stars",
+      "es": "Lluvia de estrellas de Goliath"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 52
+    },
+    "fpCost": 27,
+    "slots": 2
+  },
+  {
+    "id": "freezing-mist",
+    "category": "sorcery",
+    "name": {
+      "en": "Freezing Mist",
+      "es": "Niebla glacial"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 21
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "frozen-armament",
+    "category": "sorcery",
+    "name": {
+      "en": "Frozen Armament",
+      "es": "Congelar armamento"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 15
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "gavel-of-haima",
+    "category": "sorcery",
+    "name": {
+      "en": "Gavel of Haima",
+      "es": "Maza de Haima"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 25
+    },
+    "fpCost": 22,
+    "slots": 1
+  },
+  {
+    "id": "gelmirs-fury",
+    "category": "sorcery",
+    "name": {
+      "en": "Gelmir's Fury",
+      "es": "Ira de Gelmir"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 28,
+      "fai": 15
+    },
+    "fpCost": 16,
+    "slots": 1,
+    "groups": [
+      "lava-sorcery"
+    ]
+  },
+  {
+    "id": "glintblade-phalanx",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintblade Phalanx",
+      "es": "Círculo de hojas refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 22
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "glintblade-trio",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintblade Trio"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 28
+    },
+    "fpCost": 19,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "glintstone-arc",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Arc",
+      "es": "Arco de piedra refulgente"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 13
+    },
+    "fpCost": 9,
+    "slots": 1
+  },
+  {
+    "id": "glintstone-cometshard",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Cometshard",
+      "es": "Cometa esquirlado de piedra refulgente"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 36
+    },
+    "fpCost": 17,
+    "slots": 1
+  },
+  {
+    "id": "glintstone-icecrag",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Icecrag",
+      "es": "Risco helado de piedras refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 15
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "glintstone-nail",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Nail"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 18
+    },
+    "fpCost": 10,
+    "slots": 1,
+    "groups": [
+      "finger-sorcery"
+    ]
+  },
+  {
+    "id": "glintstone-nails",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Nails"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 32
+    },
+    "fpCost": 23,
+    "slots": 1,
+    "groups": [
+      "finger-sorcery"
+    ]
+  },
+  {
+    "id": "glintstone-pebble",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Pebble",
+      "es": "Guijarro de piedras refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 10
+    },
+    "fpCost": 7,
+    "slots": 1
+  },
+  {
+    "id": "glintstone-stars",
+    "category": "sorcery",
+    "name": {
+      "en": "Glintstone Stars",
+      "es": "Estrellas de piedras refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 12
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "gravitational-missile",
+    "category": "sorcery",
+    "name": {
+      "en": "Gravitational Missile"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 36
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "gravity-well",
+    "category": "sorcery",
+    "name": {
+      "en": "Gravity Well",
+      "es": "Pozo de gravedad"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 17
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "great-glintstone-shard",
+    "category": "sorcery",
+    "name": {
+      "en": "Great Glintstone Shard",
+      "es": "Esquirla de piedra refulgente grande"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 16
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "great-oracular-bubble",
+    "category": "sorcery",
+    "name": {
+      "en": "Great Oracular Bubble",
+      "es": "Gran burbuja oracular"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 25,
+      "arc": 18
+    },
+    "fpCost": 16,
+    "slots": 1
+  },
+  {
+    "id": "greatblade-phalanx",
+    "category": "sorcery",
+    "name": {
+      "en": "Greatblade Phalanx",
+      "es": "Círculo de espadones"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 29
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "impenetrable-thorns",
+    "category": "sorcery",
+    "name": {
+      "en": "Impenetrable Thorns"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 24
+    },
+    "fpCost": 15,
+    "slots": 1,
+    "groups": [
+      "thorn-sorcery"
+    ]
+  },
+  {
+    "id": "lorettas-greatbow",
+    "category": "sorcery",
+    "name": {
+      "en": "Loretta's Greatbow",
+      "es": "Arco grande de Loretta"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 26
+    },
+    "fpCost": 24,
+    "slots": 1
+  },
+  {
+    "id": "lorettas-mastery",
+    "category": "sorcery",
+    "name": {
+      "en": "Loretta's Mastery",
+      "es": "Dominio de Loretta"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 46
+    },
+    "fpCost": 39,
+    "slots": 1
+  },
+  {
+    "id": "lucidity",
+    "category": "sorcery",
+    "name": {
+      "en": "Lucidity",
+      "es": "Lucidez"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 17
+    },
+    "fpCost": 10,
+    "slots": 1
+  },
+  {
+    "id": "magic-downpour",
+    "category": "sorcery",
+    "name": {
+      "en": "Magic Downpour",
+      "es": "Aguacero mágico"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 15
+    },
+    "fpCost": 18,
+    "slots": 1
+  },
+  {
+    "id": "magic-glintblade",
+    "category": "sorcery",
+    "name": {
+      "en": "Magic Glintblade",
+      "es": "Hoja refulgente mágica"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 14
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "glintblade-sorcery"
+    ]
+  },
+  {
+    "id": "magma-shot",
+    "category": "sorcery",
+    "name": {
+      "en": "Magma Shot",
+      "es": "Disparo de magma"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 19,
+      "fai": 10
+    },
+    "fpCost": 16,
+    "slots": 1,
+    "groups": [
+      "lava-sorcery"
+    ]
+  },
+  {
+    "id": "mantle-of-thorns",
+    "category": "sorcery",
+    "name": {
+      "en": "Mantle of Thorns"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "fai": 20
+    },
+    "fpCost": 9,
+    "slots": 1,
+    "groups": [
+      "thorn-sorcery"
+    ]
+  },
+  {
+    "id": "mass-of-putrescence",
+    "category": "sorcery",
+    "name": {
+      "en": "Mass of Putrescence"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 28,
+      "fai": 22
+    },
+    "fpCost": 41,
+    "slots": 1
+  },
+  {
+    "id": "meteorite",
+    "category": "sorcery",
+    "name": {
+      "en": "Meteorite",
+      "es": "Meteoritos"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 30
+    },
+    "fpCost": 30,
+    "slots": 1,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "meteorite-of-astel",
+    "category": "sorcery",
+    "name": {
+      "en": "Meteorite of Astel",
+      "es": "Meteoritos de Astel"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 55
+    },
+    "fpCost": 60,
+    "slots": 2,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "miriams-vanishing",
+    "category": "sorcery",
+    "name": {
+      "en": "Miriam's Vanishing"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 26
+    },
+    "fpCost": 9,
+    "slots": 1
+  },
+  {
+    "id": "night-comet",
+    "category": "sorcery",
+    "name": {
+      "en": "Night Comet",
+      "es": "Cometa nocturno"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 38
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "invisibility-sorcery"
+    ]
+  },
+  {
+    "id": "night-maidens-mist",
+    "category": "sorcery",
+    "name": {
+      "en": "Night Maiden's Mist",
+      "es": "Niebla de doncella nocturna"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 14
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "night-shard",
+    "category": "sorcery",
+    "name": {
+      "en": "Night Shard",
+      "es": "Esquirla nocturna"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 18
+    },
+    "fpCost": 7,
+    "slots": 1,
+    "groups": [
+      "invisibility-sorcery"
+    ]
+  },
+  {
+    "id": "oracle-bubbles",
+    "category": "sorcery",
+    "name": {
+      "en": "Oracle Bubbles",
+      "es": "Burbujas oraculares"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 19,
+      "arc": 15
+    },
+    "fpCost": 12,
+    "slots": 1
+  },
+  {
+    "id": "rancorcall",
+    "category": "sorcery",
+    "name": {
+      "en": "Rancorcall",
+      "es": "Llamada del rencor"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 16,
+      "fai": 14
+    },
+    "fpCost": 12,
+    "slots": 1,
+    "groups": [
+      "death-sorcery"
+    ]
+  },
+  {
+    "id": "rannis-dark-moon",
+    "category": "sorcery",
+    "name": {
+      "en": "Ranni's Dark Moon",
+      "es": "Luna Negra de Ranni"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 68
+    },
+    "fpCost": 57,
+    "slots": 2,
+    "groups": [
+      "full-moon-sorcery"
+    ]
+  },
+  {
+    "id": "rellanas-twin-moons",
+    "category": "sorcery",
+    "name": {
+      "en": "Rellana's Twin Moons"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 72
+    },
+    "fpCost": 47,
+    "slots": 2,
+    "groups": [
+      "full-moon-sorcery"
+    ]
+  },
+  {
+    "id": "rennalas-full-moon",
+    "category": "sorcery",
+    "name": {
+      "en": "Rennala's Full Moon",
+      "es": "Luna Llena de Rennala"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 70
+    },
+    "fpCost": 47,
+    "slots": 2,
+    "groups": [
+      "full-moon-sorcery"
+    ]
+  },
+  {
+    "id": "rings-of-spectral-light",
+    "category": "sorcery",
+    "name": {
+      "en": "Rings of Spectral Light"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 24,
+      "fai": 18
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "rock-blaster",
+    "category": "sorcery",
+    "name": {
+      "en": "Rock Blaster",
+      "es": "Desintegrador de rocas"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 21
+    },
+    "fpCost": 22,
+    "slots": 1,
+    "groups": [
+      "stonedigger-sorcery"
+    ]
+  },
+  {
+    "id": "rock-sling",
+    "category": "sorcery",
+    "name": {
+      "en": "Rock Sling",
+      "es": "Lanzarrocas"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 18
+    },
+    "fpCost": 18,
+    "slots": 1,
+    "groups": [
+      "gravity-sorcery"
+    ]
+  },
+  {
+    "id": "roiling-magma",
+    "category": "sorcery",
+    "name": {
+      "en": "Roiling Magma",
+      "es": "Magma lodoso"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 21,
+      "fai": 12
+    },
+    "fpCost": 28,
+    "slots": 1,
+    "groups": [
+      "lava-sorcery"
+    ]
+  },
+  {
+    "id": "rykards-rancor",
+    "category": "sorcery",
+    "name": {
+      "en": "Rykard's Rancor",
+      "es": "Rencor de Rykard"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 40,
+      "fai": 18
+    },
+    "fpCost": 23,
+    "slots": 2,
+    "groups": [
+      "lava-sorcery"
+    ]
+  },
+  {
+    "id": "scholars-armament",
+    "category": "sorcery",
+    "name": {
+      "en": "Scholar's Armament",
+      "es": "Armamento de erudito"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 12
+    },
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "id": "scholars-shield",
+    "category": "sorcery",
+    "name": {
+      "en": "Scholar's Shield",
+      "es": "Escudo de erudito"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 12
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "id": "shard-spiral",
+    "category": "sorcery",
+    "name": {
+      "en": "Shard Spiral",
+      "es": "Vórtice de esquirlas"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 27
+    },
+    "fpCost": 14,
+    "slots": 1
+  },
+  {
+    "id": "shatter-earth",
+    "category": "sorcery",
+    "name": {
+      "en": "Shatter Earth",
+      "es": "Rompetierra"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 15
+    },
+    "fpCost": 10,
+    "slots": 1,
+    "groups": [
+      "stonedigger-sorcery"
+    ]
+  },
+  {
+    "id": "shattering-crystal",
+    "category": "sorcery",
+    "name": {
+      "en": "Shattering Crystal",
+      "es": "Cristal devastador"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 38
+    },
+    "fpCost": 21,
+    "slots": 1,
+    "groups": [
+      "crystalian-sorcery"
+    ]
+  },
+  {
+    "id": "star-shower",
+    "category": "sorcery",
+    "name": {
+      "en": "Star Shower",
+      "es": "Lluvia estelar"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 24
+    },
+    "fpCost": 23,
+    "slots": 1
+  },
+  {
+    "id": "starlight",
+    "category": "sorcery",
+    "name": {
+      "en": "Starlight",
+      "es": "Luz de las estrellas"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 15
+    },
+    "fpCost": 9,
+    "slots": 1
+  },
+  {
+    "id": "stars-of-ruin",
+    "category": "sorcery",
+    "name": {
+      "en": "Stars of Ruin",
+      "es": "Estrellas de ruina"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 43
+    },
+    "fpCost": 32,
+    "slots": 1
+  },
+  {
+    "id": "swift-glintstone-shard",
+    "category": "sorcery",
+    "name": {
+      "en": "Swift Glintstone Shard",
+      "es": "Esquirla de piedra refulgente ligera"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 12
+    },
+    "fpCost": 5,
+    "slots": 1
+  },
+  {
+    "id": "terra-magica",
+    "category": "sorcery",
+    "name": {
+      "en": "Terra Magica",
+      "es": "Terra Magica"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 20
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "id": "thopss-barrier",
+    "category": "sorcery",
+    "name": {
+      "en": "Thops's Barrier",
+      "es": "Barrera de Thops"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 18
+    },
+    "fpCost": 7,
+    "slots": 1
+  },
+  {
+    "id": "tibias-summons",
+    "category": "sorcery",
+    "name": {
+      "en": "Tibia's Summons",
+      "es": "Invocaciones tibiales"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 28,
+      "fai": 20
+    },
+    "fpCost": 17,
+    "slots": 1,
+    "groups": [
+      "death-sorcery"
+    ]
+  },
+  {
+    "id": "unseen-blade",
+    "category": "sorcery",
+    "name": {
+      "en": "Unseen Blade",
+      "es": "Hoja invisible"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 12
+    },
+    "fpCost": 13,
+    "slots": 1,
+    "groups": [
+      "invisibility-sorcery"
+    ]
+  },
+  {
+    "id": "unseen-form",
+    "category": "sorcery",
+    "name": {
+      "en": "Unseen Form",
+      "es": "Formación invisible"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 16
+    },
+    "fpCost": 20,
+    "slots": 1,
+    "groups": [
+      "invisibility-sorcery"
+    ]
+  },
+  {
+    "id": "vortex-of-putrescence",
+    "category": "sorcery",
+    "name": {
+      "en": "Vortex of Putrescence"
+    },
+    "dlc": "sote",
+    "requirements": {
+      "int": 32,
+      "fai": 26
+    },
+    "fpCost": 29,
+    "slots": 2
+  },
+  {
+    "id": "zamor-ice-storm",
+    "category": "sorcery",
+    "name": {
+      "en": "Zamor Ice Storm",
+      "es": "Tormenta helada de Zamor"
+    },
+    "dlc": "base",
+    "requirements": {
+      "int": 36
+    },
+    "fpCost": 17,
+    "slots": 1
+  }
+]

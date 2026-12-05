@@ -40,6 +40,33 @@ export type DamageType = z.infer<typeof DamageTypeSchema>;
 export const StatusEffectSchema = z.enum(["bleed", "frost", "poison", "rot", "sleep", "madness", "death"]);
 export type StatusEffect = z.infer<typeof StatusEffectSchema>;
 
+/** Familias de hechizos que un catalizador (o arma) potencia, según su texto de efecto en el juego. */
+export const BOOSTED_SPELLS = [
+  "crystalian-sorcery",
+  "gravity-sorcery",
+  "thorn-sorcery",
+  "death-sorcery",
+  "full-moon-sorcery",
+  "stonedigger-sorcery",
+  "glintblade-sorcery",
+  "carian-sword-sorcery",
+  "invisibility-sorcery",
+  "lava-sorcery",
+  "finger-sorcery",
+  "giants-flame-incantations",
+  "fundamentalist-incantations",
+  "bestial-incantations",
+  "dragon-cult-incantations",
+  "dragon-communion-incantations",
+  "frenzied-flame-incantations",
+  "godslayer-incantations",
+  "miquella-incantations",
+  "messmer-flame-incantations",
+  "spiral-incantations",
+] as const;
+export const BoostedSpellsSchema = z.enum(BOOSTED_SPELLS);
+export type BoostedSpells = z.infer<typeof BoostedSpellsSchema>;
+
 const nonNegative = z.number().min(0);
 const StatRequirementsSchema = z.partialRecord(StatSchema, z.number().int().min(0).max(99));
 const ScalingSchema = z.partialRecord(StatSchema, GradeSchema);
@@ -56,12 +83,24 @@ export const AcquisitionSchema = z.strictObject({
 export type Acquisition = z.infer<typeof AcquisitionSchema>;
 
 /**
- * Parte numérica de un objeto: sale de erdb (data/generated) y no se edita a mano.
+ * Nombre de un objeto generado. La fuente solo trae el inglés: el español y el catalán
+ * son opcionales y, si faltan, la web muestra el inglés (localizeName en src/i18n/translate.ts).
+ */
+export const ItemNameSchema = z.object({
+  en: z.string().trim().min(1, "Falta el nombre en inglés"),
+  es: z.string().trim().min(1, "El nombre en español no puede estar vacío").optional(),
+  ca: z.string().trim().min(1, "El nombre en catalán no puede estar vacío").optional(),
+});
+export type ItemName = z.infer<typeof ItemNameSchema>;
+
+/**
+ * Parte numérica de un objeto: sale de Elden Ring Weapon Calculator (scripts/import-catalog.ts)
+ * en data/generated y no se edita a mano.
  */
 export const GeneratedItemSchema = z.strictObject({
   id: IdSchema,
   category: ItemCategorySchema,
-  name: LocalizedSchema,
+  name: ItemNameSchema,
   dlc: DlcSchema,
   /** "straight-sword", "colossal-weapon"… */
   subtype: z.string().optional(),
@@ -74,7 +113,11 @@ export const GeneratedItemSchema = z.strictObject({
   upgrade: z.enum(["smithing", "somber"]).optional(),
   baseDamage: z.partialRecord(DamageTypeSchema, nonNegative).optional(),
   statusBuildup: z.partialRecord(StatusEffectSchema, nonNegative).optional(),
+  /** Hechizos que potencia (sobre todo catalizadores). */
+  boosts: z.array(BoostedSpellsSchema).min(1).optional(),
   // Hechizos
+  /** Familias a las que pertenece el hechizo: los catalizadores con esa familia en `boosts` lo potencian. */
+  groups: z.array(BoostedSpellsSchema).min(1).optional(),
   fpCost: nonNegative.optional(),
   slots: z.number().int().min(1).max(3).optional(),
 });

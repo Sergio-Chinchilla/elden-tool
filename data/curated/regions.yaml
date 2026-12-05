@@ -1,7 +1,65 @@
 # yaml-language-server: $schema=../schemas/regions.schema.json
-# Datos semilla de la fase 0 para probar el pipeline. Se completan y revisan en la fase 1.
+# Regiones del juego base. "order" sigue el orden en que la ruta recomendada entra por primera vez
+# en cada región (mapa "Game Progress Route"); el subsuelo va aparte al final.
+# Nombres en español: los que usa la traducción oficial del juego. Los marcados con VERIFICAR
+# no están confirmados y debe revisarlos el editor.
+
 - id: limgrave
   name: { es: "Necrolimbo", en: "Limgrave" }
   dlc: base
   order: 1
   spoilerTier: 0
+
+- id: weeping-peninsula
+  name: { es: "Península del Llanto", en: "Weeping Peninsula" }
+  dlc: base
+  order: 2
+  spoilerTier: 0
+
+- id: liurnia
+  name: { es: "Liurnia de los Lagos", en: "Liurnia of the Lakes" }
+  dlc: base
+  order: 3
+  spoilerTier: 1
+
+- id: caelid
+  name: { es: "Caelid", en: "Caelid" }
+  dlc: base
+  order: 4
+  spoilerTier: 1
+
+- id: altus-plateau
+  name: { es: "Meseta de Altus", en: "Altus Plateau" }
+  dlc: base
+  order: 5
+  spoilerTier: 2
+
+- id: leyndell
+  name: { es: "Leyndell", en: "Leyndell" }
+  dlc: base
+  order: 6
+  spoilerTier: 2
+
+- id: mountaintops
+  name: { es: "Cumbres de los Gigantes", en: "Mountaintops of the Giants" }
+  dlc: base
+  order: 7
+  spoilerTier: 3
+
+- id: haligtree
+  name: { es: "Árbol Sacro de Miquella", en: "Miquella's Haligtree" } # VERIFICAR nombre ES
+  dlc: base
+  order: 8
+  spoilerTier: 3
+
+- id: farum-azula
+  name: { es: "Farum Azula Derruida", en: "Crumbling Farum Azula" } # VERIFICAR nombre ES
+  dlc: base
+  order: 9
+  spoilerTier: 3
+
+- id: underground
+  name: { es: "Subsuelo", en: "Underground" }
+  dlc: base
+  order: 10
+  spoilerTier: 1

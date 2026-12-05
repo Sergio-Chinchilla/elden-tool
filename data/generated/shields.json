@@ -1,0 +1,5244 @@
+[
+  {
+    "id": "albinauric-shield",
+    "category": "shield",
+    "name": {
+      "en": "Albinauric Shield",
+      "es": "Escudo de albináurico"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 11
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 78
+    }
+  },
+  {
+    "id": "ants-skull-plate",
+    "category": "shield",
+    "name": {
+      "en": "Ant's Skull Plate",
+      "es": "Placa craneal de hormiga"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 28
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 136.8
+    },
+    "statusBuildup": {
+      "poison": 90
+    }
+  },
+  {
+    "id": "banished-knights-shield",
+    "category": "shield",
+    "name": {
+      "en": "Banished Knight's Shield",
+      "es": "Escudo de caballero proscrito"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 14
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 81
+    }
+  },
+  {
+    "id": "beast-crest-heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Beast Crest Heater Shield",
+      "es": "Escudo apuntado con blasón de bestia"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "beastmans-jar-shield",
+    "category": "shield",
+    "name": {
+      "en": "Beastman's Jar-Shield",
+      "es": "Tarroescudo de hombre bestia"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 71
+    }
+  },
+  {
+    "id": "black-leather-shield",
+    "category": "shield",
+    "name": {
+      "en": "Black Leather Shield",
+      "es": "Escudo de cuero negro"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 75
+    }
+  },
+  {
+    "id": "black-steel-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Black Steel Greatshield"
+    },
+    "dlc": "sote",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 35
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 119
+    }
+  },
+  {
+    "id": "blue-crest-heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Blue Crest Heater Shield",
+      "es": "Escudo apuntado con blasón fosco"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "blue-gold-kite-shield",
+    "category": "shield",
+    "name": {
+      "en": "Blue-Gold Kite Shield",
+      "es": "Escudo de lágrima azul y oro"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 80
+    }
+  },
+  {
+    "id": "blue-white-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Blue-White Wooden Shield",
+      "es": "Escudo blanquiazul de madera"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 72
+    }
+  },
+  {
+    "id": "brass-shield",
+    "category": "shield",
+    "name": {
+      "en": "Brass Shield",
+      "es": "Escudo de latón"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 16
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 84
+    }
+  },
+  {
+    "id": "briar-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Briar Greatshield",
+      "es": "Escudo grande de la Zarza"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 21
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 98
+    },
+    "statusBuildup": {
+      "bleed": 70
+    }
+  },
+  {
+    "id": "buckler",
+    "category": "shield",
+    "name": {
+      "en": "Buckler",
+      "es": "Broquel"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8,
+      "dex": 13
+    },
+    "scaling": {
+      "str": "E",
+      "dex": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E",
+        "dex": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "dex": "E",
+        "fai": "D"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "dex": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "dex": "E",
+        "int": "D"
+      },
+      "cold": {
+        "str": "E",
+        "dex": "D",
+        "int": "D"
+      },
+      "poison": {
+        "str": "E",
+        "dex": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "dex": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 68
+    }
+  },
+  {
+    "id": "candletree-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Candletree Wooden Shield",
+      "es": "Escudo de madera de candelárbol"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    }
+  },
+  {
+    "id": "carian-knights-shield",
+    "category": "shield",
+    "name": {
+      "en": "Carian Knight's Shield",
+      "es": "Escudo de caballero cariano"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10,
+      "dex": 10,
+      "int": 15
+    },
+    "scaling": {
+      "str": "D",
+      "int": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D",
+        "int": "D"
+      },
+      "heavy": {
+        "str": "D",
+        "int": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D",
+        "int": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D",
+        "int": "E"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E",
+        "int": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "int": "E",
+        "fai": "D"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D",
+        "int": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "int": "E",
+        "fai": "D"
+      },
+      "magic": {
+        "str": "E",
+        "int": "D"
+      },
+      "cold": {
+        "str": "D",
+        "int": "D"
+      },
+      "poison": {
+        "str": "D",
+        "int": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "int": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "int": "E",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 63,
+      "magic": 40
+    }
+  },
+  {
+    "id": "carian-thrusting-shield",
+    "category": "shield",
+    "name": {
+      "en": "Carian Thrusting Shield"
+    },
+    "dlc": "sote",
+    "subtype": "thrusting-shield",
+    "requirements": {
+      "str": 17,
+      "dex": 13,
+      "int": 15
+    },
+    "scaling": {
+      "str": "D",
+      "dex": "D",
+      "int": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D",
+        "dex": "D",
+        "int": "D"
+      },
+      "heavy": {
+        "str": "D",
+        "int": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D",
+        "int": "E"
+      },
+      "quality": {
+        "str": "C",
+        "dex": "C",
+        "int": "E"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E",
+        "int": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "dex": "E",
+        "int": "E",
+        "fai": "D"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D",
+        "int": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "dex": "E",
+        "int": "E",
+        "fai": "D"
+      },
+      "magic": {
+        "str": "E",
+        "dex": "E",
+        "int": "D"
+      },
+      "cold": {
+        "str": "E",
+        "dex": "E",
+        "int": "D"
+      },
+      "poison": {
+        "str": "D",
+        "dex": "D",
+        "int": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "dex": "D",
+        "int": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "dex": "E",
+        "int": "E",
+        "arc": "C"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 122,
+      "magic": 36
+    }
+  },
+  {
+    "id": "coil-shield",
+    "category": "shield",
+    "name": {
+      "en": "Coil Shield",
+      "es": "Escudo en espiral"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 10,
+      "dex": 10
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 92.4
+    },
+    "statusBuildup": {
+      "poison": 72
+    }
+  },
+  {
+    "id": "crossed-tree-towershield",
+    "category": "shield",
+    "name": {
+      "en": "Crossed-Tree Towershield",
+      "es": "Pavés del árbol cruzado"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 111
+    }
+  },
+  {
+    "id": "crucible-hornshield",
+    "category": "shield",
+    "name": {
+      "en": "Crucible Hornshield",
+      "es": "Escudo córneo de crisol"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 26
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 147.6
+    }
+  },
+  {
+    "id": "cuckoo-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Cuckoo Greatshield",
+      "es": "Escudo grande del Cuco"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 32
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 110
+    }
+  },
+  {
+    "id": "distinguished-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Distinguished Greatshield",
+      "es": "Escudo grande insigne"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 32
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 112
+    }
+  },
+  {
+    "id": "dragon-towershield",
+    "category": "shield",
+    "name": {
+      "en": "Dragon Towershield",
+      "es": "Pavés con dragón"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 115
+    }
+  },
+  {
+    "id": "dragonclaw-shield",
+    "category": "shield",
+    "name": {
+      "en": "Dragonclaw Shield",
+      "es": "Escudo de garra de dragón"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 28,
+      "dex": 12
+    },
+    "scaling": {
+      "str": "D",
+      "dex": "E"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 118.8,
+      "lightning": 76.8
+    }
+  },
+  {
+    "id": "dueling-shield",
+    "category": "shield",
+    "name": {
+      "en": "Dueling Shield"
+    },
+    "dlc": "sote",
+    "subtype": "thrusting-shield",
+    "requirements": {
+      "str": 15,
+      "dex": 14
+    },
+    "scaling": {
+      "str": "D",
+      "dex": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D",
+        "dex": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "dex": "E",
+        "fai": "D"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "dex": "E",
+        "fai": "D"
+      },
+      "magic": {
+        "str": "E",
+        "dex": "E",
+        "int": "D"
+      },
+      "cold": {
+        "str": "D",
+        "dex": "D",
+        "int": "D"
+      },
+      "poison": {
+        "str": "D",
+        "dex": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "dex": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "dex": "E",
+        "arc": "C"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 125
+    }
+  },
+  {
+    "id": "eclipse-crest-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Eclipse Crest Greatshield",
+      "es": "Escudo grande con blasón de eclipse"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 32
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 110
+    }
+  },
+  {
+    "id": "eclipse-crest-heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Eclipse Crest Heater Shield",
+      "es": "Escudo apuntado con blasón de eclipse"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "erdtree-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Erdtree Greatshield",
+      "es": "Escudo grande del Árbol Áureo"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30,
+      "fai": 12
+    },
+    "scaling": {
+      "str": "D",
+      "fai": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 120,
+      "holy": 78
+    }
+  },
+  {
+    "id": "fingerprint-stone-shield",
+    "category": "shield",
+    "name": {
+      "en": "Fingerprint Stone Shield",
+      "es": "Escudo de los dactilogramas"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 48
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 139
+    },
+    "statusBuildup": {
+      "madness": 70
+    }
+  },
+  {
+    "id": "flame-crest-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Flame Crest Wooden Shield",
+      "es": "Escudo de madera con blasón de llama"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    }
+  },
+  {
+    "id": "gilded-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Gilded Greatshield",
+      "es": "Escudo grande de oropel"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 36
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 115
+    }
+  },
+  {
+    "id": "gilded-iron-shield",
+    "category": "shield",
+    "name": {
+      "en": "Gilded Iron Shield",
+      "es": "Escudo de hierro y oropel"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 74
+    }
+  },
+  {
+    "id": "golden-beast-crest-shield",
+    "category": "shield",
+    "name": {
+      "en": "Golden Beast Crest Shield",
+      "es": "Escudo dorado con blasón de bestia"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 24
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 104
+    }
+  },
+  {
+    "id": "golden-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Golden Greatshield",
+      "es": "Escudo grande dorado"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 34
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 113
+    }
+  },
+  {
+    "id": "golden-lion-shield",
+    "category": "shield",
+    "name": {
+      "en": "Golden Lion Shield"
+    },
+    "dlc": "sote",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 11
+    },
+    "scaling": {
+      "str": "C"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 97.2
+    }
+  },
+  {
+    "id": "great-turtle-shell",
+    "category": "shield",
+    "name": {
+      "en": "Great Turtle Shell",
+      "es": "Gran caparazón"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 14
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 81
+    }
+  },
+  {
+    "id": "haligtree-crest-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Haligtree Crest Greatshield",
+      "es": "Escudo grande del Árbol Hierático"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 36
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 116
+    }
+  },
+  {
+    "id": "hawk-crest-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Hawk Crest Wooden Shield",
+      "es": "Escudo de madera con blasón de halcón"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    }
+  },
+  {
+    "id": "heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Heater Shield",
+      "es": "Escudo apuntado"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "horse-crest-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Horse Crest Wooden Shield",
+      "es": "Escudo de madera con blasón de caballo"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    }
+  },
+  {
+    "id": "ice-crest-shield",
+    "category": "shield",
+    "name": {
+      "en": "Ice Crest Shield",
+      "es": "Escudo con blasón de hielo"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 9
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 74
+    }
+  },
+  {
+    "id": "icon-shield",
+    "category": "shield",
+    "name": {
+      "en": "Icon Shield",
+      "es": "Escudo mural"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 22
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 133.2
+    }
+  },
+  {
+    "id": "inverted-hawk-heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Inverted Hawk Heater Shield",
+      "es": "Escudo apuntado con halcón invertido"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "inverted-hawk-towershield",
+    "category": "shield",
+    "name": {
+      "en": "Inverted Hawk Towershield",
+      "es": "Pavés con halcón invertido"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 111
+    }
+  },
+  {
+    "id": "iron-roundshield",
+    "category": "shield",
+    "name": {
+      "en": "Iron Roundshield",
+      "es": "Escudo redondo de hierro"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 74
+    }
+  },
+  {
+    "id": "jellyfish-shield",
+    "category": "shield",
+    "name": {
+      "en": "Jellyfish Shield",
+      "es": "Escudo de medusa"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 20,
+      "dex": 14
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 123.6
+    }
+  },
+  {
+    "id": "kite-shield",
+    "category": "shield",
+    "name": {
+      "en": "Kite Shield",
+      "es": "Escudo de lágrima"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 78
+    }
+  },
+  {
+    "id": "large-leather-shield",
+    "category": "shield",
+    "name": {
+      "en": "Large Leather Shield",
+      "es": "Escudo de cuero grande"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 75
+    }
+  },
+  {
+    "id": "lordsworns-shield",
+    "category": "shield",
+    "name": {
+      "en": "Lordsworn's Shield",
+      "es": "Escudo de juramentado"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 16
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 99
+    }
+  },
+  {
+    "id": "man-serpents-shield",
+    "category": "shield",
+    "name": {
+      "en": "Man-Serpent's Shield",
+      "es": "Escudo de hombre serpiente"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 70
+    }
+  },
+  {
+    "id": "manor-towershield",
+    "category": "shield",
+    "name": {
+      "en": "Manor Towershield",
+      "es": "Pavés de torreón"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 111
+    }
+  },
+  {
+    "id": "marred-leather-shield",
+    "category": "shield",
+    "name": {
+      "en": "Marred Leather Shield",
+      "es": "Escudo de cuero dañado"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 75
+    },
+    "statusBuildup": {
+      "bleed": 50
+    }
+  },
+  {
+    "id": "marred-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Marred Wooden Shield",
+      "es": "Escudo de madera dañado"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    },
+    "statusBuildup": {
+      "bleed": 50
+    }
+  },
+  {
+    "id": "messmer-soldier-shield",
+    "category": "shield",
+    "name": {
+      "en": "Messmer Soldier Shield"
+    },
+    "dlc": "sote",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 80
+    }
+  },
+  {
+    "id": "one-eyed-shield",
+    "category": "shield",
+    "name": {
+      "en": "One-Eyed Shield",
+      "es": "Escudo cíclope"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 36
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 175.2
+    }
+  },
+  {
+    "id": "perfumers-shield",
+    "category": "shield",
+    "name": {
+      "en": "Perfumer's Shield",
+      "es": "Escudo de perfumista"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 67
+    }
+  },
+  {
+    "id": "pillory-shield",
+    "category": "shield",
+    "name": {
+      "en": "Pillory Shield",
+      "es": "Escudo cepo"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 71
+    }
+  },
+  {
+    "id": "red-crest-heater-shield",
+    "category": "shield",
+    "name": {
+      "en": "Red Crest Heater Shield",
+      "es": "Escudo apuntado con blasón rojo"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 10
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 77
+    }
+  },
+  {
+    "id": "red-thorn-roundshield",
+    "category": "shield",
+    "name": {
+      "en": "Red Thorn Roundshield",
+      "es": "Escudo redondo de espinas rojas"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 70
+    }
+  },
+  {
+    "id": "redmane-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Redmane Greatshield",
+      "es": "Escudo grande de la Melena Roja"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 30
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 108
+    }
+  },
+  {
+    "id": "rickety-shield",
+    "category": "shield",
+    "name": {
+      "en": "Rickety Shield",
+      "es": "Escudo desvencijado"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 70
+    }
+  },
+  {
+    "id": "rift-shield",
+    "category": "shield",
+    "name": {
+      "en": "Rift Shield",
+      "es": "Escudo de la grieta"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 70
+    }
+  },
+  {
+    "id": "ritual-thrusting-shield",
+    "category": "shield",
+    "name": {
+      "en": "Ritual Thrusting Shield"
+    },
+    "dlc": "base",
+    "subtype": "thrusting-shield",
+    "requirements": {
+      "str": 13,
+      "dex": 12
+    },
+    "scaling": {
+      "str": "D",
+      "dex": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D",
+        "dex": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "dex": "E",
+        "fai": "D"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "dex": "E",
+        "fai": "D"
+      },
+      "magic": {
+        "str": "E",
+        "dex": "E",
+        "int": "D"
+      },
+      "cold": {
+        "str": "E",
+        "dex": "D",
+        "int": "D"
+      },
+      "poison": {
+        "str": "E",
+        "dex": "D",
+        "arc": "E"
+      },
+      "blood": {
+        "str": "E",
+        "dex": "D",
+        "arc": "E"
+      },
+      "occult": {
+        "str": "E",
+        "dex": "E",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 135
+    }
+  },
+  {
+    "id": "riveted-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Riveted Wooden Shield",
+      "es": "Escudo de madera remachado"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 72
+    }
+  },
+  {
+    "id": "round-shield",
+    "category": "shield",
+    "name": {
+      "en": "Round Shield",
+      "es": "Escudo redondo"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 76
+    }
+  },
+  {
+    "id": "scorpion-kite-shield",
+    "category": "shield",
+    "name": {
+      "en": "Scorpion Kite Shield",
+      "es": "Escudo de lágrima con escorpión"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 78
+    }
+  },
+  {
+    "id": "scripture-wooden-shield",
+    "category": "shield",
+    "name": {
+      "en": "Scripture Wooden Shield",
+      "es": "Escudo de madera grabado"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 70
+    }
+  },
+  {
+    "id": "serpent-crest-shield",
+    "category": "shield",
+    "name": {
+      "en": "Serpent Crest Shield"
+    },
+    "dlc": "sote",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 82
+    }
+  },
+  {
+    "id": "shield-of-night",
+    "category": "shield",
+    "name": {
+      "en": "Shield of Night"
+    },
+    "dlc": "sote",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8,
+      "dex": 15
+    },
+    "scaling": {
+      "dex": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 78,
+      "magic": 50.4
+    }
+  },
+  {
+    "id": "shield-of-the-guilty",
+    "category": "shield",
+    "name": {
+      "en": "Shield of the Guilty",
+      "es": "Escudo de condenado"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 75
+    },
+    "statusBuildup": {
+      "bleed": 50
+    }
+  },
+  {
+    "id": "silver-grooved-shield",
+    "category": "shield",
+    "name": {
+      "en": "Silver Grooved Shield"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 9,
+      "dex": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 61
+    }
+  },
+  {
+    "id": "silver-mirrorshield",
+    "category": "shield",
+    "name": {
+      "en": "Silver Mirrorshield",
+      "es": "Escudo espejo plateado"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12,
+      "dex": 10,
+      "int": 10
+    },
+    "scaling": {
+      "str": "D",
+      "int": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 70.8,
+      "magic": 45.6
+    }
+  },
+  {
+    "id": "smithscript-shield",
+    "category": "shield",
+    "name": {
+      "en": "Smithscript Shield"
+    },
+    "dlc": "sote",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 10,
+      "dex": 15,
+      "int": 11,
+      "fai": 11
+    },
+    "scaling": {
+      "str": "D",
+      "dex": "E",
+      "int": "E",
+      "fai": "E"
+    },
+    "canInfuse": false,
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 72
+    }
+  },
+  {
+    "id": "smoldering-shield",
+    "category": "shield",
+    "name": {
+      "en": "Smoldering Shield",
+      "es": "Escudo ardiente"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 10,
+      "dex": 9,
+      "fai": 12
+    },
+    "scaling": {
+      "str": "E",
+      "fai": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 58,
+      "fire": 37
+    }
+  },
+  {
+    "id": "spiked-palisade-shield",
+    "category": "shield",
+    "name": {
+      "en": "Spiked Palisade Shield",
+      "es": "Escudo de empalizada punzante"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 20
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 116
+    },
+    "statusBuildup": {
+      "bleed": 70
+    }
+  },
+  {
+    "id": "spiralhorn-shield",
+    "category": "shield",
+    "name": {
+      "en": "Spiralhorn Shield",
+      "es": "Escudo de cuerno espiralado"
+    },
+    "dlc": "base",
+    "subtype": "small-shield",
+    "requirements": {
+      "str": 8,
+      "dex": 10
+    },
+    "scaling": {
+      "str": "E"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "E"
+      },
+      "heavy": {
+        "str": "E"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "E"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "E",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "E"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "E",
+        "int": "E"
+      },
+      "poison": {
+        "str": "E",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "E",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "E",
+        "arc": "E"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 75
+    },
+    "statusBuildup": {
+      "bleed": 45
+    }
+  },
+  {
+    "id": "sun-realm-shield",
+    "category": "shield",
+    "name": {
+      "en": "Sun Realm Shield",
+      "es": "Escudo del Reino del Sol"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 8
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 74
+    }
+  },
+  {
+    "id": "twinbird-kite-shield",
+    "category": "shield",
+    "name": {
+      "en": "Twinbird Kite Shield",
+      "es": "Escudo de lágrima con ave bicéfala"
+    },
+    "dlc": "base",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 78
+    }
+  },
+  {
+    "id": "verdigris-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Verdigris Greatshield"
+    },
+    "dlc": "sote",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 49
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 194.4
+    }
+  },
+  {
+    "id": "visage-shield",
+    "category": "shield",
+    "name": {
+      "en": "Visage Shield",
+      "es": "Escudo de rostro"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 44
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": false,
+    "upgrade": "somber",
+    "baseDamage": {
+      "physical": 186
+    }
+  },
+  {
+    "id": "wolf-crest-shield",
+    "category": "shield",
+    "name": {
+      "en": "Wolf Crest Shield"
+    },
+    "dlc": "sote",
+    "subtype": "medium-shield",
+    "requirements": {
+      "str": 12
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 82
+    }
+  },
+  {
+    "id": "wooden-greatshield",
+    "category": "shield",
+    "name": {
+      "en": "Wooden Greatshield",
+      "es": "Escudo grande de madera"
+    },
+    "dlc": "base",
+    "subtype": "greatshield",
+    "requirements": {
+      "str": 14
+    },
+    "scaling": {
+      "str": "D"
+    },
+    "canInfuse": true,
+    "scalingByAffinity": {
+      "standard": {
+        "str": "D"
+      },
+      "heavy": {
+        "str": "D"
+      },
+      "keen": {
+        "str": "E",
+        "dex": "D"
+      },
+      "quality": {
+        "str": "D",
+        "dex": "D"
+      },
+      "fire": {
+        "str": "D",
+        "dex": "E"
+      },
+      "flame-art": {
+        "str": "E",
+        "fai": "E"
+      },
+      "lightning": {
+        "str": "E",
+        "dex": "D"
+      },
+      "sacred": {
+        "str": "E",
+        "fai": "E"
+      },
+      "magic": {
+        "str": "E",
+        "int": "E"
+      },
+      "cold": {
+        "str": "D",
+        "int": "E"
+      },
+      "poison": {
+        "str": "D",
+        "arc": "D"
+      },
+      "blood": {
+        "str": "D",
+        "arc": "D"
+      },
+      "occult": {
+        "str": "D",
+        "arc": "D"
+      }
+    },
+    "upgrade": "smithing",
+    "baseDamage": {
+      "physical": 95
+    }
+  }
+]

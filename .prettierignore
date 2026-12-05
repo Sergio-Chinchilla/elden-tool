@@ -7,3 +7,4 @@ package-lock.json
 data/curated
 public/admin/config.yml
 data/schemas
+.playwright-cli

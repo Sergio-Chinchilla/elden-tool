@@ -23,13 +23,13 @@ npm run format         # Prettier
 - `src/data/load.ts` — descarga `public/data` (manifest con hash + una colección por fichero).
 - `src/state/`, `src/pages/`, `src/components/`, `src/i18n/` — interfaz React. `src/sections.ts` es la lista única de secciones (menú, rutas y portada).
 - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
-- `data/generated/*.json` — salida normalizada de erdb. No se edita a mano.
+- `data/generated/*.json` — salida de scripts/import-catalog.ts. No se edita a mano.
 - `data/schemas/` — JSON Schema generados. No se editan a mano.
 - `docs/como-funciona.md` — explicación del código para principiantes, con trazas.
 - `docs/guia-colaborador.md` — guía del editor para colaboradores (pensada para pasarla a un chatbot).
 - `docs/modelo-de-datos.drawio` — esquema visual del modelo (un solo diagrama). Actualízalo si cambias `src/model`.
 - `data/i18n/{ca,es,en}.json` — textos de la interfaz. Catalán por defecto; `ca.json` es la referencia de claves.
-- `scripts/` — import-erdb, build-data, validate-data, export-schemas, build-cms-config.
+- `scripts/` — import-catalog, build-data, validate-data, export-schemas, build-cms-config.
 - `public/admin/` — editor visual (Sveltia CMS). `config.yml` es generado. Guía: `docs/editor-visual.md`.
 - `public/data/` — generado, ignorado por git.
 
@@ -41,10 +41,12 @@ npm run format         # Prettier
 - Todo texto visible va en `data/i18n/ca.json`, `es.json` y `en.json` (el compilador y un test avisan si falta una clave). Los nombres del juego usan la traducción oficial en `es` y `en`; `ca` es opcional y, si falta, se muestra el español (el juego no tiene traducción oficial al catalán).
 - Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Un requisito simple (modo `all` con una sola comprobación positiva) ya se da por hecho al completar el nodo: no lo repitas en `implies`.
 - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
-- No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: erdb y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
+- No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: Elden Ring Weapon Calculator (datos generados), los textos y parámetros del juego que cita `scripts/import-catalog.ts`, y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
 - Sin imágenes, iconos, mapas ni música del juego. Vídeos enlazados, no incrustados.
 - TypeScript estricto (`noUncheckedIndexedAccess`); localStorage siempre en `try/catch`.
 - Interfaz mobile first y accesible (contraste AA, teclado, `aria-live` para mensajes).
+- **Comprobar en el navegador**: todo cambio visible se prueba con la skill `playwright-cli` contra `npm run dev` (flujo principal, móvil a 390 px y escritorio, consola sin errores) antes de darlo por terminado.
+- **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (sin imágenes del juego, textos en i18n).
 
 ## Explicaciones para el usuario
 
@@ -57,7 +59,7 @@ Los esquemas en draw.io van en un único diagrama dentro de un solo fichero.
 
 ## Tareas
 
-Las tareas de implementación están en `tareas/TAREA-NNN-*.md` (formato en `tareas/README.md`). Están especificadas para seguirlas al pie de la letra: no rediseñes; si un paso no encaja con el código real, para y explícalo. Al terminar, marca la tarea como `Estado: hecha (fecha)` solo si el usuario lo pide.
+Las tareas de implementación están en `tareas/TAREA-NNN-*.md` (formato en `tareas/README.md`). Están especificadas para seguirlas al pie de la letra: no rediseñes; si un paso no encaja con el código real, para y explícalo. Al terminar, muévela a `tareas/done/` y marca `Estado: hecha (fecha)`.
 
 ## Equipo de agentes
 

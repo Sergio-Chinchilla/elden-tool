@@ -1,6 +1,6 @@
 # TAREA-001 · Autor y número de versión en el pie de página
 
-Estado: pendiente
+Estado: hecha (2026-12-05)
 Depende de: ninguna
 
 ## Objetivo

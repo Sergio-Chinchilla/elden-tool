@@ -1,14 +1,16 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
-import type { Language, Localized } from "../model";
-import { localize, translate, type MessageKey } from "./translate";
+import type { ItemName, Language, Localized } from "../model";
+import { localize, localizeName, translate, type MessageKey } from "./translate";
 
-export { localize, translate, type MessageKey };
+export { localize, localizeName, translate, type MessageKey };
 
 export interface I18n {
   language: Language;
   t: (key: MessageKey, params?: Record<string, string | number>) => string;
   /** Nombre de un registro del catálogo en el idioma actual. */
   l: (text: Localized) => string;
+  /** Nombre de un objeto del catálogo (si falta la traducción, en inglés). */
+  n: (name: ItemName) => string;
 }
 
 const I18nContext = createContext<I18n | null>(null);
@@ -22,6 +24,7 @@ export function I18nProvider({ language, children }: { language: Language; child
     language,
     t: (key, params) => translate(language, key, params),
     l: (text) => localize(text, language),
+    n: (name) => localizeName(name, language),
   };
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

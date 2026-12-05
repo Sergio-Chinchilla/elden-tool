@@ -1,21 +1,298 @@
 # yaml-language-server: $schema=../schemas/zones.schema.json
-# Datos semilla de la fase 0. Niveles ilustrativos: se revisan en la fase 1.
-- id: limgrave-overworld
+# Zonas del juego base, en el orden de la ruta recomendada del mapa "Game Progress Route"
+# (eldenring.wiki.fextralife.com). Del mapa se han tomado solo los datos (orden, niveles y mejora
+# de arma), no la imagen. Los niveles se han leído a mano de la imagen: el editor debe revisarlos.
+# Pendiente (fase 1): "requires" de cada zona; solo Velo Tormentoso lo tiene, porque los demás
+# dependen de bosses y objetos que todavía no existen en los datos.
+# El paso 4 del mapa (Mesa Redonda) no es una zona de exploración: está en events.yaml.
+# VERIFICAR = nombre en español sin confirmar.
+
+# 1. West Limgrave
+- id: limgrave-west
   kind: zone
-  name: { es: "Necrolimbo", en: "Limgrave" }
+  name: { es: "Necrolimbo (Oeste)", en: "West Limgrave" }
   dlc: base
   region: limgrave
-  recommendedLevel: [1, 20]
+  recommendedLevel: [1, 15]
+  notes: { es: "Ruta recomendada: paso 1. Mejora de arma recomendada: +0 a +1.", en: "Recommended route: step 1. Recommended weapon upgrade: +0 to +1." }
   spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Limgrave"
 
+# 2. East Limgrave & Mistwood
+- id: limgrave-east
+  kind: zone
+  name: { es: "Necrolimbo (Este) y Bosque Brumoso", en: "East Limgrave & Mistwood" } # VERIFICAR nombre ES
+  dlc: base
+  region: limgrave
+  recommendedLevel: [10, 20]
+  notes: { es: "Ruta recomendada: paso 2. Mejora de arma recomendada: +2.", en: "Recommended route: step 2. Recommended weapon upgrade: +2." }
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Mistwood"
+
+# (sin número en el mapa) Stormhill
+- id: stormhill
+  kind: zone
+  name: { es: "Colina Tormentosa", en: "Stormhill" }
+  dlc: base
+  region: limgrave
+  recommendedLevel: [10, 20]
+  notes: { es: "Opcional en la ruta recomendada. Mejora de arma recomendada: +2.", en: "Optional in the recommended route. Recommended weapon upgrade: +2." }
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Stormhill"
+
+# 3. Weeping Peninsula
+- id: weeping-peninsula-overworld
+  kind: zone
+  name: { es: "Península del Llanto", en: "Weeping Peninsula" }
+  dlc: base
+  region: weeping-peninsula
+  recommendedLevel: [20, 30]
+  notes: { es: "Ruta recomendada: paso 3. Mejora de arma recomendada: +3.", en: "Recommended route: step 3. Recommended weapon upgrade: +3." }
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Weeping+Peninsula"
+
+# 5. Stormveil Castle
 - id: stormveil-castle
   kind: zone
   name: { es: "Castillo de Velo Tormentoso", en: "Stormveil Castle" }
   dlc: base
   region: limgrave
-  recommendedLevel: [20, 35]
+  recommendedLevel: [30, 40]
   requires:
     mode: all
     conditions:
       - { type: boss, boss: margit, state: defeated }
+  notes: { es: "Ruta recomendada: paso 5. Mejora de arma recomendada: +3 a +4.", en: "Recommended route: step 5. Recommended weapon upgrade: +3 to +4." }
   spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Stormveil+Castle"
+
+# 6. Liurnia of the Lakes (South)
+- id: liurnia-south
+  kind: zone
+  name: { es: "Liurnia de los Lagos (Sur)", en: "Liurnia of the Lakes (South)" }
+  dlc: base
+  region: liurnia
+  recommendedLevel: [40, 50]
+  notes: { es: "Ruta recomendada: paso 6. Mejora de arma recomendada: +3 a +4.", en: "Recommended route: step 6. Recommended weapon upgrade: +3 to +4." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Liurnia+of+the+Lakes"
+
+# 7. Raya Lucaria Academy
+- id: raya-lucaria-academy
+  kind: zone
+  name: { es: "Academia de Raya Lucaria", en: "Raya Lucaria Academy" }
+  dlc: base
+  region: liurnia
+  recommendedLevel: [50, 60]
+  notes: { es: "Ruta recomendada: paso 7. Mejora de arma recomendada: +4 a +6.", en: "Recommended route: step 7. Recommended weapon upgrade: +4 to +6." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Raya+Lucaria+Academy"
+
+# 8. Liurnia of the Lakes (East)
+- id: liurnia-east
+  kind: zone
+  name: { es: "Liurnia de los Lagos (Este)", en: "Liurnia of the Lakes (East)" }
+  dlc: base
+  region: liurnia
+  recommendedLevel: [50, 60]
+  notes: { es: "Ruta recomendada: paso 8. Mejora de arma recomendada: +4 a +6.", en: "Recommended route: step 8. Recommended weapon upgrade: +4 to +6." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Liurnia+of+the+Lakes"
+
+# 9. Ainsel River
+- id: ainsel-river
+  kind: zone
+  name: { es: "Río Ainsel", en: "Ainsel River" }
+  dlc: base
+  region: underground
+  recommendedLevel: [50, 60]
+  notes: { es: "Ruta recomendada: paso 9. Mejora de arma recomendada: +4 a +6.", en: "Recommended route: step 9. Recommended weapon upgrade: +4 to +6." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Ainsel+River"
+
+# 10. Liurnia of the Lakes (West)
+- id: liurnia-west
+  kind: zone
+  name: { es: "Liurnia de los Lagos (Oeste)", en: "Liurnia of the Lakes (West)" }
+  dlc: base
+  region: liurnia
+  recommendedLevel: [50, 60]
+  notes: { es: "Ruta recomendada: paso 10. Mejora de arma recomendada: +4 a +6.", en: "Recommended route: step 10. Recommended weapon upgrade: +4 to +6." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Liurnia+of+the+Lakes"
+
+# 11. Siofra River
+- id: siofra-river
+  kind: zone
+  name: { es: "Río Siofra", en: "Siofra River" }
+  dlc: base
+  region: underground
+  recommendedLevel: [50, 60]
+  notes: { es: "Ruta recomendada: paso 11. Mejora de arma recomendada: +8 a +12.", en: "Recommended route: step 11. Recommended weapon upgrade: +8 to +12." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Siofra+River"
+
+# 12. Caelid (South)
+- id: caelid-south
+  kind: zone
+  name: { es: "Caelid (Sur)", en: "Caelid (South)" }
+  dlc: base
+  region: caelid
+  recommendedLevel: [60, 70]
+  notes: { es: "Ruta recomendada: paso 12. Mejora de arma recomendada: +10 a +14.", en: "Recommended route: step 12. Recommended weapon upgrade: +10 to +14." }
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Caelid"
+
+# (sin número en el mapa) Dragonbarrow
+- id: dragonbarrow
+  kind: zone
+  name: { es: "Túmulo del Dragón", en: "Dragonbarrow" } # VERIFICAR nombre ES
+  dlc: base
+  region: caelid
+  recommendedLevel: [80, 110]
+  notes: { es: "Opcional en la ruta recomendada. Mejora de arma recomendada: +15 a +20.", en: "Optional in the recommended route. Recommended weapon upgrade: +15 to +20." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Dragonbarrow"
+
+# 13. Nokron, Eternal City & Siofra Aqueduct
+- id: nokron-eternal-city
+  kind: zone
+  name: { es: "Nokron, Ciudad Eterna y Acueducto de Siofra", en: "Nokron, Eternal City & Siofra Aqueduct" }
+  dlc: base
+  region: underground
+  recommendedLevel: [70, 80]
+  notes: { es: "Ruta recomendada: paso 13. Mejora de arma recomendada: +10 a +14.", en: "Recommended route: step 13. Recommended weapon upgrade: +10 to +14." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Nokron+Eternal+City"
+
+# 14. Deeproot Depths
+- id: deeproot-depths
+  kind: zone
+  name: { es: "Profundidades de Raíz Honda", en: "Deeproot Depths" } # VERIFICAR nombre ES
+  dlc: base
+  region: underground
+  recommendedLevel: [80, 90]
+  notes: { es: "Ruta recomendada: paso 14. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 14. Recommended weapon upgrade: +15 to +20." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Deeproot+Depths"
+
+# 15. Lake of Rot
+- id: lake-of-rot
+  kind: zone
+  name: { es: "Lago de la Putrefacción", en: "Lake of Rot" } # VERIFICAR nombre ES
+  dlc: base
+  region: underground
+  recommendedLevel: [80, 100]
+  notes: { es: "Ruta recomendada: paso 15. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 15. Recommended weapon upgrade: +15 to +20." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Lake+of+Rot"
+
+# 16. Altus Plateau
+- id: altus-plateau-overworld
+  kind: zone
+  name: { es: "Meseta de Altus", en: "Altus Plateau" }
+  dlc: base
+  region: altus-plateau
+  recommendedLevel: [60, 80]
+  notes: { es: "Ruta recomendada: paso 16. Mejora de arma recomendada: +10 a +14.", en: "Recommended route: step 16. Recommended weapon upgrade: +10 to +14." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Altus+Plateau"
+
+# 17. Mt. Gelmir
+- id: mt-gelmir
+  kind: zone
+  name: { es: "Monte Gelmir", en: "Mt. Gelmir" }
+  dlc: base
+  region: altus-plateau
+  recommendedLevel: [80, 100]
+  notes: { es: "Ruta recomendada: paso 17. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 17. Recommended weapon upgrade: +15 to +20." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Mt.+Gelmir"
+
+# 18. Leyndell, Royal Capital
+- id: leyndell-royal-capital
+  kind: zone
+  name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" }
+  dlc: base
+  region: leyndell
+  recommendedLevel: [90, 110]
+  notes: { es: "Ruta recomendada: paso 18. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 18. Recommended weapon upgrade: +15 to +20." }
+  spoilerTier: 2
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Leyndell+Royal+Capital"
+
+# 19. Forbidden Lands
+- id: forbidden-lands
+  kind: zone
+  name: { es: "Tierras Prohibidas", en: "Forbidden Lands" }
+  dlc: base
+  region: mountaintops
+  recommendedLevel: [100, 120]
+  notes: { es: "Ruta recomendada: paso 19. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 19. Recommended weapon upgrade: +20 to +24." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Forbidden+Lands"
+
+# 20. Mountaintops of the Giants
+- id: mountaintops-of-the-giants
+  kind: zone
+  name: { es: "Cumbres de los Gigantes", en: "Mountaintops of the Giants" }
+  dlc: base
+  region: mountaintops
+  recommendedLevel: [100, 120]
+  notes: { es: "Ruta recomendada: paso 20. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 20. Recommended weapon upgrade: +20 to +24." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Mountaintops+of+the+Giants"
+
+# 21. Consecrated Snowfield
+- id: consecrated-snowfield
+  kind: zone
+  name: { es: "Campo Nevado Consagrado", en: "Consecrated Snowfield" }
+  dlc: base
+  region: mountaintops
+  recommendedLevel: [100, 120]
+  notes: { es: "Ruta recomendada: paso 21. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 21. Recommended weapon upgrade: +20 to +24." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Consecrated+Snowfield"
+
+# 22. Mohgwyn Palace
+- id: mohgwyn-palace
+  kind: zone
+  name: { es: "Palacio de Mohgwyn", en: "Mohgwyn Palace" }
+  dlc: base
+  region: underground
+  recommendedLevel: [110, 130]
+  notes: { es: "Ruta recomendada: paso 22. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 22. Recommended weapon upgrade: +20 to +24." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Mohgwyn+Palace"
+
+# 23. Miquella's Haligtree
+- id: miquellas-haligtree
+  kind: zone
+  name: { es: "Árbol Sacro de Miquella", en: "Miquella's Haligtree" } # VERIFICAR nombre ES
+  dlc: base
+  region: haligtree
+  recommendedLevel: [120, 150]
+  notes: { es: "Ruta recomendada: paso 23. Mejora de arma recomendada: +25.", en: "Recommended route: step 23. Recommended weapon upgrade: +25." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Miquella's+Haligtree"
+
+# 24. Crumbling Farum Azula
+- id: crumbling-farum-azula
+  kind: zone
+  name: { es: "Farum Azula Derruida", en: "Crumbling Farum Azula" } # VERIFICAR nombre ES
+  dlc: base
+  region: farum-azula
+  recommendedLevel: [120, 150]
+  notes: { es: "Ruta recomendada: paso 24. Mejora de arma recomendada: +25.", en: "Recommended route: step 24. Recommended weapon upgrade: +25." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Crumbling+Farum+Azula"
+
+# 25. Leyndell, Ashen Capital
+- id: leyndell-ashen-capital
+  kind: zone
+  name: { es: "Leyndell, Capital de Ceniza", en: "Leyndell, Ashen Capital" }
+  dlc: base
+  region: leyndell
+  recommendedLevel: [120, 150]
+  notes: { es: "Ruta recomendada: paso 25. Mejora de arma recomendada: +25.", en: "Recommended route: step 25. Recommended weapon upgrade: +25." }
+  spoilerTier: 3
+  wikiUrl: "https://eldenring.wiki.fextralife.com/Leyndell+Ashen+Capital"

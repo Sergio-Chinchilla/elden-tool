@@ -5,7 +5,7 @@ dist
 # Datos compilados: se generan con `npm run data:build`
 public/data
 
-# Salida en bruto de erdb (la normalizada va en data/generated)
+# Descarga en bruto de la fuente de datos generados (la convertida va en data/generated)
 data/raw
 
 .env
@@ -18,3 +18,4 @@ Thumbs.db
 
 # Planes de trabajo de /tarea
 .claude/work
+.playwright-cli

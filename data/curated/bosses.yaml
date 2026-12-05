@@ -5,7 +5,7 @@
   name: { es: "Margit, el Augurio Caído", en: "Margit, the Fell Omen" }
   dlc: base
   region: limgrave
-  zone: limgrave-overworld
+  zone: stormhill
   mandatory: true
   remembrance: false
   recommendedLevel: [20, 30]

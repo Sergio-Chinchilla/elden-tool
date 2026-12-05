@@ -12,7 +12,7 @@
     "dev": "npm run data:build && vite",
     "build": "npm run data:build && tsc -b && vite build",
     "preview": "vite preview",
-    "data:import": "tsx scripts/import-erdb.ts",
+    "data:import": "tsx scripts/import-catalog.ts",
     "data:build": "tsx scripts/build-data.ts",
     "data:validate": "tsx scripts/validate-data.ts",
     "data:schemas": "tsx scripts/export-schemas.ts",

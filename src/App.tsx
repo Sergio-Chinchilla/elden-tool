@@ -1,15 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { loadGameData, type GameData } from "./data/load";
 import { I18nProvider, translate } from "./i18n";
 import { DEFAULT_LANGUAGE } from "./model";
 import { Layout } from "./components/Layout";
+import { SpellPage } from "./pages/SpellPage";
+import { SpellsPage } from "./pages/SpellsPage";
+import { WeaponPage } from "./pages/WeaponPage";
+import { WeaponsPage } from "./pages/WeaponsPage";
 import { HomePage } from "./pages/HomePage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { SECTIONS } from "./sections";
 import { SettingsPage } from "./pages/SettingsPage";
 import { GameDataContext } from "./state/GameDataContext";
 import { SaveProvider, useSave } from "./state/SaveContext";
+
+/** Secciones ya implementadas; el resto muestra «En construcción». */
+const PAGES: Record<string, ReactElement> = { weapons: <WeaponsPage />, spells: <SpellsPage /> };
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; data: GameData };
 
@@ -54,9 +61,13 @@ function LocalizedApp() {
               <Route
                 key={path}
                 path={path}
-                element={<PlaceholderPage titleKey={titleKey} descriptionKey={descriptionKey} />}
+                element={
+                  PAGES[path] ?? <PlaceholderPage titleKey={titleKey} descriptionKey={descriptionKey} />
+                }
               />
             ))}
+            <Route path="weapons/:id" element={<WeaponPage />} />
+            <Route path="spells/:id" element={<SpellPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<HomePage />} />
           </Route>

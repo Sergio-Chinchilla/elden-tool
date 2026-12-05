@@ -37,7 +37,7 @@ export type CuratedData = {
   [K in CuratedCollectionName]: z.infer<(typeof CURATED_COLLECTIONS)[K]>[];
 };
 
-/** Ficheros de data/generated (salida normalizada de erdb). */
+/** Ficheros de data/generated (salida de scripts/import-catalog.ts). */
 export const GENERATED_COLLECTIONS = {
   weapons: GeneratedItemSchema,
   shields: GeneratedItemSchema,

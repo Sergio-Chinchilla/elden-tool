@@ -1,0 +1,70 @@
+import { Link, useLocation, useParams } from "react-router-dom";
+import { labelKey } from "../catalog/labels";
+import { boostersOf, isSpell } from "../catalog/spells";
+import { useI18n } from "../i18n";
+import { useGameData } from "../state/GameDataContext";
+import { StatList } from "./WeaponsPage";
+
+export function SpellPage() {
+  const { t, n } = useI18n();
+  const { items } = useGameData();
+  const { id } = useParams();
+  const location = useLocation();
+  // Volver a la lista con los mismos filtros con los que se llegó.
+  const from = (location.state as { from?: string } | null)?.from;
+  const backTo = from ? `/spells?${from}` : "/spells";
+
+  const spell = items.find((i) => i.id === id && isSpell(i));
+  if (!spell) {
+    return (
+      <section className="stack">
+        <p>{t("catalog.notFound")}</p>
+        <Link to={backTo}>{t("catalog.backToSpells")}</Link>
+      </section>
+    );
+  }
+
+  const name = n(spell.name);
+  const boosters = boostersOf(spell, items);
+
+  return (
+    <article className="stack catalog-item">
+      <Link to={backTo}>← {t("catalog.backToSpells")}</Link>
+      <header>
+        <h2 className="page-title">{name}</h2>
+        {name !== spell.name.en && (
+          <p className="muted">{t("catalog.detail.englishName", { name: spell.name.en })}</p>
+        )}
+        <p className="row">
+          <span className="badge">{t(labelKey("category", spell.category))}</span>
+          <span className="badge">{t(labelKey("dlc", spell.dlc))}</span>
+        </p>
+      </header>
+
+      <dl className="catalog-facts">
+        <dt>{t("catalog.col.requirements")}</dt>
+        <dd>
+          <StatList values={spell.requirements} />
+        </dd>
+        <dt>{t("catalog.col.fp")}</dt>
+        <dd>{spell.fpCost}</dd>
+        <dt>{t("catalog.col.slots")}</dt>
+        <dd>{spell.slots}</dd>
+        {boosters.length > 0 && (
+          <>
+            <dt>{t("catalog.detail.boostedBy")}</dt>
+            <dd>
+              <ul className="catalog-links">
+                {boosters.map((w) => (
+                  <li key={w.id}>
+                    <Link to={`/weapons/${w.id}`}>{n(w.name)}</Link>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
+      </dl>
+    </article>
+  );
+}
