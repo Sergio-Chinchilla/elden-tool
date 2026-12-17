@@ -75,6 +75,7 @@ Si algo no se puede expresar con los desplegables (o falta un boss, NPC o evento
 ## Mantenimiento
 
 - `public/admin/config.yml` **se genera** con `npm run cms:config` desde `scripts/build-cms-config.ts`, que toma las opciones (estados de NPC, tipos de condición…) de `src/model`. No lo edites a mano.
+- `public/admin/catalog-index.json` es el índice oculto del catálogo (id y nombre de cada objeto) que usa el desplegable «Objeto» de las etiquetas de builds. Se regenera con `npm run cms:config` (o con `npm run data:import`) y se sube al repositorio.
 - Si añades un campo al modelo, añádelo también en el script y regenera.
 - El editor reescribe los YAML al guardar: **se pierden los comentarios** (`# …`) de esos ficheros. Lo importante va en el campo **Notas**.
-- `item-extras.yaml` y `builds.yaml` se añadirán al editor en la fase 4, cuando exista el catálogo de objetos.
+- `item-extras.yaml` ya se edita en el editor; `builds.yaml` (presets) todavía no.

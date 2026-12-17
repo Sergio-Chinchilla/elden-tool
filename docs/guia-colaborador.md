@@ -89,6 +89,7 @@ El editor puede mostrar algunos botones en inglés (`Add` = añadir, `Save` = gu
 | **Pasos de misión** | Cada cosa que hay que hacer en la misión de un NPC | "Hablar con Ranni en la Torre de Ranni" |
 | **NPC** | Personajes con misión, y la lista ordenada de sus pasos | Ranni, Blaidd |
 | **Finales** | Los finales del juego, qué hacer y qué evitar | La Era de las Estrellas |
+| **Armas y objetos: etiquetas para builds** | Qué etiquetas tiene cada arma, escudo, catalizador o hechizo, para el buscador de builds; opcionalmente, cómo se consigue | Velo de luna: magia, DES, INT |
 | **Etiquetas** | Palabras para agrupar cosas | Gran Runa, Recuerdo, Fuego |
 
 ## 6. Los campos comunes, uno a uno
@@ -188,6 +189,20 @@ Pasos de misión → el paso → *Se pierde si…* → **Basta con que se cumpla
 - Poner un requisito que es consecuencia directa: la Gran Runa de Godrick requiere *Godrick → Derrotado*, y eso basta. No hace falta repetirlo en "Implica".
 - Activar un bloque y no añadir ninguna condición: el editor pedirá al menos una. Si no hace falta, desmarca la casilla del bloque.
 - Necesitar un boss, zona, NPC o evento que no aparece en la lista: hay que **crearlo antes** en su fichero.
+
+## 7 bis. Etiquetar armas para las builds
+
+1. En **Armas y objetos: etiquetas para builds**, pulsa **Añadir objeto**.
+2. En **Objeto**, escribe parte del nombre (en español o en inglés) y elígelo de la lista.
+3. En **Etiquetas para builds**, elige una o más (magia, sangrado, INT…).
+4. **Cómo conseguirlo** se puede dejar vacío.
+5. Guarda.
+
+Avisos:
+
+- Cada objeto solo puede aparecer **una vez**.
+- Las etiquetas de progresión (Gran Runa, Recuerdo…) no valen aquí.
+- Si un objeto no sale en el buscador, es que aún no está importado: avisa a Sergio.
 
 ## 8. Guardar y qué pasa después
 

@@ -129,7 +129,8 @@ export type GeneratedItem = z.infer<typeof GeneratedItemSchema>;
 export const ItemExtraSchema = z.strictObject({
   id: IdSchema,
   tags: z.array(IdSchema).min(1),
-  acquisition: AcquisitionSchema,
+  /** Opcional: se puede etiquetar un arma sin explicar todavía cómo se consigue. */
+  acquisition: AcquisitionSchema.optional(),
 });
 export type ItemExtra = z.infer<typeof ItemExtraSchema>;
 

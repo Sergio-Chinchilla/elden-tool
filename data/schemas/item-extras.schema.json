@@ -530,8 +530,7 @@
     },
     "required": [
       "id",
-      "tags",
-      "acquisition"
+      "tags"
     ],
     "additionalProperties": false
   },

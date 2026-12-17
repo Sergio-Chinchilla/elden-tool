@@ -1917,6 +1917,858 @@ collections:
                                     max: 713
               - *a4
               - *a8
+      - name: item-extras
+        label: "Armas y objetos: etiquetas para builds"
+        file: data/curated/item-extras.yaml
+        fields:
+          - name: items
+            label: "Armas y objetos: etiquetas para builds"
+            label_singular: objeto
+            widget: list
+            root: true
+            collapsed: true
+            summary: "{{fields.id}}"
+            fields:
+              - name: id
+                label: Objeto
+                hint: Escribe parte del nombre (en español o en inglés) para buscarlo.
+                widget: relation
+                collection: catalogo
+                file: indice
+                value_field: items.*.id
+                display_fields:
+                  - "{{items.*.label}}"
+                search_fields:
+                  - items.*.label
+                  - items.*.id
+              - name: tags
+                label: Etiquetas para builds
+                widget: relation
+                collection: datos
+                file: tags
+                value_field: items.*.id
+                display_fields:
+                  - "{{items.*.name.es}}"
+                search_fields:
+                  - items.*.name.es
+                  - items.*.id
+                multiple: true
+                min: 1
+                hint: Solo etiquetas de mecánica, temática, tipo o atributo (las de progresión no valen aquí).
+              - name: acquisition
+                label: Cómo conseguirlo (opcional)
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - name: description
+                    label: Descripción
+                    widget: object
+                    fields:
+                      - name: es
+                        label: Español (nombre oficial)
+                        widget: string
+                      - name: en
+                        label: Inglés (nombre oficial)
+                        widget: string
+                      - name: ca
+                        label: Catalán (opcional; si falta se usa el español)
+                        widget: string
+                        required: false
+                  - name: zone
+                    label: Zona donde se consigue
+                    widget: relation
+                    collection: datos
+                    file: zones
+                    value_field: items.*.id
+                    display_fields:
+                      - "{{items.*.name.es}}"
+                    search_fields:
+                      - items.*.name.es
+                      - items.*.id
+                    required: false
+                  - name: requires
+                    label: Requisitos
+                    hint: Lo que hay que haber hecho antes de poder conseguirlo.
+                    widget: object
+                    required: false
+                    collapsed: auto
+                    fields:
+                      - *a3
+                      - name: conditions
+                        label: Condiciones
+                        label_singular: condición
+                        widget: list
+                        min: 1
+                        types:
+                          - name: boss
+                            label: Boss
+                            summary: "Boss {{fields.boss}}: {{fields.state}}"
+                            fields:
+                              - name: boss
+                                label: Boss
+                                widget: relation
+                                collection: datos
+                                file: bosses
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Derrotado
+                                    value: defeated
+                                  - label: Sin derrotar todavía
+                                    value: alive
+                                default: defeated
+                          - name: npc
+                            label: NPC
+                            summary: "NPC {{fields.npc}}: {{fields.state}}"
+                            fields:
+                              - name: npc
+                                label: NPC
+                                widget: relation
+                                collection: datos
+                                file: npcs
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Vivo (amistoso)
+                                    value: alive
+                                  - label: Hostil (se arregla con Rocío Celestial)
+                                    value: hostile
+                                  - label: Muerto
+                                    value: dead
+                                  - label: Misión completada
+                                    value: quest-completed
+                                  - label: Misión fallida
+                                    value: quest-failed
+                                default: dead
+                          - name: zone
+                            label: Zona
+                            summary: "Zona {{fields.zone}}: {{fields.state}}"
+                            fields:
+                              - name: zone
+                                label: Zona
+                                widget: relation
+                                collection: datos
+                                file: zones
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Alcanzada
+                                    value: reached
+                                  - label: Sin alcanzar todavía
+                                    value: not-reached
+                                default: reached
+                          - name: event
+                            label: Evento del mundo
+                            summary: "Evento {{fields.event}}: {{fields.state}}"
+                            fields:
+                              - name: event
+                                label: Evento
+                                widget: relation
+                                collection: datos
+                                file: events
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Ha ocurrido
+                                    value: happened
+                                  - label: No ha ocurrido todavía
+                                    value: not-happened
+                                default: happened
+                          - name: item
+                            label: Objeto clave
+                            summary: "Objeto {{fields.item}}: {{fields.state}}"
+                            fields:
+                              - name: item
+                                label: Objeto clave
+                                widget: relation
+                                collection: datos
+                                file: key-items
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Conseguido
+                                    value: obtained
+                                  - label: Sin conseguir todavía
+                                    value: not-obtained
+                                default: obtained
+                          - name: quest-step
+                            label: Paso de misión
+                            summary: "Paso {{fields.step}}: {{fields.state}}"
+                            fields:
+                              - name: step
+                                label: Paso de misión
+                                widget: relation
+                                collection: datos
+                                file: quest-steps
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                                hint: Hablar con alguien, darle o usar un objeto, elegir en un diálogo, invadir…
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Hecho
+                                    value: done
+                                  - label: Sin hacer todavía
+                                    value: not-done
+                                default: done
+                          - name: count
+                            label: Cantidad de una etiqueta
+                            summary: Al menos {{fields.gte}} × {{fields.tag}}
+                            fields:
+                              - name: tag
+                                label: Etiqueta
+                                widget: relation
+                                collection: datos
+                                file: tags
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                                hint: Solo etiquetas de progresión (p. ej. Gran Runa)
+                              - name: gte
+                                label: Como mínimo
+                                widget: number
+                                value_type: int
+                                min: 1
+                                default: 1
+                          - name: level
+                            label: Nivel del personaje
+                            summary: Nivel {{fields.gte}} o más
+                            fields:
+                              - name: gte
+                                label: Nivel mínimo
+                                widget: number
+                                value_type: int
+                                min: 1
+                                max: 713
+                          - name: group
+                            label: Subgrupo de condiciones
+                            summary: Subgrupo ({{fields.mode}})
+                            fields:
+                              - *a3
+                              - name: conditions
+                                label: Condiciones del subgrupo
+                                widget: list
+                                min: 1
+                                types:
+                                  - name: boss
+                                    label: Boss
+                                    summary: "Boss {{fields.boss}}: {{fields.state}}"
+                                    fields:
+                                      - name: boss
+                                        label: Boss
+                                        widget: relation
+                                        collection: datos
+                                        file: bosses
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Derrotado
+                                            value: defeated
+                                          - label: Sin derrotar todavía
+                                            value: alive
+                                        default: defeated
+                                  - name: npc
+                                    label: NPC
+                                    summary: "NPC {{fields.npc}}: {{fields.state}}"
+                                    fields:
+                                      - name: npc
+                                        label: NPC
+                                        widget: relation
+                                        collection: datos
+                                        file: npcs
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Vivo (amistoso)
+                                            value: alive
+                                          - label: Hostil (se arregla con Rocío Celestial)
+                                            value: hostile
+                                          - label: Muerto
+                                            value: dead
+                                          - label: Misión completada
+                                            value: quest-completed
+                                          - label: Misión fallida
+                                            value: quest-failed
+                                        default: dead
+                                  - name: zone
+                                    label: Zona
+                                    summary: "Zona {{fields.zone}}: {{fields.state}}"
+                                    fields:
+                                      - name: zone
+                                        label: Zona
+                                        widget: relation
+                                        collection: datos
+                                        file: zones
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Alcanzada
+                                            value: reached
+                                          - label: Sin alcanzar todavía
+                                            value: not-reached
+                                        default: reached
+                                  - name: event
+                                    label: Evento del mundo
+                                    summary: "Evento {{fields.event}}: {{fields.state}}"
+                                    fields:
+                                      - name: event
+                                        label: Evento
+                                        widget: relation
+                                        collection: datos
+                                        file: events
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Ha ocurrido
+                                            value: happened
+                                          - label: No ha ocurrido todavía
+                                            value: not-happened
+                                        default: happened
+                                  - name: item
+                                    label: Objeto clave
+                                    summary: "Objeto {{fields.item}}: {{fields.state}}"
+                                    fields:
+                                      - name: item
+                                        label: Objeto clave
+                                        widget: relation
+                                        collection: datos
+                                        file: key-items
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Conseguido
+                                            value: obtained
+                                          - label: Sin conseguir todavía
+                                            value: not-obtained
+                                        default: obtained
+                                  - name: quest-step
+                                    label: Paso de misión
+                                    summary: "Paso {{fields.step}}: {{fields.state}}"
+                                    fields:
+                                      - name: step
+                                        label: Paso de misión
+                                        widget: relation
+                                        collection: datos
+                                        file: quest-steps
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                        hint: Hablar con alguien, darle o usar un objeto, elegir en un diálogo, invadir…
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Hecho
+                                            value: done
+                                          - label: Sin hacer todavía
+                                            value: not-done
+                                        default: done
+                                  - name: count
+                                    label: Cantidad de una etiqueta
+                                    summary: Al menos {{fields.gte}} × {{fields.tag}}
+                                    fields:
+                                      - name: tag
+                                        label: Etiqueta
+                                        widget: relation
+                                        collection: datos
+                                        file: tags
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                        hint: Solo etiquetas de progresión (p. ej. Gran Runa)
+                                      - name: gte
+                                        label: Como mínimo
+                                        widget: number
+                                        value_type: int
+                                        min: 1
+                                        default: 1
+                                  - name: level
+                                    label: Nivel del personaje
+                                    summary: Nivel {{fields.gte}} o más
+                                    fields:
+                                      - name: gte
+                                        label: Nivel mínimo
+                                        widget: number
+                                        value_type: int
+                                        min: 1
+                                        max: 713
+                  - name: lostIf
+                    label: Se pierde si…
+                    hint: Lo que hace que ya no se pueda conseguir.
+                    widget: object
+                    required: false
+                    collapsed: auto
+                    fields:
+                      - *a3
+                      - name: conditions
+                        label: Condiciones
+                        label_singular: condición
+                        widget: list
+                        min: 1
+                        types:
+                          - name: boss
+                            label: Boss
+                            summary: "Boss {{fields.boss}}: {{fields.state}}"
+                            fields:
+                              - name: boss
+                                label: Boss
+                                widget: relation
+                                collection: datos
+                                file: bosses
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Derrotado
+                                    value: defeated
+                                  - label: Sin derrotar todavía
+                                    value: alive
+                                default: defeated
+                          - name: npc
+                            label: NPC
+                            summary: "NPC {{fields.npc}}: {{fields.state}}"
+                            fields:
+                              - name: npc
+                                label: NPC
+                                widget: relation
+                                collection: datos
+                                file: npcs
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Vivo (amistoso)
+                                    value: alive
+                                  - label: Hostil (se arregla con Rocío Celestial)
+                                    value: hostile
+                                  - label: Muerto
+                                    value: dead
+                                  - label: Misión completada
+                                    value: quest-completed
+                                  - label: Misión fallida
+                                    value: quest-failed
+                                default: dead
+                          - name: zone
+                            label: Zona
+                            summary: "Zona {{fields.zone}}: {{fields.state}}"
+                            fields:
+                              - name: zone
+                                label: Zona
+                                widget: relation
+                                collection: datos
+                                file: zones
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Alcanzada
+                                    value: reached
+                                  - label: Sin alcanzar todavía
+                                    value: not-reached
+                                default: reached
+                          - name: event
+                            label: Evento del mundo
+                            summary: "Evento {{fields.event}}: {{fields.state}}"
+                            fields:
+                              - name: event
+                                label: Evento
+                                widget: relation
+                                collection: datos
+                                file: events
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Ha ocurrido
+                                    value: happened
+                                  - label: No ha ocurrido todavía
+                                    value: not-happened
+                                default: happened
+                          - name: item
+                            label: Objeto clave
+                            summary: "Objeto {{fields.item}}: {{fields.state}}"
+                            fields:
+                              - name: item
+                                label: Objeto clave
+                                widget: relation
+                                collection: datos
+                                file: key-items
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Conseguido
+                                    value: obtained
+                                  - label: Sin conseguir todavía
+                                    value: not-obtained
+                                default: obtained
+                          - name: quest-step
+                            label: Paso de misión
+                            summary: "Paso {{fields.step}}: {{fields.state}}"
+                            fields:
+                              - name: step
+                                label: Paso de misión
+                                widget: relation
+                                collection: datos
+                                file: quest-steps
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                                hint: Hablar con alguien, darle o usar un objeto, elegir en un diálogo, invadir…
+                              - name: state
+                                label: Estado
+                                widget: select
+                                options:
+                                  - label: Hecho
+                                    value: done
+                                  - label: Sin hacer todavía
+                                    value: not-done
+                                default: done
+                          - name: count
+                            label: Cantidad de una etiqueta
+                            summary: Al menos {{fields.gte}} × {{fields.tag}}
+                            fields:
+                              - name: tag
+                                label: Etiqueta
+                                widget: relation
+                                collection: datos
+                                file: tags
+                                value_field: items.*.id
+                                display_fields:
+                                  - "{{items.*.name.es}}"
+                                search_fields:
+                                  - items.*.name.es
+                                  - items.*.id
+                                hint: Solo etiquetas de progresión (p. ej. Gran Runa)
+                              - name: gte
+                                label: Como mínimo
+                                widget: number
+                                value_type: int
+                                min: 1
+                                default: 1
+                          - name: level
+                            label: Nivel del personaje
+                            summary: Nivel {{fields.gte}} o más
+                            fields:
+                              - name: gte
+                                label: Nivel mínimo
+                                widget: number
+                                value_type: int
+                                min: 1
+                                max: 713
+                          - name: group
+                            label: Subgrupo de condiciones
+                            summary: Subgrupo ({{fields.mode}})
+                            fields:
+                              - *a3
+                              - name: conditions
+                                label: Condiciones del subgrupo
+                                widget: list
+                                min: 1
+                                types:
+                                  - name: boss
+                                    label: Boss
+                                    summary: "Boss {{fields.boss}}: {{fields.state}}"
+                                    fields:
+                                      - name: boss
+                                        label: Boss
+                                        widget: relation
+                                        collection: datos
+                                        file: bosses
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Derrotado
+                                            value: defeated
+                                          - label: Sin derrotar todavía
+                                            value: alive
+                                        default: defeated
+                                  - name: npc
+                                    label: NPC
+                                    summary: "NPC {{fields.npc}}: {{fields.state}}"
+                                    fields:
+                                      - name: npc
+                                        label: NPC
+                                        widget: relation
+                                        collection: datos
+                                        file: npcs
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Vivo (amistoso)
+                                            value: alive
+                                          - label: Hostil (se arregla con Rocío Celestial)
+                                            value: hostile
+                                          - label: Muerto
+                                            value: dead
+                                          - label: Misión completada
+                                            value: quest-completed
+                                          - label: Misión fallida
+                                            value: quest-failed
+                                        default: dead
+                                  - name: zone
+                                    label: Zona
+                                    summary: "Zona {{fields.zone}}: {{fields.state}}"
+                                    fields:
+                                      - name: zone
+                                        label: Zona
+                                        widget: relation
+                                        collection: datos
+                                        file: zones
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Alcanzada
+                                            value: reached
+                                          - label: Sin alcanzar todavía
+                                            value: not-reached
+                                        default: reached
+                                  - name: event
+                                    label: Evento del mundo
+                                    summary: "Evento {{fields.event}}: {{fields.state}}"
+                                    fields:
+                                      - name: event
+                                        label: Evento
+                                        widget: relation
+                                        collection: datos
+                                        file: events
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Ha ocurrido
+                                            value: happened
+                                          - label: No ha ocurrido todavía
+                                            value: not-happened
+                                        default: happened
+                                  - name: item
+                                    label: Objeto clave
+                                    summary: "Objeto {{fields.item}}: {{fields.state}}"
+                                    fields:
+                                      - name: item
+                                        label: Objeto clave
+                                        widget: relation
+                                        collection: datos
+                                        file: key-items
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Conseguido
+                                            value: obtained
+                                          - label: Sin conseguir todavía
+                                            value: not-obtained
+                                        default: obtained
+                                  - name: quest-step
+                                    label: Paso de misión
+                                    summary: "Paso {{fields.step}}: {{fields.state}}"
+                                    fields:
+                                      - name: step
+                                        label: Paso de misión
+                                        widget: relation
+                                        collection: datos
+                                        file: quest-steps
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                        hint: Hablar con alguien, darle o usar un objeto, elegir en un diálogo, invadir…
+                                      - name: state
+                                        label: Estado
+                                        widget: select
+                                        options:
+                                          - label: Hecho
+                                            value: done
+                                          - label: Sin hacer todavía
+                                            value: not-done
+                                        default: done
+                                  - name: count
+                                    label: Cantidad de una etiqueta
+                                    summary: Al menos {{fields.gte}} × {{fields.tag}}
+                                    fields:
+                                      - name: tag
+                                        label: Etiqueta
+                                        widget: relation
+                                        collection: datos
+                                        file: tags
+                                        value_field: items.*.id
+                                        display_fields:
+                                          - "{{items.*.name.es}}"
+                                        search_fields:
+                                          - items.*.name.es
+                                          - items.*.id
+                                        hint: Solo etiquetas de progresión (p. ej. Gran Runa)
+                                      - name: gte
+                                        label: Como mínimo
+                                        widget: number
+                                        value_type: int
+                                        min: 1
+                                        default: 1
+                                  - name: level
+                                    label: Nivel del personaje
+                                    summary: Nivel {{fields.gte}} o más
+                                    fields:
+                                      - name: gte
+                                        label: Nivel mínimo
+                                        widget: number
+                                        value_type: int
+                                        min: 1
+                                        max: 713
+                  - *a8
+                  - *a9
       - name: endings
         label: Finales
         file: data/curated/endings.yaml
@@ -2797,3 +3649,23 @@ collections:
                     value: stat
                   - label: Progresión (Grandes Runas, Semillas Doradas…)
                     value: progress
+  - name: catalogo
+    label: Índice del catálogo (generado)
+    hide: true
+    files:
+      - name: indice
+        label: Índice del catálogo
+        file: public/admin/catalog-index.json
+        format: json
+        fields:
+          - name: items
+            label: Objetos
+            widget: list
+            root: true
+            fields:
+              - name: id
+                label: Id
+                widget: string
+              - name: label
+                label: Nombre
+                widget: string

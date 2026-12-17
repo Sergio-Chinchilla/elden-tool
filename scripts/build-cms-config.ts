@@ -26,7 +26,8 @@ import {
   type NpcState,
   type TagKind,
 } from "../src/model";
-import { ROOT } from "./lib/data";
+import { buildCatalogIndex } from "./lib/cms-index";
+import { ROOT, loadGenerated } from "./lib/data";
 
 // ---------------------------------------------------------------------------
 // Ajustes del repositorio y del inicio de sesión
@@ -293,6 +294,44 @@ const lostIfField = condition(
   "Puntos de no retorno: lo que hace que ya no se pueda conseguir o hacer.",
 );
 
+// --- Etiquetas de builds (item-extras) ---------------------------------------
+
+/** Desplegable de un objeto del catálogo (armas, escudos, catalizadores y hechizos), con buscador. */
+const catalogItemField: Field = {
+  name: "id",
+  label: "Objeto",
+  hint: "Escribe parte del nombre (en español o en inglés) para buscarlo.",
+  widget: "relation",
+  collection: "catalogo",
+  file: "indice",
+  value_field: "items.*.id",
+  display_fields: ["{{items.*.label}}"],
+  search_fields: ["items.*.label", "items.*.id"],
+};
+
+const itemExtraFields: Field[] = [
+  catalogItemField,
+  relation("tags", "Etiquetas para builds", "tags", {
+    multiple: true,
+    min: 1,
+    hint: "Solo etiquetas de mecánica, temática, tipo o atributo (las de progresión no valen aquí).",
+  }),
+  {
+    name: "acquisition",
+    label: "Cómo conseguirlo (opcional)",
+    widget: "object",
+    required: false,
+    collapsed: true,
+    fields: [
+      localized("description", "Descripción"),
+      relation("zone", "Zona donde se consigue", "zones", { required: false }),
+      condition("requires", "Requisitos", "Lo que hay que haber hecho antes de poder conseguirlo."),
+      condition("lostIf", "Se pierde si…", "Lo que hace que ya no se pueda conseguir."),
+      ...urlFields,
+    ],
+  },
+];
+
 // --- Campos comunes de los nodos de progresión -----------------------------
 
 function nodeFields(kind: string, extra: Field[], zoneRequired = false): Field[] {
@@ -438,6 +477,13 @@ const config = {
           spoilerField,
           urlFields[0]!,
         ]),
+        dataFile(
+          "item-extras",
+          "Armas y objetos: etiquetas para builds",
+          "objeto",
+          itemExtraFields,
+          "{{fields.id}}",
+        ),
         dataFile("endings", "Finales", "final", [
           idField,
           localized("name", "Nombre"),
@@ -483,8 +529,42 @@ const config = {
         ),
       ],
     },
+    {
+      // Solo para el desplegable «Objeto» de item-extras: oculta y sin poder editarla.
+      name: "catalogo",
+      label: "Índice del catálogo (generado)",
+      hide: true,
+      files: [
+        {
+          name: "indice",
+          label: "Índice del catálogo",
+          file: "public/admin/catalog-index.json",
+          format: "json",
+          fields: [
+            {
+              name: "items",
+              label: "Objetos",
+              widget: "list",
+              root: true,
+              fields: [
+                { name: "id", label: "Id", widget: "string" },
+                { name: "label", label: "Nombre", widget: "string" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
   ],
 };
+
+// Índice del catálogo (lo lee el desplegable «Objeto»). Sale de data/generated.
+const generated = loadGenerated();
+if (generated.errors.length > 0) {
+  console.error("✖ data/generated no es válido: ejecuta npm run data:validate");
+  process.exit(1);
+}
+const catalogIndex = buildCatalogIndex(Object.values(generated.data).flat());
 
 const header =
   "# GENERADO por scripts/build-cms-config.ts — no lo edites a mano: cambia el script y ejecuta\n" +
@@ -493,4 +573,5 @@ const header =
 const outDir = join(ROOT, "public", "admin");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "config.yml"), header + stringify(config, { lineWidth: 0 }));
-console.log("✔ public/admin/config.yml generado");
+writeFileSync(join(outDir, "catalog-index.json"), JSON.stringify(catalogIndex, null, 2) + "\n");
+console.log(`✔ public/admin/config.yml y catalog-index.json (${catalogIndex.length} objetos) generados`);

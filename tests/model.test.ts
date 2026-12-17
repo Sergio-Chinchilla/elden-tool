@@ -3,6 +3,7 @@ import {
   BossSchema,
   ConditionSchema,
   IdSchema,
+  ItemExtraSchema,
   ProgressNodeSchema,
   ZoneSchema,
   collectConditionRefs,
@@ -131,5 +132,11 @@ describe("nodos de progresión", () => {
     };
     expect(BossSchema.safeParse(boss).success).toBe(false);
     expect(BossSchema.safeParse({ ...boss, zone: "crumbling-farum-azula" }).success).toBe(true);
+  });
+});
+
+describe("ItemExtraSchema", () => {
+  it("acepta etiquetas sin «cómo conseguirlo»", () => {
+    expect(ItemExtraSchema.safeParse({ id: "moonveil", tags: ["magic"] }).success).toBe(true);
   });
 });

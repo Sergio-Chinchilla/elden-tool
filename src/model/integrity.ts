@@ -164,10 +164,10 @@ export function checkIntegrity(curated: CuratedData, generated: GeneratedData): 
     seenExtras.add(extra.id);
     if (!itemIds.has(extra.id)) issue("item-extras", extra.id, "el objeto no existe en data/generated");
     checkTags("item-extras", extra.id, extra.tags, buildTagKinds);
-    if (extra.acquisition.zone && !zoneIds.has(extra.acquisition.zone))
+    if (extra.acquisition?.zone && !zoneIds.has(extra.acquisition.zone))
       issue("item-extras", extra.id, `acquisition.zone: la zona "${extra.acquisition.zone}" no existe`);
-    checkCondition("item-extras", extra.id, "acquisition.requires", extra.acquisition.requires);
-    checkCondition("item-extras", extra.id, "acquisition.lostIf", extra.acquisition.lostIf);
+    checkCondition("item-extras", extra.id, "acquisition.requires", extra.acquisition?.requires);
+    checkCondition("item-extras", extra.id, "acquisition.lostIf", extra.acquisition?.lostIf);
   }
   for (const build of curated.builds) {
     for (const i of build.items) if (!itemIds.has(i)) issue("builds", build.id, `el objeto "${i}" no existe`);

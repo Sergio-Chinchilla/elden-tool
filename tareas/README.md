@@ -32,8 +32,10 @@ Al terminar, Claude Code debe dar la **explicación para principiantes** y la **
 | TAREA-006 · Rediseño de «Armes» | Barra lateral de filtros con chips, tabla legible y tarjetas en el móvil | 005 |
 | TAREA-007 · Importar hechizos | 84 hechizos y 129 encantamientos con requisitos, PF y familia | 006 |
 | TAREA-008 · Tarjetas y ficha de hechizo | Componente de tarjeta, hechizos que potencia cada catalizador y ficha de hechizo | 007 |
+| TAREA-009 · Etiquetas de builds en el editor | Buscador de los 700 objetos y etiquetas en el editor visual | — |
+| TAREA-010 · Sección Bosses | Bosses por región y zona, requisitos en frases y casilla de derrotado | — |
 
-La 004 no toca código y se puede lanzar en paralelo con las demás.
+La 004 no toca código y se puede lanzar en paralelo con las demás. La 009 y la 010 son independientes entre sí.
 
 ## Estados
 

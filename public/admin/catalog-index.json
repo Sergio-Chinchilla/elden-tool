@@ -1,0 +1,2802 @@
+[
+  {
+    "id": "o-flame",
+    "label": "¡Oh, llama! · O, Flame! (encantamiento)"
+  },
+  {
+    "id": "scarlet-aeonia",
+    "label": "Aeonia carmesí · Scarlet Aeonia (encantamiento)"
+  },
+  {
+    "id": "magic-downpour",
+    "label": "Aguacero mágico · Magic Downpour (hechizo)"
+  },
+  {
+    "id": "scorpions-stinger",
+    "label": "Aguijón de escorpión · Scorpion's Stinger (arma)"
+  },
+  {
+    "id": "frozen-needle",
+    "label": "Aguja congelada · Frozen Needle (arma)"
+  },
+  {
+    "id": "thiolliers-hidden-needle",
+    "label": "Aguja oculta de Thiollier · Thiollier's Hidden Needle (arma, DLC)"
+  },
+  {
+    "id": "wing-of-astel",
+    "label": "Ala de Astel · Wing of Astel (arma)"
+  },
+  {
+    "id": "halberd",
+    "label": "Alabarda · Halberd (arma)"
+  },
+  {
+    "id": "banished-knights-halberd",
+    "label": "Alabarda de caballero proscrito · Banished Knight's Halberd (arma)"
+  },
+  {
+    "id": "dragon-halberd",
+    "label": "Alabarda de dragón · Dragon Halberd (arma)"
+  },
+  {
+    "id": "gargoyles-halberd",
+    "label": "Alabarda de gárgola · Gargoyle's Halberd (arma)"
+  },
+  {
+    "id": "golems-halberd",
+    "label": "Alabarda de gólem · Golem's Halberd (arma)"
+  },
+  {
+    "id": "ripple-crescent-halberd",
+    "label": "Alabarda de medialuna · Ripple Crescent Halberd (arma)"
+  },
+  {
+    "id": "golden-halberd",
+    "label": "Alabarda dorada · Golden Halberd (arma)"
+  },
+  {
+    "id": "gargoyles-black-halberd",
+    "label": "Alabarda negra de gárgola · Gargoyle's Black Halberd (arma)"
+  },
+  {
+    "id": "ghostflame-breath",
+    "label": "Aliento de llama espectral · Ghostflame Breath (encantamiento, DLC)"
+  },
+  {
+    "id": "magma-breath",
+    "label": "Aliento de magma · Magma Breath (encantamiento)"
+  },
+  {
+    "id": "glintstone-breath",
+    "label": "Aliento de piedras refulgentes · Glintstone Breath (encantamiento)"
+  },
+  {
+    "id": "rotten-breath",
+    "label": "Aliento podrido · Rotten Breath (encantamiento)"
+  },
+  {
+    "id": "crystal-barrage",
+    "label": "Aluvión de cristales · Crystal Barrage (hechizo)"
+  },
+  {
+    "id": "rusted-anchor",
+    "label": "Ancla oxidada · Rusted Anchor (arma)"
+  },
+  {
+    "id": "radagons-rings-of-light",
+    "label": "Anillo de luz de Radagon · Radagon's Rings of Light (encantamiento)"
+  },
+  {
+    "id": "multilayered-ring-of-light",
+    "label": "Anillo de luz en capas · Multilayered Ring of Light (encantamiento, DLC)"
+  },
+  {
+    "id": "rings-of-spectral-light",
+    "label": "Anillos de luz espectral · Rings of Spectral Light (hechizo, DLC)"
+  },
+  {
+    "id": "triple-rings-of-light",
+    "label": "Anillos de luz triples · Triple Rings of Light (encantamiento)"
+  },
+  {
+    "id": "torch",
+    "label": "Antorcha · Torch (arma)"
+  },
+  {
+    "id": "torchpole",
+    "label": "Antorcha alargada · Torchpole (arma)"
+  },
+  {
+    "id": "steel-wire-torch",
+    "label": "Antorcha de acero · Steel-Wire Torch (arma)"
+  },
+  {
+    "id": "sentrys-torch",
+    "label": "Antorcha de centinela · Sentry's Torch (arma)"
+  },
+  {
+    "id": "ghostflame-torch",
+    "label": "Antorcha de llama espectral · Ghostflame Torch (arma)"
+  },
+  {
+    "id": "nanayas-torch",
+    "label": "Antorcha de Nanaya · Nanaya's Torch (arma, DLC)"
+  },
+  {
+    "id": "st-trinas-torch",
+    "label": "Antorcha de Santa Trina · St. Trina's Torch (arma)"
+  },
+  {
+    "id": "beast-repellent-torch",
+    "label": "Antorcha repelente de bestias · Beast-Repellent Torch (arma)"
+  },
+  {
+    "id": "giant-crusher",
+    "label": "Aplastagigantes · Giant-Crusher (arma)"
+  },
+  {
+    "id": "arbalest",
+    "label": "Arbalesta · Arbalest (arma)"
+  },
+  {
+    "id": "minor-erdtree",
+    "label": "Árbol Áureo pequeño · Minor Erdtree (encantamiento, DLC)"
+  },
+  {
+    "id": "silurias-tree",
+    "label": "Árbol de Siluria · Siluria's Tree (arma)"
+  },
+  {
+    "id": "harp-bow",
+    "label": "Arco arpa · Harp Bow (arma)"
+  },
+  {
+    "id": "composite-bow",
+    "label": "Arco compuesto · Composite Bow (arma)"
+  },
+  {
+    "id": "shortbow",
+    "label": "Arco corto · Shortbow (arma)"
+  },
+  {
+    "id": "misbegotten-shortbow",
+    "label": "Arco corto de bastardo · Misbegotten Shortbow (arma)"
+  },
+  {
+    "id": "red-branch-shortbow",
+    "label": "Arco corto de rama roja · Red Branch Shortbow (arma)"
+  },
+  {
+    "id": "albinauric-bow",
+    "label": "Arco de albináurico · Albinauric Bow (arma)"
+  },
+  {
+    "id": "horn-bow",
+    "label": "Arco de cuerno · Horn Bow (arma)"
+  },
+  {
+    "id": "bone-bow",
+    "label": "Arco de hueso · Bone Bow (arma, DLC)"
+  },
+  {
+    "id": "glintstone-arc",
+    "label": "Arco de piedra refulgente · Glintstone Arc (hechizo)"
+  },
+  {
+    "id": "pulley-bow",
+    "label": "Arco de polea · Pulley Bow (arma)"
+  },
+  {
+    "id": "erdtree-bow",
+    "label": "Arco del Árbol Áureo · Erdtree Bow (arma)"
+  },
+  {
+    "id": "giant-golden-arc",
+    "label": "Arco dorado gigante · Giant Golden Arc (encantamiento, DLC)"
+  },
+  {
+    "id": "greatbow",
+    "label": "Arco grande · Greatbow (arma)"
+  },
+  {
+    "id": "golem-greatbow",
+    "label": "Arco grande de gólem · Golem Greatbow (arma)"
+  },
+  {
+    "id": "igons-greatbow",
+    "label": "Arco grande de Igon · Igon's Greatbow (arma, DLC)"
+  },
+  {
+    "id": "lion-greatbow",
+    "label": "Arco grande de león · Lion Greatbow (arma)"
+  },
+  {
+    "id": "lorettas-greatbow",
+    "label": "Arco grande de Loretta · Loretta's Greatbow (hechizo)"
+  },
+  {
+    "id": "erdtree-greatbow",
+    "label": "Arco grande del Árbol Áureo · Erdtree Greatbow (arma)"
+  },
+  {
+    "id": "longbow",
+    "label": "Arco largo · Longbow (arma)"
+  },
+  {
+    "id": "ansbachs-longbow",
+    "label": "Arco largo de Ansbach · Ansbach's Longbow (arma, DLC)"
+  },
+  {
+    "id": "black-bow",
+    "label": "Arco negro · Black Bow (arma)"
+  },
+  {
+    "id": "serpent-bow",
+    "label": "Arco serpentino · Serpent Bow (arma)"
+  },
+  {
+    "id": "golden-arcs",
+    "label": "Arcos dorados · Golden Arcs (encantamiento, DLC)"
+  },
+  {
+    "id": "burn-o-flame",
+    "label": "Arde, ¡oh, llama! · Burn, O Flame! (encantamiento)"
+  },
+  {
+    "id": "scholars-armament",
+    "label": "Armamento de erudito · Scholar's Armament (hechizo)"
+  },
+  {
+    "id": "claymans-harpoon",
+    "label": "Arpón de hombre de barro · Clayman's Harpoon (arma)"
+  },
+  {
+    "id": "dryleaf-arts",
+    "label": "Artes marciales de hojaseca · Dryleaf Arts (arma, DLC)"
+  },
+  {
+    "id": "lightning-strike",
+    "label": "Ataque fulgurante · Lightning Strike (encantamiento)"
+  },
+  {
+    "id": "ancient-dragons-lightning-strike",
+    "label": "Ataque fulgurante de dragón antiguo · Ancient Dragons' Lightning Strike (encantamiento)"
+  },
+  {
+    "id": "howl-of-shabriri",
+    "label": "Aullido de Shabriri · Howl of Shabriri (encantamiento)"
+  },
+  {
+    "id": "lords-aid",
+    "label": "Ayuda de señor · Lord's Aid (encantamiento)"
+  },
+  {
+    "id": "prelates-inferno-crozier",
+    "label": "Báculo infernal de prelado · Prelate's Inferno Crozier (arma)"
+  },
+  {
+    "id": "hand-ballista",
+    "label": "Balista de mano · Hand Ballista (arma)"
+  },
+  {
+    "id": "pulley-crossbow",
+    "label": "Ballesta con polea · Pulley Crossbow (arma)"
+  },
+  {
+    "id": "spread-crossbow",
+    "label": "Ballesta de extensión · Spread Crossbow (arma, DLC)"
+  },
+  {
+    "id": "full-moon-crossbow",
+    "label": "Ballesta de la Luna Llena · Full Moon Crossbow (arma)"
+  },
+  {
+    "id": "repeating-crossbow",
+    "label": "Ballesta de repetición · Repeating Crossbow (arma, DLC)"
+  },
+  {
+    "id": "soldiers-crossbow",
+    "label": "Ballesta de soldado · Soldier's Crossbow (arma)"
+  },
+  {
+    "id": "light-crossbow",
+    "label": "Ballesta ligera · Light Crossbow (arma)"
+  },
+  {
+    "id": "crepuss-black-key-crossbow",
+    "label": "Ballesta negra de Crepus · Crepus's Black-Key Crossbow (arma)"
+  },
+  {
+    "id": "heavy-crossbow",
+    "label": "Ballesta pesada · Heavy Crossbow (arma)"
+  },
+  {
+    "id": "thopss-barrier",
+    "label": "Barrera de Thops · Thops's Barrier (hechizo)"
+  },
+  {
+    "id": "barrier-of-gold",
+    "label": "Barrera dorada · Barrier of Gold (encantamiento)"
+  },
+  {
+    "id": "albinauric-staff",
+    "label": "Bastón albináurico · Albinauric Staff (catalizador)"
+  },
+  {
+    "id": "glintstone-staff",
+    "label": "Bastón con piedra refulgente · Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "astrologers-staff",
+    "label": "Bastón de astrólogo · Astrologer's Staff (catalizador)"
+  },
+  {
+    "id": "staff-of-the-avatar",
+    "label": "Bastón de avatar · Staff of the Avatar (arma)"
+  },
+  {
+    "id": "staff-of-the-guilty",
+    "label": "Bastón de condenado · Staff of the Guilty (catalizador)"
+  },
+  {
+    "id": "crystal-staff",
+    "label": "Bastón de cristal · Crystal Staff (catalizador)"
+  },
+  {
+    "id": "rotten-crystal-staff",
+    "label": "Bastón de cristal pútrido · Rotten Crystal Staff (catalizador)"
+  },
+  {
+    "id": "diggers-staff",
+    "label": "Bastón de excavador · Digger's Staff (catalizador)"
+  },
+  {
+    "id": "carian-glintblade-staff",
+    "label": "Bastón de hojas refulgentes cariano · Carian Glintblade Staff (catalizador)"
+  },
+  {
+    "id": "staff-of-loss",
+    "label": "Bastón de la pérdida · Staff of Loss (catalizador)"
+  },
+  {
+    "id": "meteorite-staff",
+    "label": "Bastón de meteorito · Meteorite Staff (catalizador)"
+  },
+  {
+    "id": "watchdogs-staff",
+    "label": "Bastón de perro guardián · Watchdog's Staff (arma)"
+  },
+  {
+    "id": "carian-glintstone-staff",
+    "label": "Bastón de piedra refulgente cariano · Carian Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "azurs-glintstone-staff",
+    "label": "Bastón de piedra refulgente de Azur · Azur's Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "gelmir-glintstone-staff",
+    "label": "Bastón de piedra refulgente de Gelmir · Gelmir Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "academy-glintstone-staff",
+    "label": "Bastón de piedra refulgente de la Academia · Academy Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "lusats-glintstone-staff",
+    "label": "Bastón de piedra refulgente de Lusat · Lusat's Glintstone Staff (catalizador)"
+  },
+  {
+    "id": "demi-human-queens-staff",
+    "label": "Bastón de reina semihumana · Demi-Human Queen's Staff (catalizador)"
+  },
+  {
+    "id": "staff-of-the-great-beyond",
+    "label": "Bastón del más allá · Staff of the Great Beyond (catalizador, DLC)"
+  },
+  {
+    "id": "prince-of-deaths-staff",
+    "label": "Bastón del Príncipe de la Muerte · Prince of Death's Staff (catalizador)"
+  },
+  {
+    "id": "maternal-staff",
+    "label": "Bastón materno · Maternal Staff (catalizador, DLC)"
+  },
+  {
+    "id": "rotten-staff",
+    "label": "Bastón putrefacto · Rotten Staff (arma)"
+  },
+  {
+    "id": "blessing-of-the-erdtree",
+    "label": "Bendición del Árbol Áureo · Blessing of the Erdtree (encantamiento)"
+  },
+  {
+    "id": "dragonbolt-blessing",
+    "label": "Bendición del dracorrayo · Dragonbolt Blessing (encantamiento)"
+  },
+  {
+    "id": "iron-ball",
+    "label": "Bola de hierro · Iron Ball (arma)"
+  },
+  {
+    "id": "frenzyflame-perfume-bottle",
+    "label": "Botella de perfume de llama frenética · Frenzyflame Perfume Bottle (arma, DLC)"
+  },
+  {
+    "id": "deadly-poison-perfume-bottle",
+    "label": "Botella de perfume de veneno mortal · Deadly Poison Perfume Bottle (arma, DLC)"
+  },
+  {
+    "id": "lightning-perfume-bottle",
+    "label": "Botella de perfume fulgurante · Lightning Perfume Bottle (arma, DLC)"
+  },
+  {
+    "id": "chilling-perfume-bottle",
+    "label": "Botella de perfume gélido · Chilling Perfume Bottle (arma, DLC)"
+  },
+  {
+    "id": "firespark-perfume-bottle",
+    "label": "Botella de perfume ígneo · Firespark Perfume Bottle (arma, DLC)"
+  },
+  {
+    "id": "falchion",
+    "label": "Bracamarte · Falchion (arma)"
+  },
+  {
+    "id": "bloodfiends-arm",
+    "label": "Brazo de sanguinemigo · Bloodfiend's Arm (arma, DLC)"
+  },
+  {
+    "id": "buckler",
+    "label": "Broquel · Buckler (escudo)"
+  },
+  {
+    "id": "oracle-bubbles",
+    "label": "Burbujas oraculares · Oracle Bubbles (hechizo)"
+  },
+  {
+    "id": "family-heads",
+    "label": "Cabezas de familia · Family Heads (arma)"
+  },
+  {
+    "id": "cranial-vessel-candlestand",
+    "label": "Candelabro craneal · Cranial Vessel Candlestand (arma)"
+  },
+  {
+    "id": "inquisitors-girandole",
+    "label": "Candelabro de inquisidor · Inquisitor's Girandole (arma)"
+  },
+  {
+    "id": "magma-whip-candlestick",
+    "label": "Candelabro látigo de magma · Magma Whip Candlestick (arma)"
+  },
+  {
+    "id": "rabbaths-cannon",
+    "label": "Cañón de Rabbath · Rabbath's Cannon (arma, DLC)"
+  },
+  {
+    "id": "jar-cannon",
+    "label": "Cañón de tarro · Jar Cannon (arma)"
+  },
+  {
+    "id": "cannon-of-haima",
+    "label": "Cañonazo de Haima · Cannon of Haima (hechizo)"
+  },
+  {
+    "id": "aspects-of-the-crucible-breath",
+    "label": "Características del crisol: Aliento · Aspects of the Crucible: Breath (encantamiento)"
+  },
+  {
+    "id": "aspects-of-the-crucible-tail",
+    "label": "Características del crisol: Cola · Aspects of the Crucible: Tail (encantamiento)"
+  },
+  {
+    "id": "aspects-of-the-crucible-horns",
+    "label": "Características del crisol: Cuernos · Aspects of the Crucible: Horns (encantamiento)"
+  },
+  {
+    "id": "aspects-of-the-crucible-thorns",
+    "label": "Características del crisol: Espinas · Aspects of the Crucible: Thorns (encantamiento, DLC)"
+  },
+  {
+    "id": "aspects-of-the-crucible-bloom",
+    "label": "Características del crisol: Florecer · Aspects of the Crucible: Bloom (encantamiento, DLC)"
+  },
+  {
+    "id": "serpent-hunter",
+    "label": "Cazador de serpientes · Serpent-Hunter (arma)"
+  },
+  {
+    "id": "shadow-bait",
+    "label": "Cebo sombrío · Shadow Bait (encantamiento)"
+  },
+  {
+    "id": "caestus",
+    "label": "Cestus · Caestus (arma)"
+  },
+  {
+    "id": "spiked-caestus",
+    "label": "Cestus con pinchos · Spiked Caestus (arma)"
+  },
+  {
+    "id": "devourers-scepter",
+    "label": "Cetro de devorador · Devourer's Scepter (arma)"
+  },
+  {
+    "id": "scepter-of-the-all-knowing",
+    "label": "Cetro del Omnisciente · Scepter of the All-Knowing (arma)"
+  },
+  {
+    "id": "carian-regal-scepter",
+    "label": "Cetro regio cariano · Carian Regal Scepter (catalizador)"
+  },
+  {
+    "id": "curseblades-cirque",
+    "label": "Chakram de hojamaldita · Curseblade's Cirque (arma, DLC)"
+  },
+  {
+    "id": "smithscript-cirque",
+    "label": "Chakram de letra herrérica · Smithscript Cirque (arma, DLC)"
+  },
+  {
+    "id": "catch-flame",
+    "label": "Chasquido ardiente · Catch Flame (encantamiento)"
+  },
+  {
+    "id": "scimitar",
+    "label": "Cimitarra · Scimitar (arma)"
+  },
+  {
+    "id": "cinquedea",
+    "label": "Cinquedea (arma)"
+  },
+  {
+    "id": "carian-phalanx",
+    "label": "Círculo cariano · Carian Phalanx (hechizo)"
+  },
+  {
+    "id": "greatblade-phalanx",
+    "label": "Círculo de espadones · Greatblade Phalanx (hechizo)"
+  },
+  {
+    "id": "glintblade-phalanx",
+    "label": "Círculo de hojas refulgentes · Glintblade Phalanx (hechizo)"
+  },
+  {
+    "id": "claymore",
+    "label": "Claymore (arma)"
+  },
+  {
+    "id": "bloodhounds-fang",
+    "label": "Colmillo de sabueso · Bloodhound's Fang (arma)"
+  },
+  {
+    "id": "venomous-fang",
+    "label": "Colmillo ponzoñoso · Venomous Fang (arma)"
+  },
+  {
+    "id": "comet",
+    "label": "Cometa · Comet (hechizo)"
+  },
+  {
+    "id": "comet-azur",
+    "label": "Cometa Azur · Comet Azur (hechizo)"
+  },
+  {
+    "id": "glintstone-cometshard",
+    "label": "Cometa esquirlado de piedra refulgente · Glintstone Cometshard (hechizo)"
+  },
+  {
+    "id": "night-comet",
+    "label": "Cometa nocturno · Night Comet (hechizo)"
+  },
+  {
+    "id": "frozen-armament",
+    "label": "Congelar armamento · Frozen Armament (hechizo)"
+  },
+  {
+    "id": "bestial-constitution",
+    "label": "Constitución de bestia · Bestial Constitution (encantamiento)"
+  },
+  {
+    "id": "celebrants-skull",
+    "label": "Cráneo ceremonial · Celebrant's Skull (arma)"
+  },
+  {
+    "id": "shattering-crystal",
+    "label": "Cristal devastador · Shattering Crystal (hechizo)"
+  },
+  {
+    "id": "butchering-knife",
+    "label": "Cuchillo de carnicero · Butchering Knife (arma)"
+  },
+  {
+    "id": "bonny-butchering-knife",
+    "label": "Cuchillo de carnicero de Bonny · Bonny Butchering Knife (arma, DLC)"
+  },
+  {
+    "id": "crystal-knife",
+    "label": "Cuchillo de cristal · Crystal Knife (arma)"
+  },
+  {
+    "id": "black-knife",
+    "label": "Cuchillo negro · Black Knife (arma)"
+  },
+  {
+    "id": "envoys-horn",
+    "label": "Cuerno de emisario · Envoy's Horn (arma)"
+  },
+  {
+    "id": "winged-greathorn",
+    "label": "Cuerno grande alado · Winged Greathorn (arma)"
+  },
+  {
+    "id": "envoys-greathorn",
+    "label": "Cuerno grande de emisario · Envoy's Greathorn (arma)"
+  },
+  {
+    "id": "envoys-long-horn",
+    "label": "Cuerno largo de emisario · Envoy's Long Horn (arma)"
+  },
+  {
+    "id": "heal",
+    "label": "Curación · Heal (encantamiento)"
+  },
+  {
+    "id": "heal-from-afar",
+    "label": "Curación a distancia · Heal from Afar (encantamiento, DLC)"
+  },
+  {
+    "id": "erdtree-heal",
+    "label": "Curación de Árbol Áureo · Erdtree Heal (encantamiento)"
+  },
+  {
+    "id": "order-healing",
+    "label": "Curación de la Orden · Order Healing (encantamiento)"
+  },
+  {
+    "id": "lords-heal",
+    "label": "Curación de señor · Lord's Heal (encantamiento)"
+  },
+  {
+    "id": "great-heal",
+    "label": "Curación superior · Great Heal (encantamiento)"
+  },
+  {
+    "id": "urgent-heal",
+    "label": "Curación urgente · Urgent Heal (encantamiento)"
+  },
+  {
+    "id": "cure-poison",
+    "label": "Curar veneno · Cure Poison (encantamiento)"
+  },
+  {
+    "id": "dagger",
+    "label": "Daga · Dagger (arma)"
+  },
+  {
+    "id": "erdsteel-dagger",
+    "label": "Daga de acero áureo · Erdsteel Dagger (arma)"
+  },
+  {
+    "id": "smithscript-dagger",
+    "label": "Daga de letra herrérica · Smithscript Dagger (arma, DLC)"
+  },
+  {
+    "id": "parrying-dagger",
+    "label": "Daga elusiva · Parrying Dagger (arma)"
+  },
+  {
+    "id": "main-gauche",
+    "label": "Daga izquierda · Main-gauche (arma, DLC)"
+  },
+  {
+    "id": "bloodstained-dagger",
+    "label": "Daga manchada de sangre · Bloodstained Dagger (arma)"
+  },
+  {
+    "id": "cipher-pata",
+    "label": "Dandpatta cifrada · Cipher Pata (arma)"
+  },
+  {
+    "id": "ringed-finger",
+    "label": "Dedo anillado · Ringed Finger (arma)"
+  },
+  {
+    "id": "gazing-finger",
+    "label": "Dedo observador · Gazing Finger (arma, DLC)"
+  },
+  {
+    "id": "cherishing-fingers",
+    "label": "Dedos estimados · Cherishing Fingers (hechizo, DLC)"
+  },
+  {
+    "id": "miriams-vanishing",
+    "label": "Desaparición de Miriam · Miriam's Vanishing (hechizo, DLC)"
+  },
+  {
+    "id": "rock-blaster",
+    "label": "Desintegrador de rocas · Rock Blaster (hechizo)"
+  },
+  {
+    "id": "dismounter",
+    "label": "Desmontadora · Dismounter (arma)"
+  },
+  {
+    "id": "godskin-peeler",
+    "label": "Desollador sacrodermo · Godskin Peeler (arma)"
+  },
+  {
+    "id": "forked-hatchet",
+    "label": "Destral bifurcado · Forked Hatchet (arma)"
+  },
+  {
+    "id": "icerind-hatchet",
+    "label": "Destral de corteza helada · Icerind Hatchet (arma)"
+  },
+  {
+    "id": "forked-tongue-hatchet",
+    "label": "Destral de lengua bífida · Forked-Tongue Hatchet (arma, DLC)"
+  },
+  {
+    "id": "discus-of-light",
+    "label": "Disco de luz · Discus of Light (encantamiento)"
+  },
+  {
+    "id": "magma-shot",
+    "label": "Disparo de magma · Magma Shot (hechizo)"
+  },
+  {
+    "id": "lorettas-mastery",
+    "label": "Dominio de Loretta · Loretta's Mastery (hechizo)"
+  },
+  {
+    "id": "blessings-boon",
+    "label": "Don de la bendición · Blessing's Boon (encantamiento)"
+  },
+  {
+    "id": "dragonbolt-of-florissax",
+    "label": "Dracorrayo de Florissax · Dragonbolt of Florissax (encantamiento, DLC)"
+  },
+  {
+    "id": "vykes-dragonbolt",
+    "label": "Dracorrayo de Vyke · Vyke's Dragonbolt (encantamiento)"
+  },
+  {
+    "id": "grafted-dragon",
+    "label": "Dragón injertado · Grafted Dragon (arma)"
+  },
+  {
+    "id": "electrify-armament",
+    "label": "Electrificar armamento · Electrify Armament (encantamiento)"
+  },
+  {
+    "id": "electrocharge",
+    "label": "Electrocarga · Electrocharge (encantamiento, DLC)"
+  },
+  {
+    "id": "rejection",
+    "label": "Empuje · Rejection (encantamiento)"
+  },
+  {
+    "id": "swarm-of-flies",
+    "label": "Enjambre de moscas · Swarm of Flies (encantamiento)"
+  },
+  {
+    "id": "poison-armament",
+    "label": "Envenenar armamento · Poison Armament (encantamiento)"
+  },
+  {
+    "id": "golden-epitaph",
+    "label": "Epitafio dorado · Golden Epitaph (arma)"
+  },
+  {
+    "id": "heater-shield",
+    "label": "Escudo apuntado · Heater Shield (escudo)"
+  },
+  {
+    "id": "beast-crest-heater-shield",
+    "label": "Escudo apuntado con blasón de bestia · Beast Crest Heater Shield (escudo)"
+  },
+  {
+    "id": "eclipse-crest-heater-shield",
+    "label": "Escudo apuntado con blasón de eclipse · Eclipse Crest Heater Shield (escudo)"
+  },
+  {
+    "id": "blue-crest-heater-shield",
+    "label": "Escudo apuntado con blasón fosco · Blue Crest Heater Shield (escudo)"
+  },
+  {
+    "id": "red-crest-heater-shield",
+    "label": "Escudo apuntado con blasón rojo · Red Crest Heater Shield (escudo)"
+  },
+  {
+    "id": "inverted-hawk-heater-shield",
+    "label": "Escudo apuntado con halcón invertido · Inverted Hawk Heater Shield (escudo)"
+  },
+  {
+    "id": "smoldering-shield",
+    "label": "Escudo ardiente · Smoldering Shield (escudo)"
+  },
+  {
+    "id": "blue-white-wooden-shield",
+    "label": "Escudo blanquiazul de madera · Blue-White Wooden Shield (escudo)"
+  },
+  {
+    "id": "pillory-shield",
+    "label": "Escudo cepo · Pillory Shield (escudo)"
+  },
+  {
+    "id": "one-eyed-shield",
+    "label": "Escudo cíclope · One-Eyed Shield (escudo)"
+  },
+  {
+    "id": "ice-crest-shield",
+    "label": "Escudo con blasón de hielo · Ice Crest Shield (escudo)"
+  },
+  {
+    "id": "wolf-crest-shield",
+    "label": "Escudo con blasón de lobo · Wolf Crest Shield (escudo, DLC)"
+  },
+  {
+    "id": "serpent-crest-shield",
+    "label": "Escudo con blasón de serpiente · Serpent Crest Shield (escudo, DLC)"
+  },
+  {
+    "id": "crucible-hornshield",
+    "label": "Escudo córneo de crisol · Crucible Hornshield (escudo)"
+  },
+  {
+    "id": "albinauric-shield",
+    "label": "Escudo de albináurico · Albinauric Shield (escudo)"
+  },
+  {
+    "id": "carian-knights-shield",
+    "label": "Escudo de caballero cariano · Carian Knight's Shield (escudo)"
+  },
+  {
+    "id": "banished-knights-shield",
+    "label": "Escudo de caballero proscrito · Banished Knight's Shield (escudo)"
+  },
+  {
+    "id": "shield-of-the-guilty",
+    "label": "Escudo de condenado · Shield of the Guilty (escudo)"
+  },
+  {
+    "id": "spiralhorn-shield",
+    "label": "Escudo de cuerno espiralado · Spiralhorn Shield (escudo)"
+  },
+  {
+    "id": "marred-leather-shield",
+    "label": "Escudo de cuero dañado · Marred Leather Shield (escudo)"
+  },
+  {
+    "id": "large-leather-shield",
+    "label": "Escudo de cuero grande · Large Leather Shield (escudo)"
+  },
+  {
+    "id": "black-leather-shield",
+    "label": "Escudo de cuero negro · Black Leather Shield (escudo)"
+  },
+  {
+    "id": "dueling-shield",
+    "label": "Escudo de duelo · Dueling Shield (escudo, DLC)"
+  },
+  {
+    "id": "carian-thrusting-shield",
+    "label": "Escudo de embestida cariano · Carian Thrusting Shield (escudo, DLC)"
+  },
+  {
+    "id": "ritual-thrusting-shield",
+    "label": "Escudo de embestida ritual · Ritual Thrusting Shield (escudo)"
+  },
+  {
+    "id": "spiked-palisade-shield",
+    "label": "Escudo de empalizada punzante · Spiked Palisade Shield (escudo)"
+  },
+  {
+    "id": "scholars-shield",
+    "label": "Escudo de erudito · Scholar's Shield (hechizo)"
+  },
+  {
+    "id": "dragonclaw-shield",
+    "label": "Escudo de garra de dragón · Dragonclaw Shield (escudo)"
+  },
+  {
+    "id": "gilded-iron-shield",
+    "label": "Escudo de hierro y oropel · Gilded Iron Shield (escudo)"
+  },
+  {
+    "id": "man-serpents-shield",
+    "label": "Escudo de hombre serpiente · Man-Serpent's Shield (escudo)"
+  },
+  {
+    "id": "lordsworns-shield",
+    "label": "Escudo de juramentado · Lordsworn's Shield (escudo)"
+  },
+  {
+    "id": "rift-shield",
+    "label": "Escudo de la grieta · Rift Shield (escudo)"
+  },
+  {
+    "id": "shield-of-night",
+    "label": "Escudo de la noche · Shield of Night (escudo, DLC)"
+  },
+  {
+    "id": "kite-shield",
+    "label": "Escudo de lágrima · Kite Shield (escudo)"
+  },
+  {
+    "id": "blue-gold-kite-shield",
+    "label": "Escudo de lágrima azul y oro · Blue-Gold Kite Shield (escudo)"
+  },
+  {
+    "id": "twinbird-kite-shield",
+    "label": "Escudo de lágrima con ave bicéfala · Twinbird Kite Shield (escudo)"
+  },
+  {
+    "id": "scorpion-kite-shield",
+    "label": "Escudo de lágrima con escorpión · Scorpion Kite Shield (escudo)"
+  },
+  {
+    "id": "brass-shield",
+    "label": "Escudo de latón · Brass Shield (escudo)"
+  },
+  {
+    "id": "golden-lion-shield",
+    "label": "Escudo de león dorado · Golden Lion Shield (escudo, DLC)"
+  },
+  {
+    "id": "smithscript-shield",
+    "label": "Escudo de letra herrérica · Smithscript Shield (escudo, DLC)"
+  },
+  {
+    "id": "fingerprint-stone-shield",
+    "label": "Escudo de los dactilogramas · Fingerprint Stone Shield (escudo)"
+  },
+  {
+    "id": "horse-crest-wooden-shield",
+    "label": "Escudo de madera con blasón de caballo · Horse Crest Wooden Shield (escudo)"
+  },
+  {
+    "id": "hawk-crest-wooden-shield",
+    "label": "Escudo de madera con blasón de halcón · Hawk Crest Wooden Shield (escudo)"
+  },
+  {
+    "id": "flame-crest-wooden-shield",
+    "label": "Escudo de madera con blasón de llama · Flame Crest Wooden Shield (escudo)"
+  },
+  {
+    "id": "marred-wooden-shield",
+    "label": "Escudo de madera dañado · Marred Wooden Shield (escudo)"
+  },
+  {
+    "id": "candletree-wooden-shield",
+    "label": "Escudo de madera de candelárbol · Candletree Wooden Shield (escudo)"
+  },
+  {
+    "id": "scripture-wooden-shield",
+    "label": "Escudo de madera grabado · Scripture Wooden Shield (escudo)"
+  },
+  {
+    "id": "riveted-wooden-shield",
+    "label": "Escudo de madera remachado · Riveted Wooden Shield (escudo)"
+  },
+  {
+    "id": "jellyfish-shield",
+    "label": "Escudo de medusa · Jellyfish Shield (escudo)"
+  },
+  {
+    "id": "perfumers-shield",
+    "label": "Escudo de perfumista · Perfumer's Shield (escudo)"
+  },
+  {
+    "id": "visage-shield",
+    "label": "Escudo de rostro · Visage Shield (escudo)"
+  },
+  {
+    "id": "messmer-soldier-shield",
+    "label": "Escudo de soldado de Messmer · Messmer Soldier Shield (escudo, DLC)"
+  },
+  {
+    "id": "sun-realm-shield",
+    "label": "Escudo del Reino del Sol · Sun Realm Shield (escudo)"
+  },
+  {
+    "id": "rickety-shield",
+    "label": "Escudo desvencijado · Rickety Shield (escudo)"
+  },
+  {
+    "id": "golden-beast-crest-shield",
+    "label": "Escudo dorado con blasón de bestia · Golden Beast Crest Shield (escudo)"
+  },
+  {
+    "id": "coil-shield",
+    "label": "Escudo en espiral · Coil Shield (escudo)"
+  },
+  {
+    "id": "silver-mirrorshield",
+    "label": "Escudo espejo plateado · Silver Mirrorshield (escudo)"
+  },
+  {
+    "id": "silver-grooved-shield",
+    "label": "Escudo estriado de plata · Silver Grooved Shield (escudo)"
+  },
+  {
+    "id": "eclipse-crest-greatshield",
+    "label": "Escudo grande con blasón de eclipse · Eclipse Crest Greatshield (escudo)"
+  },
+  {
+    "id": "redmane-greatshield",
+    "label": "Escudo grande de la Melena Roja · Redmane Greatshield (escudo)"
+  },
+  {
+    "id": "briar-greatshield",
+    "label": "Escudo grande de la Zarza · Briar Greatshield (escudo)"
+  },
+  {
+    "id": "wooden-greatshield",
+    "label": "Escudo grande de madera · Wooden Greatshield (escudo)"
+  },
+  {
+    "id": "gilded-greatshield",
+    "label": "Escudo grande de oropel · Gilded Greatshield (escudo)"
+  },
+  {
+    "id": "verdigris-greatshield",
+    "label": "Escudo grande de verdín · Verdigris Greatshield (escudo, DLC)"
+  },
+  {
+    "id": "erdtree-greatshield",
+    "label": "Escudo grande del Árbol Áureo · Erdtree Greatshield (escudo)"
+  },
+  {
+    "id": "haligtree-crest-greatshield",
+    "label": "Escudo grande del Árbol Hierático · Haligtree Crest Greatshield (escudo)"
+  },
+  {
+    "id": "cuckoo-greatshield",
+    "label": "Escudo grande del Cuco · Cuckoo Greatshield (escudo)"
+  },
+  {
+    "id": "golden-greatshield",
+    "label": "Escudo grande dorado · Golden Greatshield (escudo)"
+  },
+  {
+    "id": "distinguished-greatshield",
+    "label": "Escudo grande insigne · Distinguished Greatshield (escudo)"
+  },
+  {
+    "id": "immutable-shield",
+    "label": "Escudo inalterable · Immutable Shield (encantamiento)"
+  },
+  {
+    "id": "icon-shield",
+    "label": "Escudo mural · Icon Shield (escudo)"
+  },
+  {
+    "id": "round-shield",
+    "label": "Escudo redondo · Round Shield (escudo)"
+  },
+  {
+    "id": "red-thorn-roundshield",
+    "label": "Escudo redondo de espinas rojas · Red Thorn Roundshield (escudo)"
+  },
+  {
+    "id": "iron-roundshield",
+    "label": "Escudo redondo de hierro · Iron Roundshield (escudo)"
+  },
+  {
+    "id": "broadsword",
+    "label": "Espada ancha · Broadsword (arma)"
+  },
+  {
+    "id": "bastard-sword",
+    "label": "Espada bastarda · Bastard Sword (arma)"
+  },
+  {
+    "id": "cane-sword",
+    "label": "Espada bastón · Cane Sword (arma)"
+  },
+  {
+    "id": "moonrithylls-knight-sword",
+    "label": "Espada caballera de Moonrithyll · Moonrithyll's Knight Sword (arma, DLC)"
+  },
+  {
+    "id": "coded-sword",
+    "label": "Espada cifrada · Coded Sword (arma)"
+  },
+  {
+    "id": "short-sword",
+    "label": "Espada corta · Short Sword (arma)"
+  },
+  {
+    "id": "bandits-curved-sword",
+    "label": "Espada curva de bandido · Bandit's Curved Sword (arma)"
+  },
+  {
+    "id": "serpent-gods-curved-sword",
+    "label": "Espada curva de dios serpiente · Serpent-God's Curved Sword (arma)"
+  },
+  {
+    "id": "scavengers-curved-sword",
+    "label": "Espada curva de saqueador · Scavenger's Curved Sword (arma)"
+  },
+  {
+    "id": "zamor-curved-sword",
+    "label": "Espada curva de Zamor · Zamor Curved Sword (arma)"
+  },
+  {
+    "id": "beastmans-curved-sword",
+    "label": "Espada curva del hombre bestia · Beastman's Curved Sword (arma)"
+  },
+  {
+    "id": "star-lined-sword",
+    "label": "Espada de alineación estelar · Star-Lined Sword (arma, DLC)"
+  },
+  {
+    "id": "carian-knights-sword",
+    "label": "Espada de caballero cariano · Carian Knight's Sword (arma)"
+  },
+  {
+    "id": "miquellan-knights-sword",
+    "label": "Espada de caballero de Miquella · Miquellan Knight's Sword (arma)"
+  },
+  {
+    "id": "cleanrot-knights-sword",
+    "label": "Espada de caballero imputrescible · Cleanrot Knight's Sword (arma)"
+  },
+  {
+    "id": "troll-knights-sword",
+    "label": "Espada de caballero trol · Troll Knight's Sword (arma)"
+  },
+  {
+    "id": "crystal-sword",
+    "label": "Espada de cristal · Crystal Sword (arma)"
+  },
+  {
+    "id": "rotten-crystal-sword",
+    "label": "Espada de cristal pútrido · Rotten Crystal Sword (arma)"
+  },
+  {
+    "id": "magma-wyrms-scalesword",
+    "label": "Espada de escamas de dragón de magma · Magma Wyrm's Scalesword (arma)"
+  },
+  {
+    "id": "reverse-bladed-sword",
+    "label": "Espada de filo invertido · Reverse-Bladed Sword (arma)"
+  },
+  {
+    "id": "horned-warriors-sword",
+    "label": "Espada de guerrero astado · Horned Warrior's Sword (arma, DLC)"
+  },
+  {
+    "id": "carian-sorcery-sword",
+    "label": "Espada de hechicería cariana · Carian Sorcery Sword (catalizador, DLC)"
+  },
+  {
+    "id": "idus-sword",
+    "label": "Espada de Idus · Idus Sword (arma)"
+  },
+  {
+    "id": "sword-of-light",
+    "label": "Espada de la luz · Sword of Light (arma, DLC)"
+  },
+  {
+    "id": "sword-of-night",
+    "label": "Espada de la Noche · Sword of Night (arma, DLC)"
+  },
+  {
+    "id": "sword-of-night-and-flame",
+    "label": "Espada de la Noche y la Llama · Sword of Night and Flame (arma)"
+  },
+  {
+    "id": "sword-of-darkness",
+    "label": "Espada de la oscuridad · Sword of Darkness (arma, DLC)"
+  },
+  {
+    "id": "ledas-sword",
+    "label": "Espada de Leda · Leda's Sword (arma, DLC)"
+  },
+  {
+    "id": "sword-of-milos",
+    "label": "Espada de Milos · Sword of Milos (arma)"
+  },
+  {
+    "id": "lazuli-glintstone-sword",
+    "label": "Espada de piedra refulgente de Lazuli · Lazuli Glintstone Sword (arma)"
+  },
+  {
+    "id": "sword-of-st-trina",
+    "label": "Espada de Santa Trina · Sword of St. Trina (arma)"
+  },
+  {
+    "id": "alabaster-lords-sword",
+    "label": "Espada de Señor de alabastro · Alabaster Lord's Sword (arma)"
+  },
+  {
+    "id": "marais-executioners-sword",
+    "label": "Espada del ejecutor Marais · Marais Executioner's Sword (arma)"
+  },
+  {
+    "id": "trolls-golden-sword",
+    "label": "Espada dorada de trol · Troll's Golden Sword (arma)"
+  },
+  {
+    "id": "stone-sheathed-sword",
+    "label": "Espada en funda de piedra · Stone-Sheathed Sword (arma, DLC)"
+  },
+  {
+    "id": "regalia-of-eochaid",
+    "label": "Espada enjoyada de Eochaid · Regalia of Eochaid (arma)"
+  },
+  {
+    "id": "nobles-slender-sword",
+    "label": "Espada esbelta de noble · Noble's Slender Sword (arma)"
+  },
+  {
+    "id": "spirit-sword",
+    "label": "Espada espiritual · Spirit Sword (arma, DLC)"
+  },
+  {
+    "id": "flamberge",
+    "label": "Espada flamígera · Flamberge (arma)"
+  },
+  {
+    "id": "nox-flowing-sword",
+    "label": "Espada fluctuante de Nox · Nox Flowing Sword (arma)"
+  },
+  {
+    "id": "flowing-curved-sword",
+    "label": "Espada fluvimorfa · Flowing Curved Sword (arma)"
+  },
+  {
+    "id": "furious-blade-of-ansbach",
+    "label": "Espada furiosa de Ansbach · Furious Blade of Ansbach (encantamiento, DLC)"
+  },
+  {
+    "id": "inseparable-sword",
+    "label": "Espada inseparable · Inseparable Sword (arma)"
+  },
+  {
+    "id": "longsword",
+    "label": "Espada larga · Longsword (arma)"
+  },
+  {
+    "id": "morgotts-cursed-sword",
+    "label": "Espada maldita de Morgott · Morgott's Cursed Sword (arma)"
+  },
+  {
+    "id": "lordsworns-straight-sword",
+    "label": "Espada recta de juramentado · Lordsworn's Straight Sword (arma)"
+  },
+  {
+    "id": "weathered-straight-sword",
+    "label": "Espada recta desgastada · Weathered Straight Sword (arma)"
+  },
+  {
+    "id": "ornamental-straight-sword",
+    "label": "Espada recta ornamental · Ornamental Straight Sword (arma)"
+  },
+  {
+    "id": "sacred-relic-sword",
+    "label": "Espada reliquia sagrada · Sacred Relic Sword (arma)"
+  },
+  {
+    "id": "twinned-knight-swords",
+    "label": "Espadas gemelas de caballero · Twinned Knight Swords (arma)"
+  },
+  {
+    "id": "rellanas-twin-blades",
+    "label": "Espadas gemelas de Rellana · Rellana's Twin Blades (arma, DLC)"
+  },
+  {
+    "id": "greatsword",
+    "label": "Espadón · Greatsword (arma)"
+  },
+  {
+    "id": "forked-greatsword",
+    "label": "Espadón bifurcado · Forked Greatsword (arma)"
+  },
+  {
+    "id": "knights-greatsword",
+    "label": "Espadón de caballero · Knight's Greatsword (arma)"
+  },
+  {
+    "id": "fire-knights-greatsword",
+    "label": "Espadón de Caballero de Fuego · Fire Knight's Greatsword (arma, DLC)"
+  },
+  {
+    "id": "banished-knights-greatsword",
+    "label": "Espadón de caballero proscrito · Banished Knight's Greatsword (arma)"
+  },
+  {
+    "id": "freyjas-greatsword",
+    "label": "Espadón de Freyja · Freyja's Greatsword (arma, DLC)"
+  },
+  {
+    "id": "gargoyles-greatsword",
+    "label": "Espadón de gárgola · Gargoyle's Greatsword (arma)"
+  },
+  {
+    "id": "horned-warriors-greatsword",
+    "label": "Espadón de guerrero astado · Horned Warrior's Greatsword (arma, DLC)"
+  },
+  {
+    "id": "iron-greatsword",
+    "label": "Espadón de hierro · Iron Greatsword (arma)"
+  },
+  {
+    "id": "grafted-blade-greatsword",
+    "label": "Espadón de hoja injertada · Grafted Blade Greatsword (arma)"
+  },
+  {
+    "id": "lordsworns-greatsword",
+    "label": "Espadón de juramentado · Lordsworn's Greatsword (arma)"
+  },
+  {
+    "id": "dark-moon-greatsword",
+    "label": "Espadón de la luna negra · Dark Moon Greatsword (arma)"
+  },
+  {
+    "id": "golden-order-greatsword",
+    "label": "Espadón de la Orden Dorada · Golden Order Greatsword (arma)"
+  },
+  {
+    "id": "greatsword-of-solitude",
+    "label": "Espadón de la soledad · Greatsword of Solitude (arma, DLC)"
+  },
+  {
+    "id": "lizard-greatsword",
+    "label": "Espadón de lagarto · Lizard Greatsword (arma, DLC)"
+  },
+  {
+    "id": "leontiels-greatsword",
+    "label": "Espadón de Leontiel · Leontiel's Greatsword (arma)"
+  },
+  {
+    "id": "greatsword-of-damnation",
+    "label": "Espadón de Maldición · Greatsword of Damnation (arma, DLC)"
+  },
+  {
+    "id": "ancient-meteoric-ore-greatsword",
+    "label": "Espadón de meteorito ancestral · Ancient Meteoric Ore Greatsword (arma, DLC)"
+  },
+  {
+    "id": "ordoviss-greatsword",
+    "label": "Espadón de Ordovis · Ordovis's Greatsword (arma)"
+  },
+  {
+    "id": "watchdogs-greatsword",
+    "label": "Espadón de perro guardián · Watchdog's Greatsword (arma)"
+  },
+  {
+    "id": "queeligns-greatsword",
+    "label": "Espadón de Queelign · Queelign's Greatsword (arma, DLC)"
+  },
+  {
+    "id": "greatsword-of-radahn-light",
+    "label": "Espadón de Radahn (luz) · Greatsword of Radahn (Light) (arma, DLC)"
+  },
+  {
+    "id": "greatsword-of-radahn-lord",
+    "label": "Espadón de Radahn (señor) · Greatsword of Radahn (Lord) (arma, DLC)"
+  },
+  {
+    "id": "ruins-greatsword",
+    "label": "Espadón de ruinas · Ruins Greatsword (arma)"
+  },
+  {
+    "id": "onyx-lords-greatsword",
+    "label": "Espadón de Señor de ónice · Onyx Lord's Greatsword (arma)"
+  },
+  {
+    "id": "starscourge-greatsword",
+    "label": "Espadón del Azote de las Estrellas · Starscourge Greatsword (arma)"
+  },
+  {
+    "id": "godslayers-greatsword",
+    "label": "Espadón del exterminador de dioses · Godslayer's Greatsword (arma)"
+  },
+  {
+    "id": "carian-greatsword",
+    "label": "Espadón refulgente cariano · Carian Greatsword (hechizo)"
+  },
+  {
+    "id": "royal-greatsword",
+    "label": "Espadón regio · Royal Greatsword (arma)"
+  },
+  {
+    "id": "impenetrable-thorns",
+    "label": "Espinas impenetrables · Impenetrable Thorns (hechizo, DLC)"
+  },
+  {
+    "id": "helphens-steeple",
+    "label": "Espira de Helfen · Helphen's Steeple (arma)"
+  },
+  {
+    "id": "spira",
+    "label": "Espiral · Spira (encantamiento, DLC)"
+  },
+  {
+    "id": "watchful-spirit",
+    "label": "Espíritu vigilante · Watchful Spirit (encantamiento, DLC)"
+  },
+  {
+    "id": "great-glintstone-shard",
+    "label": "Esquirla de piedra refulgente grande · Great Glintstone Shard (hechizo)"
+  },
+  {
+    "id": "swift-glintstone-shard",
+    "label": "Esquirla de piedra refulgente ligera · Swift Glintstone Shard (hechizo)"
+  },
+  {
+    "id": "night-shard",
+    "label": "Esquirla nocturna · Night Shard (hechizo)"
+  },
+  {
+    "id": "ambush-shard",
+    "label": "Esquirla trampa · Ambush Shard (hechizo)"
+  },
+  {
+    "id": "crystal-burst",
+    "label": "Estallido de cristales · Crystal Burst (hechizo)"
+  },
+  {
+    "id": "frenzied-burst",
+    "label": "Estallido frenético · Frenzied Burst (encantamiento)"
+  },
+  {
+    "id": "commanders-standard",
+    "label": "Estandarte de comandante · Commander's Standard (arma)"
+  },
+  {
+    "id": "rapier",
+    "label": "Estoque · Rapier (arma)"
+  },
+  {
+    "id": "antspur-rapier",
+    "label": "Estoque de aguijón hormigoso · Antspur Rapier (arma)"
+  },
+  {
+    "id": "rogiers-rapier",
+    "label": "Estoque de Rogier · Rogier's Rapier (arma)"
+  },
+  {
+    "id": "assassins-approach",
+    "label": "Estrategia del asesino · Assassin's Approach (encantamiento)"
+  },
+  {
+    "id": "elden-stars",
+    "label": "Estrellas ancestrales · Elden Stars (encantamiento)"
+  },
+  {
+    "id": "bastards-stars",
+    "label": "Estrellas de bastardo · Bastard's Stars (arma)"
+  },
+  {
+    "id": "glintstone-stars",
+    "label": "Estrellas de piedras refulgentes · Glintstone Stars (hechizo)"
+  },
+  {
+    "id": "stars-of-ruin",
+    "label": "Estrellas de ruina · Stars of Ruin (hechizo)"
+  },
+  {
+    "id": "collapsing-stars",
+    "label": "Estrellas en colapso · Collapsing Stars (hechizo)"
+  },
+  {
+    "id": "euporia",
+    "label": "Euporia (arma, DLC)"
+  },
+  {
+    "id": "falx",
+    "label": "Falx (arma, DLC)"
+  },
+  {
+    "id": "dragonmaw",
+    "label": "Fauces de dragón · Dragonmaw (encantamiento)"
+  },
+  {
+    "id": "bloodboon",
+    "label": "Favor sanguino · Bloodboon (encantamiento)"
+  },
+  {
+    "id": "dancing-blade-of-ranah",
+    "label": "Filo danzante de Ranah · Dancing Blade of Ranah (arma, DLC)"
+  },
+  {
+    "id": "ripple-blade",
+    "label": "Filo semicircular · Ripple Blade (arma)"
+  },
+  {
+    "id": "fire-knights-shortsword",
+    "label": "Fire Knight's Shortsword (arma, DLC)"
+  },
+  {
+    "id": "shadow-sunflower-blossom",
+    "label": "Florecer de girasol sombrío · Shadow Sunflower Blossom (arma, DLC)"
+  },
+  {
+    "id": "unseen-form",
+    "label": "Formación invisible · Unseen Form (hechizo)"
+  },
+  {
+    "id": "divine-fortification",
+    "label": "Fortaleza divina · Divine Fortification (encantamiento)"
+  },
+  {
+    "id": "lords-divine-fortification",
+    "label": "Fortaleza divina de señor · Lord's Divine Fortification (encantamiento)"
+  },
+  {
+    "id": "lightning-fortification",
+    "label": "Fortaleza fulgurante · Lightning Fortification (encantamiento)"
+  },
+  {
+    "id": "golden-lightning-fortification",
+    "label": "Fortaleza fulgurante dorada · Golden Lightning Fortification (encantamiento)"
+  },
+  {
+    "id": "flame-fortification",
+    "label": "Fortaleza llameante · Flame Fortification (encantamiento)"
+  },
+  {
+    "id": "magic-fortification",
+    "label": "Fortaleza mágica · Magic Fortification (encantamiento)"
+  },
+  {
+    "id": "inescapable-frenzy",
+    "label": "Frenesí ineludible · Inescapable Frenzy (encantamiento)"
+  },
+  {
+    "id": "unendurable-frenzy",
+    "label": "Frenesí insoportable · Unendurable Frenzy (encantamiento)"
+  },
+  {
+    "id": "dragonfire",
+    "label": "Fuego de dragón · Dragonfire (encantamiento)"
+  },
+  {
+    "id": "beast-claw",
+    "label": "Garra de bestia · Beast Claw (arma, DLC)"
+  },
+  {
+    "id": "beast-claw-incantation",
+    "label": "Garra de bestia · Beast Claw (encantamiento)"
+  },
+  {
+    "id": "dragonclaw",
+    "label": "Garra de dragón · Dragonclaw (encantamiento)"
+  },
+  {
+    "id": "warhawks-talon",
+    "label": "Garra de halcón de guerra · Warhawk's Talon (arma)"
+  },
+  {
+    "id": "gurranqs-beast-claw",
+    "label": "Garra de la bestia Gurranq · Gurranq's Beast Claw (encantamiento)"
+  },
+  {
+    "id": "red-bears-claw",
+    "label": "Garra de Oso Rojo · Red Bear's Claw (arma, DLC)"
+  },
+  {
+    "id": "bloodflame-talons",
+    "label": "Garras de hemofuego · Bloodflame Talons (encantamiento)"
+  },
+  {
+    "id": "claws-of-night",
+    "label": "Garras de la noche · Claws of Night (arma, DLC)"
+  },
+  {
+    "id": "bloodhound-claws",
+    "label": "Garras de sabueso · Bloodhound Claws (arma)"
+  },
+  {
+    "id": "hookclaws",
+    "label": "Garras punzantes · Hookclaws (arma)"
+  },
+  {
+    "id": "raptor-talons",
+    "label": "Garras rapaces · Raptor Talons (arma)"
+  },
+  {
+    "id": "club",
+    "label": "Garrote · Club (arma)"
+  },
+  {
+    "id": "spiked-club",
+    "label": "Garrote con pinchos · Spiked Club (arma)"
+  },
+  {
+    "id": "curved-club",
+    "label": "Garrote curvo · Curved Club (arma)"
+  },
+  {
+    "id": "stone-club",
+    "label": "Garrote de piedra · Stone Club (arma)"
+  },
+  {
+    "id": "large-club",
+    "label": "Garrote grande · Large Club (arma)"
+  },
+  {
+    "id": "whirl-o-flame",
+    "label": "Gira, ¡oh, llama! · Whirl, O Flame! (encantamiento)"
+  },
+  {
+    "id": "great-oracular-bubble",
+    "label": "Gran burbuja oracular · Great Oracular Bubble (hechizo)"
+  },
+  {
+    "id": "great-turtle-shell",
+    "label": "Gran caparazón · Great Turtle Shell (escudo)"
+  },
+  {
+    "id": "great-katana",
+    "label": "Gran catana · Great Katana (arma, DLC)"
+  },
+  {
+    "id": "dragon-hunters-great-katana",
+    "label": "Gran catana cazadragones · Dragon-Hunter's Great Katana (arma, DLC)"
+  },
+  {
+    "id": "rakshasas-great-katana",
+    "label": "Gran catana de Rakshasa · Rakshasa's Great Katana (arma, DLC)"
+  },
+  {
+    "id": "reed-great-katana",
+    "label": "Gran catana del cañaveral · Reed Great Katana (arma)"
+  },
+  {
+    "id": "great-knife",
+    "label": "Gran cuchillo · Great Knife (arma)"
+  },
+  {
+    "id": "great-epee",
+    "label": "Gran Épée · Great Épée (arma)"
+  },
+  {
+    "id": "dragon-greatclaw",
+    "label": "Gran garra de dragón · Dragon Greatclaw (arma)"
+  },
+  {
+    "id": "great-club",
+    "label": "Gran garrote · Great Club (arma)"
+  },
+  {
+    "id": "curved-great-club",
+    "label": "Gran garrote curvo · Curved Great Club (arma)"
+  },
+  {
+    "id": "greataxe",
+    "label": "Gran hacha · Greataxe (arma)"
+  },
+  {
+    "id": "duelist-greataxe",
+    "label": "Gran hacha de duelista · Duelist Greataxe (arma)"
+  },
+  {
+    "id": "gargoyles-great-axe",
+    "label": "Gran hacha de gárgola · Gargoyle's Great Axe (arma)"
+  },
+  {
+    "id": "executioners-greataxe",
+    "label": "Gran hacha de verdugo · Executioner's Greataxe (arma)"
+  },
+  {
+    "id": "rotten-greataxe",
+    "label": "Gran hacha putrefacta · Rotten Greataxe (arma)"
+  },
+  {
+    "id": "great-stars",
+    "label": "Gran lucero · Great Stars (arma)"
+  },
+  {
+    "id": "great-omenkiller-cleaver",
+    "label": "Gran machete de asesino de augurios · Great Omenkiller Cleaver (arma)"
+  },
+  {
+    "id": "greathorn-hammer",
+    "label": "Gran martillo de cuerno · Greathorn Hammer (arma)"
+  },
+  {
+    "id": "beastclaw-greathammer",
+    "label": "Gran martillo de garras bestiales · Beastclaw Greathammer (arma)"
+  },
+  {
+    "id": "great-mace",
+    "label": "Gran maza · Great Mace (arma)"
+  },
+  {
+    "id": "grossmesser",
+    "label": "Grosse messer · Grossmesser (arma)"
+  },
+  {
+    "id": "scythe",
+    "label": "Guadaña · Scythe (arma)"
+  },
+  {
+    "id": "winged-scythe",
+    "label": "Guadaña alada · Winged Scythe (arma)"
+  },
+  {
+    "id": "halo-scythe",
+    "label": "Guadaña aureolada · Halo Scythe (arma)"
+  },
+  {
+    "id": "obsidian-lamina",
+    "label": "Guadaña de obsidiana · Obsidian Lamina (arma, DLC)"
+  },
+  {
+    "id": "grave-scythe",
+    "label": "Guadaña sepulcral · Grave Scythe (arma)"
+  },
+  {
+    "id": "glintstone-pebble",
+    "label": "Guijarro de piedras refulgentes · Glintstone Pebble (hechizo)"
+  },
+  {
+    "id": "glaive",
+    "label": "Guja · Glaive (arma)"
+  },
+  {
+    "id": "nightrider-glaive",
+    "label": "Guja de caballero del ocaso · Nightrider Glaive (arma)"
+  },
+  {
+    "id": "pests-glaive",
+    "label": "Guja de la plaga · Pest's Glaive (arma)"
+  },
+  {
+    "id": "lansseaxs-glaive",
+    "label": "Guja de Lansseax · Lansseax's Glaive (encantamiento)"
+  },
+  {
+    "id": "spirit-glaive",
+    "label": "Guja espiritual · Spirit Glaive (arma, DLC)"
+  },
+  {
+    "id": "longhaft-axe",
+    "label": "Hacha de empuñadura larga · Longhaft Axe (arma)"
+  },
+  {
+    "id": "axe-of-godfrey",
+    "label": "Hacha de Godfrey · Axe of Godfrey (arma)"
+  },
+  {
+    "id": "axe-of-godrick",
+    "label": "Hacha de Godrick · Axe of Godrick (arma)"
+  },
+  {
+    "id": "battle-axe",
+    "label": "Hacha de guerra · Battle Axe (arma)"
+  },
+  {
+    "id": "stormhawk-axe",
+    "label": "Hacha de halcón tormentoso · Stormhawk Axe (arma)"
+  },
+  {
+    "id": "smithscript-axe",
+    "label": "Hacha de letra herrérica · Smithscript Axe (arma, DLC)"
+  },
+  {
+    "id": "highland-axe",
+    "label": "Hacha de los altiplanos · Highland Axe (arma)"
+  },
+  {
+    "id": "hand-axe",
+    "label": "Hacha de mano · Hand Axe (arma)"
+  },
+  {
+    "id": "crescent-moon-axe",
+    "label": "Hacha de medialuna · Crescent Moon Axe (arma)"
+  },
+  {
+    "id": "jawbone-axe",
+    "label": "Hacha de quijada · Jawbone Axe (arma)"
+  },
+  {
+    "id": "rosus-axe",
+    "label": "Hacha de Rosus · Rosus' Axe (arma)"
+  },
+  {
+    "id": "messmer-soldiers-axe",
+    "label": "Hacha de soldado de Messmer · Messmer Soldier's Axe (arma, DLC)"
+  },
+  {
+    "id": "warped-axe",
+    "label": "Hacha deforme · Warped Axe (arma)"
+  },
+  {
+    "id": "death-knights-longhaft-axe",
+    "label": "Hacha larga del Caballero de la Muerte · Death Knight's Longhaft Axe (arma, DLC)"
+  },
+  {
+    "id": "gargoyles-black-axe",
+    "label": "Hacha negra de gárgola · Gargoyle's Black Axe (arma)"
+  },
+  {
+    "id": "sacrificial-axe",
+    "label": "Hacha sacrificial · Sacrificial Axe (arma)"
+  },
+  {
+    "id": "death-knights-twin-axes",
+    "label": "Hachas gemelas del Caballero de la Muerte · Death Knight's Twin Axes (arma, DLC)"
+  },
+  {
+    "id": "hefty-scimitar",
+    "label": "Hefty Scimitar (arma)"
+  },
+  {
+    "id": "bloody-helice",
+    "label": "Hélice sangrienta · Bloody Helice (arma)"
+  },
+  {
+    "id": "dragonice",
+    "label": "Hielo de dragón · Dragonice (encantamiento)"
+  },
+  {
+    "id": "pest-threads",
+    "label": "Hilera de la plaga · Pest Threads (encantamiento)"
+  },
+  {
+    "id": "blasphemous-blade",
+    "label": "Hoja blasfema · Blasphemous Blade (arma)"
+  },
+  {
+    "id": "bloodflame-blade",
+    "label": "Hoja de hemofuego · Bloodflame Blade (encantamiento)"
+  },
+  {
+    "id": "serpentbone-blade",
+    "label": "Hoja de hueso de serpiente · Serpentbone Blade (arma)"
+  },
+  {
+    "id": "blade-of-calling",
+    "label": "Hoja de la invocación · Blade of Calling (arma)"
+  },
+  {
+    "id": "black-flame-blade",
+    "label": "Hoja de la llama negra · Black Flame Blade (encantamiento)"
+  },
+  {
+    "id": "orders-blade",
+    "label": "Hoja de la Orden · Order's Blade (encantamiento)"
+  },
+  {
+    "id": "magma-blade",
+    "label": "Hoja de magma · Magma Blade (arma)"
+  },
+  {
+    "id": "mantis-blade",
+    "label": "Hoja de mantis · Mantis Blade (arma)"
+  },
+  {
+    "id": "meteoric-ore-blade",
+    "label": "Hoja de mineral de meteorito · Meteoric Ore Blade (arma)"
+  },
+  {
+    "id": "backhand-blade",
+    "label": "Hoja de revés · Backhand Blade (arma, DLC)"
+  },
+  {
+    "id": "twinblade",
+    "label": "Hoja doble · Twinblade (arma)"
+  },
+  {
+    "id": "black-steel-twinblade",
+    "label": "Hoja doble de acero negro · Black Steel Twinblade (arma, DLC)"
+  },
+  {
+    "id": "gargoyles-twinblade",
+    "label": "Hoja doble de gárgola · Gargoyle's Twinblade (arma)"
+  },
+  {
+    "id": "eleonoras-poleblade",
+    "label": "Hoja enastada de Eleonora · Eleonora's Poleblade (arma)"
+  },
+  {
+    "id": "poleblade-of-the-bud",
+    "label": "Hoja enastada del Brote · Poleblade of the Bud (arma, DLC)"
+  },
+  {
+    "id": "dragonscale-blade",
+    "label": "Hoja Escama de Dragón · Dragonscale Blade (arma)"
+  },
+  {
+    "id": "unseen-blade",
+    "label": "Hoja invisible · Unseen Blade (hechizo)"
+  },
+  {
+    "id": "monks-flameblade",
+    "label": "Hoja llameante de monje · Monk's Flameblade (arma)"
+  },
+  {
+    "id": "adulas-moonblade",
+    "label": "Hoja lunar de Adula · Adula's Moonblade (hechizo)"
+  },
+  {
+    "id": "black-blade",
+    "label": "Hoja Negra · Black Blade (encantamiento)"
+  },
+  {
+    "id": "gargoyles-blackblade",
+    "label": "Hoja negra de gárgola · Gargoyle's Blackblade (arma)"
+  },
+  {
+    "id": "malikeths-black-blade",
+    "label": "Hoja negra de Maliketh · Maliketh's Black Blade (arma)"
+  },
+  {
+    "id": "magic-glintblade",
+    "label": "Hoja refulgente mágica · Magic Glintblade (hechizo)"
+  },
+  {
+    "id": "dragon-kings-cragblade",
+    "label": "Hoja rocosa del rey dragón · Dragon King's Cragblade (arma)"
+  },
+  {
+    "id": "blades-of-stone",
+    "label": "Hojas de piedra · Blades of Stone (hechizo, DLC)"
+  },
+  {
+    "id": "gargoyles-black-blades",
+    "label": "Hojas negras de gárgola · Gargoyle's Black Blades (arma)"
+  },
+  {
+    "id": "celebrants-sickle",
+    "label": "Hoz ceremonial · Celebrant's Sickle (arma)"
+  },
+  {
+    "id": "lorettas-war-sickle",
+    "label": "Hoz de guerra de Loretta · Loretta's War Sickle (arma)"
+  },
+  {
+    "id": "ivory-sickle",
+    "label": "Hoz de marfil · Ivory Sickle (arma)"
+  },
+  {
+    "id": "clinging-bone",
+    "label": "Hueso agarrante · Clinging Bone (arma)"
+  },
+  {
+    "id": "tibias-summons",
+    "label": "Invocaciones tibiales · Tibia's Summons (hechizo)"
+  },
+  {
+    "id": "wrath-from-afar",
+    "label": "Ira a distancia · Wrath from Afar (encantamiento, DLC)"
+  },
+  {
+    "id": "gelmirs-fury",
+    "label": "Ira de Gelmir · Gelmir's Fury (hechizo)"
+  },
+  {
+    "id": "wrath-of-gold",
+    "label": "Ira dorada · Wrath of Gold (encantamiento)"
+  },
+  {
+    "id": "golden-vow",
+    "label": "Juramento dorado · Golden Vow (encantamiento)"
+  },
+  {
+    "id": "katar",
+    "label": "Katar (arma)"
+  },
+  {
+    "id": "glintstone-kris",
+    "label": "Kris de piedra refulgente · Glintstone Kris (arma)"
+  },
+  {
+    "id": "the-flame-of-frenzy",
+    "label": "La llama frenética · The Flame of Frenzy (encantamiento)"
+  },
+  {
+    "id": "midras-flame-of-frenzy",
+    "label": "La llama frenética de Midra · Midra's Flame of Frenzy (encantamiento, DLC)"
+  },
+  {
+    "id": "spear",
+    "label": "Lanza · Spear (arma)"
+  },
+  {
+    "id": "treespear",
+    "label": "Lanza arbórea · Treespear (arma)"
+  },
+  {
+    "id": "barbed-staff-spear",
+    "label": "Lanza bastón con pinchos · Barbed Staff-Spear (arma, DLC)"
+  },
+  {
+    "id": "short-spear",
+    "label": "Lanza corta · Short Spear (arma)"
+  },
+  {
+    "id": "crystal-spear",
+    "label": "Lanza de cristal · Crystal Spear (arma)"
+  },
+  {
+    "id": "rotten-crystal-spear",
+    "label": "Lanza de cristal pútrido · Rotten Crystal Spear (arma)"
+  },
+  {
+    "id": "vykes-war-spear",
+    "label": "Lanza de guerra de Vyke · Vyke's War Spear (arma)"
+  },
+  {
+    "id": "iron-spear",
+    "label": "Lanza de hierro · Iron Spear (arma)"
+  },
+  {
+    "id": "lance",
+    "label": "Lanza de justas · Lance (arma)"
+  },
+  {
+    "id": "smithscript-spear",
+    "label": "Lanza de letra herrérica · Smithscript Spear (arma, DLC)"
+  },
+  {
+    "id": "bloodfiends-sacred-spear",
+    "label": "Lanza de sanguinemigo sagrada · Bloodfiend's Sacred Spear (arma, DLC)"
+  },
+  {
+    "id": "messmer-soldiers-spear",
+    "label": "Lanza de soldado de Messmer · Messmer Soldier's Spear (arma, DLC)"
+  },
+  {
+    "id": "spear-of-the-impaler",
+    "label": "Lanza del Empalador · Spear of the Impaler (arma, DLC)"
+  },
+  {
+    "id": "sword-lance",
+    "label": "Lanza espada · Sword Lance (arma, DLC)"
+  },
+  {
+    "id": "spiked-spear",
+    "label": "Lanza espinosa · Spiked Spear (arma)"
+  },
+  {
+    "id": "lightning-spear",
+    "label": "Lanza fulgurante · Lightning Spear (encantamiento)"
+  },
+  {
+    "id": "ancient-dragons-lightning-spear",
+    "label": "Lanza fulgurante de dragón antiguo · Ancient Dragons' Lightning Spear (encantamiento)"
+  },
+  {
+    "id": "fortissaxs-lightning-spear",
+    "label": "Lanza fulgurante de Fortissax · Fortissax's Lightning Spear (encantamiento)"
+  },
+  {
+    "id": "knights-lightning-spear",
+    "label": "Lanza fulgurante del caballero · Knight's Lightning Spear (encantamiento, DLC)"
+  },
+  {
+    "id": "frozen-lightning-spear",
+    "label": "Lanza fulgurante helada · Frozen Lightning Spear (encantamiento)"
+  },
+  {
+    "id": "cleanrot-spear",
+    "label": "Lanza imputrescible · Cleanrot Spear (arma)"
+  },
+  {
+    "id": "death-ritual-spear",
+    "label": "Lanza ritual fúnebre · Death Ritual Spear (arma)"
+  },
+  {
+    "id": "mohgwyns-sacred-spear",
+    "label": "Lanza sagrada de Mohgwyn · Mohgwyn's Sacred Spear (arma)"
+  },
+  {
+    "id": "swift-spear",
+    "label": "Lanza veloz · Swift Spear (arma, DLC)"
+  },
+  {
+    "id": "guardians-swordspear",
+    "label": "Lanza-espada custodia · Guardian's Swordspear (arma)"
+  },
+  {
+    "id": "bestial-sling",
+    "label": "Lanzamiento de bestia · Bestial Sling (encantamiento)"
+  },
+  {
+    "id": "rock-sling",
+    "label": "Lanzarrocas · Rock Sling (hechizo)"
+  },
+  {
+    "id": "pest-thread-spears",
+    "label": "Lanzas de plagas · Pest-Thread Spears (encantamiento, DLC)"
+  },
+  {
+    "id": "whip",
+    "label": "Látigo · Whip (arma)"
+  },
+  {
+    "id": "thorned-whip",
+    "label": "Látigo con espinas · Thorned Whip (arma)"
+  },
+  {
+    "id": "hoslows-petal-whip",
+    "label": "Látigo con pétalos de Hoslow · Hoslow's Petal Whip (arma)"
+  },
+  {
+    "id": "tooth-whip",
+    "label": "Látigo de diente · Tooth Whip (arma, DLC)"
+  },
+  {
+    "id": "litany-of-proper-death",
+    "label": "Letanía de una muerte digna · Litany of Proper Death (encantamiento)"
+  },
+  {
+    "id": "law-of-causality",
+    "label": "Ley de causalidad · Law of Causality (encantamiento)"
+  },
+  {
+    "id": "law-of-regression",
+    "label": "Ley de regresión · Law of Regression (encantamiento)"
+  },
+  {
+    "id": "crystal-release",
+    "label": "Liberación de cristal · Crystal Release (hechizo)"
+  },
+  {
+    "id": "agheels-flame",
+    "label": "Llama de Agheel · Agheel's Flame (encantamiento)"
+  },
+  {
+    "id": "flame-of-the-fell-god",
+    "label": "Llama del dios caído · Flame of the Fell God (encantamiento)"
+  },
+  {
+    "id": "giantsflame-take-thee",
+    "label": "Llama del gigante, álzate · Giantsflame Take Thee (encantamiento)"
+  },
+  {
+    "id": "explosive-ghostflame",
+    "label": "Llama espectral explosiva · Explosive Ghostflame (hechizo)"
+  },
+  {
+    "id": "black-flame",
+    "label": "Llama negra · Black Flame (encantamiento)"
+  },
+  {
+    "id": "scouring-black-flame",
+    "label": "Llama negra rastreadora · Scouring Black Flame (encantamiento)"
+  },
+  {
+    "id": "flame-fall-upon-them",
+    "label": "Llama, cae sobre ellos · Flame, Fall Upon Them (encantamiento)"
+  },
+  {
+    "id": "flame-grant-me-strength",
+    "label": "Llama, dame fuerza · Flame, Grant Me Strength (encantamiento)"
+  },
+  {
+    "id": "flame-protect-me",
+    "label": "Llama, protégeme · Flame, Protect Me (encantamiento)"
+  },
+  {
+    "id": "flame-cleanse-me",
+    "label": "Llama, purifícame · Flame, Cleanse Me (encantamiento)"
+  },
+  {
+    "id": "rancorcall",
+    "label": "Llamada del rencor · Rancorcall (hechizo)"
+  },
+  {
+    "id": "flame-sling",
+    "label": "Llamapulta · Flame Sling (encantamiento)"
+  },
+  {
+    "id": "founding-rain-of-stars",
+    "label": "Lluvia de estrellas de Goliath · Founding Rain of Stars (hechizo)"
+  },
+  {
+    "id": "rain-of-fire",
+    "label": "Lluvia de fuego · Rain of Fire (encantamiento, DLC)"
+  },
+  {
+    "id": "star-shower",
+    "label": "Lluvia estelar · Star Shower (hechizo)"
+  },
+  {
+    "id": "lucerne",
+    "label": "Lucerna · Lucerne (arma)"
+  },
+  {
+    "id": "morning-star",
+    "label": "Lucero del alba · Morning Star (arma)"
+  },
+  {
+    "id": "lucidity",
+    "label": "Lucidez · Lucidity (hechizo)"
+  },
+  {
+    "id": "rennalas-full-moon",
+    "label": "Luna Llena de Rennala · Rennala's Full Moon (hechizo)"
+  },
+  {
+    "id": "rannis-dark-moon",
+    "label": "Luna Negra de Ranni · Ranni's Dark Moon (hechizo)"
+  },
+  {
+    "id": "rellanas-twin-moons",
+    "label": "Lunas gemelas de Rellana · Rellana's Twin Moons (hechizo, DLC)"
+  },
+  {
+    "id": "starlight",
+    "label": "Luz de las estrellas · Starlight (hechizo)"
+  },
+  {
+    "id": "light-of-miquella",
+    "label": "Luz de Miquella · Light of Miquella (encantamiento, DLC)"
+  },
+  {
+    "id": "celebrants-cleaver",
+    "label": "Machete ceremonial · Celebrant's Cleaver (arma)"
+  },
+  {
+    "id": "omen-cleaver",
+    "label": "Machete de augurio · Omen Cleaver (arma)"
+  },
+  {
+    "id": "iron-cleaver",
+    "label": "Machete de hierro · Iron Cleaver (arma)"
+  },
+  {
+    "id": "beastmans-cleaver",
+    "label": "Machete de hombre bestia · Beastman's Cleaver (arma)"
+  },
+  {
+    "id": "theodorixs-magma",
+    "label": "Magma de Theodorix · Theodorix's Magma (encantamiento)"
+  },
+  {
+    "id": "roiling-magma",
+    "label": "Magma lodoso · Roiling Magma (hechizo)"
+  },
+  {
+    "id": "zweihander",
+    "label": "Mandoble · Zweihander (arma)"
+  },
+  {
+    "id": "hand-of-malenia",
+    "label": "Mano de Malenia · Hand of Malenia (arma)"
+  },
+  {
+    "id": "madding-hand",
+    "label": "Mano enloquecida · Madding Hand (arma, DLC)"
+  },
+  {
+    "id": "poisoned-hand",
+    "label": "Mano envenenada · Poisoned Hand (arma, DLC)"
+  },
+  {
+    "id": "mantle-of-thorns",
+    "label": "Manto de espinas · Mantle of Thorns (hechizo, DLC)"
+  },
+  {
+    "id": "rotten-butterflies",
+    "label": "Mariposas podridas · Rotten Butterflies (encantamiento, DLC)"
+  },
+  {
+    "id": "hammer",
+    "label": "Martillo · Hammer (arma)"
+  },
+  {
+    "id": "black-steel-greathammer",
+    "label": "Martillo de acero negro · Black Steel Greathammer (arma, DLC)"
+  },
+  {
+    "id": "devonias-hammer",
+    "label": "Martillo de Devonia · Devonia's Hammer (arma, DLC)"
+  },
+  {
+    "id": "battle-hammer",
+    "label": "Martillo de guerra · Battle Hammer (arma)"
+  },
+  {
+    "id": "rotten-battle-hammer",
+    "label": "Martillo de guerra podrido · Rotten Battle Hammer (arma)"
+  },
+  {
+    "id": "smithscript-greathammer",
+    "label": "Martillo de letra herrérica · Smithscript Greathammer (arma, DLC)"
+  },
+  {
+    "id": "marikas-hammer",
+    "label": "Martillo de Márika · Marika's Hammer (arma)"
+  },
+  {
+    "id": "brick-hammer",
+    "label": "Martillo de piedra · Brick Hammer (arma)"
+  },
+  {
+    "id": "trolls-hammer",
+    "label": "Martillo de trol · Troll's Hammer (arma)"
+  },
+  {
+    "id": "anvil-hammer",
+    "label": "Martillo de yunque · Anvil Hammer (arma, DLC)"
+  },
+  {
+    "id": "nox-flowing-hammer",
+    "label": "Martillo fluctuante de Nox · Nox Flowing Hammer (arma)"
+  },
+  {
+    "id": "mass-of-putrescence",
+    "label": "Masa de putrefacción · Mass of Putrescence (hechizo, DLC)"
+  },
+  {
+    "id": "flail",
+    "label": "Mayal · Flail (arma)"
+  },
+  {
+    "id": "nightrider-flail",
+    "label": "Mayal de caballero del ocaso · Nightrider Flail (arma)"
+  },
+  {
+    "id": "chainlink-flail",
+    "label": "Mayal de cadena · Chainlink Flail (arma)"
+  },
+  {
+    "id": "golden-order-flail",
+    "label": "Mayal de la Orden Dorada · Golden Order Flail (arma)"
+  },
+  {
+    "id": "serpent-flail",
+    "label": "Mayal de serpiente · Serpent Flail (arma, DLC)"
+  },
+  {
+    "id": "mace",
+    "label": "Maza · Mace (arma)"
+  },
+  {
+    "id": "flowerstone-gavel",
+    "label": "Maza de flor pétrea · Flowerstone Gavel (arma, DLC)"
+  },
+  {
+    "id": "gavel-of-haima",
+    "label": "Maza de Haima · Gavel of Haima (hechizo)"
+  },
+  {
+    "id": "monks-flamemace",
+    "label": "Maza flamígera de monje · Monk's Flamemace (arma)"
+  },
+  {
+    "id": "meteorite",
+    "label": "Meteoritos · Meteorite (hechizo)"
+  },
+  {
+    "id": "meteorite-of-astel",
+    "label": "Meteoritos de Astel · Meteorite of Astel (hechizo)"
+  },
+  {
+    "id": "fleeting-microcosm",
+    "label": "Microcosmos fugaz · Fleeting Microcosm (hechizo, DLC)"
+  },
+  {
+    "id": "milady",
+    "label": "Milady (arma, DLC)"
+  },
+  {
+    "id": "misericorde",
+    "label": "Misericorde · Miséricorde (arma)"
+  },
+  {
+    "id": "gravitational-missile",
+    "label": "Misil gravitatorio · Gravitational Missile (hechizo, DLC)"
+  },
+  {
+    "id": "nagakiba",
+    "label": "Nagakiba (arma)"
+  },
+  {
+    "id": "cross-naginata",
+    "label": "Naginata cruciforme · Cross-Naginata (arma)"
+  },
+  {
+    "id": "borealiss-mist",
+    "label": "Niebla de Boreal · Borealis's Mist (encantamiento)"
+  },
+  {
+    "id": "night-maidens-mist",
+    "label": "Niebla de doncella nocturna · Night Maiden's Mist (hechizo)"
+  },
+  {
+    "id": "fias-mist",
+    "label": "Niebla de Fia · Fia's Mist (hechizo)"
+  },
+  {
+    "id": "freezing-mist",
+    "label": "Niebla glacial · Freezing Mist (hechizo)"
+  },
+  {
+    "id": "poison-mist",
+    "label": "Niebla venenosa · Poison Mist (encantamiento)"
+  },
+  {
+    "id": "messmers-orb",
+    "label": "Orbe de Messmer · Messmer's Orb (encantamiento, DLC)"
+  },
+  {
+    "id": "darkness",
+    "label": "Oscuridad · Darkness (encantamiento)"
+  },
+  {
+    "id": "eternal-darkness",
+    "label": "Oscuridad eterna · Eternal Darkness (hechizo)"
+  },
+  {
+    "id": "partisan",
+    "label": "Partesana · Partisan (arma)"
+  },
+  {
+    "id": "pata",
+    "label": "Pata (arma, DLC)"
+  },
+  {
+    "id": "danes-footwork",
+    "label": "Patada de Dane · Dane's Footwork (arma, DLC)"
+  },
+  {
+    "id": "dragon-towershield",
+    "label": "Pavés con dragón · Dragon Towershield (escudo)"
+  },
+  {
+    "id": "inverted-hawk-towershield",
+    "label": "Pavés con halcón invertido · Inverted Hawk Towershield (escudo)"
+  },
+  {
+    "id": "black-steel-greatshield",
+    "label": "Pavés de acero negro · Black Steel Greatshield (escudo, DLC)"
+  },
+  {
+    "id": "manor-towershield",
+    "label": "Pavés de torreón · Manor Towershield (escudo)"
+  },
+  {
+    "id": "crossed-tree-towershield",
+    "label": "Pavés del árbol cruzado · Crossed-Tree Towershield (escudo)"
+  },
+  {
+    "id": "fires-deadly-sin",
+    "label": "Pecado letal de fuego · Fire's Deadly Sin (encantamiento)"
+  },
+  {
+    "id": "placidusaxs-ruin",
+    "label": "Perdición de Placidusax · Placidusax's Ruin (encantamiento)"
+  },
+  {
+    "id": "pike",
+    "label": "Pica · Pike (arma)"
+  },
+  {
+    "id": "warpick",
+    "label": "Pico de guerra · Warpick (arma)"
+  },
+  {
+    "id": "stone-of-gurranq",
+    "label": "Piedra de Gurranq · Stone of Gurranq (encantamiento)"
+  },
+  {
+    "id": "smarags-glintstone-breath",
+    "label": "Piedra refulgente de Smarag · Smarag's Glintstone Breath (encantamiento)"
+  },
+  {
+    "id": "pickaxe",
+    "label": "Piqueta · Pickaxe (arma)"
+  },
+  {
+    "id": "ants-skull-plate",
+    "label": "Placa craneal de hormiga · Ant's Skull Plate (escudo)"
+  },
+  {
+    "id": "divine-bird-feathers",
+    "label": "Plumas del Pájaro Divino · Divine Bird Feathers (encantamiento, DLC)"
+  },
+  {
+    "id": "gravity-well",
+    "label": "Pozo de gravedad · Gravity Well (hechizo)"
+  },
+  {
+    "id": "noble-presence",
+    "label": "Presencia noble · Noble Presence (encantamiento)"
+  },
+  {
+    "id": "black-flames-protection",
+    "label": "Protección de la llama negra · Black Flame's Protection (encantamiento)"
+  },
+  {
+    "id": "protection-of-the-erdtree",
+    "label": "Protección del Árbol Áureo · Protection of the Erdtree (encantamiento)"
+  },
+  {
+    "id": "veterans-prosthesis",
+    "label": "Prótesis de veterano · Veteran's Prosthesis (arma)"
+  },
+  {
+    "id": "carian-piercer",
+    "label": "Punzada cariana · Carian Piercer (hechizo)"
+  },
+  {
+    "id": "deaths-poker",
+    "label": "Punzadora letal · Death's Poker (arma)"
+  },
+  {
+    "id": "godskin-stitcher",
+    "label": "Punzadora sacroderma · Godskin Stitcher (arma)"
+  },
+  {
+    "id": "golem-fist",
+    "label": "Puño de gólem · Golem Fist (arma, DLC)"
+  },
+  {
+    "id": "star-fist",
+    "label": "Puño estrellado · Star Fist (arma)"
+  },
+  {
+    "id": "ekzykess-decay",
+    "label": "Putrefacción de Ekzykes · Ekzykes's Decay (encantamiento)"
+  },
+  {
+    "id": "putrescence-cleaver",
+    "label": "Putrescence Cleaver (arma, DLC)"
+  },
+  {
+    "id": "fallingstar-beast-jaw",
+    "label": "Quijada de Bestia de la Estrella fugaz · Fallingstar Beast Jaw (arma)"
+  },
+  {
+    "id": "varres-bouquet",
+    "label": "Ramo de Varré · Varré's Bouquet (arma)"
+  },
+  {
+    "id": "bolt-of-gransax",
+    "label": "Rayo de Gransax · Bolt of Gransax (arma)"
+  },
+  {
+    "id": "death-lightning",
+    "label": "Rayo letal · Death Lightning (encantamiento)"
+  },
+  {
+    "id": "bayles-flame-lightning",
+    "label": "Rayo llameante de Bayle · Bayle's Flame Lightning (encantamiento, DLC)"
+  },
+  {
+    "id": "honed-bolt",
+    "label": "Rayo punzante · Honed Bolt (encantamiento)"
+  },
+  {
+    "id": "carian-slicer",
+    "label": "Rebanador cariano · Carian Slicer (hechizo)"
+  },
+  {
+    "id": "reduvia",
+    "label": "Reduvia (arma)"
+  },
+  {
+    "id": "celebrants-rib-rake",
+    "label": "Rejón óseo ceremonial · Celebrant's Rib-Rake (arma)"
+  },
+  {
+    "id": "rykards-rancor",
+    "label": "Rencor de Rykard · Rykard's Rancor (hechizo)"
+  },
+  {
+    "id": "ancient-death-rancor",
+    "label": "Rencor mortal antiguo · Ancient Death Rancor (hechizo)"
+  },
+  {
+    "id": "carian-retaliation",
+    "label": "Represalia de los Caria · Carian Retaliation (hechizo)"
+  },
+  {
+    "id": "rivers-of-blood",
+    "label": "Ríos de sangre · Rivers of Blood (arma)"
+  },
+  {
+    "id": "glintstone-icecrag",
+    "label": "Risco helado de piedras refulgentes · Glintstone Icecrag (hechizo)"
+  },
+  {
+    "id": "black-flame-ritual",
+    "label": "Ritual de la llama negra · Black Flame Ritual (encantamiento)"
+  },
+  {
+    "id": "shatter-earth",
+    "label": "Rompetierra · Shatter Earth (hechizo)"
+  },
+  {
+    "id": "estoc",
+    "label": "Ropera · Estoc (arma)"
+  },
+  {
+    "id": "nobles-estoc",
+    "label": "Ropera de noble · Noble's Estoc (arma)"
+  },
+  {
+    "id": "lamenting-visage",
+    "label": "Rostro de lamento · Lamenting Visage (arma, DLC)"
+  },
+  {
+    "id": "ghizas-wheel",
+    "label": "Rueda de Ghiza · Ghiza's Wheel (arma)"
+  },
+  {
+    "id": "greyolls-roar",
+    "label": "Rugido de Greyoll · Greyoll's Roar (encantamiento)"
+  },
+  {
+    "id": "roar-of-rugalea",
+    "label": "Rugido de Rugalea · Roar of Rugalea (encantamiento, DLC)"
+  },
+  {
+    "id": "fire-knights-seal",
+    "label": "Sello de Caballero de Fuego · Fire Knight's Seal (catalizador, DLC)"
+  },
+  {
+    "id": "gravel-stone-seal",
+    "label": "Sello de grava · Gravel Stone Seal (catalizador)"
+  },
+  {
+    "id": "dryleaf-seal",
+    "label": "Sello de hojaseca · Dryleaf Seal (catalizador, DLC)"
+  },
+  {
+    "id": "dragon-communion-seal",
+    "label": "Sello de la Comunión Dragontina · Dragon Communion Seal (catalizador)"
+  },
+  {
+    "id": "frenzied-flame-seal",
+    "label": "Sello de la llama frenética · Frenzied Flame Seal (catalizador)"
+  },
+  {
+    "id": "golden-order-seal",
+    "label": "Sello de la Orden Dorada · Golden Order Seal (catalizador)"
+  },
+  {
+    "id": "finger-seal",
+    "label": "Sello de los Dedos · Finger Seal (catalizador)"
+  },
+  {
+    "id": "erdtree-seal",
+    "label": "Sello del Árbol Áureo · Erdtree Seal (catalizador)"
+  },
+  {
+    "id": "spiraltree-seal",
+    "label": "Sello del Árbol Espiral · Spiraltree Seal (catalizador, DLC)"
+  },
+  {
+    "id": "godslayers-seal",
+    "label": "Sello del exterminador de dioses · Godslayer's Seal (catalizador)"
+  },
+  {
+    "id": "giants-seal",
+    "label": "Sello del gigante · Giant's Seal (catalizador)"
+  },
+  {
+    "id": "clawmark-seal",
+    "label": "Sello Marca de Garra · Clawmark Seal (catalizador)"
+  },
+  {
+    "id": "fire-serpent",
+    "label": "Serpiente de fuego · Fire Serpent (encantamiento, DLC)"
+  },
+  {
+    "id": "shamshir",
+    "label": "Shamsir · Shamshir (arma)"
+  },
+  {
+    "id": "shotel",
+    "label": "Shotel (arma)"
+  },
+  {
+    "id": "vulgar-militia-shotel",
+    "label": "Shotel de carne de cañón · Vulgar Militia Shotel (arma)"
+  },
+  {
+    "id": "eclipse-shotel",
+    "label": "Shotel del eclipse · Eclipse Shotel (arma)"
+  },
+  {
+    "id": "vulgar-militia-saw",
+    "label": "Sierra de carne de cañón · Vulgar Militia Saw (arma)"
+  },
+  {
+    "id": "surge-o-flame",
+    "label": "Surge, ¡oh, llama! · Surge, O Flame! (encantamiento)"
+  },
+  {
+    "id": "beastmans-jar-shield",
+    "label": "Tarroescudo de hombre bestia · Beastman's Jar-Shield (escudo)"
+  },
+  {
+    "id": "terra-magica",
+    "label": "Terra Magica (hechizo)"
+  },
+  {
+    "id": "land-of-shadow",
+    "label": "Territorios de sombras · Land of Shadow (encantamiento, DLC)"
+  },
+  {
+    "id": "bayles-tyranny",
+    "label": "Tiranía de Bayle · Bayle's Tyranny (encantamiento, DLC)"
+  },
+  {
+    "id": "zamor-ice-storm",
+    "label": "Tormenta helada de Zamor · Zamor Ice Storm (hechizo)"
+  },
+  {
+    "id": "divine-beast-tornado",
+    "label": "Tornado de bestia divina · Divine Beast Tornado (encantamiento, DLC)"
+  },
+  {
+    "id": "crystal-torrent",
+    "label": "Torrente de cristal · Crystal Torrent (hechizo)"
+  },
+  {
+    "id": "giants-red-braid",
+    "label": "Trenza roja de gigante · Giant's Red Braid (arma)"
+  },
+  {
+    "id": "bloodfiends-fork",
+    "label": "Tridente de sanguinemigo · Bloodfiend's Fork (arma, DLC)"
+  },
+  {
+    "id": "glintblade-trio",
+    "label": "Trío de hojas refulgentes · Glintblade Trio (hechizo, DLC)"
+  },
+  {
+    "id": "uchigatana",
+    "label": "Uchigatana (arma)"
+  },
+  {
+    "id": "glintstone-nail",
+    "label": "Uña de piedra refulgente · Glintstone Nail (hechizo, DLC)"
+  },
+  {
+    "id": "glintstone-nails",
+    "label": "Uñas de piedra refulgente · Glintstone Nails (hechizo, DLC)"
+  },
+  {
+    "id": "urumi",
+    "label": "Urumi (arma)"
+  },
+  {
+    "id": "moonveil",
+    "label": "Velo lunar · Moonveil (arma)"
+  },
+  {
+    "id": "velvet-sword-of-st-trina",
+    "label": "Velvet Sword of St. Trina (arma, DLC)"
+  },
+  {
+    "id": "bestial-vitality",
+    "label": "Vitalidad de bestia · Bestial Vitality (encantamiento)"
+  },
+  {
+    "id": "shard-spiral",
+    "label": "Vórtice de esquirlas · Shard Spiral (hechizo)"
+  },
+  {
+    "id": "vortex-of-putrescence",
+    "label": "Vórtice de putrefacción · Vortex of Putrescence (hechizo, DLC)"
+  },
+  {
+    "id": "wakizashi",
+    "label": "Wakizashi (arma)"
+  },
+  {
+    "id": "briars-of-punishment",
+    "label": "Zarza de castigo · Briars of Punishment (hechizo)"
+  },
+  {
+    "id": "briars-of-sin",
+    "label": "Zarza pecaminosa · Briars of Sin (hechizo)"
+  }
+]
