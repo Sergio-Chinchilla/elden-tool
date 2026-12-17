@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useI18n, type MessageKey } from "../i18n";
 import { APP_AUTHOR, APP_VERSION } from "../appInfo";
+import { TAKEDOWN_URL } from "../media";
 import { SECTIONS } from "../sections";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -60,6 +61,9 @@ export function Layout() {
           </a>
           {" · "}
           {t("footer.version", { version: APP_VERSION })}
+        </p>
+        <p>
+          {t("footer.images")} <a href={TAKEDOWN_URL}>{t("footer.takedown")}</a>
         </p>
       </footer>
     </div>

@@ -39,6 +39,8 @@ elden-tool/
 ├─ tareas/                      # Tareas especificadas para Claude Code
 ├─ LICENSE                      # MIT (código)
 ├─ LICENSE-DATA                 # CC BY-SA 4.0 (data/curated)
+├─ LICENSE-IMAGES.md            # Aviso de las imágenes del juego (no son MIT ni CC BY-SA)
+├─ .github/ISSUE_TEMPLATE/      # Formulario de petición de retirada de contenido
 ├─ .claude/                     # Equipo de agentes (sección 12)
 ├─ data/
 │  ├─ generated/                # Armas y escudos importados (no se edita a mano)
@@ -74,6 +76,7 @@ elden-tool/
 │  ├─ export-schemas.ts         # Zod → data/schemas/*.schema.json
 │  └─ build-cms-config.ts       # Genera public/admin/config.yml (editor visual)
 ├─ src/
+│  ├─ media.ts                  # Interruptor GAME_IMAGES_ENABLED y URL de retirada
 │  ├─ model/                    # Tipos, esquemas Zod e integridad (fuente de verdad)
 │  ├─ engine/                   # Motor de progresión (puro, sin React)
 │  ├─ progress/                 # Lógica pura de progreso: bosses, frases de condiciones
@@ -85,7 +88,8 @@ elden-tool/
 │  ├─ i18n/
 │  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Armas, Hechizos, Builds, Ajustes
 │  ├─ hooks/                    # Hooks de React reutilizables (useMediaQuery)
-│  └─ components/               # Layout, ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
+│  └─ components/               # Layout, GameImage (imagen del juego con interruptor), ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
+├─ public/media/game/           # Únicas imágenes del juego (retirables de golpe)
 ├─ public/data/                 # JSON compilado que descarga la web (no se edita)
 ├─ tests/
 └─ .github/workflows/
@@ -541,6 +545,7 @@ npm run build           # build de producción
 - Código: **MIT** (`LICENSE`).
 - Datos curados (`data/curated`): **CC BY-SA 4.0** (`LICENSE-DATA`), compatible con la wiki de wiki.gg.
 - Datos generados: derivados del juego mediante Elden Ring Weapon Calculator (MIT, aviso en `data/generated/NOTICE.md`); se publican solo los valores necesarios.
+- Imágenes del juego (public/media/game/): propiedad de FromSoftware / Bandai Namco, fuera de las licencias del proyecto, con aviso en el pie y mecanismo de retirada (LICENSE-IMAGES.md).
 - Pie de la web: aviso de no afiliación con FromSoftware ni Bandai Namco y créditos a Elden Ring Weapon Calculator y wiki.gg.
 - Sin anuncios ni monetización.
 

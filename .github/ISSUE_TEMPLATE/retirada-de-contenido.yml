@@ -1,0 +1,29 @@
+name: Petición de retirada
+description: Pide que se retire una imagen u otro contenido del que tienes los derechos.
+title: "[Retirada] "
+labels: ["retirada"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Las peticiones de retirada se atienden en cuanto se reciben.
+        Thank you. Takedown requests are handled as soon as they are received.
+  - type: textarea
+    id: contenido
+    attributes:
+      label: Contenido a retirar / Content to remove
+      description: URL de la página o ruta del fichero (por ejemplo public/media/game/margit.webp).
+    validations:
+      required: true
+  - type: input
+    id: titular
+    attributes:
+      label: Titular de los derechos / Rights holder
+    validations:
+      required: true
+  - type: textarea
+    id: detalles
+    attributes:
+      label: Detalles / Details
+    validations:
+      required: false

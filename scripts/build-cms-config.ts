@@ -161,6 +161,27 @@ const urlFields: Field[] = [
   { name: "videoUrl", label: "Enlace a un vídeo (opcional)", widget: "string", required: false },
 ];
 
+/** Imagen del juego opcional. Se sube a public/media/game/ (ver LICENSE-IMAGES.md). */
+const imageField: Field = {
+  name: "image",
+  label: "Imagen del juego (opcional)",
+  widget: "object",
+  required: false,
+  collapsed: true,
+  hint: "Solo imágenes del juego. Indica siempre de qué página la has sacado.",
+  fields: [
+    {
+      name: "src",
+      label: "Imagen",
+      widget: "image",
+      media_folder: "/public/media/game",
+      public_folder: "/elden-tool/media/game",
+      choose_url: false,
+    },
+    { name: "source", label: "Sacada de (URL de la página)", widget: "string" },
+  ],
+};
+
 // --- Condiciones -----------------------------------------------------------
 
 /** Tipos de comprobación que se pueden añadir con el botón (+) de una condición. */
@@ -356,6 +377,7 @@ function nodeFields(kind: string, extra: Field[], zoneRequired = false): Field[]
     spoilerField,
     localized("notes", "Notas (opcional)", { required: false }),
     ...urlFields,
+    imageField,
   ];
 }
 
@@ -476,6 +498,7 @@ const config = {
           ),
           spoilerField,
           urlFields[0]!,
+          imageField,
         ]),
         dataFile(
           "item-extras",

@@ -1,6 +1,6 @@
 # TAREA-003 · Imágenes del juego con aviso y mecanismo de retirada
 
-Estado: pendiente
+Estado: hecha (2026-12-17)
 Depende de: TAREA-001 y TAREA-002 (tocan el mismo pie, `catalog.ts` y `build-data.ts`; hacerla después de las dos)
 
 ## Objetivo

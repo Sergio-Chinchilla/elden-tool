@@ -110,6 +110,7 @@ El editor puede mostrar algunos botones en inglés (`Add` = añadir, `Save` = gu
 - **Nivel de spoiler**: cuánto destripa la historia. 0 = nada, 1 = leve (zonas iniciales), 2 = medio, 3 = final del juego. La web oculta lo que tenga más nivel que el que elija cada jugador.
 - **Notas**: explicación corta para el jugador, con tus palabras. Úsala también para **marcar dudas**: "*Dato por verificar: …*".
 - **Enlace a la wiki / a un vídeo**: opcionales. Pega la dirección completa (`https://…`).
+- **Imagen del juego (opcional)**: solo imágenes del propio juego (mapas, iconos, capturas), preferiblemente `.webp`, de menos de 200 KB y con el nombre igual que el id (`margit.webp`). Rellena siempre **Sacada de** con la página de origen. No subas imágenes de terceros que no sean del juego (fan art, montajes de otras webs con marca de agua). Las imágenes tienen aviso legal propio (`LICENSE-IMAGES.md`).
 
 ## 7. Las condiciones (lo más importante)
 

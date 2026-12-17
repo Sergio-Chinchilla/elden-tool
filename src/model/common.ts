@@ -61,3 +61,22 @@ export const UrlSchema = z.url();
 export const NPC_STATES = ["alive", "hostile", "dead", "quest-completed", "quest-failed"] as const;
 export const NpcStateSchema = z.enum(NPC_STATES);
 export type NpcState = z.infer<typeof NpcStateSchema>;
+
+/**
+ * Imagen del juego (propiedad de FromSoftware / Bandai Namco, ver LICENSE-IMAGES.md).
+ * Todas viven en public/media/game/ para poder retirarlas de golpe.
+ */
+export const GAME_IMAGE_PREFIX = "/elden-tool/media/game/";
+
+export const GameImageSchema = z.strictObject({
+  /** Ruta pública tal como la guarda el editor: /elden-tool/media/game/<fichero>. */
+  src: z
+    .string()
+    .regex(
+      /^\/elden-tool\/media\/game\/[a-z0-9]+(-[a-z0-9]+)*\.(webp|png|jpg)$/,
+      "La imagen debe estar en public/media/game/ y llamarse en kebab-case (.webp, .png o .jpg)",
+    ),
+  /** Página de donde se sacó (para atribuir y para poder localizarla si piden retirarla). */
+  source: UrlSchema,
+});
+export type GameImage = z.infer<typeof GameImageSchema>;

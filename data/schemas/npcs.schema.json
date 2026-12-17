@@ -301,6 +301,24 @@
       "wikiUrl": {
         "type": "string",
         "format": "uri"
+      },
+      "image": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "pattern": "^\\/elden-tool\\/media\\/game\\/[a-z0-9]+(-[a-z0-9]+)*\\.(webp|png|jpg)$"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "src",
+          "source"
+        ],
+        "additionalProperties": false
       }
     },
     "required": [

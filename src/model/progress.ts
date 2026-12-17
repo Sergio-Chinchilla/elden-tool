@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   DlcSchema,
+  GameImageSchema,
   IdSchema,
   LevelRangeSchema,
   LocalizedSchema,
@@ -43,6 +44,8 @@ const nodeBase = {
   notes: LocalizedSchema.optional(),
   wikiUrl: UrlSchema.optional(),
   videoUrl: UrlSchema.optional(),
+  /** Imagen del juego opcional (ver LICENSE-IMAGES.md). */
+  image: GameImageSchema.optional(),
 };
 
 export const ZoneSchema = z.strictObject({

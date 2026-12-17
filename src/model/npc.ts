@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { DlcSchema, IdSchema, LocalizedSchema, SpoilerTierSchema, UrlSchema } from "./common";
+import {
+  DlcSchema,
+  GameImageSchema,
+  IdSchema,
+  LocalizedSchema,
+  SpoilerTierSchema,
+  UrlSchema,
+} from "./common";
 import { ConditionSchema } from "./condition";
 
 /**
@@ -15,5 +22,6 @@ export const NpcSchema = z.strictObject({
   failsIf: ConditionSchema.optional(),
   spoilerTier: SpoilerTierSchema,
   wikiUrl: UrlSchema.optional(),
+  image: GameImageSchema.optional(),
 });
 export type Npc = z.infer<typeof NpcSchema>;

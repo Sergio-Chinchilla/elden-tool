@@ -27,6 +27,8 @@
   "footer.credits": "Dades d'armes: Elden Ring Weapon Calculator de Tom Clark (MIT). Referència: Elden Ring Wiki a wiki.gg (CC BY-SA 4.0).",
   "footer.authorLabel": "Creat per",
   "footer.version": "Versió {version}",
+  "footer.images": "Les imatges del joc són propietat de FromSoftware, Inc. / Bandai Namco Entertainment Inc.",
+  "footer.takedown": "Sol·licitar-ne la retirada",
   "nav.label": "Navegació principal",
   "home.eyebrow": "Guia de fans d'Elden Ring",
   "home.ctaProgress": "Marca el teu progrés",

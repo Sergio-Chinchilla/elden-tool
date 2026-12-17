@@ -28,7 +28,7 @@ const items: CatalogItem[] = Object.values(generated.data)
   .flat()
   .map((item) => {
     const extra = extras.get(item.id);
-    return { ...item, tags: extra?.tags ?? [], acquisition: extra?.acquisition };
+    return { ...item, tags: extra?.tags ?? [], acquisition: extra?.acquisition, image: extra?.image };
   });
 
 const collections = {

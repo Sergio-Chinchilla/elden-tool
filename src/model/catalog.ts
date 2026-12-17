@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DlcSchema, IdSchema, LocalizedSchema, StatSchema, UrlSchema } from "./common";
+import { DlcSchema, GameImageSchema, IdSchema, LocalizedSchema, StatSchema, UrlSchema } from "./common";
 import { ConditionSchema } from "./condition";
 
 export const ITEM_CATEGORIES = [
@@ -131,6 +131,7 @@ export const ItemExtraSchema = z.strictObject({
   tags: z.array(IdSchema).min(1),
   /** Opcional: se puede etiquetar un arma sin explicar todavía cómo se consigue. */
   acquisition: AcquisitionSchema.optional(),
+  image: GameImageSchema.optional(),
 });
 export type ItemExtra = z.infer<typeof ItemExtraSchema>;
 
@@ -139,6 +140,7 @@ export const CatalogItemSchema = z.strictObject({
   ...GeneratedItemSchema.shape,
   tags: z.array(IdSchema),
   acquisition: AcquisitionSchema.optional(),
+  image: GameImageSchema.optional(),
 });
 export type CatalogItem = z.infer<typeof CatalogItemSchema>;
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BossSchema,
   ConditionSchema,
+  GameImageSchema,
   IdSchema,
   ItemExtraSchema,
   ProgressNodeSchema,
@@ -110,6 +111,15 @@ describe("nodos de progresión", () => {
     expect(parsed.kind).toBe("zone");
   });
 
+  it("acepta la zona con y sin imagen", () => {
+    const image = {
+      src: "/elden-tool/media/game/leyndell.webp",
+      source: "https://eldenring.wiki.gg/wiki/Leyndell",
+    };
+    expect(ZoneSchema.safeParse({ ...zone, image }).success).toBe(true);
+    expect(ZoneSchema.safeParse(zone).success).toBe(true);
+  });
+
   it("exige ambas traducciones", () => {
     expect(ZoneSchema.safeParse({ ...zone, name: { es: "Leyndell", en: "" } }).success).toBe(false);
   });
@@ -138,5 +148,24 @@ describe("nodos de progresión", () => {
 describe("ItemExtraSchema", () => {
   it("acepta etiquetas sin «cómo conseguirlo»", () => {
     expect(ItemExtraSchema.safeParse({ id: "moonveil", tags: ["magic"] }).success).toBe(true);
+  });
+});
+
+describe("GameImageSchema", () => {
+  const source = "https://eldenring.wiki.gg/wiki/Margit";
+  it("acepta una imagen en public/media/game", () => {
+    expect(GameImageSchema.safeParse({ src: "/elden-tool/media/game/margit.webp", source }).success).toBe(
+      true,
+    );
+  });
+  it.each([
+    "/elden-tool/media/margit.webp",
+    "/elden-tool/media/game/Margit.webp",
+    "/elden-tool/media/game/margit.gif",
+  ])("rechaza %s", (src) => {
+    expect(GameImageSchema.safeParse({ src, source }).success).toBe(false);
+  });
+  it("exige source", () => {
+    expect(GameImageSchema.safeParse({ src: "/elden-tool/media/game/margit.webp" }).success).toBe(false);
   });
 });

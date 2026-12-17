@@ -999,6 +999,23 @@ collections:
                 label: Enlace a un vídeo (opcional)
                 widget: string
                 required: false
+              - &a10
+                name: image
+                label: Imagen del juego (opcional)
+                widget: object
+                required: false
+                collapsed: true
+                hint: Solo imágenes del juego. Indica siempre de qué página la has sacado.
+                fields:
+                  - name: src
+                    label: Imagen
+                    widget: image
+                    media_folder: /public/media/game
+                    public_folder: /elden-tool/media/game
+                    choose_url: false
+                  - name: source
+                    label: Sacada de (URL de la página)
+                    widget: string
       - name: bosses
         label: Bosses
         file: data/curated/bosses.yaml
@@ -1101,6 +1118,7 @@ collections:
                     required: false
               - *a8
               - *a9
+              - *a10
       - name: events
         label: Eventos del mundo
         file: data/curated/events.yaml
@@ -1194,6 +1212,7 @@ collections:
                     required: false
               - *a8
               - *a9
+              - *a10
       - name: key-items
         label: Objetos clave
         file: data/curated/key-items.yaml
@@ -1287,6 +1306,7 @@ collections:
                     required: false
               - *a8
               - *a9
+              - *a10
       - name: collectibles
         label: Coleccionables
         file: data/curated/collectibles.yaml
@@ -1380,6 +1400,7 @@ collections:
                     required: false
               - *a8
               - *a9
+              - *a10
       - name: quest-steps
         label: Pasos de misión
         file: data/curated/quest-steps.yaml
@@ -1484,6 +1505,7 @@ collections:
                     required: false
               - *a8
               - *a9
+              - *a10
       - name: npcs
         label: NPC
         file: data/curated/npcs.yaml
@@ -1917,6 +1939,7 @@ collections:
                                     max: 713
               - *a4
               - *a8
+              - *a10
       - name: item-extras
         label: "Armas y objetos: etiquetas para builds"
         file: data/curated/item-extras.yaml

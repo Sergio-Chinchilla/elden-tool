@@ -113,6 +113,7 @@ Las contribuciones son bienvenidas, sobre todo para revisar datos (requisitos, b
 - **Código:** [MIT](LICENSE).
 - **Datos curados:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - Datos numéricos de armas y escudos de [Elden Ring Weapon Calculator](https://github.com/ThomasJClark/elden-ring-weapon-calculator) (MIT).
+- **Imágenes del juego** (`public/media/game/`): propiedad de FromSoftware / Bandai Namco, fuera de las licencias anteriores. Ver [LICENSE-IMAGES.md](LICENSE-IMAGES.md).
 - Referencia de la comunidad: [Elden Ring Wiki en wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0).
 
 *ELDEN RING* es una marca de FromSoftware, Inc. / Bandai Namco Entertainment Inc. Este proyecto no está afiliado a ninguna de ellas ni cuenta con su respaldo.
