@@ -1,2 +1,650 @@
 # yaml-language-server: $schema=../schemas/quest-steps.schema.json
-[]
+# Pasos de misión de Necrolimbo, Colina Tormentosa, Península del Llanto, Velo Tormentoso y la Mesa
+# Redonda (TAREA-004), en el orden de questSteps de cada NPC. Fuente: eldenring.wiki.gg, con palabras
+# propias. Los pasos de la Mesa Redonda no llevan zona: no es una zona del mapa.
+# Un paso opcional no se pone como requisito del siguiente si wiki.gg no lo exige.
+
+# --- Bernahl ---
+- id: bernahl-meet-warmasters-shack
+  kind: quest-step
+  npc: bernahl
+  name: { es: "Hablar con Bernahl en la choza", en: "Talk to Bernahl at the shack" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  notes:
+    es: "Agota su diálogo en Warmaster's Shack: abre su tienda de cenizas de guerra y permite que aparezca el Cazador de campanas de noche. La misión continúa en la Meseta de Altus (Volcano Manor); pendiente de añadir."
+    en: "Exhaust his dialogue at Warmaster's Shack: it opens his Ashes of War shop and lets the Bell Bearing Hunter appear at night. The quest continues in Altus Plateau (Volcano Manor); to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
+
+# --- Varré ---
+- id: varre-meet-first-step
+  kind: quest-step
+  npc: varre
+  name: { es: "Hablar con Varré en el First Step", en: "Talk to Varré at the First Step" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Está justo pasado el primer lugar de gracia al salir de la cueva. Hablar con él es opcional."
+    en: "He stands just past the first Site of Grace after leaving the cave. Talking to him is optional."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9"
+
+- id: varre-meet-two-fingers
+  kind: quest-step
+  npc: varre
+  name: { es: "Ver a los Dos Dedos y hablar con Enia", en: "Meet the Two Fingers and talk to Enia" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: godricks-great-rune, state: obtained }
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: "En la Mesa Redonda, con una Gran Runa, visita a los Dos Dedos y luego habla con la lectora Enia: Varré se va a la entrada de la Rose Church. La misión continúa en Liurnia; pendiente de añadir."
+    en: "At Roundtable Hold, with a Great Rune, visit the Two Fingers and then talk to Finger Reader Enia: Varré moves to the Rose Church entrance. The quest continues in Liurnia; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9"
+
+# --- Kenneth Haight ---
+- id: kenneth-meet
+  kind: quest-step
+  npc: kenneth-haight
+  name: { es: "Aceptar el encargo de Kenneth", en: "Accept Kenneth's request" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  notes:
+    es: "En unas ruinas al oeste de la Third Church of Marika; acepta limpiar su fuerte."
+    en: "In a ruin west of the Third Church of Marika; agree to clear his fort."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+
+- id: kenneth-clear-fort-haight
+  kind: quest-step
+  npc: kenneth-haight
+  name: { es: "Limpiar Fort Haight", en: "Clear Fort Haight" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: kenneth-meet, state: done }
+  notes:
+    es: "Mata al caballero que manda en Fort Haight, al sur pasado el Bosque Brumoso."
+    en: "Kill the knight in command of Fort Haight, south past Mistwood."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+
+- id: kenneth-get-erdsteel-dagger
+  kind: quest-step
+  npc: kenneth-haight
+  name: { es: "Volver con Kenneth y recibir la recompensa", en: "Return to Kenneth for the reward" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: kenneth-clear-fort-haight, state: done }
+  notes:
+    es: "Te da la Erdsteel Dagger y te ofrece hacerte caballero; acéptalo."
+    en: "He hands over the Erdsteel Dagger and offers you knighthood; accept it."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+
+- id: kenneth-talk-at-fort-haight
+  kind: quest-step
+  npc: kenneth-haight
+  name: { es: "Hablar con Kenneth en su fuerte", en: "Talk to Kenneth at his fort" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: kenneth-get-erdsteel-dagger, state: done }
+  notes:
+    es: "En Fort Haight reconoce que no puede nombrarte caballero y se va a buscar un señor digno. La misión termina en Velo Tormentoso, después de completar la de Nepheli Loux; pendiente de añadir."
+    en: "At Fort Haight he admits he cannot knight you and leaves to seek a worthy lord. The quest ends in Stormveil after Nepheli Loux's quest is complete; to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+
+# --- Boc ---
+- id: boc-free-at-gatefront
+  kind: quest-step
+  npc: boc
+  name: { es: "Descubrir a Boc junto a Gatefront", en: "Reveal Boc near Gatefront" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Cerca de Gatefront Ruins hay un arbolito que habla: golpéalo o rueda contra él para romper la ilusión."
+    en: "Near Gatefront Ruins a small tree calls out to you: hit it or roll into it to break the illusion."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
+
+- id: boc-give-sewing-needle
+  kind: quest-step
+  npc: boc
+  name: { es: "Dar la aguja de coser a Boc", en: "Give Boc the Sewing Needle" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boc-free-at-gatefront, state: done }
+      - { type: boss, boss: demi-human-chiefs-coastal-cave, state: defeated }
+  notes:
+    es: "Boc espera junto al lugar de gracia de la Coastal Cave; dale la Sewing Needle de los jefes semihumanos para que arregle ropa. La misión continúa en Liurnia; pendiente de añadir."
+    en: "Boc waits by the Coastal Cave Site of Grace; give him the Sewing Needle from the Demi-Human Chiefs so he can alter clothing. The quest continues in Liurnia; to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
+
+# --- Sellen ---
+- id: sellen-become-apprentice
+  kind: quest-step
+  npc: sellen
+  name: { es: "Hacerse aprendiz de Sellen", en: "Become Sellen's apprentice" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: mad-pumpkin-head-waypoint, state: defeated }
+  notes:
+    es: "En el sótano de las Waypoint Ruins, pide aprender hechicerías e insiste: abre su tienda. Si la atacas, desaparece. La misión continúa en la Meseta de Altus (Mt. Gelmir); pendiente de añadir."
+    en: "In the Waypoint Ruins cellar, ask to learn sorceries and insist: her shop opens. Attacking her makes her vanish. The quest continues in Altus Plateau (Mt. Gelmir); to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
+
+# --- Patches ---
+- id: patches-spare-murkwater
+  kind: quest-step
+  npc: patches
+  name: { es: "Perdonar a Patches", en: "Spare Patches" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "En la Murkwater Cave, bájale la vida a la mitad y deja de atacar cuando se rinda; al volver a cargar la zona es mercader. La misión continúa en Liurnia; pendiente de añadir."
+    en: "In Murkwater Cave, bring him to half health and stop attacking once he surrenders; after reloading the area he is a merchant. The quest continues in Liurnia; to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
+
+# --- Blaidd ---
+- id: blaidd-ask-kale-about-howling
+  kind: quest-step
+  npc: blaidd
+  name: { es: "Preguntar a Kalé por los aullidos", en: "Ask Kalé about the howling" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Pregunta al mercader Kalé (Iglesia de Elleh) por los aullidos del Bosque Brumoso: te enseña el gesto Finger Snap."
+    en: "Ask the merchant Kalé (Church of Elleh) about the howling in Mistwood: he teaches you the Finger Snap gesture."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf"
+
+- id: blaidd-meet-mistwood
+  kind: quest-step
+  npc: blaidd
+  name: { es: "Encontrar a Blaidd en el Bosque Brumoso", en: "Find Blaidd in Mistwood" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: blaidd-ask-kale-about-howling, state: done }
+  notes:
+    es: "En Mistwood Ruins, junto a la torre en ruinas del oso rúnico, haz Finger Snap: Blaidd baja. Agota su diálogo."
+    en: "At Mistwood Ruins, by the ruined tower with the Runebear, use Finger Snap: Blaidd jumps down. Exhaust his dialogue."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf"
+
+- id: blaidd-reward-after-darriwil
+  kind: quest-step
+  npc: blaidd
+  name: { es: "Hablar con Blaidd tras vencer a Darriwil", en: "Talk to Blaidd after beating Darriwil" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: blaidd-meet-mistwood, state: done }
+      - { type: boss, boss: bloodhound-knight-darriwil, state: defeated }
+  notes:
+    es: "Vence a Darriwil con Blaidd invocado y habla con él junto a la cárcel eterna: da una Somber Smithing Stone 2. La misión continúa en Liurnia (Ranni's Rise); pendiente de añadir. VERIFICAR: si la recompensa exige haberlo invocado o solo haber vencido a Darriwil."
+    en: "Beat Darriwil with Blaidd summoned and talk to him by the evergaol: he gives a Somber Smithing Stone 2. The quest continues in Liurnia (Ranni's Rise); to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf"
+
+# --- Yura ---
+- id: yura-meet-seaside-ruins
+  kind: quest-step
+  npc: yura
+  name: { es: "Hablar con Yura cerca del lago Agheel", en: "Talk to Yura near Agheel Lake" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Bajo unas ruinas cerca del lugar de gracia Seaside Ruins, al suroeste del lago Agheel. Agota su diálogo: luego deja su señal para el combate contra Agheel."
+    en: "Under a ruin near the Seaside Ruins Site of Grace, south-west of Agheel Lake. Exhaust his dialogue: his sign then appears for the Agheel fight."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
+
+- id: yura-talk-after-agheel
+  kind: quest-step
+  npc: yura
+  name: { es: "Hablar con Yura tras vencer a Agheel", en: "Talk to Yura after beating Agheel" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: yura-meet-seaside-ruins, state: done }
+      - { type: boss, boss: flying-dragon-agheel, state: defeated }
+  notes:
+    es: "Vuelve a hablar con él cuando hayas matado al dragón."
+    en: "Talk to him again once the dragon is dead."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
+
+- id: yura-help-against-nerijus
+  kind: quest-step
+  npc: yura
+  name: { es: "Vencer a Nerijus con Yura", en: "Defeat Nerijus with Yura" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Se puede hacer antes o después de lo de Agheel. En el barranco al norte del lago Agheel, camino de la Murkwater Cave, te invade Nerijus y Yura acude; después habla con Yura bajo un puente. La misión continúa en Liurnia; pendiente de añadir."
+    en: "Can be done before or after the Agheel part. In the ravine north of Agheel Lake, on the way to Murkwater Cave, Nerijus invades and Yura joins in; afterwards talk to Yura under a bridge. The quest continues in Liurnia; to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
+
+# --- Ranni ---
+- id: ranni-meet-church-of-elleh
+  kind: quest-step
+  npc: ranni
+  name: { es: "Hablar con Renna en la Iglesia de Elleh", en: "Talk to Renna at the Church of Elleh" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: spectral-steed-whistle, state: obtained }
+  notes:
+    es: "Tras montar a Torrent al menos una vez, descansa y viaja al lugar de gracia de la Iglesia de Elleh: Renna está en un muro roto. Agota su diálogo para recibir la Spirit Calling Bell y las Lone Wolf Ashes (si no, se compran en la Mesa Redonda). La misión continúa en Liurnia; pendiente de añadir. VERIFICAR: si solo aparece de noche (wiki.gg no lo dice)."
+    en: "After riding Torrent at least once, rest and travel to the Church of Elleh grace: Renna sits on a broken wall. Exhaust her dialogue for the Spirit Calling Bell and the Lone Wolf Ashes (otherwise they are sold at Roundtable Hold). The quest continues in Liurnia; to be added."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Ranni_the_Witch"
+
+# --- D, Hunter of the Dead ---
+- id: d-meet-saintsbridge
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: "Hablar con D cerca de Saintsbridge", en: "Talk to D near Saintsbridge" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  notes:
+    es: "Opcional. Te avisa de que Summonwater Village está llena de muertos vivientes."
+    en: "Optional. He warns you that Summonwater Village is overrun by the living dead."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
+
+- id: d-talk-after-tibia-mariner
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: "Hablar con D en Summonwater", en: "Talk to D at Summonwater" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: tibia-mariner-summonwater, state: defeated }
+  notes:
+    es: "Opcional. Tras vencer al Marinero de Tibia, D aparece en la aldea y ofrece presentarte a Gurranq."
+    en: "Optional. After beating the Tibia Mariner, D shows up in the village and offers to introduce you to Gurranq."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
+
+- id: d-accept-gurranq-introduction
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: "Aceptar que D te presente a Gurranq", en: "Let D introduce you to Gurranq" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: "D está en la Mesa Redonda aunque no lo vieras antes (si no, pide tener una Deathroot). Acepta y te marca en el mapa el paso oculto hacia Gurranq. La misión continúa fuera de estas zonas; pendiente de añadir."
+    en: "D is at Roundtable Hold even if you never met him (if not, you need a Deathroot). Accept and he marks the hidden way to Gurranq on your map. The quest continues outside these areas; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
+
+# --- Alexander ---
+- id: alexander-free-from-hole
+  kind: quest-step
+  npc: alexander
+  name: { es: "Sacar a Alexander del agujero", en: "Free Alexander from the hole" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  notes:
+    es: "En un hoyo de un acantilado al suroeste del lugar de gracia de Saintsbridge. Elige ayudarle y golpéale por detrás hasta que salga; vuelve a hablarle para recibir Exalted Flesh. Si no le ayudas, acaba saliendo solo. La misión continúa en Gael Tunnel y Caelid; pendiente de añadir."
+    en: "In a pothole on a cliff south-west of the Saintsbridge grace. Choose to help and hit him from behind until he pops out; talk again for an Exalted Flesh. If you leave him, he eventually gets out alone. The quest continues in Gael Tunnel and Caelid; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander"
+
+# --- Roderika ---
+- id: roderika-meet-stormhill-shack
+  kind: quest-step
+  npc: roderika
+  name: { es: "Hablar con Roderika en la choza", en: "Talk to Roderika at the shack" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: godrick, state: defeated }
+      - { type: zone, zone: liurnia-south, state: reached }
+      - { type: zone, zone: liurnia-east, state: reached }
+      - { type: zone, zone: liurnia-west, state: reached }
+  notes:
+    es: "En Stormhill Shack. Agota su diálogo: da el gesto Sitting Sideways y las Spirit Jellyfish Ashes. Se marcha si vences a Godrick o descansas en Liurnia."
+    en: "At Stormhill Shack. Exhaust her dialogue for the Sitting Sideways gesture and the Spirit Jellyfish Ashes. She leaves once you beat Godrick or rest in Liurnia."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: roderika-give-chrysalids-memento
+  kind: quest-step
+  npc: roderika
+  name: { es: "Llevar el recuerdo a Roderika", en: "Bring the memento to Roderika" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-meet-stormhill-shack, state: done }
+      - { type: item, item: chrysalids-memento, state: obtained }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: godrick, state: defeated }
+      - { type: zone, zone: liurnia-south, state: reached }
+      - { type: zone, zone: liurnia-east, state: reached }
+      - { type: zone, zone: liurnia-west, state: reached }
+  notes:
+    es: "Dale en la choza el objeto que encontraste en Velo Tormentoso y agota su diálogo: se va a la Mesa Redonda."
+    en: "Hand her the item you found in Stormveil and exhaust her dialogue: she moves to Roundtable Hold."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: roderika-arrive-roundtable
+  kind: quest-step
+  npc: roderika
+  name: { es: "Encontrar a Roderika en la Mesa Redonda", en: "Find Roderika at Roundtable Hold" }
+  dlc: base
+  # Llega igual si le das el recuerdo o si se marcha sola (Godrick vencido o Liurnia alcanzada).
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+      - type: group
+        mode: any
+        conditions:
+          - { type: quest-step, step: roderika-give-chrysalids-memento, state: done }
+          - { type: boss, boss: godrick, state: defeated }
+          - { type: zone, zone: liurnia-south, state: reached }
+          - { type: zone, zone: liurnia-east, state: reached }
+          - { type: zone, zone: liurnia-west, state: reached }
+  notes:
+    es: "Está junto a la chimenea de la sala central. Si le llevaste el recuerdo, te da una Golden Seed; si se fue sola, la semilla queda en el suelo de la choza."
+    en: "She sits by the fireplace in the central room. If you brought her the memento she gives you a Golden Seed; if she left on her own, the seed is on the shack floor."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: roderika-ask-hewg
+  kind: quest-step
+  npc: roderika
+  name: { es: "Preguntar a Hewg por Roderika", en: "Ask Hewg about Roderika" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-arrive-roundtable, state: done }
+  notes:
+    es: "Habla con Roderika y después con el herrero Hewg, opción «Sobre Roderika»."
+    en: "Talk to Roderika, then to Smithing Master Hewg and pick \"About Roderika\"."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: roderika-relay-hewg
+  kind: quest-step
+  npc: roderika
+  name: { es: "Contar a Roderika lo que dijo Hewg", en: "Tell Roderika what Hewg said" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-ask-hewg, state: done }
+  notes:
+    es: "Vuelve con Roderika y cuéntale la respuesta del herrero."
+    en: "Go back to Roderika and pass on the smith's answer."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: roderika-become-spirit-tuner
+  kind: quest-step
+  npc: roderika
+  name: { es: "Convencer a Hewg para que la enseñe", en: "Convince Hewg to teach her" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-relay-hewg, state: done }
+  notes:
+    es: "Pide a Hewg que cuide de ella («Es lo que ella quiere»). Al recargar, Roderika mejora cenizas de espíritu; con una a +4 o más, habla con ella para el gesto Curtsy. La misión continúa en la Mesa Redonda tras quemar el Árbol Áureo; pendiente de añadir."
+    en: "Ask Hewg to watch over her (\"It's what she wants\"). After reloading, Roderika upgrades Spirit Ashes; with one at +4 or higher, talk to her for the Curtsy gesture. The quest continues at Roundtable Hold after the Erdtree burns; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+# --- Gostoc ---
+- id: gostoc-meet-gatehouse
+  kind: quest-step
+  npc: gostoc
+  name: { es: "Hablar con Gostoc en la caseta de la puerta", en: "Talk to Gostoc at the gatehouse" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  notes:
+    es: "A la izquierda de la puerta principal: te propone la entrada lateral. Luego te sigue por el castillo y se queda parte de las runas que pierdas; hablarle en sus cuatro escondites y después en la caseta lo evita y abre su tienda."
+    en: "Left of the main gate: he suggests the side entrance. He then stalks you through the castle and pockets part of the runes you drop; talking to him at his four hiding spots and then at the gatehouse stops it and opens his shop."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Gatekeeper_Gostoc"
+
+- id: gostoc-talk-after-godrick
+  kind: quest-step
+  npc: gostoc
+  name: { es: "Hablar con Gostoc tras vencer a Godrick", en: "Talk to Gostoc after Godrick" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gostoc-meet-gatehouse, state: done }
+      - { type: boss, boss: godrick, state: defeated }
+  notes:
+    es: "Tras vencer a Godrick vuelve a aparecer y reabre su tienda. La misión termina en el salón del trono de Velo Tormentoso, cuando acaba la de Nepheli Loux; pendiente de añadir. VERIFICAR: en qué sala exacta aparece (wiki.gg no lo concreta)."
+    en: "After Godrick he shows up again and reopens his shop. The quest ends in Stormveil's throne room once Nepheli Loux's quest is done; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Gatekeeper_Gostoc"
+
+# --- Nepheli Loux ---
+- id: nepheli-meet-stormveil
+  kind: quest-step
+  npc: nepheli
+  name: { es: "Hablar con Nepheli en Velo Tormentoso", en: "Talk to Nepheli in Stormveil" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: godrick, state: defeated }
+  notes:
+    es: "Pasados los dos primeros halcones, en un cuartito del camino al lugar de gracia de Secluded Cell. Agota su diálogo: su señal aparece ante la niebla de Godrick. Si vences a Godrick sin hablar con ella, no te dará el Arsenal Charm."
+    en: "Past the first two Stormhawks, in a small room on the way to the Secluded Cell grace. Exhaust her dialogue: her sign appears by Godrick's fog. Beat Godrick without talking to her and she will not give you the Arsenal Charm."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
+
+- id: nepheli-get-arsenal-charm
+  kind: quest-step
+  npc: nepheli
+  name: { es: "Recibir el amuleto de Nepheli", en: "Get Nepheli's charm" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: nepheli-meet-stormveil, state: done }
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: "En la Mesa Redonda, junto al estudio de Gideon, te da el Arsenal Charm. La misión continúa en Liurnia; pendiente de añadir. VERIFICAR: si aparece en la Mesa Redonda solo tras vencer a Godrick."
+    en: "At Roundtable Hold, outside Gideon's study, she gives you the Arsenal Charm. The quest continues in Liurnia; to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
+
+# --- Rogier ---
+- id: rogier-meet-stormveil
+  kind: quest-step
+  npc: rogier
+  name: { es: "Hablar con Rogier en Velo Tormentoso", en: "Talk to Rogier in Stormveil" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  notes:
+    es: "Opcional. En la capilla pasado el lugar de gracia de Rampart Tower; vende cenizas de guerra. Si matas al Espíritu de árbol ulcerado de los sótanos antes que a Godrick, Rogier desaparece del castillo (no se puede comprobar: ese espíritu no es un boss en los datos)."
+    en: "Optional. In the chapel past the Rampart Tower grace; he sells Ashes of War. Killing the Ulcerated Tree Spirit in the castle's lower level before Godrick makes him vanish from the castle (not checkable: that spirit is not a boss in the data)."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Sorcerer_Rogier"
+
+- id: rogier-tell-godrick-defeated
+  kind: quest-step
+  npc: rogier
+  name: { es: "Contar a Rogier que venciste a Godrick", en: "Tell Rogier you beat Godrick" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godrick, state: defeated }
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: "En la Mesa Redonda, cuéntale lo de Godrick y pregúntale por el cadáver de debajo del castillo."
+    en: "At Roundtable Hold, tell him about Godrick and ask about the corpse beneath the castle."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Sorcerer_Rogier"
+
+- id: rogier-ask-fia-about-knifeprint
+  kind: quest-step
+  npc: rogier
+  name: { es: "Preguntar a Fia por la marca del cuchillo negro", en: "Ask Fia about the Black Knifeprint" }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-tell-godrick-defeated, state: done }
+  notes:
+    es: "Habla con Fia en la Mesa Redonda para saber de la Black Knifeprint. La misión continúa en Liurnia (Black Knife Catacombs); pendiente de añadir."
+    en: "Talk to Fia at Roundtable Hold to learn about the Black Knifeprint. The quest continues in Liurnia (Black Knife Catacombs); to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Sorcerer_Rogier"
+
+# --- Irina ---
+- id: irina-get-letter
+  kind: quest-step
+  npc: irina
+  name: { es: "Recibir la carta de Irina", en: "Get Irina's letter" }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  notes:
+    es: "Irina está sentada en una roca cerca del Bridge of Sacrifice. Acepta su encargo y te da Irina's Letter para su padre."
+    en: "Irina sits on a rock near the Bridge of Sacrifice. Accept her request and she gives you Irina's Letter for her father."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
+
+- id: irina-give-letter-to-edgar
+  kind: quest-step
+  npc: irina
+  name: { es: "Entregar la carta a Edgar", en: "Give the letter to Edgar" }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: irina-get-letter, state: done }
+  # wiki.gg: si descansas en Liurnia con la carta en tu poder, Irina muere aunque no hayas ido a Castle Morne.
+  lostIf:
+    mode: any
+    conditions:
+      - { type: zone, zone: liurnia-south, state: reached }
+      - { type: zone, zone: liurnia-east, state: reached }
+      - { type: zone, zone: liurnia-west, state: reached }
+  notes:
+    es: "Lleva la carta a Edgar, en lo alto de una torre de Castle Morne, antes de vencer al Engendro leonino; así se puede invocar a Edgar contra él. VERIFICAR: qué pasa si vences al boss antes de entregarla (wiki.gg aconseja no hacerlo, pero no dice la consecuencia)."
+    en: "Take the letter to Edgar, atop a tower in Castle Morne, before beating the Leonine Misbegotten; this lets you summon Edgar against it."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
+
+# --- Edgar ---
+- id: edgar-talk-after-misbegotten
+  kind: quest-step
+  npc: edgar
+  name: { es: "Hablar con Edgar tras el Engendro leonino", en: "Talk to Edgar after the Leonine Misbegotten" }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: irina-give-letter-to-edgar, state: done }
+      - { type: boss, boss: leonine-misbegotten, state: defeated }
+  notes:
+    es: "Vuelve con Edgar en Castle Morne y agota su diálogo: se marcha a reunirse con su hija."
+    en: "Go back to Edgar in Castle Morne and exhaust his dialogue: he leaves to rejoin his daughter."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Castellan_Edgar"
+
+- id: edgar-find-irina
+  kind: quest-step
+  npc: edgar
+  name: { es: "Encontrar a Edgar junto a Irina", en: "Find Edgar beside Irina" }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: edgar-talk-after-misbegotten, state: done }
+  notes:
+    es: "Vuelve al sitio de Irina, cerca del Bridge of Sacrifice: Irina ha muerto y Edgar está a su lado. Agota su diálogo. Si mataste tú a Irina, Edgar es hostil. La misión continúa en Liurnia (Revenger's Shack); pendiente de añadir."
+    en: "Go back to Irina's spot near the Bridge of Sacrifice: Irina is dead and Edgar stands beside her. Exhaust his dialogue. If you killed Irina yourself, Edgar is hostile. The quest continues in Liurnia (Revenger's Shack); to be added."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Castellan_Edgar"

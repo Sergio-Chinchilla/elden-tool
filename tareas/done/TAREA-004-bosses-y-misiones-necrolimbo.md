@@ -1,6 +1,6 @@
 # TAREA-004 · Bosses, NPC y misiones de Necrolimbo, Colina Tormentosa, Península del Llanto y Velo Tormentoso
 
-Estado: pendiente
+Estado: hecha (2026-12-17)
 Depende de: ninguna (solo toca `data/curated/`). Se recomienda lanzarla con la opción **Completa** (`/tarea`), porque es sobre todo investigación.
 
 ## Objetivo

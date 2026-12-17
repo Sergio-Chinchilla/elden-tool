@@ -1,5 +1,4 @@
 # yaml-language-server: $schema=../schemas/key-items.schema.json
-# Datos semilla de la fase 0.
 - id: godricks-great-rune
   kind: key-item
   name: { es: "Gran Runa de Godrick", en: "Godrick's Great Rune" }
@@ -14,3 +13,35 @@
       - { type: boss, boss: godrick, state: defeated }
   tags: [great-rune]
   spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Godrick%27s_Great_Rune"
+
+- id: spectral-steed-whistle
+  kind: key-item
+  name: { es: "Silbato del corcel espectral", en: "Spectral Steed Whistle" }
+  dlc: base
+  region: limgrave
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: melina-accord-accepted, state: happened }
+  notes:
+    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent. VERIFICAR nombre ES."
+    en: "Melina gives it when you accept her accord; it summons Torrent."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Spectral_Steed_Whistle"
+
+- id: chrysalids-memento
+  kind: key-item
+  name: { es: "Recuerdo de la Crisálida", en: "Chrysalids' Memento" }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: stormveil-castle, state: reached }
+  notes:
+    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika. VERIFICAR nombre ES."
+    en: "In Stormveil, in a room off the large hall with a Grafted Scion. Bring it to Roderika."
+  spoilerTier: 1
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"

@@ -1,10 +1,32 @@
 # yaml-language-server: $schema=../schemas/events.schema.json
-# Paso 4 de la ruta recomendada (mapa "Game Progress Route"): no es una zona que explorar,
-# sino un hito. Requisitos pendientes de la fase 1.
+# Fuente: eldenring.wiki.gg (Melina, Roundtable Hold), redactado con palabras propias.
+- id: melina-accord-accepted
+  kind: event
+  name: { es: "Aceptar la oferta de Melina (obtener a Torrent)", en: "Accept Melina's accord (get Torrent)" }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  notes:
+    es: "Melina aparece al descansar en ciertos lugares de gracia de Necrolimbo tras activar dos (en Agheel Lake North y Gatefront Ruins siempre). Si la rechazas, puedes aceptarla más tarde con «Hablar con Melina» en cualquier lugar de gracia; sin aceptarla no se entra en Leyndell."
+    en: "Melina shows up when you rest at certain Limgrave Sites of Grace after lighting two (always at Agheel Lake North and Gatefront Ruins). If you refuse, you can accept later via \"Talk to Melina\" at any grace; without it you cannot enter Leyndell."
+  spoilerTier: 0
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Melina"
+
+# Paso 4 de la ruta recomendada (mapa "Game Progress Route"): no es una zona que explorar, sino un hito.
 - id: roundtable-hold-reached
   kind: event
   name: { es: "Llegar a la Fortaleza de la Mesa Redonda", en: "Reach Roundtable Hold" }
   dlc: base
-  notes: { es: "Ruta recomendada: paso 4.", en: "Recommended route: step 4." }
+  # Se llega al plantar cara a Margit (no hace falta ganar) y descansar, o al descansar en Liurnia o Caelid.
+  # "Derrotar a Margit" es lo más cercano que se puede comprobar: basta, aunque no es imprescindible.
+  requires:
+    mode: any
+    conditions:
+      - { type: boss, boss: margit, state: defeated }
+      - { type: zone, zone: liurnia-south, state: reached }
+      - { type: zone, zone: caelid-south, state: reached }
+  notes:
+    es: "Ruta recomendada: paso 4. Melina te lleva tras enfrentarte a Margit (aunque pierdas) y descansar, o al descansar por primera vez en Liurnia o Caelid. VERIFICAR: si hace falta haber aceptado antes la oferta de Melina, y si valen otras zonas de Liurnia o Caelid además de las del sur."
+    en: "Recommended route: step 4. Melina takes you there after you face Margit (even if you lose) and rest, or when you first rest in Liurnia or Caelid."
   spoilerTier: 0
-  wikiUrl: "https://eldenring.wiki.fextralife.com/Roundtable+Hold"
+  wikiUrl: "https://eldenring.wiki.gg/wiki/Roundtable_Hold"
