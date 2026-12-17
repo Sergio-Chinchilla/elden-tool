@@ -211,6 +211,7 @@ Avisos:
 3. Por detrás, el editor crea en GitHub una **pull request**: una propuesta de cambio que Sergio puede ver y aprobar.
 4. GitHub **comprueba automáticamente** tus datos. Si hay un error (un identificador repetido, un campo con un formato raro…), la propuesta sale con una **cruz roja** y el motivo. Sergio te lo dirá, o puedes verlo tú en GitHub, en la pestaña *Pull requests* del proyecto.
 5. Cuando Sergio la aprueba y la fusiona, el cambio aparece en la web en unos minutos.
+6. Cuando Sergio aprueba tu cambio y la web se publica (un par de minutos), los bosses que hayas añadido salen en la sección Bosses de la web, con sus requisitos en frases: es la mejor forma de comprobar que están bien.
 
 Puedes seguir editando un borrador ya guardado: los cambios se añaden a la misma propuesta.
 

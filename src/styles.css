@@ -1415,3 +1415,130 @@ input[type="search"]:focus {
   background: var(--accent);
   color: var(--on-accent);
 }
+
+/* ---------- Bosses ---------- */
+
+.bosses-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bosses-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bosses-progress progress {
+  flex: 1 1 12rem;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.bosses-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+.bosses-toolbar .search-input {
+  flex: 1 1 16rem;
+}
+
+.boss-region h3 {
+  margin: 0.5rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.boss-zone h4 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.boss-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boss-card {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.boss-card.is-defeated {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.boss-check {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.boss-check input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.boss-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.boss-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.boss-name {
+  color: var(--accent);
+}
+
+.boss-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.badge-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.boss-requires,
+.boss-notes {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.condition ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.condition-mode {
+  font-size: 0.85rem;
+  color: var(--muted);
+}

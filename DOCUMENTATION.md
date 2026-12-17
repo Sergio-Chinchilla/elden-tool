@@ -76,6 +76,7 @@ elden-tool/
 ├─ src/
 │  ├─ model/                    # Tipos, esquemas Zod e integridad (fuente de verdad)
 │  ├─ engine/                   # Motor de progresión (puro, sin React)
+│  ├─ progress/                 # Lógica pura de progreso: bosses, frases de condiciones
 │  ├─ builds/                   # Cálculo de requisitos, escalado y AR
 │  ├─ catalog/                  # Filtros de los catálogos (armas; luego armaduras), puro, sin React
 │  ├─ storage/                  # localStorage, export/import, migraciones
@@ -497,7 +498,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/` | Inicio: resumen de la partida, próximos pasos y riesgos del final elegido |
 | `/#/progress` | Marcar bosses, eventos, objetos clave, NPC y coleccionables |
 | `/#/route` | Ruta sugerida por zonas |
-| `/#/bosses` | Próximos bosses con filtros |
+| `/#/bosses` | Lista de bosses por región y zona, con requisitos y casilla de derrotado |
 | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
 | `/#/missables` | Lo que se pierde si no se hace a tiempo |
 | `/#/weapons` | Armas: armas, escudos y catalizadores con filtros en la URL |
