@@ -87,6 +87,10 @@
   notes: { es: "Ruta recomendada: paso 7. Mejora de arma recomendada: +4 a +6.", en: "Recommended route: step 7. Recommended weapon upgrade: +4 to +6." }
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Academy_of_Raya_Lucaria"
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: academy-glintstone-key, state: obtained }
 
 # 8. Liurnia of the Lakes (East)
 - id: liurnia-east
@@ -146,7 +150,7 @@
 # (sin número en el mapa) Dragonbarrow
 - id: dragonbarrow
   kind: zone
-  name: { es: "Túmulo del Dragón", en: "Dragonbarrow" } # VERIFICAR nombre ES
+  name: { es: Montedrago, en: Dragonbarrow }
   dlc: base
   region: caelid
   recommendedLevel: [80, 110]
@@ -164,6 +168,10 @@
   notes: { es: "Ruta recomendada: paso 13. Mejora de arma recomendada: +10 a +14.", en: "Recommended route: step 13. Recommended weapon upgrade: +10 to +14." }
   spoilerTier: 2
   wikiUrl: "https://eldenring.wiki.gg/wiki/Nokron,_Eternal_City"
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
 
 # 14. Deeproot Depths
 - id: deeproot-depths
@@ -175,6 +183,11 @@
   notes: { es: "Ruta recomendada: paso 14. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 14. Recommended weapon upgrade: +15 to +20." }
   spoilerTier: 2
   wikiUrl: "https://eldenring.wiki.gg/wiki/Deeproot_Depths"
+  requires:
+    mode: any
+    conditions:
+      - { type: boss, boss: valiant-gargoyles, state: defeated }
+      - { type: boss, boss: mohg-the-omen, state: defeated }
 
 # 15. Lake of Rot
 - id: lake-of-rot
@@ -186,6 +199,11 @@
   notes: { es: "Ruta recomendada: paso 15. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 15. Recommended weapon upgrade: +15 to +20." }
   spoilerTier: 2
   wikiUrl: "https://eldenring.wiki.gg/wiki/Lake_of_Rot"
+  requires:
+    mode: any
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+      - { type: zone, zone: deeproot-depths, state: reached }
 
 # 16. Altus Plateau
 - id: altus-plateau-overworld
@@ -197,6 +215,16 @@
   notes: { es: "Ruta recomendada: paso 16. Mejora de arma recomendada: +10 a +14.", en: "Recommended route: step 16. Recommended weapon upgrade: +10 to +14." }
   spoilerTier: 2
   wikiUrl: "https://eldenring.wiki.gg/wiki/Altus_Plateau"
+  requires:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: item, item: dectus-medallion-left, state: obtained }
+          - { type: item, item: dectus-medallion-right, state: obtained }
+      - { type: boss, boss: magma-wyrm-makar, state: defeated }
+      - { type: zone, zone: mt-gelmir, state: reached }
 
 # 17. Mt. Gelmir
 - id: mt-gelmir
@@ -219,6 +247,14 @@
   notes: { es: "Ruta recomendada: paso 18. Mejora de arma recomendada: +15 a +20.", en: "Recommended route: step 18. Recommended weapon upgrade: +15 to +20." }
   spoilerTier: 2
   wikiUrl: "https://eldenring.wiki.gg/wiki/Leyndell,_Royal_Capital"
+  requires:
+    mode: all
+    conditions:
+      - { type: count, tag: great-rune, gte: 2 }
+  lostIf:
+    mode: all
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
 
 # 19. Forbidden Lands
 - id: forbidden-lands
@@ -230,6 +266,10 @@
   notes: { es: "Ruta recomendada: paso 19. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 19. Recommended weapon upgrade: +20 to +24." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Forbidden_Lands"
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
 
 # 20. Mountaintops of the Giants
 - id: mountaintops-of-the-giants
@@ -241,6 +281,10 @@
   notes: { es: "Ruta recomendada: paso 20. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 20. Recommended weapon upgrade: +20 to +24." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Mountaintops_of_the_Giants"
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: rold-medallion, state: obtained }
 
 # 21. Consecrated Snowfield
 - id: consecrated-snowfield
@@ -252,6 +296,12 @@
   notes: { es: "Ruta recomendada: paso 21. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 21. Recommended weapon upgrade: +20 to +24." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Consecrated_Snowfield"
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
+      - { type: item, item: haligtree-secret-medallion-left, state: obtained }
+      - { type: item, item: haligtree-secret-medallion-right, state: obtained }
 
 # 22. Mohgwyn Palace
 - id: mohgwyn-palace
@@ -263,6 +313,11 @@
   notes: { es: "Ruta recomendada: paso 22. Mejora de arma recomendada: +20 a +24.", en: "Recommended route: step 22. Recommended weapon upgrade: +20 to +24." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Mohgwyn_Palace"
+  requires:
+    mode: any
+    conditions:
+      - { type: item, item: pureblood-knights-medal, state: obtained }
+      - { type: zone, zone: consecrated-snowfield, state: reached }
 
 # 23. Miquella's Haligtree
 - id: miquellas-haligtree
@@ -274,6 +329,10 @@
   notes: { es: "Ruta recomendada: paso 23. Mejora de arma recomendada: +25.", en: "Recommended route: step 23. Recommended weapon upgrade: +25." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Miquella's_Haligtree"
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: consecrated-snowfield, state: reached }
 
 # 24. Crumbling Farum Azula
 - id: crumbling-farum-azula
@@ -285,6 +344,10 @@
   notes: { es: "Ruta recomendada: paso 24. Mejora de arma recomendada: +25.", en: "Recommended route: step 24. Recommended weapon upgrade: +25." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Crumbling_Farum_Azula"
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: erdtree-burned, state: happened }
 
 # 25. Leyndell, Ashen Capital
 - id: leyndell-ashen-capital
@@ -296,3 +359,7 @@
   notes: { es: "Ruta recomendada: paso 25. Mejora de arma recomendada: +25.", en: "Recommended route: step 25. Recommended weapon upgrade: +25." }
   spoilerTier: 3
   wikiUrl: "https://eldenring.wiki.gg/wiki/Leyndell,_Ashen_Capital"
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }

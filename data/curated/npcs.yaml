@@ -8,56 +8,124 @@
 - id: bernahl
   name: { es: "Caballero Bernahl", en: "Knight Bernahl" } # VERIFICAR nombre ES
   dlc: base
-  questSteps: [bernahl-meet-warmasters-shack]
+  questSteps:
+    - bernahl-meet-warmasters-shack
+    - bernahl-talk-at-manor
+    - bernahl-talk-after-istvan
+    - bernahl-receive-letter
+    - bernahl-invade-vargram
+    - bernahl-talk-after-vargram
+    - bernahl-summon-godskin-duo
+    - bernahl-defeat-recusant
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
 
 - id: varre
   name: { es: "Varré, el Rostro Alabastrado", en: "White Mask Varré" }
   dlc: base
-  questSteps: [varre-meet-first-step, varre-meet-two-fingers]
+  questSteps:
+    - varre-meet-first-step
+    - varre-meet-two-fingers
+    - varre-answer-at-rose-church
+    - varre-complete-invasions
+    - varre-soak-lords-favor
+    - varre-receive-pureblood-medal
+    - varre-defeat-at-mohgwyn
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9"
 
 - id: kenneth-haight
   name: { es: "Kenneth Haight", en: "Kenneth Haight" }
   dlc: base
-  questSteps: [kenneth-meet, kenneth-clear-fort-haight, kenneth-get-erdsteel-dagger, kenneth-talk-at-fort-haight]
+  questSteps:
+    - kenneth-meet
+    - kenneth-clear-fort-haight
+    - kenneth-get-erdsteel-dagger
+    - kenneth-talk-at-fort-haight
+    - kenneth-serve-new-lord
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: gostoc, state: dead }
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
 
 - id: boc
   name: { es: "Boc, el costurero", en: "Boc the Seamster" }
   dlc: base
-  questSteps: [boc-free-at-gatefront, boc-give-sewing-needle]
+  questSteps:
+    - boc-free-at-gatefront
+    - boc-give-sewing-needle
+    - boc-meet-lake-facing-cliffs
+    - boc-give-golden-needle
+    - boc-talk-altus
+    - boc-answer-wish
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
 
 - id: sellen
   name: { es: "Hechicera Sellen", en: "Sorceress Sellen" }
   dlc: base
-  questSteps: [sellen-become-apprentice]
+  questSteps:
+    - sellen-become-apprentice
+    - sellen-meet-azur
+    - sellen-show-azur-sorcery
+    - sellen-find-lusat
+    - sellen-receive-primal-glintstone
+    - sellen-restore-body
+    - sellen-defeat-jerren
+    - sellen-find-graven-mass
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
+  failsIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: jerren-help-against-sellen, state: done }
 
 - id: patches
   name: { es: "Parches", en: "Patches" }
   dlc: base
-  questSteps: [patches-spare-murkwater]
+  questSteps:
+    - patches-spare-murkwater
+    - patches-talk-scenic-isle
+    - patches-accept-tragoth
+    - patches-kill-tragoth
+    - patches-talk-after-rykard
+    - patches-get-castanets
+    - patches-open-chest-again
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: patches, state: dead }
 
 - id: blaidd
   name: { es: "Blaidd, el Semilobo", en: "Blaidd the Half-Wolf" }
   dlc: base
-  questSteps: [blaidd-ask-kale-about-howling, blaidd-meet-mistwood, blaidd-reward-after-darriwil]
+  questSteps:
+    - blaidd-ask-kale-about-howling
+    - blaidd-meet-mistwood
+    - blaidd-reward-after-darriwil
+    - blaidd-meet-siofra
+    - blaidd-join-radahn-festival
+    - blaidd-talk-after-radahn
+    - blaidd-visit-evergaol
+    - blaidd-defeat-at-rise
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf"
 
 - id: yura
   name: { es: "Yura, cazador de Dedos Sangrientos", en: "Bloody Finger Hunter Yura" } # VERIFICAR nombre ES
   dlc: base
-  questSteps: [yura-meet-seaside-ruins, yura-talk-after-agheel, yura-help-against-nerijus]
+  questSteps:
+    - yura-meet-seaside-ruins
+    - yura-talk-after-agheel
+    - yura-help-against-nerijus
+    - yura-help-against-ravenmount
+    - yura-talk-at-second-church
+    - yura-defeat-eleonora
   # wiki.gg: viajar a los Picos de los gigantes cierra la misión, vaya por donde vaya.
   failsIf:
     mode: any
@@ -69,23 +137,47 @@
 - id: ranni
   name: { es: "Ranni, la Bruja", en: "Ranni the Witch" }
   dlc: base
-  questSteps: [ranni-meet-church-of-elleh]
+  questSteps:
+    - ranni-meet-church-of-elleh
+    - ranni-join-service
+    - ranni-give-fingerslayer-blade
+    - ranni-talk-miniature-doll
+    - ranni-defeat-baleful-shadow
+    - ranni-give-dark-moon-ring
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ranni_the_Witch"
 
 - id: d-hunter-of-the-dead
   name: { es: "D, cazador de los muertos", en: "D, Hunter of the Dead" }
   dlc: base
-  questSteps: [d-meet-saintsbridge, d-talk-after-tibia-mariner, d-accept-gurranq-introduction]
+  questSteps:
+    - d-meet-saintsbridge
+    - d-talk-after-tibia-mariner
+    - d-accept-gurranq-introduction
+    - d-find-body
+    - d-give-armor-to-devin
+    - d-find-devin-with-fia
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
 
 - id: alexander
   name: { es: "Alexander, Puño de Hierro", en: "Iron Fist Alexander" } # VERIFICAR nombre ES
   dlc: base
-  questSteps: [alexander-free-from-hole]
+  questSteps:
+    - alexander-free-from-hole
+    - alexander-meet-gael-tunnel
+    - alexander-meet-redmane-festival
+    - alexander-talk-after-radahn
+    - alexander-free-in-liurnia
+    - alexander-talk-mt-gelmir
+    - alexander-summon-fire-giant
+    - alexander-duel-farum-azula
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander"
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: alexander, state: dead }
 
 - id: roderika
   name: { es: "Roderika", en: "Roderika" }
@@ -97,32 +189,53 @@
     - roderika-ask-hewg
     - roderika-relay-hewg
     - roderika-become-spirit-tuner
+    - roderika-help-persuade-hewg
+    - roderika-hear-farewell
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
 
 - id: gostoc
   name: { es: "Guardián Gostoc", en: "Gatekeeper Gostoc" }
   dlc: base
-  questSteps: [gostoc-meet-gatehouse, gostoc-talk-after-godrick]
+  questSteps:
+    - gostoc-meet-gatehouse
+    - gostoc-talk-after-godrick
+    - gostoc-talk-after-morgott
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Gatekeeper_Gostoc"
 
 - id: nepheli
   name: { es: "Nepheli Loux", en: "Nepheli Loux" }
   dlc: base
-  questSteps: [nepheli-meet-stormveil, nepheli-get-arsenal-charm]
+  questSteps:
+    - nepheli-meet-stormveil
+    - nepheli-get-arsenal-charm
+    - nepheli-meet-albinaurics
+    - nepheli-talk-after-omenkiller
+    - nepheli-ask-gideon
+    - nepheli-give-stormhawk-king
+    - nepheli-take-stormveil-throne
   # wiki.gg: si muere Gostoc, la misión de Nepheli falla.
   failsIf:
     mode: any
     conditions:
       - { type: npc, npc: gostoc, state: dead }
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
 
 - id: rogier
   name: { es: "Hechicero Rogier", en: "Sorcerer Rogier" }
   dlc: base
-  questSteps: [rogier-meet-stormveil, rogier-tell-godrick-defeated, rogier-ask-fia-about-knifeprint]
+  questSteps:
+    - rogier-meet-stormveil
+    - rogier-tell-godrick-defeated
+    - rogier-ask-fia-about-knifeprint
+    - rogier-give-black-knifeprint
+    - rogier-question-ranni
+    - rogier-report-about-ranni
+    - rogier-talk-last-time
+    - rogier-find-remains
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorcerer_Rogier"
 
@@ -143,6 +256,304 @@
   name: { es: "Guardián Edgar", en: "Castellan Edgar" }
   dlc: base
   # Su primer paso depende de un paso de Irina (irina-give-letter-to-edgar).
-  questSteps: [edgar-talk-after-misbegotten, edgar-find-irina]
+  questSteps:
+    - edgar-talk-after-misbegotten
+    - edgar-find-irina
+    - edgar-defeat-revenger
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Castellan_Edgar"
+
+- id: iji
+  name: { es: Consejero de guerra Iji, en: War Counselor Iji }
+  dlc: base
+  questSteps:
+    - iji-meet-road
+    - iji-ask-about-jerren
+    - iji-talk-after-radahn
+    - iji-ask-about-imprisoned-blaidd
+    - iji-report-blaidd-death
+    - iji-find-body
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: seluvis
+  name: { es: Preceptor Seluvis, en: Preceptor Seluvis }
+  dlc: base
+  questSteps:
+    - seluvis-accept-potion
+    - seluvis-give-potion-to-nepheli
+    - seluvis-report-potion
+    - seluvis-learn-scheme
+    - seluvis-give-amber-starlight
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: fia
+  name: { es: "Fia, la Consorte de los Finados", en: "Fia, Deathbed Companion" }
+  dlc: base
+  questSteps:
+    - fia-embrace-roundtable
+    - fia-receive-weathered-dagger
+    - fia-give-dagger-to-d
+    - fia-talk-over-d
+    - fia-meet-deeproot
+    - fia-give-cursemark
+    - fia-enter-deathbed-dream
+    - fia-take-mending-rune
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: corhyn
+  name: { es: Hermano Corhyn, en: Brother Corhyn }
+  dlc: base
+  questSteps:
+    - corhyn-meet-roundtable
+    - corhyn-meet-altus
+    - corhyn-reveal-goldmask
+    - corhyn-talk-after-radagon
+    - corhyn-offer-tonic
+    - corhyn-say-farewell
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: goldmask
+  name: { es: Máscara Dorada, en: Goldmask }
+  dlc: base
+  questSteps:
+    - goldmask-meet-bridge
+    - goldmask-meet-leyndell
+    - goldmask-reveal-radagon
+    - goldmask-take-mending-rune
+  failsIf:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: event, event: leyndell-turned-to-ash, state: happened }
+          - { type: quest-step, step: goldmask-reveal-radagon, state: not-done }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Goldmask
+
+- id: dung-eater
+  name: { es: Zampaheces, en: Dung Eater }
+  dlc: base
+  questSteps:
+    - dung-eater-meet-roundtable
+    - dung-eater-free-from-gaol
+    - dung-eater-defeat-invasion
+    - dung-eater-agree-to-defile
+    - dung-eater-give-seluvis-potion
+    - dung-eater-use-seedbed-curses
+  failsIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: dung-eater-give-seluvis-potion, state: done }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: boggart
+  name: { es: Boggart, en: Blackguard Big Boggart }
+  dlc: base
+  questSteps:
+    - boggart-buy-ryas-necklace
+    - boggart-buy-boiled-prawn
+    - boggart-meet-moat
+    - boggart-ask-about-dung-eater
+    - boggart-loot-body
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: jerren
+  name: { es: Guardián Jerren, en: Castellan Jerren }
+  dlc: base
+  questSteps:
+    - jerren-meet-redmane
+    - jerren-join-radahn-festival
+    - jerren-talk-after-radahn
+    - jerren-meet-witchbane
+    - jerren-help-against-sellen
+    - jerren-claim-reward
+  failsIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: sellen-defeat-jerren, state: done }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: thops
+  name: { es: Hechicero Thops, en: Sorcerer Thops }
+  dlc: base
+  questSteps:
+    - thops-meet-church
+    - thops-give-academy-key
+    - thops-find-body
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Thops
+
+- id: latenna
+  name: { es: Latenna la albináurica, en: Latenna the Albinauric }
+  dlc: base
+  questSteps:
+    - latenna-meet-shack
+    - latenna-get-spirit-ashes
+    - latenna-summon-at-derelict
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Latenna
+
+- id: hyetta
+  questSteps:
+    - hyetta-give-first-grape
+    - hyetta-give-second-grape
+    - hyetta-give-third-grape
+    - hyetta-give-fingerprint-grape
+    - hyetta-meet-at-three-fingers
+  name: { es: Buscadora de la luz Hyetta, en: Lightseeker Hyetta }
+  dlc: base
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: shabriri
+  questSteps:
+    - shabriri-talk-zamor-ruins
+  name: { es: Shabriri, en: Shabriri }
+  dlc: base
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Shabriri
+
+- id: gowry
+  questSteps:
+    - gowry-meet-shack
+    - gowry-repair-needle
+    - gowry-ask-after-haligtree
+  name: { es: Sabio Gowry, en: Sage Gowry }
+  dlc: base
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sage_Gowry
+
+- id: millicent
+  questSteps:
+    - millicent-give-needle
+    - millicent-talk-at-gowry-shack
+    - millicent-meet-altus
+    - millicent-give-prosthesis
+    - millicent-talk-at-windmill
+    - millicent-meet-mountaintops
+    - millicent-meet-haligtree
+    - millicent-help-against-sisters
+    - millicent-recover-needle
+  name: { es: Millicent, en: Millicent }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: millicent, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: melina
+  questSteps:
+    - melina-talk-at-leyndell
+    - melina-talk-after-morgott
+    - melina-burn-erdtree
+  name: { es: Melina, en: Melina }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: event, event: frenzied-flame-received, state: happened }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Melina
+
+- id: tanith
+  questSteps:
+    - tanith-join-volcano-manor
+    - tanith-kill-istvan
+    - tanith-kill-rileigh
+    - tanith-kill-juno
+    - tanith-talk-after-rykard
+  name: { es: "Tanith, dueña de la Mansión del Volcán", en: "Tanith, Volcano Manor Proprietress" }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: tanith, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: rya
+  questSteps:
+    - rya-meet-liurnia
+    - rya-return-necklace
+    - rya-find-serpent-form
+    - rya-talk-after-rileigh
+    - rya-talk-after-prison-town
+    - rya-give-amnion
+    - rya-decide-fate
+    - rya-collect-reward
+  name: { es: "Rya, la reclutadora", en: Rya the Scout }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: rya, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: diallos
+  questSteps:
+    - diallos-meet-roundtable
+    - diallos-talk-gate-town
+    - diallos-talk-roundtable-again
+    - diallos-talk-volcano-manor
+    - diallos-find-jarburg
+    - diallos-final-words
+  name: { es: Caballero Diallos, en: Knight Diallos }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: diallos, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: jar-bairn
+  questSteps:
+    - jar-bairn-meet
+    - jar-bairn-talk-about-poachers
+    - jar-bairn-talk-after-attack
+    - jar-bairn-give-innards
+  name: { es: Chiquitarro, en: Jar-Bairn }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: jar-bairn, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Jar-Bairn
+
+- id: gurranq
+  questSteps:
+    - gurranq-give-first-deathroot
+    - gurranq-give-fourth-deathroot
+    - gurranq-subdue
+    - gurranq-give-ninth-deathroot
+  name: { es: "Gurranq, el clérigo bestia", en: "Gurranq, Beast Clergyman" }
+  dlc: base
+  failsIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: gurranq, state: dead }
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gurranq,_Beast_Clergyman
+
+- id: hewg
+  questSteps:
+    - hewg-hear-prayer
+    - hewg-ask-after-burning
+    - hewg-ask-about-godslayer
+    - hewg-talk-after-maliketh
+  name: { es: Maestro herrero Hewg, en: Smithing Master Hewg }
+  dlc: base
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Smithing_Master_Hewg

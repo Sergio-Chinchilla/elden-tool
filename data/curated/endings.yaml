@@ -1,2 +1,281 @@
 # yaml-language-server: $schema=../schemas/endings.schema.json
-[]
+
+- id: age-of-fracture
+  name: { es: Era de la Fractura, en: Age of Fracture }
+  dlc: base
+  steps:
+    - leyndell-royal-capital
+    - morgott
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+      reason:
+        es: Con la Llama Frenética solo queda su final, salvo que la retires con la Aguja de Miquella.
+        en: With the Frenzied Flame only its own ending remains, unless you remove it with Miquella's Needle.
+  blockedIf:
+    mode: all
+    conditions:
+      - { type: event, event: frenzied-flame-received, state: happened }
+      - { type: event, event: frenzied-flame-removed, state: not-happened }
+  spoilerTier: 3
+
+- id: age-of-the-stars
+  name: { es: Era de las Estrellas, en: Age of the Stars }
+  dlc: base
+  steps:
+    - ranni-join-service
+    - starscourge-radahn
+    - fingerslayer-blade
+    - ranni-give-fingerslayer-blade
+    - ranni-talk-miniature-doll
+    - ranni-defeat-baleful-shadow
+    - rennala
+    - dark-moon-ring
+    - astel-naturalborn-of-the-void
+    - ranni-give-dark-moon-ring
+    - leyndell-royal-capital
+    - morgott
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+      reason:
+        es: Con la Llama Frenética solo queda su final, salvo que la retires con la Aguja de Miquella.
+        en: With the Frenzied Flame only its own ending remains, unless you remove it with Miquella's Needle.
+  blockedIf:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+          - { type: event, event: frenzied-flame-removed, state: not-happened }
+      - type: group
+        mode: all
+        conditions:
+          - type: group
+            mode: any
+            conditions:
+              - { type: npc, npc: ranni, state: dead }
+              - { type: npc, npc: ranni, state: quest-failed }
+          - { type: quest-step, step: ranni-give-dark-moon-ring, state: not-done }
+  spoilerTier: 3
+
+- id: age-of-order
+  name: { es: Era del Orden Perfecto, en: Age of Order }
+  dlc: base
+  steps:
+    - goldmask-meet-bridge
+    - corhyn-reveal-goldmask
+    - leyndell-royal-capital
+    - morgott
+    - goldmask-meet-leyndell
+    - goldmask-reveal-radagon
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - goldmask-take-mending-rune
+    - mending-rune-of-perfect-order
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+      reason:
+        es: Con la Llama Frenética solo queda su final, salvo que la retires con la Aguja de Miquella.
+        en: With the Frenzied Flame only its own ending remains, unless you remove it with Miquella's Needle.
+    - condition:
+        mode: all
+        conditions:
+          - { type: npc, npc: goldmask, state: dead }
+      before: goldmask-take-mending-rune
+      reason:
+        es: Si Máscara Dorada muere antes de tiempo, no habrá runa.
+        en: If Goldmask dies too soon there is no rune.
+  blockedIf:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+          - { type: event, event: frenzied-flame-removed, state: not-happened }
+      - type: group
+        mode: all
+        conditions:
+          - type: group
+            mode: any
+            conditions:
+              - { type: npc, npc: goldmask, state: dead }
+              - { type: npc, npc: goldmask, state: quest-failed }
+          - { type: item, item: mending-rune-of-perfect-order, state: not-obtained }
+  spoilerTier: 3
+
+- id: age-of-the-duskborn
+  name: { es: Era del Ocaso, en: Age of the Duskborn }
+  dlc: base
+  steps:
+    - starscourge-radahn
+    - fia-embrace-roundtable
+    - fia-receive-weathered-dagger
+    - fia-give-dagger-to-d
+    - fia-talk-over-d
+    - ranni-join-service
+    - ranni-give-fingerslayer-blade
+    - cursemark-of-death
+    - fias-champions
+    - fia-meet-deeproot
+    - fia-give-cursemark
+    - fia-enter-deathbed-dream
+    - lichdragon-fortissax
+    - fia-take-mending-rune
+    - mending-rune-of-the-death-prince
+    - leyndell-royal-capital
+    - morgott
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+      reason:
+        es: Con la Llama Frenética solo queda su final, salvo que la retires con la Aguja de Miquella.
+        en: With the Frenzied Flame only its own ending remains, unless you remove it with Miquella's Needle.
+    - condition:
+        mode: all
+        conditions:
+          - { type: npc, npc: fia, state: dead }
+      before: fia-take-mending-rune
+      reason:
+        es: Si Fia muere antes de darte la runa, se pierde el final.
+        en: If Fia dies before giving you the rune, the ending is lost.
+  blockedIf:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+          - { type: event, event: frenzied-flame-removed, state: not-happened }
+      - type: group
+        mode: all
+        conditions:
+          - type: group
+            mode: any
+            conditions:
+              - { type: npc, npc: fia, state: dead }
+              - { type: npc, npc: fia, state: quest-failed }
+          - { type: item, item: mending-rune-of-the-death-prince, state: not-obtained }
+  spoilerTier: 3
+
+- id: blessing-of-despair
+  name: { es: Bendición de la Desesperación, en: Blessing of Despair }
+  dlc: base
+  steps:
+    - dung-eater-meet-roundtable
+    - dung-eater-free-from-gaol
+    - dung-eater-defeat-invasion
+    - dung-eater-agree-to-defile
+    - dung-eater-use-seedbed-curses
+    - mending-rune-of-the-fell-curse
+    - leyndell-royal-capital
+    - morgott
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+      reason:
+        es: Con la Llama Frenética solo queda su final, salvo que la retires con la Aguja de Miquella.
+        en: With the Frenzied Flame only its own ending remains, unless you remove it with Miquella's Needle.
+    - condition:
+        mode: all
+        conditions:
+          - { type: quest-step, step: dung-eater-give-seluvis-potion, state: done }
+      before: dung-eater-use-seedbed-curses
+      reason:
+        es: Darle la poción de Seluvis sacrifica su runa y cierra este final.
+        en: Giving them Seluvis's potion sacrifices their rune and closes this ending.
+    - condition:
+        mode: all
+        conditions:
+          - { type: npc, npc: dung-eater, state: dead }
+      before: dung-eater-use-seedbed-curses
+      reason:
+        es: Si el Zampaheces muere de forma definitiva antes de tiempo, no habrá runa.
+        en: If the Dung Eater dies for good too soon there is no rune.
+  blockedIf:
+    mode: any
+    conditions:
+      - type: group
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-received, state: happened }
+          - { type: event, event: frenzied-flame-removed, state: not-happened }
+      - type: group
+        mode: all
+        conditions:
+          - type: group
+            mode: any
+            conditions:
+              - { type: npc, npc: dung-eater, state: dead }
+              - { type: npc, npc: dung-eater, state: quest-failed }
+          - { type: item, item: mending-rune-of-the-fell-curse, state: not-obtained }
+  spoilerTier: 3
+
+- id: lord-of-frenzied-flame
+  name: { es: Señor de la Llama Frenética, en: Lord of Frenzied Flame }
+  dlc: base
+  steps:
+    - leyndell-royal-capital
+    - morgott
+    - mohg-the-omen
+    - frenzied-flame-received
+    - fire-giant
+    - erdtree-burned
+    - maliketh
+    - sir-gideon-ofnir
+    - godfrey-hoarah-loux
+    - radagon-elden-beast
+  avoid:
+    - condition:
+        mode: all
+        conditions:
+          - { type: event, event: frenzied-flame-removed, state: happened }
+      reason:
+        es: Retirar la llama con la Aguja de Miquella cierra este final para siempre.
+        en: Removing the flame with Miquella's Needle closes this ending for good.
+  blockedIf:
+    mode: all
+    conditions:
+      - { type: event, event: frenzied-flame-removed, state: happened }
+  spoilerTier: 3

@@ -13,8 +13,8 @@
   region: limgrave
   zone: stormhill
   notes:
-    es: "Agota su diálogo en Warmaster's Shack: abre su tienda de cenizas de guerra y permite que aparezca el Cazador de esferas de noche. La misión continúa en la Meseta Altus (Volcano Manor); pendiente de añadir."
-    en: "Exhaust his dialogue at Warmaster's Shack: it opens his Ashes of War shop and lets the Bell Bearing Hunter appear at night. The quest continues in Altus Plateau (Volcano Manor); to be added."
+    es: "Agota su diálogo en la choza del maestro de guerra: abre su tienda de cenizas de guerra y permite que aparezca el Cazador de esferas de noche."
+    en: "Exhaust his dialogue at Warmaster's Shack: it opens his Ashes of War shop and lets the Bell Bearing Hunter appear at night."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
 
@@ -43,8 +43,8 @@
       - { type: item, item: godricks-great-rune, state: obtained }
       - { type: event, event: roundtable-hold-reached, state: happened }
   notes:
-    es: "En la Mesa Redonda, con una Gran Runa, visita a los Dos Dedos y luego habla con la lectora Enia: Varré se va a la entrada de la Rose Church. La misión continúa en Liurnia; pendiente de añadir."
-    en: "At Roundtable Hold, with a Great Rune, visit the Two Fingers and then talk to Finger Reader Enia: Varré moves to the Rose Church entrance. The quest continues in Liurnia; to be added."
+    es: "En la Mesa Redonda, con una Gran Runa, visita a los Dos Dedos y luego habla con la lectora Enia: Varré se va a la entrada de la Iglesia de la Rosa."
+    en: "At Roundtable Hold, with a Great Rune, visit the Two Fingers and then talk to Finger Reader Enia: Varré moves to the Rose Church entrance."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9"
 
@@ -108,8 +108,8 @@
     conditions:
       - { type: quest-step, step: kenneth-get-erdsteel-dagger, state: done }
   notes:
-    es: "En Fort Haight reconoce que no puede nombrarte caballero y se va a buscar un señor digno. La misión termina en Velo Tormentoso, después de completar la de Nepheli Loux; pendiente de añadir."
-    en: "At Fort Haight he admits he cannot knight you and leaves to seek a worthy lord. The quest ends in Stormveil after Nepheli Loux's quest is complete; to be added."
+    es: En Fort Haight reconoce que no puede nombrarte caballero y se va a buscar un señor digno.
+    en: At Fort Haight he admits he cannot knight you and leaves to seek a worthy lord.
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
 
@@ -140,8 +140,8 @@
       - { type: quest-step, step: boc-free-at-gatefront, state: done }
       - { type: boss, boss: demi-human-chiefs-coastal-cave, state: defeated }
   notes:
-    es: "Boc espera junto al lugar de gracia de la Coastal Cave; dale la Sewing Needle de los jefes semihumanos para que arregle ropa. La misión continúa en Liurnia; pendiente de añadir."
-    en: "Boc waits by the Coastal Cave Site of Grace; give him the Sewing Needle from the Demi-Human Chiefs so he can alter clothing. The quest continues in Liurnia; to be added."
+    es: Boc espera junto al lugar de gracia de la Coastal Cave; dale la Sewing Needle de los jefes semihumanos para que arregle ropa.
+    en: Boc waits by the Coastal Cave Site of Grace; give him the Sewing Needle from the Demi-Human Chiefs so he can alter clothing.
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
 
@@ -158,8 +158,8 @@
     conditions:
       - { type: boss, boss: mad-pumpkin-head-waypoint, state: defeated }
   notes:
-    es: "En el sótano de las Waypoint Ruins, pide aprender hechicerías e insiste: abre su tienda. Si la atacas, desaparece. La misión continúa en la Meseta Altus (Mt. Gelmir); pendiente de añadir."
-    en: "In the Waypoint Ruins cellar, ask to learn sorceries and insist: her shop opens. Attacking her makes her vanish. The quest continues in Altus Plateau (Mt. Gelmir); to be added."
+    es: "En el sótano de las Waypoint Ruins, pide aprender hechicerías e insiste: abre su tienda. Si la atacas, desaparece."
+    en: "In the Waypoint Ruins cellar, ask to learn sorceries and insist: her shop opens. Attacking her makes her vanish."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
 
@@ -172,8 +172,8 @@
   region: limgrave
   zone: limgrave-west
   notes:
-    es: "En la Murkwater Cave, bájale la vida a la mitad y deja de atacar cuando se rinda; al volver a cargar la zona es mercader. La misión continúa en Liurnia; pendiente de añadir."
-    en: "In Murkwater Cave, bring him to half health and stop attacking once he surrenders; after reloading the area he is a merchant. The quest continues in Liurnia; to be added."
+    es: En la Cueva de Agualóbrega, bájale la vida a la mitad y deja de atacar cuando se rinda; al volver a cargar la zona es mercader.
+    en: In Murkwater Cave, bring him to half health and stop attacking once he surrenders; after reloading the area he is a merchant.
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
 
@@ -221,8 +221,8 @@
       - { type: quest-step, step: blaidd-meet-mistwood, state: done }
       - { type: boss, boss: bloodhound-knight-darriwil, state: defeated }
   notes:
-    es: "Vence a Darriwil con Blaidd invocado y habla con él junto a la cárcel eterna: da una Somber Smithing Stone 2. La misión continúa en Liurnia (Ranni's Rise); pendiente de añadir. VERIFICAR: si la recompensa exige haberlo invocado o solo haber vencido a Darriwil."
-    en: "Beat Darriwil with Blaidd summoned and talk to him by the evergaol: he gives a Somber Smithing Stone 2. The quest continues in Liurnia (Ranni's Rise); to be added."
+    es: "Vence a Darriwil con Blaidd invocado y habla con él junto a la cárcel eterna: da una Somber Smithing Stone 2. VERIFICAR: si la recompensa exige haberlo invocado o solo haber vencido a Darriwil."
+    en: "Beat Darriwil with Blaidd summoned and talk to him by the evergaol: he gives a Somber Smithing Stone 2."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf"
 
@@ -266,8 +266,8 @@
   region: limgrave
   zone: limgrave-west
   notes:
-    es: "Se puede hacer antes o después de lo de Agheel. En el barranco al norte del lago Agheel, camino de la Murkwater Cave, te invade Nerijus y Yura acude; después habla con Yura bajo un puente. La misión continúa en Liurnia; pendiente de añadir."
-    en: "Can be done before or after the Agheel part. In the ravine north of Agheel Lake, on the way to Murkwater Cave, Nerijus invades and Yura joins in; afterwards talk to Yura under a bridge. The quest continues in Liurnia; to be added."
+    es: Se puede hacer antes o después de lo de Agheel. En el barranco al norte del lago Agheel, camino de la Cueva de Agualóbrega, te invade Nerijus y Yura acude; después habla con Yura bajo un puente.
+    en: Can be done before or after the Agheel part. In the ravine north of Agheel Lake, on the way to Murkwater Cave, Nerijus invades and Yura joins in; afterwards talk to Yura under a bridge.
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
 
@@ -284,8 +284,8 @@
     conditions:
       - { type: item, item: spectral-steed-whistle, state: obtained }
   notes:
-    es: "Tras montar a Torrent al menos una vez, descansa y viaja al lugar de gracia de la Iglesia de Elleh: Renna está en un muro roto. Agota su diálogo para recibir la Spirit Calling Bell y las Lone Wolf Ashes (si no, se compran en la Mesa Redonda). La misión continúa en Liurnia; pendiente de añadir. VERIFICAR: si solo aparece de noche (wiki.gg no lo dice)."
-    en: "After riding Torrent at least once, rest and travel to the Church of Elleh grace: Renna sits on a broken wall. Exhaust her dialogue for the Spirit Calling Bell and the Lone Wolf Ashes (otherwise they are sold at Roundtable Hold). The quest continues in Liurnia; to be added."
+    es: "Tras montar a Torrent al menos una vez, descansa y viaja al lugar de gracia de la Iglesia de Elleh: Renna está en un muro roto. Agota su diálogo para recibir la Spirit Calling Bell y las Lone Wolf Ashes (si no, se compran en la Mesa Redonda). VERIFICAR: si solo aparece de noche (wiki.gg no lo dice)."
+    en: "After riding Torrent at least once, rest and travel to the Church of Elleh grace: Renna sits on a broken wall. Exhaust her dialogue for the Spirit Calling Bell and the Lone Wolf Ashes (otherwise they are sold at Roundtable Hold)."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ranni_the_Witch"
 
@@ -330,8 +330,8 @@
     conditions:
       - { type: event, event: roundtable-hold-reached, state: happened }
   notes:
-    es: "D está en la Mesa Redonda aunque no lo vieras antes (si no, pide tener una Deathroot). Acepta y te marca en el mapa el paso oculto hacia Gurranq. La misión continúa fuera de estas zonas; pendiente de añadir."
-    en: "D is at Roundtable Hold even if you never met him (if not, you need a Deathroot). Accept and he marks the hidden way to Gurranq on your map. The quest continues outside these areas; to be added."
+    es: D está en la Mesa Redonda aunque no lo vieras antes (si no, pide tener una Deathroot). Acepta y te marca en el mapa el paso oculto hacia Gurranq.
+    en: D is at Roundtable Hold even if you never met him (if not, you need a Deathroot). Accept and he marks the hidden way to Gurranq on your map.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
 
@@ -344,8 +344,8 @@
   region: limgrave
   zone: stormhill
   notes:
-    es: "En un hoyo de un acantilado al suroeste del lugar de gracia de Saintsbridge. Elige ayudarle y golpéale por detrás hasta que salga; vuelve a hablarle para recibir Exalted Flesh. Si no le ayudas, acaba saliendo solo. La misión continúa en Gael Tunnel y Caelid; pendiente de añadir."
-    en: "In a pothole on a cliff south-west of the Saintsbridge grace. Choose to help and hit him from behind until he pops out; talk again for an Exalted Flesh. If you leave him, he eventually gets out alone. The quest continues in Gael Tunnel and Caelid; to be added."
+    es: En un hoyo de un acantilado al suroeste del lugar de gracia de Saintsbridge. Elige ayudarle y golpéale por detrás hasta que salga; vuelve a hablarle para recibir Carne excelsa. Si no le ayudas, acaba saliendo solo.
+    en: In a pothole on a cliff south-west of the Saintsbridge grace. Choose to help and hit him from behind until he pops out; talk again for an Exalted Flesh. If you leave him, he eventually gets out alone.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander"
 
@@ -459,8 +459,8 @@
     conditions:
       - { type: quest-step, step: roderika-relay-hewg, state: done }
   notes:
-    es: "Pide a Hewg que cuide de ella («Es lo que ella quiere»). Al recargar, Roderika mejora cenizas de espíritu; con una a +4 o más, habla con ella para el gesto Curtsy. La misión continúa en la Mesa Redonda tras quemar el Árbol Áureo; pendiente de añadir."
-    en: "Ask Hewg to watch over her (\"It's what she wants\"). After reloading, Roderika upgrades Spirit Ashes; with one at +4 or higher, talk to her for the Curtsy gesture. The quest continues at Roundtable Hold after the Erdtree burns; to be added."
+    es: Pide a Hewg que cuide de ella («Es lo que ella quiere»). Al recargar, Roderika mejora cenizas de espíritu; con una a +4 o más, habla con ella para el gesto Curtsy.
+    en: Ask Hewg to watch over her ("It's what she wants"). After reloading, Roderika upgrades Spirit Ashes; with one at +4 or higher, talk to her for the Curtsy gesture.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
 
@@ -491,8 +491,8 @@
       - { type: quest-step, step: gostoc-meet-gatehouse, state: done }
       - { type: boss, boss: godrick, state: defeated }
   notes:
-    es: "Tras vencer a Godrick vuelve a aparecer y reabre su tienda. La misión termina en el salón del trono de Velo Tormentoso, cuando acaba la de Nepheli Loux; pendiente de añadir. VERIFICAR: en qué sala exacta aparece (wiki.gg no lo concreta)."
-    en: "After Godrick he shows up again and reopens his shop. The quest ends in Stormveil's throne room once Nepheli Loux's quest is done; to be added."
+    es: "Tras vencer a Godrick vuelve a aparecer y reabre su tienda. VERIFICAR: en qué sala exacta aparece (wiki.gg no lo concreta)."
+    en: After Godrick he shows up again and reopens his shop.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Gatekeeper_Gostoc"
 
@@ -525,8 +525,8 @@
       - { type: quest-step, step: nepheli-meet-stormveil, state: done }
       - { type: event, event: roundtable-hold-reached, state: happened }
   notes:
-    es: "En la Mesa Redonda, junto al estudio de Gideon, te da el Arsenal Charm. La misión continúa en Liurnia; pendiente de añadir. VERIFICAR: si aparece en la Mesa Redonda solo tras vencer a Godrick."
-    en: "At Roundtable Hold, outside Gideon's study, she gives you the Arsenal Charm. The quest continues in Liurnia; to be added."
+    es: "En la Mesa Redonda, junto al estudio de Gideon, te da el Arsenal Charm. VERIFICAR: si aparece en la Mesa Redonda solo tras vencer a Godrick."
+    en: At Roundtable Hold, outside Gideon's study, she gives you the Arsenal Charm.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
 
@@ -570,8 +570,8 @@
     conditions:
       - { type: quest-step, step: rogier-tell-godrick-defeated, state: done }
   notes:
-    es: "Habla con Fia en la Mesa Redonda para saber de la Black Knifeprint. La misión continúa en Liurnia (Black Knife Catacombs); pendiente de añadir."
-    en: "Talk to Fia at Roundtable Hold to learn about the Black Knifeprint. The quest continues in Liurnia (Black Knife Catacombs); to be added."
+    es: Habla con Fia en la Mesa Redonda para saber de la Black Knifeprint.
+    en: Talk to Fia at Roundtable Hold to learn about the Black Knifeprint.
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorcerer_Rogier"
 
@@ -644,7 +644,3029 @@
     conditions:
       - { type: quest-step, step: edgar-talk-after-misbegotten, state: done }
   notes:
-    es: "Vuelve al sitio de Irina, cerca del Bridge of Sacrifice: Irina ha muerto y Edgar está a su lado. Agota su diálogo. Si mataste tú a Irina, Edgar es hostil. La misión continúa en Liurnia (Revenger's Shack); pendiente de añadir."
-    en: "Go back to Irina's spot near the Bridge of Sacrifice: Irina is dead and Edgar stands beside her. Exhaust his dialogue. If you killed Irina yourself, Edgar is hostile. The quest continues in Liurnia (Revenger's Shack); to be added."
+    es: "Vuelve al sitio de Irina, cerca del Puente del sacrificio: Irina ha muerto y Edgar está a su lado. Agota su diálogo. Si mataste tú a Irina, Edgar es hostil."
+    en: "Go back to Irina's spot near the Bridge of Sacrifice: Irina is dead and Edgar stands beside her. Exhaust his dialogue. If you killed Irina yourself, Edgar is hostile."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Castellan_Edgar"
+
+- id: ranni-join-service
+  kind: quest-step
+  npc: ranni
+  name: { es: Entrar al servicio de Ranni, en: Enter Ranni's service }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: royal-knight-loretta, state: defeated }
+  notes:
+    es: Cruza la mansión Caria y habla con Ranni en lo alto de la Torre de Ranni; acepta servirla, habla con las proyecciones de Blaidd, Iji y Seluvis y vuelve con ella.
+    en: Get through Caria Manor and talk to Ranni atop Ranni's Rise; agree to serve her, speak to the projections of Blaidd, Iji and Seluvis, then return to her.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ranni_the_Witch
+
+- id: ranni-give-fingerslayer-blade
+  kind: quest-step
+  npc: ranni
+  name: { es: Entregar la hoja dactilocida a Ranni, en: Give Ranni the Fingerslayer Blade }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+      - { type: item, item: fingerslayer-blade, state: obtained }
+  notes:
+    es: "Tras caer Radahn, saca la hoja de un cofre de Nokron y llévasela: recibes la estatua invertida y se abre la Torre de Renna. Esto pone fin a los encargos de Seluvis, así que termina antes lo que quieras hacer con él."
+    en: "Once Radahn falls, take the blade from a chest in Nokron and bring it to her: you get the inverted statue and Renna's Rise opens. This ends Seluvis's errands, so finish whatever you want with him first."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ranni_the_Witch
+
+- id: ranni-talk-miniature-doll
+  kind: quest-step
+  npc: ranni
+  name: { es: Hablar con la muñeca de Ranni, en: Talk to the miniature Ranni }
+  dlc: base
+  region: underground
+  zone: ainsel-river
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: Usa el portal de la Torre de Renna, recoge la pequeña muñeca junto a la llegada y, en el lugar de gracia del curso del río Ainsel, habla con ella tres veces.
+    en: Take the sending gate in Renna's Rise, pick up the miniature doll near the arrival point and, at the Ainsel River Main grace, talk to it three times.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ranni_the_Witch
+
+- id: ranni-defeat-baleful-shadow
+  kind: quest-step
+  npc: ranni
+  name: { es: Vencer a la sombra funesta, en: Defeat the Baleful Shadow }
+  dlc: base
+  region: underground
+  zone: ainsel-river
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-talk-miniature-doll, state: done }
+  notes:
+    es: Pasada la cuenca de la cascada de Nokstella, mata a la sombra funesta para obtener la llave del palacio desechado; con ella se abre el cofre de la sala de Rennala, que guarda el anillo de la Luna Negra.
+    en: Past the Nokstella Waterfall Basin, kill the Baleful Shadow for the Discarded Palace Key; it opens the chest in Rennala's room, which holds the Dark Moon Ring.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ranni_the_Witch
+
+- id: ranni-give-dark-moon-ring
+  kind: quest-step
+  npc: ranni
+  name: { es: Entregar el anillo de la Luna Negra a Ranni, en: Give Ranni the Dark Moon Ring }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-defeat-baleful-shadow, state: done }
+      - { type: item, item: dark-moon-ring, state: obtained }
+      - { type: boss, boss: astel-naturalborn-of-the-void, state: defeated }
+  notes:
+    es: Cruza el lago de la putrefacción, vence a Astel y sube al Altar del claro de luna. Baja por el túnel junto a la Catedral de Manus Celes, ponle el anillo y vuelve a hablarle. Para el final, invócala con la señal azul tras el combate final.
+    en: Cross the Lake of Rot, beat Astel and ride up to the Moonlight Altar. Go down the tunnel by the Cathedral of Manus Celes, give her the ring and talk again. For the ending, use the blue sign after the final fight.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ranni_the_Witch
+
+- id: fia-embrace-roundtable
+  kind: quest-step
+  npc: fia
+  name: { es: Dejar que Fia te abrace, en: Let Fia hold you }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: En su cuarto de la Mesa Redonda. Da la bendición de Baldaquino; es el primer trato con ella.
+    en: In her room at Roundtable Hold. You receive Baldachin's Blessing; this is your first dealing with her.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-receive-weathered-dagger
+  kind: quest-step
+  npc: fia
+  name: { es: Recibir la daga desgastada, en: Receive the Weathered Dagger }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-embrace-roundtable, state: done }
+  notes:
+    es: "Cuando ya se ha anunciado el festival de Radahn, Fia te pide que devuelvas una daga a su dueño. VERIFICAR: si exige que el festival esté anunciado."
+    en: Once the Radahn Festival is on, Fia asks you to return a dagger to its owner.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-give-dagger-to-d
+  kind: quest-step
+  npc: fia
+  name: { es: Dar la daga desgastada a D, en: Give the Weathered Dagger to D }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-receive-weathered-dagger, state: done }
+  notes:
+    es: Entrega la daga a D en la Mesa Redonda y vuelve a cargar la zona. D morirá.
+    en: Hand D the dagger at Roundtable Hold and reload the area. D will die.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-talk-over-d
+  kind: quest-step
+  npc: fia
+  name: { es: Hablar con Fia junto al cadáver de D, en: Talk to Fia over D's body }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-give-dagger-to-d, state: done }
+  notes:
+    es: Fia está en una sala de la Mesa Redonda que antes estaba cerrada. Agota su diálogo y desaparece.
+    en: Fia is in a previously locked room of Roundtable Hold. Exhaust her dialogue and she leaves.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-meet-deeproot
+  kind: quest-step
+  npc: fia
+  name: { es: Reencontrar a Fia en el Fondo de Raíz Profunda, en: Find Fia again in Deeproot Depths }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-talk-over-d, state: done }
+      - { type: boss, boss: fias-champions, state: defeated }
+  notes:
+    es: Vence a los campeones de Fia, descansa en el lugar de gracia y acepta su abrazo. Después usa «Hablar en secreto» para saber del sello maldito.
+    en: Beat Fia's Champions, rest at the grace and accept her embrace. Then use the secret talk option to learn about the Cursemark of Death.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-give-cursemark
+  kind: quest-step
+  npc: fia
+  name: { es: Entregar el sello maldito a Fia, en: Give Fia the Cursemark of Death }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-meet-deeproot, state: done }
+      - { type: item, item: cursemark-of-death, state: obtained }
+  notes:
+    es: "La marca está en lo alto de la torre divina de Liurnia (hace falta la estatua invertida de Ranni). Dásela, agota su diálogo y recarga: la encontrarás dormida."
+    en: "The mark is atop the Divine Tower of Liurnia (you need Ranni's inverted statue). Hand it over, exhaust her dialogue and reload: you will find her asleep."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-enter-deathbed-dream
+  kind: quest-step
+  npc: fia
+  name: { es: Entrar en el sueño de Fia, en: Enter Fia's deathbed dream }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-give-cursemark, state: done }
+  notes:
+    es: Interactúa con el cuerpo dormido para entrar en el sueño, donde espera el dragón liche Fortissax.
+    en: Interact with her sleeping body to enter the dream, where Lichdragon Fortissax waits.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: fia-take-mending-rune
+  kind: quest-step
+  npc: fia
+  name: { es: Recoger la runa reparadora del príncipe de la Muerte, en: Take the Mending Rune of the Death-Prince }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-enter-deathbed-dream, state: done }
+      - { type: boss, boss: lichdragon-fortissax, state: defeated }
+  notes:
+    es: "Tras vencer a Fortissax, recoge la runa del cuerpo de Fia: permite el final de la Era del Ocaso al reparar el Círculo."
+    en: "After beating Fortissax, loot the rune from Fia's body: it allows the Age of the Duskborn ending when mending the Elden Ring."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia
+
+- id: corhyn-meet-roundtable
+  kind: quest-step
+  npc: corhyn
+  name: { es: Hablar con Corhyn en la Mesa Redonda, en: Talk to Corhyn at Roundtable Hold }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: "Está en la sala central: enseña encantamientos y amplía su catálogo si le das libros de oraciones."
+    en: "He sits in the central room: he teaches incantations and offers more if you bring him prayerbooks."
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: corhyn-meet-altus
+  kind: quest-step
+  npc: corhyn
+  name: { es: Encontrar a Corhyn en la meseta Altus, en: Find Corhyn on the Altus Plateau }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: corhyn-meet-roundtable, state: done }
+      - { type: zone, zone: altus-plateau-overworld, state: reached }
+  notes:
+    es: Después de que en la Mesa Redonda anuncie que busca a Máscara Dorada, está al norte del cruce de caminos de Altus, junto al mapa.
+    en: After he announces at Roundtable Hold that he is looking for Goldmask, he is north of the Altus Highway Junction, by the map.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: goldmask-meet-bridge
+  kind: quest-step
+  npc: goldmask
+  name: { es: Encontrar a Máscara Dorada en el puente, en: Find Goldmask on the bridge }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  notes:
+    es: Está al final del tramo roto del Gran puente del bosque, mirando al Árbol Áureo. Interactúa con él.
+    en: He stands at the broken end of the Forest-Spanning Greatbridge, facing the Erdtree. Interact with him.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Goldmask
+
+- id: corhyn-reveal-goldmask
+  kind: quest-step
+  npc: corhyn
+  name: { es: Decir a Corhyn dónde está Máscara Dorada, en: Tell Corhyn where Goldmask is }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: corhyn-meet-altus, state: done }
+      - { type: quest-step, step: goldmask-meet-bridge, state: done }
+  notes:
+    es: "Cuéntaselo y vuelve al puente para agotar el diálogo de Corhyn: los dos seguirán juntos."
+    en: "Tell him, then return to the bridge and exhaust Corhyn's dialogue: the two travel on together."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: goldmask-meet-leyndell
+  kind: quest-step
+  npc: goldmask
+  name: { es: Encontrar a Máscara Dorada en Leyndell, en: Find Goldmask in Leyndell }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: corhyn-reveal-goldmask, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: Máscara Dorada y Corhyn están cerca del coliseo, atascados con el enigma de Radagon.
+    en: Goldmask and Corhyn are near the colosseum, stuck on the riddle of Radagon.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Goldmask
+
+- id: goldmask-reveal-radagon
+  kind: quest-step
+  npc: goldmask
+  name: { es: Revelar el secreto de Radagon, en: Reveal Radagon's secret }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-meet-leyndell, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: "Lanza Ley de regresión ante la estatua de Radagon, cerca del santuario del Árbol, y díselo a Máscara Dorada. Hazlo antes de vencer a Maliketh: después la capital queda cubierta de ceniza. VERIFICAR: punto de no retorno (la página de la misión no lo señala)."
+    en: "Cast Law of Regression at the Radagon statue near the Erdtree Sanctuary and tell Goldmask. Do it before beating Maliketh: afterwards the capital is buried in ash."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Goldmask
+
+- id: corhyn-talk-after-radagon
+  kind: quest-step
+  npc: corhyn
+  name: { es: Hablar con Corhyn sobre Radagon, en: Talk to Corhyn about Radagon }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-reveal-radagon, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: Tras contar el secreto a Máscara Dorada, agota el diálogo de Corhyn.
+    en: After telling Goldmask the secret, exhaust Corhyn's dialogue.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: corhyn-offer-tonic
+  kind: quest-step
+  npc: corhyn
+  name: { es: Ofrecer a Corhyn el tónico del olvido, en: Offer Corhyn the Tonic of Forgetfulness }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-reveal-radagon, state: done }
+  notes:
+    es: "Opcional. Los dos están en el puente al sur de las ruinas de Stargazer. Lo rechaza, pero decide cómo acaba: si se lo ofreces, desaparece y deja sus cosas; si no, reaparece en la capital cinérea. VERIFICAR nombre ES del tónico y del lugar."
+    en: "Optional. Both are on the bridge south of Stargazer's Ruins. He turns it down, but it decides his end: offer it and he leaves his gear behind; do not and he reappears in the Ashen Capital."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: corhyn-say-farewell
+  kind: quest-step
+  npc: corhyn
+  name: { es: Despedir a Corhyn tras Maliketh, en: See Corhyn's end after Maliketh }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-reveal-radagon, state: done }
+      - { type: boss, boss: maliketh, state: defeated }
+  notes:
+    es: Si ofreciste el tónico, vuelve al puente de las Cumbres a por su mayal, ropa y esfera; si no, habla con él en la capital cinérea, junto al rayo gigante, y descansa.
+    en: If you offered the tonic, go back to the mountaintops bridge for his flail, robe and bell bearing; otherwise talk to him in the Ashen Capital by the giant bolt, then rest.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Brother_Corhyn
+
+- id: goldmask-take-mending-rune
+  kind: quest-step
+  npc: goldmask
+  name: { es: Recoger la runa reparadora del orden perfecto, en: Take the Mending Rune of Perfect Order }
+  dlc: base
+  region: leyndell
+  zone: leyndell-ashen-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-reveal-radagon, state: done }
+      - { type: boss, boss: maliketh, state: defeated }
+  notes:
+    es: El cadáver de Máscara Dorada está en una pendiente cerca del coliseo de la capital cinérea. La runa abre el final de la Era del Orden.
+    en: Goldmask's body lies on a slope near the colosseum in the Ashen Capital. The rune opens the Age of Order ending.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Goldmask
+
+- id: boggart-buy-ryas-necklace
+  kind: quest-step
+  npc: boggart
+  name: { es: Comprar el collar de Rya a Boggart, en: Buy Rya's necklace from Boggart }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  notes:
+    es: "En la cabaña del marisquero, elige pedirle el collar y cierra el trato (1000 runas). Habla antes con Rya: ir a la Mansión del Volcán sin hacerlo puede dejarte sin este encargo. VERIFICAR: condición exacta de pérdida."
+    en: "At the Boilprawn Shack, ask for the necklace and take the deal (1000 runes). Talk to Rya first: going to Volcano Manor without doing so may lock this out."
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: boggart-buy-boiled-prawn
+  kind: quest-step
+  npc: boggart
+  name: { es: Comprar un langostino cocido, en: Buy a Boiled Prawn }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boggart-buy-ryas-necklace, state: done }
+  notes:
+    es: Opcional. Con un langostino comprado aprendes un gesto y deja su señal contra el dragón de magma Makar.
+    en: Optional. Buying a prawn teaches you a gesture and makes his summon sign appear against Magma Wyrm Makar.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: boggart-meet-moat
+  kind: quest-step
+  npc: boggart
+  name: { es: Visitar a Boggart en el foso de Leyndell, en: Visit Boggart at the Leyndell moat }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: altus-plateau-overworld, state: reached }
+  notes:
+    es: Se muda al foso exterior de la capital, al oeste del lugar de gracia de la Muralla de la capital; ahora vende cangrejos cocidos.
+    en: He moves to the outer moat of the capital, west of the Capital Rampart grace; now he sells Boiled Crabs.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: dung-eater-meet-roundtable
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Conocer al Zampaheces en la Mesa Redonda, en: Meet the Dung Eater at Roundtable Hold }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+      - { type: zone, zone: altus-plateau-overworld, state: reached }
+      - { type: item, item: seedbed-curse, state: obtained }
+  notes:
+    es: Con al menos una maldición del semillero encima, aparece más allá del despacho de Gideon y te da la llave de la prisión de las alcantarillas.
+    en: While carrying at least one Seedbed Curse, he shows up past Gideon's study and gives you the Sewer-Gaol Key.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: dung-eater-free-from-gaol
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Liberar al Zampaheces, en: Free the Dung Eater }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-meet-roundtable, state: done }
+  notes:
+    es: "Su celda está en las alcantarillas bajo Leyndell. Ábrela y dile que salga; luego, en la Mesa Redonda, te reta a ir al foso. VERIFICAR: si la capital cinérea impide hacerlo."
+    en: His cell is in the sewers under Leyndell. Open it and tell him to leave; later, at Roundtable Hold, he dares you to come to the moat.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: boggart-ask-about-dung-eater
+  kind: quest-step
+  npc: boggart
+  name: { es: Preguntar a Boggart por el Zampaheces, en: Ask Boggart about the Dung Eater }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boggart-meet-moat, state: done }
+      - { type: quest-step, step: dung-eater-free-from-gaol, state: done }
+  notes:
+    es: "Elige la opción sobre el Zampaheces y vuelve a cargar la zona: Boggart quedará atado y malherido."
+    en: "Pick the option about the Dung Eater and reload the area: Boggart ends up tied down and badly hurt."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: dung-eater-defeat-invasion
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Vencer la invasión del Zampaheces, en: Defeat the Dung Eater's invasion }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boggart-ask-about-dung-eater, state: done }
+  notes:
+    es: Habla con el Boggart atado para provocar la invasión y vence; suelta la espada de Milos. VERIFICAR nombre ES de la espada.
+    en: Talk to the bound Boggart to trigger the invasion and win; it drops the Sword of Milos.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: boggart-loot-body
+  kind: quest-step
+  npc: boggart
+  name: { es: Recoger lo que dejó Boggart, en: Loot Boggart's body }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-defeat-invasion, state: done }
+  notes:
+    es: "Boggart ha muerto: recoge su esfera, su equipo y una maldición del semillero. VERIFICAR nombre ES de Boggart."
+    en: "Boggart is dead: pick up his bell bearing, gear and a Seedbed Curse."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blackguard_Big_Boggart
+
+- id: dung-eater-agree-to-defile
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Prometer al Zampaheces que profanarás su cuerpo, en: Agree to defile the Dung Eater }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-defeat-invasion, state: done }
+  notes:
+    es: De vuelta en la Mesa Redonda, te pide que lo profanes con las maldiciones del semillero.
+    en: Back at Roundtable Hold, he asks you to defile him with Seedbed Curses.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: dung-eater-give-seluvis-potion
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Dar la poción de Seluvis al Zampaheces, en: Give the Dung Eater Seluvis's Potion }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-agree-to-defile, state: done }
+      - { type: quest-step, step: seluvis-accept-potion, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
+      - { type: quest-step, step: dung-eater-use-seedbed-curses, state: done }
+  notes:
+    es: "Alternativa que sacrifica su runa: en su celda, adminístrale la poción y Seluvis venderá su marioneta. Solo hay una poción."
+    en: "Alternative that gives up his rune: administer the potion in his cell and Seluvis will sell his puppet. There is only one potion."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: dung-eater-use-seedbed-curses
+  kind: quest-step
+  npc: dung-eater
+  name: { es: Usar las maldiciones del semillero, en: Use the Seedbed Curses }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-agree-to-defile, state: done }
+      - { type: item, item: seedbed-curse, state: obtained }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: dung-eater-give-seluvis-potion, state: done }
+  notes:
+    es: Reúne cinco maldiciones del semillero, úsalas en él en su celda y recoge la runa reparadora de la maldición abyecta, que abre el final de la Desesperación.
+    en: Gather five Seedbed Curses, use them on him in his cell and take the Mending Rune of the Fell Curse, which opens the Blessing of Despair ending.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dung_Eater
+
+- id: seluvis-accept-potion
+  kind: quest-step
+  npc: seluvis
+  name: { es: Aceptar la poción de Seluvis, en: Accept Seluvis's potion }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: "Visita la Torre de Seluvis y acepta su encargo. Solo hay una poción: puedes dársela a Nepheli, al Zampaheces o entregársela a Gideon."
+    en: "Visit Seluvis's Rise and accept his errand. There is only one potion: it can go to Nepheli, to the Dung Eater or be handed to Gideon."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: seluvis-give-potion-to-nepheli
+  kind: quest-step
+  npc: seluvis
+  name: { es: Dar la poción de Seluvis a Nepheli, en: Give Nepheli Seluvis's Potion }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: seluvis-accept-potion, state: done }
+      - { type: quest-step, step: nepheli-talk-after-omenkiller, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: dung-eater-give-seluvis-potion, state: done }
+      - { type: quest-step, step: nepheli-give-stormhawk-king, state: done }
+  notes:
+    es: "Opcional y sin vuelta atrás: Nepheli acaba convertida en marioneta y su misión (y la de Kenneth) termina ahí."
+    en: "Optional and irreversible: Nepheli ends up a puppet, and her quest (and Kenneth's) stops there."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: seluvis-report-potion
+  kind: quest-step
+  npc: seluvis
+  name: { es: Volver con Seluvis, en: Report back to Seluvis }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: seluvis-accept-potion, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: "Tras deshacerte de la poción, agota su diálogo: abre su tienda. Después se puede entrar en su sótano de marionetas, tras un suelo falso."
+    en: "Once the potion is gone, exhaust his dialogue: his shop opens. You can then enter his puppet cellar, under an illusory floor."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: seluvis-learn-scheme
+  kind: quest-step
+  npc: seluvis
+  name: { es: Conocer el plan de Seluvis, en: Learn about Seluvis's scheme }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: seluvis-report-potion, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: Lee el mensaje del sótano, compra una marioneta con fragmentos de luz estelar y pregúntale por su plan.
+    en: Read the message in the cellar, buy a puppet with Starlight Shards and ask him about his scheme.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: seluvis-give-amber-starlight
+  kind: quest-step
+  npc: seluvis
+  name: { es: Entregar el ámbar de luz estelar, en: Give Seluvis the Amber Starlight }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: seluvis-learn-scheme, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: Cógelo en la meseta Altus y dáselo; al recargar te entrega el brebaje ámbar. Si se lo das a Ranni, se volverá hostil (se arregla con absolución en la Iglesia de los Votos).
+    en: Fetch it on the Altus Plateau and hand it over; after a reload he gives you the Amber Draught. Giving that to Ranni turns her hostile (undone by absolution at the Church of Vows).
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Preceptor_Seluvis
+
+- id: blaidd-meet-siofra
+  kind: quest-step
+  npc: blaidd
+  name: { es: Hablar con Blaidd en el río Siofra, en: Talk to Blaidd by the Siofra River }
+  dlc: base
+  region: underground
+  zone: siofra-river
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Busca el camino a Nokron y te manda preguntar a Seluvis (y este a Sellen). No ocurre si Radahn ya está muerto.
+    en: Optional. He is looking for the way to Nokron and sends you to Seluvis (who points to Sellen). Skipped if Radahn is already dead.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf
+
+- id: blaidd-join-radahn-festival
+  kind: quest-step
+  npc: blaidd
+  name: { es: Ver a Blaidd en el festival de Radahn, en: Meet Blaidd at the Radahn Festival }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: radahn-festival-started, state: happened }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Está en la plaza del Castillo de la Melena Roja y se le puede invocar contra Radahn.
+    en: Optional. He waits in Redmane Castle's plaza and can be summoned against Radahn.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf
+
+- id: blaidd-talk-after-radahn
+  kind: quest-step
+  npc: blaidd
+  name: { es: Hablar con Blaidd tras vencer a Radahn, en: Talk to Blaidd after Radahn }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Junto al lugar de gracia del campo de batalla, te marca en el mapa la entrada a Nokron.
+    en: Optional. By the battlefield grace, he marks the way into Nokron on your map.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf
+
+- id: blaidd-visit-evergaol
+  kind: quest-step
+  npc: blaidd
+  name: { es: Visitar a Blaidd encerrado, en: Visit the imprisoned Blaidd }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+  notes:
+    es: "Opcional. Iji lo ha encerrado en la Cárcel eterna del Sabueso Desolado; puedes liberarlo o dejarlo. VERIFICAR: en qué momento aparece allí (se supone después de entregar la hoja a Ranni)."
+    en: Optional. Iji has locked him in the Forlorn Hound Evergaol; you can free him or leave him there.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf
+
+- id: blaidd-defeat-at-rise
+  kind: quest-step
+  npc: blaidd
+  name: { es: Vencer a Blaidd ante la Torre de Ranni, en: Defeat Blaidd outside Ranni's Rise }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+      - { type: boss, boss: astel-naturalborn-of-the-void, state: defeated }
+      - { type: item, item: dark-moon-ring, state: obtained }
+  notes:
+    es: Con el anillo en tu poder y Astel muerto, Blaidd ataca junto a la torre. Al caer deja su armadura y el espadón real.
+    en: With the ring in hand and Astel dead, Blaidd attacks near the tower. He leaves his armor and the Royal Greatsword.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Blaidd_the_Half-Wolf
+
+- id: iji-meet-road
+  kind: quest-step
+  npc: iji
+  name: { es: Hablar con Iji en el camino a la mansión, en: Talk to Iji on the Road to the Manor }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  notes:
+    es: Opcional. Está pasadas las ruinas de los dominios reales. Si ayudaste a Blaidd contra Darriwil, dile que te envía él y amplía su tienda.
+    en: Optional. He sits past the Kingsrealm Ruins. If you helped Blaidd against Darriwil, say Blaidd sent you to expand his shop.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: iji-talk-after-radahn
+  kind: quest-step
+  npc: iji
+  name: { es: Preguntar a Iji por Nokron, en: Ask Iji about Nokron }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-join-service, state: done }
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Tras caer Radahn, Iji habla de cómo llegar a Nokron.
+    en: Optional. After Radahn falls, Iji talks about reaching Nokron.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: iji-ask-about-imprisoned-blaidd
+  kind: quest-step
+  npc: iji
+  name: { es: Preguntar a Iji por el encierro de Blaidd, en: Ask Iji why Blaidd is imprisoned }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: blaidd-visit-evergaol, state: done }
+  notes:
+    es: Opcional. Vuelve con Iji después de ver a Blaidd en la cárcel eterna.
+    en: Optional. Return to Iji after seeing Blaidd in the evergaol.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: iji-report-blaidd-death
+  kind: quest-step
+  npc: iji
+  name: { es: Contar a Iji la muerte de Blaidd, en: Tell Iji about Blaidd's death }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: blaidd-defeat-at-rise, state: done }
+  notes:
+    es: Vuelve con él y elige la opción sobre la muerte de Blaidd.
+    en: Go back to him and pick the option about Blaidd's death.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: iji-find-body
+  kind: quest-step
+  npc: iji
+  name: { es: Recoger lo que dejó Iji, en: Find Iji's remains }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: iji-report-blaidd-death, state: done }
+  notes:
+    es: "Tras recargar, Iji ha muerto: su máscara y su esfera quedan en el yunque."
+    en: "After a reload Iji is dead: his mirrorhelm and bell bearing are on the anvil."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: jerren-meet-redmane
+  kind: quest-step
+  npc: jerren
+  name: { es: Hablar con Jerren antes del festival, en: Talk to Jerren before the festival }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Antes de que empiece el festival está sentado en la capilla pasada la plaza del Castillo de la Melena Roja.
+    en: Optional. Before the festival he sits in the church past Redmane Castle's plaza.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: iji-ask-about-jerren
+  kind: quest-step
+  npc: iji
+  name: { es: Preguntar a Iji por Jerren, en: Ask Iji about Jerren }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jerren-meet-redmane, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: "Opcional. Cerca de las ruinas de los dominios reales, elige la opción sobre Jerren: es una de las formas de que empiece el festival de Radahn."
+    en: "Optional. By the Kingsrealm Ruins, pick the option about Jerren: it is one way to get the Radahn Festival going."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/War_Counselor_Iji
+
+- id: sellen-meet-azur
+  kind: quest-step
+  npc: sellen
+  name: { es: Encontrar al hechicero primigenio Azur, en: Find Primeval Sorcerer Azur }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-become-apprentice, state: done }
+  notes:
+    es: Más allá de la aldea ermitaña del monte Gelmir; recibes el cometa Azur.
+    en: Beyond Hermit Village on Mt. Gelmir; you receive Comet Azur.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-show-azur-sorcery
+  kind: quest-step
+  npc: sellen
+  name: { es: Mostrar a Sellen el hechizo de Azur, en: Show Sellen Azur's sorcery }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-meet-azur, state: done }
+  notes:
+    es: Vuelve al sótano de las ruinas de la posta, enséñale el cometa Azur y sigue la conversación hasta recibir el rompesellos de Sellia.
+    en: Return to the Waypoint Ruins cellar, show her Comet Azur and follow the talk until you get the Sellian Sealbreaker.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-find-lusat
+  kind: quest-step
+  npc: sellen
+  name: { es: Encontrar al maestro Lusat, en: Find Master Lusat }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-show-azur-sorcery, state: done }
+  notes:
+    es: Con el rompesellos entra en el escondite de Sellia; luego di a Sellen dónde está. Puede hacerse más adelante, pero hace falta para acabar su misión.
+    en: Use the Sealbreaker to enter the Sellia Hideaway, then tell Sellen where he is. It can wait, but her quest needs it to end.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-receive-primal-glintstone
+  kind: quest-step
+  npc: sellen
+  name: { es: Recibir la piedra refulgente atávica, en: Receive the Primal Glintstone }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-show-azur-sorcery, state: done }
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: "Tras caer Radahn, habla con Sellen y ve al sótano de las ruinas de la Perdición de la Bruja, donde está su cuerpo encadenado. VERIFICAR: si hace falta haber encontrado antes a Lusat."
+    en: After Radahn, talk to Sellen and go to the cellar of the Witchbane Ruins, where her chained body is.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-restore-body
+  kind: quest-step
+  npc: sellen
+  name: { es: Dar a Sellen un cuerpo nuevo, en: Give Sellen a new body }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-receive-primal-glintstone, state: done }
+  notes:
+    es: Bajo las ruinas al noreste de la Torre de Ranni (suelo falso), tras una pared ilusoria, pon la piedra en la marioneta.
+    en: Under the ruins northeast of Ranni's Rise (illusory floor), past an illusory wall, place the glintstone in the puppet.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-defeat-jerren
+  kind: quest-step
+  npc: sellen
+  name: { es: Ayudar a Sellen contra Jerren, en: Side with Sellen against Jerren }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-restore-body, state: done }
+      - { type: boss, boss: rennala, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: jerren-help-against-sellen, state: done }
+  notes:
+    es: "Ante la gran biblioteca, usa la señal dorada. Elige bando: ayudar a uno mata al otro."
+    en: "Outside the Grand Library, use the golden sign. You have to pick a side: helping one kills the other."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: sellen-find-graven-mass
+  kind: quest-step
+  npc: sellen
+  name: { es: Ver el destino de Sellen, en: See what becomes of Sellen }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-defeat-jerren, state: done }
+      - { type: quest-step, step: sellen-find-lusat, state: done }
+  notes:
+    es: "Habla con ella en la sala de Rennala, dile dónde está Lusat y recarga: se habrá convertido en una masa grabada, que puedes matar por su corona."
+    en: "Talk to her in Rennala's room, tell her about Lusat and reload: she has become a graven mass, which you can kill for her crown."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorceress_Sellen
+
+- id: jerren-join-radahn-festival
+  kind: quest-step
+  npc: jerren
+  name: { es: Unirse al festival de Radahn, en: Join the Radahn Festival }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: radahn-festival-started, state: happened }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Jerren anuncia el festival desde la plaza del Castillo de la Melena Roja; confírmale que estás listo.
+    en: Jerren opens the festival from Redmane Castle's plaza; tell him you are ready.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: jerren-talk-after-radahn
+  kind: quest-step
+  npc: jerren
+  name: { es: Hablar con Jerren tras el festival, en: Talk to Jerren after the festival }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Está en la capilla pasada la plaza. Hablarle aquí es necesario para que luego aparezca en las ruinas de la Perdición de la Bruja.
+    en: He is in the church past the plaza. Talking to him here is needed for him to show up later at the Witchbane Ruins.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: jerren-meet-witchbane
+  kind: quest-step
+  npc: jerren
+  name: { es: Hablar con Jerren en las ruinas, en: Talk to Jerren at the Witchbane Ruins }
+  dlc: base
+  region: weeping-peninsula
+  zone: weeping-peninsula-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jerren-talk-after-radahn, state: done }
+      - { type: quest-step, step: sellen-receive-primal-glintstone, state: done }
+  notes:
+    es: Con la piedra de Sellen en tu poder, recarga y vuelve a las ruinas; agota su diálogo.
+    en: Carrying Sellen's glintstone, reload and return to the ruins; exhaust his dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: jerren-help-against-sellen
+  kind: quest-step
+  npc: jerren
+  name: { es: Ayudar a Jerren contra Sellen, en: Side with Jerren against Sellen }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: sellen-restore-body, state: done }
+      - { type: boss, boss: rennala, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: sellen-defeat-jerren, state: done }
+  notes:
+    es: Ante la gran biblioteca, usa la señal roja. Matas a Sellen y su misión termina.
+    en: Outside the Grand Library, use the red sign. You kill Sellen and her quest ends.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: jerren-claim-reward
+  kind: quest-step
+  npc: jerren
+  name: { es: Cobrar la recompensa de Jerren, en: Claim Jerren's reward }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jerren-help-against-sellen, state: done }
+  notes:
+    es: "Habla con él junto a la sala: te da una piedra de forja de dragón anciano."
+    en: "Talk to him just outside the room: he gives you an Ancient Dragon Smithing Stone."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Jerren
+
+- id: rogier-give-black-knifeprint
+  kind: quest-step
+  npc: rogier
+  name: { es: Entregar el aojo de puñal negro a Rogier, en: Give Rogier the Black Knifeprint }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-ask-fia-about-knifeprint, state: done }
+      - { type: item, item: black-knifeprint, state: obtained }
+  notes:
+    es: "La huella sale de la asesina de las catacumbas de los Cuchillos Negros, en Liurnia. Dásela, recarga y habla con él: te pide investigar a Ranni."
+    en: "The print comes from the assassin in Liurnia's Black Knife Catacombs. Hand it over, reload and talk: he asks you to look into Ranni."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorcerer_Rogier
+
+- id: rogier-question-ranni
+  kind: quest-step
+  npc: rogier
+  name: { es: Preguntar a Ranni por el encargo de Rogier, en: Confront Ranni for Rogier }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-give-black-knifeprint, state: done }
+      - { type: boss, boss: royal-knight-loretta, state: defeated }
+  notes:
+    es: "Ve a la Torre de Ranni; te despacha sin más. VERIFICAR: qué ocurre si ya servías a Ranni."
+    en: Go to Ranni's Rise; she brushes you off.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorcerer_Rogier
+
+- id: rogier-report-about-ranni
+  kind: quest-step
+  npc: rogier
+  name: { es: Contar a Rogier lo de Ranni, en: Report to Rogier about Ranni }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-question-ranni, state: done }
+  notes:
+    es: Te pide que te pongas a su servicio para seguir investigando.
+    en: He asks you to enter her service to keep investigating.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorcerer_Rogier
+
+- id: rogier-talk-last-time
+  kind: quest-step
+  npc: rogier
+  name: { es: Hablar con Rogier por última vez, en: Talk to Rogier one last time }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-report-about-ranni, state: done }
+      - { type: quest-step, step: ranni-join-service, state: done }
+  notes:
+    es: "Ya al servicio de Ranni, habla con él en la Mesa Redonda: está empeorando."
+    en: "Now serving Ranni, talk to him at Roundtable Hold: he is getting worse."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorcerer_Rogier
+
+- id: rogier-find-remains
+  kind: quest-step
+  npc: rogier
+  name: { es: Recoger lo que dejó Rogier, en: Collect Rogier's belongings }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rogier-talk-last-time, state: done }
+  notes:
+    es: "Recarga dos veces: primero no responde y después ha muerto, dejando equipo, esfera y carta."
+    en: "Reload twice: first he stops responding, then he is dead, leaving gear, bell bearing and a letter."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sorcerer_Rogier
+
+- id: d-find-body
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: Recoger el conjunto de D, en: Recover D's armor }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-give-dagger-to-d, state: done }
+  notes:
+    es: Tras la muerte de D, recoge su armadura gemela en la Mesa Redonda.
+    en: After D's death, pick up his twinned armor at Roundtable Hold.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead
+
+- id: d-give-armor-to-devin
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: Entregar la armadura al hermano de D, en: Give the armor to D's brother }
+  dlc: base
+  region: underground
+  zone: nokron-eternal-city
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: d-find-body, state: done }
+  notes:
+    es: "Lleva el conjunto gemelo a Devin, D, Testigo de la Muerte. VERIFICAR: lugar exacto (se cree en Nokron, junto al acueducto de Siofra)."
+    en: Take the Twinned Set to Devin, D, Beholder of Death.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead
+
+- id: d-find-devin-with-fia
+  kind: quest-step
+  npc: d-hunter-of-the-dead
+  name: { es: Ver la venganza del hermano de D, en: See D's brother take revenge }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: d-give-armor-to-devin, state: done }
+      - { type: quest-step, step: fia-take-mending-rune, state: done }
+  notes:
+    es: "Con la runa ya recogida, recarga: D, Testigo de la Muerte, está sobre el cadáver de Fia."
+    en: "With the rune taken, reload: D, Beholder of Death, stands over Fia's body."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead
+
+- id: nepheli-meet-albinaurics
+  kind: quest-step
+  npc: nepheli
+  name: { es: Hablar con Nepheli junto a la aldea albináurica, en: Talk to Nepheli by the Albinaurics village }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  notes:
+    es: Está en la cuesta de la aldea de los albináuricos. Agota su diálogo y podrás invocarla contra el asesino de augurios.
+    en: She waits on the slope up to the Village of the Albinaurics. Exhaust her dialogue to summon her against the Omenkiller.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Nepheli_Loux
+
+- id: nepheli-talk-after-omenkiller
+  kind: quest-step
+  npc: nepheli
+  name: { es: Hablar con Nepheli tras el asesino de augurios, en: Talk to Nepheli after the Omenkiller }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: nepheli-meet-albinaurics, state: done }
+      - { type: boss, boss: omenkiller-village-of-the-albinaurics, state: defeated }
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: Vence al asesino de augurios de la aldea; Nepheli vuelve abatida a la Mesa Redonda, cerca de Hewg.
+    en: Beat the village Omenkiller; Nepheli returns downcast to Roundtable Hold, near Hewg.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Nepheli_Loux
+
+- id: nepheli-ask-gideon
+  kind: quest-step
+  npc: nepheli
+  name: { es: Preguntar a Gideon por Nepheli, en: Ask Gideon about Nepheli }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: nepheli-talk-after-omenkiller, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
+  notes:
+    es: Elige la opción sobre su desánimo, vuelve con ella y agota su diálogo.
+    en: Pick the option about her despair, then go back and exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Nepheli_Loux
+
+- id: nepheli-give-stormhawk-king
+  kind: quest-step
+  npc: nepheli
+  name: { es: Dar a Nepheli el rey de los halcones tormentosos, en: Give Nepheli the Stormhawk King }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: nepheli-ask-gideon, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
+  notes:
+    es: "Las cenizas están en lo alto junto a la Capilla de la espera: se vuelve allí por el portal de las Cuatro Torres (hace falta una llave espada imbuida). Dáselas y agota su diálogo."
+    en: The ashes are on a rooftop by the Chapel of Anticipation, reached again through the Four Belfries gate (needs an Imbued Sword Key). Give them to her and exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Nepheli_Loux
+
+- id: gostoc-talk-after-morgott
+  kind: quest-step
+  npc: gostoc
+  name: { es: Hablar con Gostoc tras vencer a Morgott, en: Talk to Gostoc after Morgott }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
+      - { type: quest-step, step: nepheli-give-stormhawk-king, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: npc, npc: gostoc, state: dead }
+  notes:
+    es: En Velo Tormentoso, junto a la gracia de Godrick, agota su diálogo y recarga hasta que se vaya de pisotear el cadáver.
+    en: In Stormveil, by the Godrick grace, exhaust his dialogue and reload until he stops stomping on the corpse and leaves.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gatekeeper_Gostoc
+
+- id: nepheli-take-stormveil-throne
+  kind: quest-step
+  npc: nepheli
+  name: { es: Ver a Nepheli en el trono de Velo Tormentoso, en: See Nepheli on Stormveil's throne }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gostoc-talk-after-morgott, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
+      - { type: npc, npc: gostoc, state: dead }
+  notes:
+    es: Nepheli y Gostoc están en la sala del trono. Agota su diálogo para recibir una piedra de forja de dragón anciano; Gostoc vende otra.
+    en: Nepheli and Gostoc are in the throne room. Exhaust her dialogue for an Ancient Dragon Smithing Stone; Gostoc sells another.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Nepheli_Loux
+
+- id: kenneth-serve-new-lord
+  kind: quest-step
+  npc: kenneth-haight
+  name: { es: Ver a Kenneth junto a su nueva señora, en: See Kenneth beside his new lord }
+  dlc: base
+  region: limgrave
+  zone: stormveil-castle
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: nepheli-take-stormveil-throne, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: quest-step, step: seluvis-give-potion-to-nepheli, state: done }
+      - { type: npc, npc: gostoc, state: dead }
+      - { type: npc, npc: kenneth-haight, state: dead }
+  notes:
+    es: Con Nepheli como señora de Velo Tormentoso, Kenneth se presenta en el trono y su misión termina.
+    en: With Nepheli ruling Stormveil, Kenneth appears in the throne room and his quest ends.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Kenneth_Haight
+
+- id: roderika-help-persuade-hewg
+  kind: quest-step
+  npc: roderika
+  name: { es: Acompañar a Roderika y Hewg tras arder el Árbol, en: Stand by Roderika and Hewg after the burning }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-become-spirit-tuner, state: done }
+      - { type: event, event: erdtree-burned, state: happened }
+  notes:
+    es: En la Mesa Redonda en llamas, pide a Hewg que se vaya, pregúntale por qué sigue forjando, habla con Roderika sobre él y vuelve a preguntarle.
+    en: In the burning Roundtable, ask Hewg to leave, ask why he keeps forging, talk to Roderika about him and ask him again.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Roderika
+
+- id: roderika-hear-farewell
+  kind: quest-step
+  npc: roderika
+  name: { es: Oír la petición de Roderika, en: Hear Roderika's request }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: roderika-help-persuade-hewg, state: done }
+      - { type: boss, boss: maliketh, state: defeated }
+  notes:
+    es: Tras vencer a Maliketh, habla con Hewg sobre él y luego con Roderika, que decide quedarse.
+    en: After Maliketh, ask Hewg about himself and then talk to Roderika, who chooses to stay.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Roderika
+
+- id: boc-meet-lake-facing-cliffs
+  kind: quest-step
+  npc: boc
+  name: { es: Hablar con Boc en Liurnia, en: Talk to Boc in Liurnia }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boc-give-sewing-needle, state: done }
+  notes:
+    es: Opcional. Junto a la gracia del acantilado frente al humedal; arregla ropa gratis.
+    en: Optional. By the Lake-Facing Cliffs grace; he alters clothing for free.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Boc_the_Seamster
+
+- id: boc-give-golden-needle
+  kind: quest-step
+  npc: boc
+  name: { es: Dar la aguja dorada a Boc, en: Give Boc the Gold Sewing Needle }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boc-give-sewing-needle, state: done }
+  notes:
+    es: Opcional. La aguja está en un cofre de la Iglesia de los Votos; con ella puede arreglar las prendas de semidioses.
+    en: Optional. The needle is in a chest at the Church of Vows; it lets him alter demigod garments.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Boc_the_Seamster
+
+- id: boc-talk-altus
+  kind: quest-step
+  npc: boc
+  name: { es: Dejar que Boc te llame señor, en: Let Boc call you lord }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boc-give-golden-needle, state: done }
+  notes:
+    es: Opcional. En el cruce de caminos de Altus; aceptar enseña un gesto.
+    en: Optional. At the Altus Highway Junction; agreeing teaches a gesture.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Boc_the_Seamster
+
+- id: boc-answer-wish
+  kind: quest-step
+  npc: boc
+  name: { es: Responder al deseo de Boc, en: Answer Boc's wish }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: boc-give-sewing-needle, state: done }
+      - { type: boss, boss: rennala, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: "En la muralla este de la capital pide una lágrima larvaria. Dársela o negársela le cuesta la vida; si usas el busto parlante «Qué hermosura» ante él, sigue vivo. VERIFICAR: se da por perdido si la capital queda en ceniza."
+    en: At the East Capital Rampart he asks for a Larval Tear. Giving or refusing it costs him his life; use the "You're beautiful" Prattling Pate in front of him and he lives.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Boc_the_Seamster
+
+- id: thops-meet-church
+  kind: quest-step
+  npc: thops
+  name: { es: Hablar con Thops en la Iglesia de Irith, en: Talk to Thops at the Church of Irith }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  notes:
+    es: Dale las 10 runas que pide y abre su tienda de hechicerías.
+    en: Give him the 10 runes he asks for and his sorcery shop opens.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Thops
+
+- id: thops-give-academy-key
+  kind: quest-step
+  npc: thops
+  name: { es: Dar a Thops una segunda llave de la academia, en: Give Thops a second academy key }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: thops-meet-church, state: done }
+      - { type: zone, zone: raya-lucaria-academy, state: reached }
+  notes:
+    es: La segunda llave refulgente está en las vigas sobre la iglesia del cuco, dentro de la academia. La primera no la acepta.
+    en: The second glintstone key is on the rafters above the Church of the Cuckoo, inside the academy. He will not take your first one.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Thops
+
+- id: thops-find-body
+  kind: quest-step
+  npc: thops
+  name: { es: Recoger el legado de Thops, en: Collect Thops's legacy }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: thops-give-academy-key, state: done }
+  notes:
+    es: "Muere en un pupitre fuera del aula académica: recoge su barrera, su báculo y su esfera."
+    en: "He dies at a desk outside the Schoolhouse Classroom: take his barrier, staff and bell bearing."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Thops
+
+- id: latenna-meet-shack
+  kind: quest-step
+  npc: latenna
+  name: { es: Hablar con Latenna en la cabaña, en: Talk to Latenna at the shack }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  lostIf:
+    mode: any
+    conditions:
+      - { type: item, item: haligtree-secret-medallion-left, state: obtained }
+  notes:
+    es: Atraviesa la caverna de cristal del humedal hasta la Cabaña del lobo aletargado. Si ya tienes la mitad izquierda del medallón, la hallarás muerta.
+    en: Go through Lakeside Crystal Cave to the Slumbering Wolf's Shack. If you already have the left medallion half, you find her dead.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Latenna
+
+- id: latenna-get-spirit-ashes
+  kind: quest-step
+  npc: latenna
+  name: { es: Obtener las cenizas de Latenna, en: Obtain Latenna's Spirit Ashes }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: any
+    conditions:
+      - { type: item, item: haligtree-secret-medallion-right, state: obtained }
+      - { type: item, item: haligtree-secret-medallion-left, state: obtained }
+  notes:
+    es: Enséñale la mitad derecha del medallón (la da Albus en la aldea de los albináuricos) y recoge sus cenizas. Con la izquierda ya en tu poder, están directamente en la cabaña.
+    en: Show her the right medallion half (from Albus in the Albinaurics village) and take her ashes. If you already hold the left half, they are just there.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Latenna
+
+- id: latenna-summon-at-derelict
+  kind: quest-step
+  npc: latenna
+  name: { es: Invocar a Latenna ante su hermana, en: Summon Latenna before her sister }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: latenna-get-spirit-ashes, state: done }
+      - { type: zone, zone: consecrated-snowfield, state: reached }
+  notes:
+    es: "En las Ruinas de la apostasía, acércate a la albináurica gigante, invoca a Latenna y agota su diálogo: da una piedra de forja sombría de dragón anciano."
+    en: At the Apostate Derelict, approach the giant Albinauric, summon Latenna and exhaust her dialogue for a Somber Ancient Dragon Smithing Stone.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Latenna
+
+- id: hyetta-give-first-grape
+  kind: quest-step
+  npc: hyetta
+  name: { es: Dar la primera Uva Shabriri a Hyetta, en: Give Hyetta the first Shabriri Grape }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: irina-get-letter, state: done }
+  notes:
+    es: Aparece junto a Acantilado frente al humedal cuando Irina ha muerto en la historia. Dale una Uva Shabriri; la más cercana está en Velo Tormentoso, tras la puerta del acantilado al sur.
+    en: She appears by the Lake-Facing Cliffs grace once Irina has died in the story. Give her a Shabriri Grape; the closest one is inside Stormveil, behind the cliff door to the south.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: hyetta-give-second-grape
+  kind: quest-step
+  npc: hyetta
+  name: { es: Dar la segunda uva junto a las Ruinas Purificadas, en: Give the second grape near the Purified Ruins }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: hyetta-give-first-grape, state: done }
+  notes:
+    es: La uva está en el sótano de las Ruinas purificadas, bajo unas tablas.
+    en: The grape is in the Purified Ruins cellar, under wooden boards.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: hyetta-give-third-grape
+  kind: quest-step
+  npc: hyetta
+  name: { es: Dar la tercera uva en el puente del asentamiento, en: Give the third grape at Gate Town Bridge }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: hyetta-give-second-grape, state: done }
+  notes:
+    es: La uva la suelta Edgar, el vengador, que te invade junto a la Cabaña del vengador. Dásela, responde sobre qué son las uvas, recarga la zona y vuelve a hablar con ella.
+    en: Edgar the Revenger drops the grape when he invades by the Revenger's Shack. Hand it over, answer about what the grapes are, reload the area and talk to her again.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: hyetta-give-fingerprint-grape
+  kind: quest-step
+  npc: hyetta
+  name: { es: Dar la Uva del dactilograma en la Iglesia de Bellum, en: Give the Fingerprint Grape at Bellum Church }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: hyetta-give-third-grape, state: done }
+  notes:
+    es: La Uva del dactilograma la da Vyke de las huellas infestadas, que invade cerca de la Iglesia de la Inhibición. Dásela en la Iglesia de Bellum y agota su diálogo.
+    en: Huellas infestadas Vyke, who invades near the Church of Inhibition, drops the Fingerprint Grape. Give it to her at Bellum Church and exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: hyetta-meet-at-three-fingers
+  kind: quest-step
+  npc: hyetta
+  name: { es: Hablar con Hyetta tras recibir la Llama Frenética, en: Talk to Hyetta after receiving the Frenzied Flame }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: hyetta-give-fingerprint-grape, state: done }
+      - { type: boss, boss: morgott, state: defeated }
+      - { type: event, event: frenzied-flame-received, state: happened }
+  notes:
+    es: "Tras vencer a Morgott espera en la Cámara de la llama frenética, bajo Leyndell. Habla con ella, quítate toda la armadura, abre la puerta y vuelve a hablarle: da el Sello de la llama frenética y muere. Recibir la llama cambia el final; solo la Aguja de Miquella lo deshace."
+    en: "After Morgott she waits at the Frenzied Flame Proscription under Leyndell. Talk to her, take off all armour, open the door and talk to her again: she gives the Frenzied Flame Seal and dies. Taking the flame changes your ending; only Miquella's Needle undoes it."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Hyetta
+
+- id: shabriri-talk-zamor-ruins
+  kind: quest-step
+  npc: shabriri
+  name: { es: Hablar con Shabriri en las Ruinas de Zamor, en: Talk to Shabriri at Zamor Ruins }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: mountaintops-of-the-giants, state: reached }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: frenzied-flame-received, state: happened }
+  notes:
+    es: Usa el cuerpo de Yura y aparece aunque no hayas hecho su misión. Te propone evitar el sacrificio de Melina buscando a los Tres Dedos bajo Leyndell. Desaparece si recibes la Llama Frenética.
+    en: He wears Yura's body and appears even if you never did Yura's quest. He suggests sparing Melina by seeking the Three Fingers under Leyndell. He vanishes once you receive the Frenzied Flame.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Shabriri
+
+- id: varre-answer-at-rose-church
+  kind: quest-step
+  npc: varre
+  name: { es: Responder a Varré en la Iglesia de la Rosa, en: Answer Varré at the Rose Church }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-meet-two-fingers, state: done }
+  notes:
+    es: "En la entrada de la Iglesia de la Rosa, elige que los Dos Dedos no te convencieron y agota su diálogo: recibes Dedo Sangriento Infestado."
+    en: "At the Rose Church entrance, say the Two Fingers didn't seem right and exhaust his dialogue: you get Festering Bloody Fingers."
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9
+
+- id: varre-complete-invasions
+  kind: quest-step
+  npc: varre
+  name: { es: Cumplir las invasiones para Varré, en: Complete Varré's invasions }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-answer-at-rose-church, state: done }
+  notes:
+    es: Invade a otros jugadores tres veces o, sin conexión, vence a Magnus, la garra bestial invadiéndole desde las Ruinas de Sanguifuria (Altus). Después vuelve con Varré.
+    en: Invade other players three times or, offline, beat Magnus, la garra bestial via the invasion sign at las Ruinas de Sanguifuria (Altus). Then return to Varré.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9
+
+- id: varre-soak-lords-favor
+  kind: quest-step
+  npc: varre
+  name: { es: Empapar el Favor del Señor de la Sangre, en: Soak the Lord of Blood's Favor }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-complete-invasions, state: done }
+  notes:
+    es: "Varré te da el Favor del Señor de la Sangre: empápalo en sangre de doncella (Iglesia de la Inhibición, Capilla de la espera, o donde murieron Irina o Hyetta) y devuélveselo."
+    en: "Varré gives you the Lord of Blood's Favor: soak it in a maiden's blood (Iglesia de la Inhibición, Chapel of Anticipation, or where Irina or Hyetta died) and bring it back."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9
+
+- id: varre-receive-pureblood-medal
+  kind: quest-step
+  npc: varre
+  name: { es: Recibir la medalla de caballero de sangre pura, en: Receive the Pureblood Knight's Medal }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-soak-lords-favor, state: done }
+  notes:
+    es: "Vuelve a hablar con él para obtener la Medalla de caballero de sangre pura: al usarla te lleva al Palacio de Mohgwyn."
+    en: "Talk to him again for the Pureblood Knight's Medal: using it takes you to Mohgwyn Palace."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9
+
+- id: varre-defeat-at-mohgwyn
+  kind: quest-step
+  npc: varre
+  name: { es: Vencer a Varré en el Palacio de Mohgwyn, en: Defeat Varré at Mohgwyn Palace }
+  dlc: base
+  region: underground
+  zone: mohgwyn-palace
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-receive-pureblood-medal, state: done }
+  notes:
+    es: "Su señal de invasión está en el pasillo previo a Antesala del Panteón de la dinastía. Véncelo y habla con él antes de que muera: fin de la misión."
+    en: "His invasion sign is in the hallway before the Dynasty Mausoleum Midpoint grace. Beat him and talk to him before he dies: end of the quest."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/White_Mask_Varr%C3%A9
+
+- id: gowry-meet-shack
+  kind: quest-step
+  npc: gowry
+  name: { es: Hablar con Gowry en su choza, en: Talk to Gowry at his shack }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  notes:
+    es: Su choza está junto a la entrada de Sellia, en Caelid. Te pide la aguja de oro inmaculado del Pantano de Aeonia.
+    en: His shack is near the entrance to Sellia in Caelid. He asks for the Unalloyed Gold Needle from the Swamp of Aeonia.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sage_Gowry
+
+- id: gowry-repair-needle
+  kind: quest-step
+  npc: gowry
+  name: { es: Llevar la aguja a Gowry para que la repare, en: Have Gowry repair the needle }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: unalloyed-gold-needle, state: obtained }
+  notes:
+    es: Vence al comandante O'Neil, dale la aguja a Gowry, recarga la zona y vuelve a hablarle para recogerla reparada.
+    en: Beat Commander O'Neil, give Gowry the needle, reload the area and talk to him again to get it back repaired.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sage_Gowry
+
+- id: gowry-ask-after-haligtree
+  kind: quest-step
+  npc: gowry
+  name: { es: Volver con Gowry cuando Millicent llegue a Elphael, en: Return to Gowry once Millicent reaches Elphael }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-meet-haligtree, state: done }
+  notes:
+    es: Opcional. Gowry te pide que ayudes a las hermanas a acabar con Millicent. Si la ayudas a ella, puedes matarlo después por su talismán y su campana; si la matas, él desaparece y los deja.
+    en: Optional. Gowry asks you to help the sisters end Millicent. If you side with her, you can kill him later for his talisman and bell bearing; if you kill her, he vanishes and leaves them.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sage_Gowry
+
+- id: millicent-give-needle
+  kind: quest-step
+  npc: millicent
+  name: { es: Dar la aguja reparada a Millicent, en: Give Millicent the repaired needle }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gowry-repair-needle, state: done }
+  notes:
+    es: Está en la Iglesia de la Plaga. Dale la aguja, descansa en el lugar de gracia y agota su diálogo.
+    en: She is at the Church of the Plague. Give her the needle, rest at the grace and exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-talk-at-gowry-shack
+  kind: quest-step
+  npc: millicent
+  name: { es: Hablar con Millicent en la choza de Gowry, en: Talk to Millicent at Gowry's shack }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-give-needle, state: done }
+  notes:
+    es: Tras recargar aparece en la choza; agota su diálogo.
+    en: After a reload she is at the shack; exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-meet-altus
+  kind: quest-step
+  npc: millicent
+  name: { es: Encontrar a Millicent en la Meseta Altus, en: Find Millicent on Altus Plateau }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-talk-at-gowry-shack, state: done }
+  notes:
+    es: Está en una loma al norte del lugar de gracia Colina frente al Árbol Áureo.
+    en: She is on a hill north of the Erdtree-Gazing Hill grace.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-give-prosthesis
+  kind: quest-step
+  npc: millicent
+  name: { es: Dar la prótesis de valquiria a Millicent, en: Give Millicent the Valkyrie's Prosthesis }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-meet-altus, state: done }
+      - { type: item, item: valkyries-prosthesis, state: obtained }
+  notes:
+    es: La prótesis está en un cofre del Castillo Sombrío.
+    en: The prosthesis is in a chest in the Shaded Castle.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-talk-at-windmill
+  kind: quest-step
+  npc: millicent
+  name: { es: Hablar con Millicent en la aldea de los molinos, en: Talk to Millicent at Windmill Heights }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-give-prosthesis, state: done }
+  notes:
+    es: Tras vencer al Apóstol sacrodermo de Dominula, habla con ella junto a ese lugar de gracia.
+    en: After beating the Godskin Apostle in Dominula, talk to her by that grace.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-meet-mountaintops
+  kind: quest-step
+  npc: millicent
+  name: { es: Hablar con Millicent en los Picos de los gigantes, en: Talk to Millicent in the Mountaintops }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-give-prosthesis, state: done }
+  notes:
+    es: Está junto a las Antiguas ruinas de Valdeneva; agota su diálogo.
+    en: She waits by the Ancient Snow Valley Ruins; exhaust her dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-meet-haligtree
+  kind: quest-step
+  npc: millicent
+  name: { es: Encontrar a Millicent en Elphael, en: Find Millicent in Elphael }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-give-prosthesis, state: done }
+  notes:
+    es: Está junto al lugar de gracia Sala de oración; agota su diálogo.
+    en: She is beside the Prayer Room grace; exhaust her dialogue.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-help-against-sisters
+  kind: quest-step
+  npc: millicent
+  name: { es: Ayudar a Millicent contra sus hermanas, en: Help Millicent against her sisters }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-meet-haligtree, state: done }
+  notes:
+    es: "Tras vencer al Espíritu de árbol pútrido, usa la señal dorada (ayudar) y luego habla con ella junto a la charca. La señal roja la mata y cierra el camino a la Aguja de Miquella: en ese caso márcala como muerta."
+    en: "After the Putrid Tree Spirit, use the gold sign (help) and then talk to her by the pool. The red sign kills her and closes the way to Miquella's Needle: in that case mark her as dead."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: millicent-recover-needle
+  kind: quest-step
+  npc: millicent
+  name: { es: Recoger la aguja de oro inmaculado de Millicent, en: Take the gold needle back from Millicent }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: millicent-help-against-sisters, state: done }
+  notes:
+    es: Recarga la zona y recoge la aguja de su cuerpo. En la flor que queda donde vences a Malenia se convierte en la Aguja de Miquella, que quita la Llama Frenética.
+    en: Reload and take the needle from her body. Used on the bloom left where you beat Malenia it becomes Miquella's Needle, which removes the Frenzied Flame.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: melina-talk-at-leyndell
+  kind: quest-step
+  npc: melina
+  name: { es: Descansar en Leyndell con Melina, en: Rest in Leyndell with Melina }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: melina-accord-accepted, state: happened }
+      - { type: zone, zone: leyndell-royal-capital, state: reached }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: Al descansar en Leyndell se despide para buscar su propósito; en la Muralla este de la capital te devuelve a Torrente y el poder de usar runas.
+    en: Resting in Leyndell, she leaves to seek her purpose; at the East Capital Rampart she hands you Torrent and the power to use runes.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Melina
+
+- id: melina-talk-after-morgott
+  kind: quest-step
+  npc: melina
+  name: { es: Hablar con Melina tras vencer a Morgott, en: Talk to Melina after beating Morgott }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: Las espinas del Árbol Áureo te cierran el paso y ella propone quemarlo con la llama de la ruina de los gigantes.
+    en: Thorns bar the way into the Erdtree and she proposes burning it with the giants' Flame of Ruin.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Melina
+
+- id: melina-burn-erdtree
+  kind: quest-step
+  npc: melina
+  name: { es: Quemar el Árbol Áureo con Melina, en: Burn the Erdtree with Melina }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: fire-giant, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: frenzied-flame-received, state: happened }
+  notes:
+    es: "Tras vencer al Gigante de fuego, descansa en la forja, habla con ella y di que estás listo: se sacrifica y despiertas en Farum Azula. Si recibes antes la Llama Frenética, rompe el pacto y se va para siempre."
+    en: "After the Fire Giant, rest at the forge, talk to her and say you are ready: she sacrifices herself and you wake in Farum Azula. If you take the Frenzied Flame first, she breaks the accord and leaves for good."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Melina
+
+- id: yura-help-against-ravenmount
+  kind: quest-step
+  npc: yura
+  name: { es: Ayudar a Yura en la puerta de la Academia, en: Help Yura by the Academy gate }
+  dlc: base
+  region: liurnia
+  notes:
+    es: Usa la señal roja al noreste de la Puerta principal de la Academia, vence al Dedo Sangriento asesino de Montecorvo y habla con Yura en el puente.
+    en: Use the red sign north-east of the Main Academy Gate, beat the Ravenmount Assassin and talk to Yura on the bridge.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura
+
+- id: yura-talk-at-second-church
+  kind: quest-step
+  npc: yura
+  name: { es: Hablar con Yura en la Segunda Iglesia de Marika, en: Talk to Yura at the Second Church of Marika }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  notes:
+    es: Está malherido en el suelo; habla con él y recoge la Nagakiba.
+    en: He lies badly hurt; talk to him and pick up the Nagakiba.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura
+
+- id: yura-defeat-eleonora
+  kind: quest-step
+  npc: yura
+  name: { es: Vencer a Eleonora, en: Defeat Eleonora }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: yura-talk-at-second-church, state: done }
+  notes:
+    es: Poco después te invade Eleonora en la misma iglesia. Viajar a los Picos de los gigantes cierra la misión de Yura.
+    en: Eleonora invades shortly after at the same church. Travelling to the Mountaintops of the Giants closes Yura's quest.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura
+
+- id: edgar-defeat-revenger
+  kind: quest-step
+  npc: edgar
+  name: { es: "Vencer a Edgar, el vengador", en: Defeat Edgar the Revenger }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  notes:
+    es: "Al acercarte a la Cabaña del vengador, Edgar te invade. Suelta una Uva Shabriri. VERIFICAR: si exige haber hablado antes con él junto a Irina."
+    en: Approaching the Revenger's Shack, Edgar invades. He drops a Shabriri Grape.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Castellan_Edgar
+
+- id: tanith-join-volcano-manor
+  kind: quest-step
+  npc: tanith
+  name: { es: Unirse a la Mansión del Volcán, en: Join Volcano Manor }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Habla con Tanith y acepta unirte: te da la Llave de la sala."
+    en: "Talk to Tanith and agree to join: she gives you the Drawing-Room Key."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: tanith-kill-istvan
+  kind: quest-step
+  npc: tanith
+  name: { es: "Encargo: Istvan", en: "Request: Istvan" }
+  dlc: base
+  region: limgrave
+  zone: stormhill
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Lee la Carta de la Mansión del Volcán en la sala, invade al vetusto caballero Istvan en el coliseo de Colina Tormentosa y vuelve con Tanith.
+    en: Read the Letter from Volcano Manor in the drawing room, invade el vetusto caballero Istvan at the Stormhill colosseum and report to Tanith.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: tanith-kill-rileigh
+  kind: quest-step
+  npc: tanith
+  name: { es: "Encargo: Rileigh", en: "Request: Rileigh" }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-kill-istvan, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Segunda carta: invade a Rileigh, el holgazán al fondo del barranco que lleva al Castillo Sombrío y vuelve con Tanith."
+    en: "Second letter: invade Rileigh, el holgazán at the bottom of the gorge leading to the Shaded Castle, then report to Tanith."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: tanith-kill-juno
+  kind: quest-step
+  npc: tanith
+  name: { es: "Encargo: Juno Hoslow", en: "Request: Juno Hoslow" }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Carta roja: invade a Juno Hoslow en la Cabaña de los gigantes y vuelve con Tanith. Vencer antes a Rykard la cierra. VERIFICAR: si exige haber hecho los dos encargos anteriores."
+    en: "Red letter: invade Juno Hoslow at the Shack of the Lofty and report to Tanith. Beating Rykard first locks it."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: tanith-talk-after-rykard
+  kind: quest-step
+  npc: tanith
+  name: { es: Ver a Tanith tras vencer a Rykard, en: See Tanith after beating Rykard }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Se queda junto al lugar de gracia de Rykard. Vencer a Rykard cierra todos los encargos pendientes. Atacarla provoca la invasión de su caballero.
+    en: She stays by Rykard's grace. Beating Rykard closes every pending request. Attacking her triggers her knight's invasion.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tanith,_Volcano_Manor_Proprietress
+
+- id: rya-meet-liurnia
+  kind: quest-step
+  npc: rya
+  name: { es: Hablar con Rya en Liurnia, en: Talk to Rya in Liurnia }
+  dlc: base
+  region: liurnia
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: En un templete al norte de las Ruinas de Laskyar te pide que recuperes su collar.
+    en: In a folly north of Laskyar Ruins she asks you to recover her necklace.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-return-necklace
+  kind: quest-step
+  npc: rya
+  name: { es: Devolver el collar a Rya, en: Return Rya's necklace }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-meet-liurnia, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Compra el collar a Boggart en la Cabaña del marisquero (o quítaselo) y devuélvelo: recibes la Invitación a la Mansión del Volcán."
+    en: "Buy the necklace from Boggart at the Boilprawn Shack (or take it) and give it back: you get the Volcano Manor Invitation."
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-find-serpent-form
+  kind: quest-step
+  npc: rya
+  name: { es: Descubrir la forma de serpiente de Rya, en: Find Rya in her serpent form }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-kill-istvan, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Tras el encargo de Istvan, habla con ella en la sala, recarga y entra en la habitación de enfrente.
+    en: After the Istvan request, talk to her in the drawing room, reload and enter the room across the corridor.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-talk-after-rileigh
+  kind: quest-step
+  npc: rya
+  name: { es: Volver a hablar con Rya tras Rileigh, en: Talk to Rya again after Rileigh }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-find-serpent-form, state: done }
+      - { type: quest-step, step: tanith-kill-rileigh, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Cobra el encargo de Rileigh y habla con ella en la misma habitación.
+    en: Collect the Rileigh reward and talk to her in the same room.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-talk-after-prison-town
+  kind: quest-step
+  npc: rya
+  name: { es: Contar a Rya lo de la ciudad prisión, en: Tell Rya about the prison town }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-talk-after-rileigh, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Pasa el muro ilusorio de la habitación de al lado, descansa en la Iglesia de la ciudad prisión y vuelve con ella.
+    en: Go through the illusory wall next door, rest at the Prison Town Church grace and return to her.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-give-amnion
+  kind: quest-step
+  npc: rya
+  name: { es: Dar el amnios de serpiente a Rya, en: Give Rya the Serpent's Amnion }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-talk-after-prison-town, state: done }
+      - { type: boss, boss: godskin-noble-volcano-manor, state: defeated }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Vence al Noble sacrodermo de la mansión, recoge el Amnios de serpiente y dáselo.
+    en: Beat the manor's Godskin Noble, take the Serpent's Amnion and give it to her.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-decide-fate
+  kind: quest-step
+  npc: rya
+  name: { es: Decidir el destino de Rya, en: Decide Rya's fate }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-give-amnion, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Está en un cuarto sobre el lugar de gracia del Templo de Eiglay. Puedes darle el Tónico del olvido (lo da Tanith), matarla o negarte a ambas cosas.
+    en: She is in a small room above the Temple of Eiglay grace. You can give her the Tonic of Forgetfulness (from Tanith), kill her, or refuse both.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: rya-collect-reward
+  kind: quest-step
+  npc: rya
+  name: { es: Recoger el regalo de Rya tras Rykard, en: Collect Rya's gift after Rykard }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: rya-decide-fate, state: done }
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Tras vencer a Rykard, vuelve donde estaba para recoger el Pesar de Daedicar (y su carta si te negaste). Si le diste el tónico, habla antes con ella en la sala y recarga; si la mataste, ya lo tienes.
+    en: After Rykard, go back to where she was for el Pesar de Daedicar (and her letter if you refused). If you gave the tonic, talk to her in the drawing room and reload first; if you killed her, you already have it.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rya
+
+- id: patches-talk-scenic-isle
+  kind: quest-step
+  npc: patches
+  name: { es: Hablar con Parches en Liurnia, en: Talk to Patches in Liurnia }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-spare-murkwater, state: done }
+  notes:
+    es: Opcional. Junto a Isla pintoresca habla de Rya y de la virgen secuestradora.
+    en: Optional. By Scenic Isle he talks about Rya and the Abductor Virgin.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: patches-accept-tragoth
+  kind: quest-step
+  npc: patches
+  name: { es: Aceptar el encargo de Parches en la Mansión, en: Accept Patches' request at the Manor }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-spare-murkwater, state: done }
+      - { type: quest-step, step: tanith-kill-istvan, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Tras el primer encargo de Tanith, Parches te da la Carta para Parches con un objetivo: Tragoth, el Gran Astado."
+    en: "After Tanith's first request, Patches gives you the Letter to Patches with a target: Tragoth, el Gran Astado."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: patches-kill-tragoth
+  kind: quest-step
+  npc: patches
+  name: { es: Matar a Tragoth y cobrar, en: Kill Tragoth and collect }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-accept-tragoth, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Invade a Tragoth en la sala del Draco magma de Despeñarruinas, vuelve con Parches, descansa y habla otra vez. VERIFICAR: si Rykard también cierra este paso."
+    en: Invade Tragoth in the Magma Wyrm room of the Ruin-Strewn Precipice, return to Patches, rest and talk again.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: patches-talk-after-rykard
+  kind: quest-step
+  npc: patches
+  name: { es: Hablar con Parches tras vencer a Rykard, en: Talk to Patches after Rykard }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-spare-murkwater, state: done }
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Agota su diálogo en la mansión.
+    en: Exhaust his dialogue at the manor.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: patches-get-castanets
+  kind: quest-step
+  npc: patches
+  name: { es: Ver a Parches en el Castillo Sombrío, en: Meet Patches in the Shaded Castle }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-talk-after-rykard, state: done }
+  notes:
+    es: "Está en el pasillo previo a Elemer de la Zarza y da las Castañuelas de bailarina. Ofrecérselas a Tanith no da nada: solo las pierdes."
+    en: "He is in the corridor before Elemer and gives the Dancer's Castanets. Offering them to Tanith gives nothing: you just lose them."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: patches-open-chest-again
+  kind: quest-step
+  npc: patches
+  name: { es: Volver a la cueva de Parches, en: Go back to Patches' cave }
+  dlc: base
+  region: limgrave
+  zone: limgrave-west
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: patches-get-castanets, state: done }
+  notes:
+    es: "Abre el cofre de la sala del boss de la Cueva de Agualóbrega y pelea; no lo mates: al reconocerte te enseña el gesto Genuflexión de Parches."
+    en: "Open the chest in the Murkwater Cave boss room and fight; don't kill him: once he recognises you he teaches Patches' Crouch."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Patches
+
+- id: bernahl-talk-at-manor
+  kind: quest-step
+  npc: bernahl
+  name: { es: Hablar con Bernahl en la Mansión, en: Talk to Bernahl at the Manor }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Al unirte a la mansión se muda al ala este.
+    en: Once you join, he moves to the manor's eastern wing.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-talk-after-istvan
+  kind: quest-step
+  npc: bernahl
+  name: { es: Hablar con Bernahl tras Istvan, en: Talk to Bernahl after Istvan }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-kill-istvan, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Tras el encargo de Istvan amplía su tienda.
+    en: After the Istvan request his shop grows.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-receive-letter
+  kind: quest-step
+  npc: bernahl
+  name: { es: Recibir la Carta para Bernahl, en: Receive the Letter to Bernahl }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-kill-rileigh, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Tras el encargo de Rileigh te da la Carta para Bernahl, con su objetivo en Leyndell.
+    en: After the Rileigh request he gives you the Letter to Bernahl, with a target in Leyndell.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-invade-vargram
+  kind: quest-step
+  npc: bernahl
+  name: { es: Ayudar a Bernahl contra Vargram y Wilhelm, en: Help Bernahl against Vargram and Wilhelm }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: bernahl-receive-letter, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: event, event: leyndell-turned-to-ash, state: happened }
+  notes:
+    es: "Usa la señal de invasión de la mansión fortificada de Leyndell, en el primer piso. VERIFICAR: si aún se puede tras vencer a Rykard."
+    en: Use the invasion sign on the first floor of Leyndell's Fortified Manor.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-talk-after-vargram
+  kind: quest-step
+  npc: bernahl
+  name: { es: Informar a Bernahl, en: Report back to Bernahl }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: bernahl-invade-vargram, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: "Te da Ira de Gelmir y desbloquea su señal de invocación en Farum Azula. Hazlo antes de vencer a Rykard: después se marcha."
+    en: "He gives you Gelmir's Fury, unlocking his summon sign in Farum Azula. Do it before beating Rykard: he leaves afterwards."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-summon-godskin-duo
+  kind: quest-step
+  npc: bernahl
+  name: { es: Invocar a Bernahl contra el Dúo sacrodermo, en: Summon Bernahl against the Godskin Duo }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: bernahl-talk-after-vargram, state: done }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: godskin-duo, state: defeated }
+  notes:
+    es: Opcional. Su señal está junto al Templo del Dragón.
+    en: Optional. His sign is near the Dragon Temple.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: bernahl-defeat-recusant
+  kind: quest-step
+  npc: bernahl
+  name: { es: Vencer a Bernahl en Farum Azula, en: Defeat Bernahl in Farum Azula }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: crumbling-farum-azula, state: reached }
+  notes:
+    es: Te invade al norte del Gran Puente y suelta la Garra blasfema.
+    en: He invades north of the Great Bridge and drops the Blasphemous Claw.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Bernahl
+
+- id: alexander-meet-gael-tunnel
+  kind: quest-step
+  npc: alexander
+  name: { es: Hablar con Alexander en la Galería de Gael, en: Talk to Alexander in Gael Tunnel }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  notes:
+    es: Opcional. Está cerca de la entrada trasera; hay que recorrer la galería desde Caelid para abrirle paso.
+    en: Optional. He is near the rear entrance; clear the tunnel from the Caelid side to open the way.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-meet-redmane-festival
+  kind: quest-step
+  npc: alexander
+  name: { es: Hablar con Alexander en el Festival de Radahn, en: Talk to Alexander at the Radahn Festival }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: radahn-festival-started, state: happened }
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Opcional. Con el festival abierto está en la plaza del castillo de la Melena Roja; también se le puede invocar contra Radahn.
+    en: Optional. Once the festival starts he is in Redmane Castle's plaza; he can also be summoned against Radahn.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-talk-after-radahn
+  kind: quest-step
+  npc: alexander
+  name: { es: Hablar con Alexander en las dunas, en: Talk to Alexander at the Wailing Dunes }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  notes:
+    es: Tras vencer a Radahn, búscalo cerca del lugar de gracia y agota su diálogo.
+    en: After beating Radahn, find him near the grace and exhaust his dialogue.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-free-in-liurnia
+  kind: quest-step
+  npc: alexander
+  name: { es: Sacar a Alexander del hoyo de Liurnia, en: Free Alexander in Liurnia }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  notes:
+    es: "Opcional. En los acantilados sobre Tarroburgo: lánzale un Frasco de aceite, háblale y golpéalo hasta que salga. VERIFICAR: si exige haber vencido a Radahn."
+    en: "Optional. On the cliffs above Jarburg: throw an Oil Pot at him, talk, and hit him until he pops out."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-talk-mt-gelmir
+  kind: quest-step
+  npc: alexander
+  name: { es: Hablar con Alexander en la lava, en: Talk to Alexander in the lava }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  notes:
+    es: En una charca de lava al sur del Fuerte Laiedd; acércate con Torrente a la roca inclinada y desmonta.
+    en: In a lava pool south of Fort Laiedd; ride Torrent to the sloped rock and dismount.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-summon-fire-giant
+  kind: quest-step
+  npc: alexander
+  name: { es: Invocar a Alexander contra el Gigante de fuego, en: Summon Alexander against the Fire Giant }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  lostIf:
+    mode: any
+    conditions:
+      - { type: boss, boss: fire-giant, state: defeated }
+  notes:
+    es: Opcional. Su señal está nada más entrar en la arena.
+    en: Optional. His sign is just inside the arena.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: alexander-duel-farum-azula
+  kind: quest-step
+  npc: alexander
+  name: { es: Vencer a Alexander en duelo, en: Win the duel against Alexander }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  requires:
+    mode: all
+    conditions:
+      - { type: zone, zone: crumbling-farum-azula, state: reached }
+  notes:
+    es: Te reta en una plataforma junto al Elevador del Templo del Dragón. Al ganar recibes Entrañas de Alexander; llévalas a Chiquitarro.
+    en: He challenges you on a platform near the Dragon Temple Lift. Winning gives you Alexander's Innards; take them to Jar-Bairn.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Iron_Fist_Alexander
+
+- id: diallos-meet-roundtable
+  kind: quest-step
+  npc: diallos
+  name: { es: Hablar con Diallos en la Mesa Redonda, en: Talk to Diallos at Roundtable Hold }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: Opcional. Te pide que busques a su sirviente Lanya.
+    en: Optional. He asks you to look for his servant Lanya.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: diallos-talk-gate-town
+  kind: quest-step
+  npc: diallos
+  name: { es: Hablar con Diallos en Liurnia, en: Talk to Diallos in Liurnia }
+  dlc: base
+  region: liurnia
+  notes:
+    es: Está al norte del Asentamiento frente a la Academia; agota su diálogo.
+    en: He is north of the Academy Gate Town grace; exhaust his dialogue.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: diallos-talk-roundtable-again
+  kind: quest-step
+  npc: diallos
+  name: { es: Volver a hablar con Diallos en la Mesa Redonda, en: Talk to Diallos again at Roundtable Hold }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: diallos-talk-gate-town, state: done }
+  notes:
+    es: De vuelta allí, te cuenta dónde está la Mansión del Volcán.
+    en: Back there, he tells you where Volcano Manor is.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: diallos-talk-volcano-manor
+  kind: quest-step
+  npc: diallos
+  name: { es: Hablar con Diallos en la Mansión, en: Talk to Diallos at the Manor }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+      - type: group
+        mode: any
+        conditions:
+          - { type: quest-step, step: tanith-kill-istvan, state: done }
+          - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: Unido a la mansión, tras un encargo de Tanith o tras vencer a Rykard, agota su diálogo en la sala.
+    en: After joining, and once you finish a Tanith request or beat Rykard, exhaust his dialogue in the drawing room.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: diallos-find-jarburg
+  kind: quest-step
+  npc: diallos
+  name: { es: Encontrar a Diallos en Tarroburgo, en: Find Diallos in Jarburg }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: diallos-talk-volcano-manor, state: done }
+      - { type: quest-step, step: jar-bairn-talk-about-poachers, state: done }
+  notes:
+    es: "Cuando dejó la mansión y avanzas la misión de Chiquitarro, lo encuentras allí. VERIFICAR: orden exacto entre los pasos de ambos."
+    en: Once he has left the manor and you progress Jar-Bairn's quest, he is there.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: diallos-final-words
+  kind: quest-step
+  npc: diallos
+  name: { es: Despedirse de Diallos, en: Say goodbye to Diallos }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: diallos-find-jarburg, state: done }
+  notes:
+    es: "Descansa cinco veces y vuelve: está muriendo tras defender la aldea. Háblale y recarga para recoger su máscara y el látigo. Matarlo antes te hace perder la Runa de numen."
+    en: "Rest five times and return: he is dying after defending the village. Talk to him and reload for his mask and whip. Killing him early loses the Numen's Rune."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Knight_Diallos
+
+- id: jar-bairn-meet
+  kind: quest-step
+  npc: jar-bairn
+  name: { es: Hablar con Chiquitarro, en: Talk to Jar-Bairn }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  notes:
+    es: En Tarroburgo, junto a una casa al noroeste del lugar de gracia. Descansa y vuelve a hablarle.
+    en: In Jarburg, outside a house north-west of the grace. Rest and talk to him again.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Jar-Bairn
+
+- id: jar-bairn-talk-about-poachers
+  kind: quest-step
+  npc: jar-bairn
+  name: { es: Escuchar lo de los furtivos, en: Hear about the poachers }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jar-bairn-meet, state: done }
+      - { type: quest-step, step: diallos-talk-volcano-manor, state: done }
+  notes:
+    es: Cuando Diallos haya llegado a la Mansión del Volcán, recarga y habla con él.
+    en: Once Diallos has reached Volcano Manor, reload and talk to him.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Jar-Bairn
+
+- id: jar-bairn-talk-after-attack
+  kind: quest-step
+  npc: jar-bairn
+  name: { es: Volver tras el ataque, en: Return after the attack }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jar-bairn-talk-about-poachers, state: done }
+      - { type: quest-step, step: diallos-find-jarburg, state: done }
+  notes:
+    es: Recarga la zona varias veces (seis), habla con Chiquitarro en el centro de la aldea, luego con Diallos, recarga y vuelve a hablarle.
+    en: Reload the area several times (six), talk to Jar-Bairn mid-village, then to Diallos, reload and talk to him again.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Jar-Bairn
+
+- id: jar-bairn-give-innards
+  kind: quest-step
+  npc: jar-bairn
+  name: { es: Dar las entrañas de Alexander a Chiquitarro, en: Give Jar-Bairn Alexander's Innards }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: jar-bairn-talk-after-attack, state: done }
+      - { type: quest-step, step: alexander-duel-farum-azula, state: done }
+  notes:
+    es: "Entrégaselas, agota su diálogo y recarga: queda el talismán Tarrismán."
+    en: "Hand them over, exhaust his dialogue and reload: the Companion Jar talisman is left for you."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Jar-Bairn
+
+- id: gurranq-give-first-deathroot
+  kind: quest-step
+  npc: gurranq
+  name: { es: Entregar la primera Raíz mortuoria, en: Hand over the first Deathroot }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  notes:
+    es: En el santuario de las bestias (Santuario de la bestia). Recibes el Sello Marca de Garra y el Ojo de bestia.
+    en: At the Bestial Sanctum. You get the Clawmark Seal and Beast Eye.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gurranq,_Beast_Clergyman
+
+- id: gurranq-give-fourth-deathroot
+  kind: quest-step
+  npc: gurranq
+  name: { es: Llegar a cuatro Raíces mortuorias, en: Reach four Deathroots }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gurranq-give-first-deathroot, state: done }
+  notes:
+    es: Cada raíz da una recompensa. Tras la cuarta, al recargar la zona te ataca.
+    en: Each root gives a reward. After the fourth, he attacks when you reload the area.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gurranq,_Beast_Clergyman
+
+- id: gurranq-subdue
+  kind: quest-step
+  npc: gurranq
+  name: { es: Calmar a Gurranq, en: Calm Gurranq down }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gurranq-give-fourth-deathroot, state: done }
+  notes:
+    es: Quítale cerca de un tercio de la vida sin matarlo, háblale y recarga.
+    en: Take about a third of his health without killing him, talk to him and reload.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gurranq,_Beast_Clergyman
+
+- id: gurranq-give-ninth-deathroot
+  kind: quest-step
+  npc: gurranq
+  name: { es: Entregar las nueve Raíces mortuorias, en: Hand over all nine Deathroots }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: gurranq-subdue, state: done }
+  notes:
+    es: Con la novena recibes la última recompensa y abandona el santuario.
+    en: The ninth gives the last reward and he leaves the Sanctum.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Gurranq,_Beast_Clergyman
+
+- id: hewg-hear-prayer
+  kind: quest-step
+  npc: hewg
+  name: { es: Oír rezar a Hewg, en: Overhear Hewg's prayer }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: roundtable-hold-reached, state: happened }
+  notes:
+    es: Tras vencer a algún portador de fragmento, acércate sin prisa y escucha su rezo a Marika; después puedes preguntarle por él.
+    en: After beating a Shardbearer, listen to him praying to Marika; you can then ask him about it.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Smithing_Master_Hewg
+
+- id: hewg-ask-after-burning
+  kind: quest-step
+  npc: hewg
+  name: { es: Preguntar a Hewg tras quemar el Árbol, en: Ask Hewg after the burning }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: erdtree-burned, state: happened }
+  notes:
+    es: En la Mesa en llamas, pregunta por qué sigue forjando, habla con Roderika sobre él y vuelve.
+    en: In the burning Hold, ask why he still forges, ask Roderika about him and go back.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Smithing_Master_Hewg
+
+- id: hewg-ask-about-godslayer
+  kind: quest-step
+  npc: hewg
+  name: { es: Preguntar por el arma matadioses, en: Ask about the god-slaying weapon }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godskin-duo, state: defeated }
+  notes:
+    es: Tras vencer al Dúo sacrodermo; te pide que cuides de Roderika.
+    en: After the Godskin Duo; he asks you to look after Roderika.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Smithing_Master_Hewg
+
+- id: hewg-talk-after-maliketh
+  kind: quest-step
+  npc: hewg
+  name: { es: Despedirse de Hewg, en: Last talk with Hewg }
+  dlc: base
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: maliketh, state: defeated }
+  notes:
+    es: Tras vencer a Maliketh pierde la memoria. Pregúntale por sí mismo y luego a Roderika. Su forja sigue disponible.
+    en: After Maliketh his memory goes. Ask him about himself, then ask Roderika. His smithing stays available.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Smithing_Master_Hewg

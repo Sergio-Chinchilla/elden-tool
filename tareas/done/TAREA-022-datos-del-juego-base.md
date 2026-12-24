@@ -1,6 +1,6 @@
 # TAREA-022 · Datos de Liurnia en adelante
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-004 (mismas reglas), TAREA-011
 
 ## Objetivo
@@ -26,7 +26,7 @@ Las de TAREA-004 (ids, nombres, notas con palabras propias, `VERIFICAR` cuando n
 
 ## Criterios de aceptación
 
-- [ ] Cada boss del juego base de `boss-markers.json` está curado o figura en el informe con el motivo.
-- [ ] Todos los nodos se pueden alcanzar desde una partida vacía.
-- [ ] `tareas/TAREA-022-informe.md` lista lo marcado `VERIFICAR` y las páginas consultadas.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Cada boss del juego base de `boss-markers.json` está curado o figura en el informe con el motivo.
+- [x] Todos los nodos se pueden alcanzar desde una partida vacía.
+- [x] `tareas/TAREA-022-informe.md` lista lo marcado `VERIFICAR` y las páginas consultadas.
+- [x] `npm run check` y `npm run build` en verde.

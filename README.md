@@ -98,7 +98,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 | Función | Estado |
 | --- | --- |
 | Catálogo de armas, escudos y hechizos | ✅ Hecho |
-| Lista de bosses | 🟡 Hecha; faltan los datos de las regiones a partir de Liurnia |
+| Lista de bosses | ✅ Hecha: todo el juego base, con filtros por región, nivel y estado |
 | Mapa interactivo y «Dónde está» en cada ficha | ✅ Hecho |
 | Progreso | 🟡 Hecho; faltan datos de eventos, coleccionables y regiones |
 | Constructor de builds | 🟡 Hecho; faltan las cenizas de guerra |
