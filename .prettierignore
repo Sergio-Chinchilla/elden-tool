@@ -1,4 +1,7 @@
 dist
+dist-no-images
+playwright-report
+test-results
 node_modules
 public/data
 data/generated

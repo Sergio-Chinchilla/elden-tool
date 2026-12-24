@@ -22,6 +22,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "npm run build && vite build --mode no-images --outDir dist-no-images && playwright test",
     "check": "npm run lint && npm run typecheck && npm run data:validate && npm test",
     "data:locations": "tsx scripts/import-locations.ts",
     "data:tiles": "tsx scripts/import-map-tiles.ts"
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",

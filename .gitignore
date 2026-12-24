@@ -1,5 +1,10 @@
 node_modules
 dist
+dist-no-images
+
+# Informes de los tests en el navegador
+playwright-report
+test-results
 *.tsbuildinfo
 
 # Datos compilados: se generan con `npm run data:build`

@@ -238,3 +238,12 @@ Las dos pantallas no guardan nada: calculan a partir de la partida cada vez que 
 1. `npm run data:locations`: `convertCollectibles` (`scripts/lib/collectibles.ts`) busca los lotes que dan una semilla o una lágrima, les pone posición, gracia y zona, y escribe `data/generated/collectibles.json`.
 2. `npm run data:build`: `loadProgress` (`scripts/lib/data.ts`) los junta con los nodos escritos a mano; a partir de aquí son nodos como los demás (Progreso, Ruta, guardado).
 3. `#/map`: `buildPins` (`src/map/pins.ts`) crea los puntos de la capa «Millores»; la tarjeta permite marcarlos como recogidos.
+
+## 20. Flujo O — Tests en el navegador
+
+Los tests de `tests/` prueban funciones sueltas; los de `e2e/` abren la web en un Chromium de verdad y la usan como una persona.
+
+1. `npm run test:e2e` (`package.json`) hace dos builds: el normal (`dist`) y uno sin imágenes del juego (`dist-no-images`).
+2. `playwright.config.ts` sirve los dos con `vite preview` y ejecuta cada test a 1300 y 390 px.
+3. Cada test deja una partida en `localStorage` (`seed`, `e2e/helpers.ts`), busca los controles por su función y su nombre (con los textos de `ca.json`) y comprueba el resultado.
+4. Si uno falla, `npx playwright show-trace test-results/…/trace.zip` enseña la grabación paso a paso.

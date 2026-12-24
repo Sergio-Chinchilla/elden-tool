@@ -1,6 +1,6 @@
 # TAREA-024 · Tests en el navegador
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: las demás
 
 ## Objetivo
@@ -16,5 +16,5 @@ Los flujos principales se prueban solos en un navegador real, en local y en la C
 
 ## Criterios de aceptación
 
-- [ ] La batería tarda menos de un minuto en local y pasa tres veces seguidas.
-- [ ] Cada test falla si se rompe lo que comprueba (probado al menos con tres).
+- [x] La batería tarda menos de un minuto en local y pasa tres veces seguidas.
+- [x] Cada test falla si se rompe lo que comprueba (probado al menos con tres).
