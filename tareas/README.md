@@ -40,8 +40,9 @@ Al terminar, Claude Code debe dar la **explicación para principiantes** y la **
 | TAREA-014 · Progreso | Marcador de progreso y motor de deducciones | 012 |
 | TAREA-015 · Constructor de builds | Buscador por etiquetas, atributos mínimos, clase y enlace | 014 |
 | TAREA-016 · Nombres y documentación | Nombres oficiales en español y README al día | 015 |
+| TAREA-025 · Estética de menú del juego | Tarjetas, tablas, casillas y fichas con el aspecto de los menús de Elden Ring | 016 |
 
-Las tareas 001 a 010 están hechas (en `done/`). **Las 011 a 016 se lanzan en ese orden, una detrás de otra y con un commit entre cada una**: tocan los mismos ficheros de textos y estilos.
+Las tareas 001 a 016 están hechas (en `done/`).
 
 ## Código de referencia
 
