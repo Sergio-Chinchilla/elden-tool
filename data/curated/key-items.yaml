@@ -5,7 +5,7 @@
   dlc: base
   region: limgrave
   zone: stormveil-castle
-  # Un requisito simple (una sola comprobación positiva) ya se da por hecho al marcar este nodo:
+  # Los requisitos obligatorios ya se dan por hechos al marcar este nodo:
   # no hace falta repetirlo en implies.
   requires:
     mode: all
@@ -17,7 +17,7 @@
 
 - id: spectral-steed-whistle
   kind: key-item
-  name: { es: "Silbato del corcel espectral", en: "Spectral Steed Whistle" }
+  name: { es: "Silbato de corcel espectral", en: "Spectral Steed Whistle" }
   dlc: base
   region: limgrave
   requires:
@@ -25,14 +25,14 @@
     conditions:
       - { type: event, event: melina-accord-accepted, state: happened }
   notes:
-    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent. VERIFICAR nombre ES."
+    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent."
     en: "Melina gives it when you accept her accord; it summons Torrent."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Spectral_Steed_Whistle"
 
 - id: chrysalids-memento
   kind: key-item
-  name: { es: "Recuerdo de la Crisálida", en: "Chrysalids' Memento" }
+  name: { es: "Recuerdo de las crisálidas", en: "Chrysalids' Memento" }
   dlc: base
   region: limgrave
   zone: stormveil-castle
@@ -41,7 +41,435 @@
     conditions:
       - { type: zone, zone: stormveil-castle, state: reached }
   notes:
-    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika. VERIFICAR nombre ES."
+    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika."
     en: "In Stormveil, in a room off the large hall with a Grafted Scion. Bring it to Roderika."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+
+- id: radahns-great-rune
+  kind: key-item
+  name: { es: Gran Runa de Radahn, en: Radahn's Great Rune }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Radahn. Se restaura en una torre divina.
+    en: Dropped by Radahn. Restore it at a Divine Tower.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Runes
+
+- id: morgotts-great-rune
+  kind: key-item
+  name: { es: Gran Runa de Morgott, en: Morgott's Great Rune }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Morgott. Se restaura en una torre divina.
+    en: Dropped by Morgott. Restore it at a Divine Tower.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Runes
+
+- id: rykards-great-rune
+  kind: key-item
+  name: { es: Gran Runa de Rykard, en: Rykard's Great Rune }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: rykard, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Rykard. Se restaura en una torre divina.
+    en: Dropped by Rykard. Restore it at a Divine Tower.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Runes
+
+- id: mohgs-great-rune
+  kind: key-item
+  name: { es: Gran Runa de Mohg, en: Mohg's Great Rune }
+  dlc: base
+  region: underground
+  zone: mohgwyn-palace
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: mohg-lord-of-blood, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Mohg, Señor de la Sangre. Se restaura en una torre divina.
+    en: Dropped by Mohg, Lord of Blood. Restore it at a Divine Tower.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Runes
+
+- id: malenias-great-rune
+  kind: key-item
+  name: { es: Gran Runa de Malenia, en: Malenia's Great Rune }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: malenia, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Malenia. Se restaura en una torre divina.
+    en: Dropped by Malenia. Restore it at a Divine Tower.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Runes
+
+- id: great-rune-of-the-unborn
+  kind: key-item
+  name: { es: Gran Runa de los Nonatos, en: Great Rune of the Unborn }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: rennala, state: defeated }
+  tags: [great-rune]
+  notes:
+    es: La deja Rennala y no hace falta restaurarla. Cuenta para entrar en Leyndell.
+    en: Dropped by Rennala; it needs no restoring. It counts towards entering Leyndell.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Rune_of_the_Unborn
+
+- id: academy-glintstone-key
+  kind: key-item
+  name: { es: Llave de piedra refulgente de la Academia, en: Academy Glintstone Key }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  notes:
+    es: En un cadáver del barrio del templo de Liurnia, junto al dragón Smarag; se puede coger sin vencerlo. Abre la Academia.
+    en: On a corpse in Liurnia's Temple Quarter, guarded by the dragon Smarag; you can grab it without the fight. It opens the Academy.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Academy_Glintstone_Key
+
+- id: dectus-medallion-left
+  kind: key-item
+  name: { es: Medallón de Dectus (izquierdo), en: Dectus Medallion (Left) }
+  dlc: base
+  region: limgrave
+  zone: limgrave-east
+  notes:
+    es: En el Fuerte Haight. Con la otra mitad activa el gran ascensor de Dectus.
+    en: At Fort Haight. With the other half it powers the Grand Lift of Dectus.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Grand_Lift_of_Dectus
+
+- id: dectus-medallion-right
+  kind: key-item
+  name: { es: Medallón de Dectus (derecho), en: Dectus Medallion (Right) }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  notes:
+    es: En el Fuerte Faroth. Con la otra mitad activa el gran ascensor de Dectus.
+    en: At Fort Faroth. With the other half it powers the Grand Lift of Dectus.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Grand_Lift_of_Dectus
+
+- id: rold-medallion
+  kind: key-item
+  name: { es: Medallón de Rold, en: Rold Medallion }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: morgott, state: defeated }
+  notes:
+    es: Tras vencer a Morgott, Melina lo entrega cuando intentas pasar las espinas del Árbol y descansas. Activa el gran ascensor de Rold.
+    en: After Morgott, Melina gives it once you touch the Erdtree thorns and rest. It powers the Grand Lift of Rold.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rold_Medallion
+
+- id: haligtree-secret-medallion-left
+  kind: key-item
+  name: { es: Medallón secreto del Árbol Hier. (izq.), en: Haligtree Secret Medallion (Left) }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: commander-niall, state: defeated }
+  notes:
+    es: En lo alto del Castillo Sol, después del comandante Niall.
+    en: On top of Castle Sol, past Commander Niall.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Haligtree_Secret_Medallion_(Left)
+
+- id: haligtree-secret-medallion-right
+  kind: key-item
+  name: { es: Medallón secreto del Árbol Hier. (der.), en: Haligtree Secret Medallion (Right) }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  notes:
+    es: Lo entrega el anciano Albus, oculto en la aldea de los albináuricos.
+    en: Given by Old Albus, hidden in the Village of the Albinaurics.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Consecrated_Snowfield
+
+- id: drawing-room-key
+  kind: key-item
+  name: { es: Llave de la sala, en: Drawing-Room Key }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  requires:
+    mode: any
+    conditions:
+      - { type: quest-step, step: tanith-join-volcano-manor, state: done }
+      - { type: boss, boss: rykard, state: defeated }
+  notes:
+    es: La da Tanith al unirte a la Mansión del Volcán; si no te uniste, queda en su silla tras vencer a Rykard.
+    en: Tanith gives it when you join Volcano Manor; otherwise it is left on their chair after Rykard falls.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Drawing-Room_Key
+
+- id: discarded-palace-key
+  kind: key-item
+  name: { es: Llave del palacio desechada, en: Discarded Palace Key }
+  dlc: base
+  region: underground
+  zone: ainsel-river
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-defeat-baleful-shadow, state: done }
+  notes:
+    es: Se consigue al vencer a la Sombra funesta durante la misión de Ranni. Abre un cofre de la biblioteca de Raya Lucaria.
+    en: Obtained by beating the Baleful Shadow in Ranni's quest. It opens a chest in the Raya Lucaria library.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Discarded_Palace_Key
+
+- id: pureblood-knights-medal
+  kind: key-item
+  name: { es: Medalla de caballero de sangre pura, en: Pureblood Knight's Medal }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: varre-receive-pureblood-medal, state: done }
+  notes:
+    es: La da Varré al terminar su encargo. Lleva directamente al Palacio de Mohgwyn.
+    en: Varré gives it when you finish their task. It takes you straight to Mohgwyn Palace.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Mohgwyn_Palace
+
+- id: carian-inverted-statue
+  kind: key-item
+  name: { es: Estatua invertida cariana, en: Carian Inverted Statue }
+  dlc: base
+  region: liurnia
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: ranni-give-fingerslayer-blade, state: done }
+  notes:
+    es: Ranni la da a cambio de la hoja dactilocida. Invierte el Liceo cariano.
+    en: Ranni trades it for the Fingerslayer Blade. It inverts the Carian Study Hall.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Carian_Inverted_Statue
+
+- id: fingerslayer-blade
+  kind: key-item
+  name: { es: Hoja dactilocida, en: Fingerslayer Blade }
+  dlc: base
+  region: underground
+  zone: nokron-eternal-city
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: starscourge-radahn, state: defeated }
+      - { type: quest-step, step: ranni-join-service, state: done }
+  notes:
+    es: En el cofre del Lugar Sagrado de la Noche, en Nokron. Solo se abre si has entrado al servicio de Ranni.
+    en: In the chest at Night's Sacred Ground, Nokron. It only opens once you serve Ranni.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fingerslayer_Blade
+
+- id: dark-moon-ring
+  kind: key-item
+  name: { es: Anillo de la Luna Negra, en: Dark Moon Ring }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: discarded-palace-key, state: obtained }
+      - { type: boss, boss: rennala, state: defeated }
+  notes:
+    es: En el cofre de la Gran Biblioteca de Raya Lucaria, donde luchaste contra Rennala. Se necesita la llave del palacio desechada.
+    en: In the Raya Lucaria Grand Library chest, where you fought Rennala. Needs the Discarded Palace Key.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dark_Moon_Ring
+
+- id: cursemark-of-death
+  kind: key-item
+  name: { es: Sello maldito de la Muerte, en: Cursemark of Death }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: item, item: carian-inverted-statue, state: obtained }
+  notes:
+    es: En lo alto de la torre divina de Liurnia, sobre los restos de Ranni; se llega desde el Liceo cariano invertido.
+    en: Atop the Divine Tower of Liurnia, on Ranni's remains; reached through the inverted Carian Study Hall.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Cursemark_of_Death
+
+- id: black-knifeprint
+  kind: key-item
+  name: { es: Aojo de puñal negro, en: Black Knifeprint }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: black-knife-assassin-black-knife-catacombs, state: defeated }
+  notes:
+    es: Lo deja el asesino de las Catacumbas de Puñales Negros. Se lleva a Rogier.
+    en: Dropped by the assassin in the Black Knife Catacombs. Take it to Rogier.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Knifeprint
+
+- id: weathered-dagger
+  kind: key-item
+  name: { es: Daga desgastada, en: Weathered Dagger }
+  dlc: base
+  region: limgrave
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-receive-weathered-dagger, state: done }
+  notes:
+    es: Fia la entrega tras varias conversaciones a solas; era de D.
+    en: Fia hands it over after a few private talks; it belonged to D.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Weathered_Dagger
+
+- id: mending-rune-of-the-death-prince
+  kind: key-item
+  name: { es: Runa reparadora del Príncipe de la Muerte, en: Mending Rune of the Death-Prince }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-take-mending-rune, state: done }
+  notes:
+    es: Recompensa del final de la misión de Fia. Abre la Era del Ocaso.
+    en: Reward for finishing Fia's quest. Enables the Age of the Duskborn.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Endings
+
+- id: mending-rune-of-perfect-order
+  kind: key-item
+  name: { es: Runa reparadora de la Orden Perfecta, en: Mending Rune of Perfect Order }
+  dlc: base
+  region: leyndell
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: goldmask-take-mending-rune, state: done }
+  notes:
+    es: Recompensa del final de la misión de Máscara Dorada. Abre la Era del Orden Perfecto.
+    en: Reward for finishing Goldmask's quest. Enables the Age of Order.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Endings
+
+- id: mending-rune-of-the-fell-curse
+  kind: key-item
+  name: { es: Runa reparadora de la Maldición de los Caídos, en: Mending Rune of the Fell Curse }
+  dlc: base
+  region: leyndell
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: dung-eater-use-seedbed-curses, state: done }
+  notes:
+    es: Recompensa del final de la misión del Zampaheces. Abre la Bendición de la Desesperación.
+    en: Reward for finishing the Dung Eater's quest. Enables the Blessing of Despair.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Seedbed_Curse
+
+- id: unalloyed-gold-needle
+  kind: key-item
+  name: { es: Aguja de oro inmaculado, en: Unalloyed Gold Needle }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: commander-oneil, state: defeated }
+  notes:
+    es: La deja rota el comandante O'Neil, en el pantano de Aeonia; Gowry la repara.
+    en: Commander O'Neil drops it broken in the Swamp of Aeonia; Gowry repairs it.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Unalloyed_Gold_Needle
+
+- id: valkyries-prosthesis
+  kind: key-item
+  name: { es: Prótesis de la valquiria, en: Valkyrie's Prosthesis }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  notes:
+    es: En el Castillo Sombrío, en la Meseta Altus. Es para Millicent.
+    en: In the Shaded Castle on the Altus Plateau. It is for Millicent.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Millicent
+
+- id: miquellas-needle
+  kind: key-item
+  name: { es: Aguja de Miquella, en: Miquella's Needle }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: malenia, state: defeated }
+      - { type: quest-step, step: millicent-recover-needle, state: done }
+  notes:
+    es: Tras ayudar a Millicent contra sus hermanas y vencer a Malenia, recarga la zona y examina la flor escarlata.
+    en: After helping Millicent against their sisters and beating Malenia, reload the area and examine the scarlet flower.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Miquella%27s_Needle
+
+- id: seedbed-curse
+  kind: key-item
+  name: { es: Maldición del semillero, en: Seedbed Curse }
+  dlc: base
+  region: leyndell
+  notes:
+    es: Hay varias repartidas por Leyndell, la Mansión del Volcán y el Árbol Hierático; el Zampaheces necesita cinco.
+    en: Several are scattered across Leyndell, Volcano Manor and the Haligtree; the Dung Eater needs five.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Seedbed_Curse

@@ -1,0 +1,250 @@
+diff --git a/src/components/map/ItemPlaces.tsx b/src/components/map/ItemPlaces.tsx
+new file mode 100644
+index 0000000..7e03bed
+--- /dev/null
++++ b/src/components/map/ItemPlaces.tsx
+@@ -0,0 +1,91 @@
++import { useState } from "react";
++import { Link } from "react-router-dom";
++import { useMapData } from "../../hooks/useMapData";
++import { useI18n, type MessageKey } from "../../i18n";
++import { describePlace } from "../../map/directions";
++import { LAYER_COLORS } from "../../map/leaflet";
++import { layerOf } from "../../map/pins";
++import type { CatalogItem } from "../../model";
++import { ChoiceChips } from "../ChoiceChips";
++import { PlaceSnippet } from "./PlaceSnippet";
++
++/** Sección «Dónde está» de la ficha de un arma o hechizo: fragmento de mapa e instrucciones. */
++export function ItemPlaces({ item }: { item: CatalogItem }) {
++  const { t, n, l } = useI18n();
++  const state = useMapData();
++  const [index, setIndex] = useState(0);
++
++  if (state.status !== "ready") {
++    return (
++      <p className="muted" aria-live="polite">
++        {t(state.status === "loading" ? "common.loading" : "place.loadError")}
++      </p>
++    );
++  }
++
++  const { data } = state;
++  const found = data.itemLocations.find((i) => i.id === item.id);
++  const place = found?.places[index] ?? found?.places[0];
++  const grace = place && data.graces.find((g) => g.id === place.grace);
++  const note = item.acquisition && <p className="place-note">{l(item.acquisition.description)}</p>;
++
++  if (!found || !place || !grace) {
++    return (
++      <section className="stack" aria-labelledby="place-title">
++        <h3 id="place-title">{t("place.title")}</h3>
++        {note ?? <p className="muted">{t("place.unknown")}</p>}
++      </section>
++    );
++  }
++
++  const name = n(item.name);
++  const graceName = n(grace.name);
++  const layer = layerOf(item) ?? "weapon";
++  const steps = describePlace(place, {
++    graceName,
++    directionName: t(`direction.${place.direction}` as MessageKey),
++    whoName: place.who && n(place.who),
++  });
++
++  return (
++    <section className="stack" aria-labelledby="place-title">
++      <h3 id="place-title">{t("place.title")}</h3>
++      {found.places.length > 1 && (
++        <ChoiceChips
++          legend={t("place.choose", { count: found.places.length + (found.more ?? 0) })}
++          value={String(found.places.indexOf(place))}
++          onChange={(value) => setIndex(Number(value))}
++          options={found.places.map((p, i) => ({
++            value: String(i),
++            label: `${i + 1} · ${t(`place.source.${p.source}` as MessageKey)}`,
++          }))}
++        />
++      )}
++      <div className="place">
++        <PlaceSnippet
++          data={data}
++          place={place}
++          grace={grace}
++          itemName={name}
++          graceName={graceName}
++          color={LAYER_COLORS[layer]!}
++          label={t("place.mapLabel", { name, grace: graceName })}
++        />
++        <div className="stack">
++          <ol className="place-steps">
++            {steps.map((s) => (
++              <li key={s.key}>{t(s.key, s.params)}</li>
++            ))}
++          </ol>
++          {note}
++          <Link
++            className="button"
++            to={`/map?map=${place.map}&layers=${layer},grace&drops=1&pin=${item.id}:${found.places.indexOf(place)}`}
++          >
++            {t("place.openMap")}
++          </Link>
++        </div>
++      </div>
++    </section>
++  );
++}
+diff --git a/src/components/map/PlaceSnippet.tsx b/src/components/map/PlaceSnippet.tsx
+new file mode 100644
+index 0000000..cfae628
+--- /dev/null
++++ b/src/components/map/PlaceSnippet.tsx
+@@ -0,0 +1,77 @@
++import L from "leaflet";
++import { useEffect, useRef } from "react";
++import type { Grace, ItemPlace, MapData } from "../../model";
++import { LAYER_COLORS, MAX_ZOOM, tileLayer, toLatLng } from "../../map/leaflet";
++
++interface Props {
++  data: MapData;
++  place: ItemPlace;
++  grace: Grace;
++  itemName: string;
++  graceName: string;
++  /** Color del punto del objeto (el de su capa en el mapa grande). */
++  color: string;
++  label: string;
++}
++
++/** Texto puesto como nodo (no como HTML): un nombre nunca puede inyectar código. */
++const textNode = (text: string) => {
++  const span = document.createElement("span");
++  span.textContent = text;
++  return span;
++};
++
++/** Fragmento del mapa que siempre enseña el objeto y su gracia de referencia, con sus nombres. */
++export function PlaceSnippet({ data, place, grace, itemName, graceName, color, label }: Props) {
++  const container = useRef<HTMLDivElement>(null);
++
++  useEffect(() => {
++    const instance = L.map(container.current!, {
++      crs: L.CRS.Simple,
++      maxZoom: MAX_ZOOM,
++      attributionControl: false,
++      // Con la rueda o un dedo se desplaza la página, no el mapa; quedan los botones + y −.
++      scrollWheelZoom: false,
++      dragging: !L.Browser.mobile,
++    });
++    tileLayer(data, place.map).addTo(instance);
++
++    const target = toLatLng(place.x, place.y);
++    const from = toLatLng(grace.x, grace.y);
++    L.polyline([from, target], { color: "#ffffff", weight: 2, dashArray: "4 6", opacity: 0.85 }).addTo(
++      instance,
++    );
++    // Cada etiqueta hacia un lado, para que no se pisen.
++    const itemOnRight = place.x >= grace.x;
++    L.circleMarker(from, {
++      radius: 7,
++      color: "#14110b",
++      weight: 2,
++      fillColor: LAYER_COLORS.grace,
++      fillOpacity: 1,
++    })
++      .bindTooltip(textNode(graceName), {
++        permanent: true,
++        direction: itemOnRight ? "left" : "right",
++        offset: [itemOnRight ? -8 : 8, 0],
++        className: "map-label map-label-grace",
++      })
++      .addTo(instance);
++    L.circleMarker(target, { radius: 9, color: "#ffffff", weight: 2.5, fillColor: color, fillOpacity: 1 })
++      .bindTooltip(textNode(itemName), {
++        permanent: true,
++        direction: itemOnRight ? "right" : "left",
++        offset: [itemOnRight ? 10 : -10, 0],
++        className: "map-label",
++      })
++      .addTo(instance);
++
++    // Encuadre: los dos puntos dentro, con margen para las etiquetas, sin acercarse demasiado.
++    instance.fitBounds(L.latLngBounds([from, target]), { padding: [90, 60], maxZoom: 5 });
++    return () => {
++      instance.remove();
++    };
++  }, [data, place, grace, itemName, graceName, color]);
++
++  return <div ref={container} className="place-map" role="img" aria-label={label} />;
++}
+diff --git a/src/pages/SpellPage.tsx b/src/pages/SpellPage.tsx
+index 42f886c..eec80c3 100644
+--- a/src/pages/SpellPage.tsx
++++ b/src/pages/SpellPage.tsx
+@@ -1,3 +1,4 @@
++import { Suspense, lazy } from "react";
+ import { Link, useLocation, useParams } from "react-router-dom";
+ import { labelKey } from "../catalog/labels";
+ import { boostersOf, isSpell } from "../catalog/spells";
+@@ -6,6 +7,10 @@ import { StatList } from "../components/weapons/values";
+ import { useI18n } from "../i18n";
+ import { useGameData } from "../state/GameDataContext";
+ 
++const ItemPlaces = lazy(() =>
++  import("../components/map/ItemPlaces").then((m) => ({ default: m.ItemPlaces })),
++);
++
+ export function SpellPage() {
+   const { t, n } = useI18n();
+   const { items } = useGameData();
+@@ -53,6 +58,10 @@ export function SpellPage() {
+         <dd>{spell.slots}</dd>
+       </dl>
+ 
++      <Suspense fallback={null}>
++        <ItemPlaces key={spell.id} item={spell} />
++      </Suspense>
++
+       {boosters.length > 0 && (
+         <section className="stack boosted-spells" aria-labelledby="boosters-title">
+           <h3 id="boosters-title">{t("catalog.detail.boostedBy")}</h3>
+diff --git a/src/pages/WeaponPage.tsx b/src/pages/WeaponPage.tsx
+index d448d61..b474ed9 100644
+--- a/src/pages/WeaponPage.tsx
++++ b/src/pages/WeaponPage.tsx
+@@ -1,3 +1,4 @@
++import { Suspense, lazy } from "react";
+ import { Link, useLocation, useParams } from "react-router-dom";
+ import { WEAPON_STATS } from "../catalog/filter";
+ import { labelKey } from "../catalog/labels";
+@@ -8,6 +9,10 @@ import { useI18n } from "../i18n";
+ import { AFFINITIES } from "../model";
+ import { useGameData } from "../state/GameDataContext";
+ 
++const ItemPlaces = lazy(() =>
++  import("../components/map/ItemPlaces").then((m) => ({ default: m.ItemPlaces })),
++);
++
+ export function WeaponPage() {
+   const { t, n, l, language } = useI18n();
+   const { items, tags } = useGameData();
+@@ -77,14 +82,12 @@ export function WeaponPage() {
+             <dd>{itemTags.map((tag) => l(tag.name)).join(" · ")}</dd>
+           </>
+         )}
+-        {item.acquisition && (
+-          <>
+-            <dt>{t("catalog.detail.howToGet")}</dt>
+-            <dd>{l(item.acquisition.description)}</dd>
+-          </>
+-        )}
+       </dl>
+ 
++      <Suspense fallback={null}>
++        <ItemPlaces key={item.id} item={item} />
++      </Suspense>
++
+       {item.boosts && (
+         <section className="stack boosted-spells" aria-labelledby="boosted-title">
+           <h3 id="boosted-title">{t("catalog.detail.boostedSpells")}</h3>

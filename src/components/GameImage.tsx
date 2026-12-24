@@ -4,15 +4,25 @@ import { gameImageSrc } from "../media";
 
 interface Props {
   image: GameImageData | undefined;
-  /** Texto alternativo (normalmente el nombre traducido del registro). */
-  alt: string;
+  /** Clase extra del hueco (su tamaño). */
   className?: string;
 }
 
-/** Muestra una imagen del juego; no pinta nada si no hay, si están desactivadas o si falla la carga. */
-export function GameImage({ image, alt, className }: Props) {
-  const [failed, setFailed] = useState(false);
+/**
+ * Hueco cuadrado con la foto del juego o, si no hay, está desactivada o falla la carga, el aro.
+ * La foto es decorativa (alt vacío): el nombre va escrito al lado.
+ */
+export function GameImage({ image, className }: Props) {
+  // Se guarda la ruta que falló: así un fallo no oculta la foto de la siguiente ficha.
+  const [failedSrc, setFailedSrc] = useState<string>();
   const src = gameImageSrc(image);
-  if (!src || failed) return null;
-  return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />;
+  return (
+    <span className={className ? `game-slot ${className}` : "game-slot"}>
+      {src && src !== failedSrc ? (
+        <img src={src} alt="" loading="lazy" onError={() => setFailedSrc(src)} />
+      ) : (
+        <span className="game-slot-ring" aria-hidden="true" />
+      )}
+    </span>
+  );
 }

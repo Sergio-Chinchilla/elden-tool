@@ -97,7 +97,12 @@ export function SettingsPage() {
         </button>
         <label className="button">
           {t("settings.import")}
-          <input type="file" accept="application/json,.json" hidden onChange={importSave} />
+          <input
+            type="file"
+            accept="application/json,.json"
+            className="visually-hidden"
+            onChange={importSave}
+          />
         </label>
       </div>
 

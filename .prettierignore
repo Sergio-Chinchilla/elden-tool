@@ -1,4 +1,7 @@
 dist
+dist-no-images
+playwright-report
+test-results
 node_modules
 public/data
 data/generated
@@ -6,6 +9,6 @@ package-lock.json
 *.md
 data/curated
 public/admin/config.yml
-public/admin/catalog-index.json
+public/admin/*-index.json
 data/schemas
 .playwright-cli

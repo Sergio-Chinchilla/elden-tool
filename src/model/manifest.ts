@@ -11,6 +11,7 @@ export const DataManifestSchema = z.object({
     tags: z.string(),
     items: z.string(),
     builds: z.string(),
+    map: z.string(),
   }),
 });
 export type DataManifest = z.infer<typeof DataManifestSchema>;

@@ -18,7 +18,7 @@ export interface DescribedCondition {
 /** Nombre de un registro por su id (boss, zona, evento, objeto clave, paso, NPC o etiqueta). */
 export type NameOf = (id: string) => string;
 
-function describeCheck(check: Check, nameOf: NameOf): ConditionLine {
+function describeCheck(check: Check, nameOf: NameOf, countOf?: CountOf): ConditionLine {
   switch (check.type) {
     case "boss":
       return { key: `condition.boss.${check.state}` as MessageKey, params: { name: nameOf(check.boss) } };
@@ -36,17 +36,31 @@ function describeCheck(check: Check, nameOf: NameOf): ConditionLine {
     case "npc":
       return { key: `condition.npc.${check.state}` as MessageKey, params: { name: nameOf(check.npc) } };
     case "count":
-      return { key: "condition.count", params: { name: nameOf(check.tag), count: check.gte } };
+      return countOf
+        ? {
+            key: "condition.countHave",
+            params: { name: nameOf(check.tag), count: check.gte, have: countOf(check.tag) },
+          }
+        : { key: "condition.count", params: { name: nameOf(check.tag), count: check.gte } };
     case "level":
       return { key: "condition.level", params: { level: check.gte } };
   }
 }
 
-export function describeCondition(condition: Condition, nameOf: NameOf): DescribedCondition {
+/** Cuántos nodos con esa etiqueta se llevan completados. */
+export type CountOf = (tag: string) => number;
+
+export function describeCondition(
+  condition: Condition,
+  nameOf: NameOf,
+  countOf?: CountOf,
+): DescribedCondition {
   return {
     mode: condition.mode,
     items: condition.conditions.map((c) =>
-      c.type === "group" ? describeCondition(c as ConditionGroupItem, nameOf) : describeCheck(c, nameOf),
+      c.type === "group"
+        ? describeCondition(c as ConditionGroupItem, nameOf, countOf)
+        : describeCheck(c, nameOf, countOf),
     ),
   };
 }

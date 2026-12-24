@@ -7,6 +7,46 @@ describe("partida guardada", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("migra la versión 1: la build gana nombre y «a dos manos» sin perder nada", () => {
+    const v1 = {
+      ...createEmptySave("0.1.0"),
+      schemaVersion: 1,
+      completed: ["margit"],
+      build: { items: ["moonveil"], affinities: {} },
+    };
+    const result = parseSave(v1);
+    expect(result).toMatchObject({
+      ok: true,
+      save: {
+        schemaVersion: 3,
+        completed: ["margit"],
+        build: { name: "", items: ["moonveil"], twoHanded: false, ashes: {} },
+      },
+    });
+  });
+
+  it("migra la versión 2: la build gana las cenizas sin perder nada", () => {
+    const current = createEmptySave("0.1.0");
+    const build = {
+      name: "Katana",
+      items: ["uchigatana"],
+      affinities: { uchigatana: "keen" },
+      twoHanded: true,
+      startingClass: "samurai",
+    };
+    const result = parseSave({ ...current, schemaVersion: 2, completed: ["margit"], build });
+    expect(result.ok && result.save.build).toEqual({ ...build, ashes: {} });
+    expect(result.ok && result.save.completed).toEqual(["margit"]);
+  });
+
+  it("descarta la ceniza si ella o su arma ya no existen", () => {
+    const save = createEmptySave("0.1.0");
+    save.build = { ...save.build, items: ["uchigatana"], ashes: { uchigatana: "kick", claymore: "removed" } };
+    const result = parseSave(save, new Set(["uchigatana", "claymore", "kick"]));
+    expect(result.ok && result.save.build.ashes).toEqual({ uchigatana: "kick" });
+    expect(result.ok && result.discardedIds).toEqual(["removed"]);
+  });
+
   it("acepta el ejemplo de la documentación", () => {
     const example = {
       schemaVersion: 1,

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "@fontsource-variable/cinzel";
+import "@fontsource-variable/eb-garamond";
 import "./styles.css";
 import { initTheme } from "./hooks/useTheme";
 

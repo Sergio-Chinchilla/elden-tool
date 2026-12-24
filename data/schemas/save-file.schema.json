@@ -5,7 +5,7 @@
   "properties": {
     "schemaVersion": {
       "type": "number",
-      "const": 1
+      "const": 3
     },
     "app": {
       "type": "string",
@@ -105,6 +105,10 @@
     "build": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
         "items": {
           "type": "array",
           "items": {
@@ -136,11 +140,43 @@
               "occult"
             ]
           }
+        },
+        "ashes": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "twoHanded": {
+          "type": "boolean"
+        },
+        "startingClass": {
+          "type": "string",
+          "enum": [
+            "vagabond",
+            "warrior",
+            "hero",
+            "bandit",
+            "astrologer",
+            "prophet",
+            "samurai",
+            "prisoner",
+            "confessor",
+            "wretch"
+          ]
         }
       },
       "required": [
+        "name",
         "items",
-        "affinities"
+        "affinities",
+        "ashes",
+        "twoHanded"
       ]
     },
     "settings": {

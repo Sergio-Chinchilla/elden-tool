@@ -9,6 +9,7 @@ import {
   UrlSchema,
 } from "./common";
 import { ConditionSchema } from "./condition";
+import { ItemPlaceSchema } from "./location";
 
 /** Región del mapa (Necrolimbo, Liurnia…). Agrupa zonas; no es un nodo de progresión. */
 export const RegionSchema = z.strictObject({
@@ -61,6 +62,8 @@ export const BossSchema = z.strictObject({
   ...nodeBase,
   kind: z.literal("boss"),
   zone: IdSchema,
+  /** Punto del mapa: id de data/generated/boss-markers.json ("boss-10000800"). */
+  marker: IdSchema.optional(),
   mandatory: z.boolean(),
   remembrance: z.boolean(),
   recommendedLevel: LevelRangeSchema,
@@ -83,6 +86,10 @@ export const CollectibleSchema = z.strictObject({
   ...nodeBase,
   kind: z.literal("collectible"),
   zone: IdSchema,
+  /** Dónde se recoge (solo en los importados: data/generated/collectibles.json). */
+  place: ItemPlaceSchema.optional(),
+  /** Cuántas unidades da la recogida, si son más de una. */
+  amount: z.number().int().min(2).optional(),
 });
 export type Collectible = z.infer<typeof CollectibleSchema>;
 

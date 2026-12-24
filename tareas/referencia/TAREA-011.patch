@@ -1,0 +1,1540 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index cf4a011..8c09b95 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -35,4 +35,4 @@ jobs:
+       - name: Configuración del editor visual al día
+         run: |
+           npm run cms:config
+-          git diff --exit-code public/admin/config.yml public/admin/catalog-index.json || (echo "Ejecuta 'npm run cms:config' y sube los cambios" && exit 1)
++          git diff --exit-code public/admin || (echo "Ejecuta 'npm run cms:config' y sube los cambios" && exit 1)
+diff --git a/.prettierignore b/.prettierignore
+index 1630f46..9365a6b 100644
+--- a/.prettierignore
++++ b/.prettierignore
+@@ -6,6 +6,6 @@ package-lock.json
+ *.md
+ data/curated
+ public/admin/config.yml
+-public/admin/catalog-index.json
++public/admin/*-index.json
+ data/schemas
+ .playwright-cli
+diff --git a/data/curated/bosses.yaml b/data/curated/bosses.yaml
+index 9c16b08..371249c 100644
+--- a/data/curated/bosses.yaml
++++ b/data/curated/bosses.yaml
+@@ -23,6 +23,7 @@
+ 
+ - id: soldier-of-godrick
+   kind: boss
++  marker: boss-18000850
+   name: { es: "Soldado de Godrick", en: "Soldier of Godrick" }
+   dlc: base
+   region: limgrave
+@@ -38,6 +39,7 @@
+ 
+ - id: tree-sentinel-limgrave
+   kind: boss
++  marker: boss-1042360800
+   name: { es: "Centinela del Árbol", en: "Tree Sentinel" }
+   dlc: base
+   region: limgrave
+@@ -53,6 +55,7 @@
+ 
+ - id: flying-dragon-agheel
+   kind: boss
++  marker: boss-1043360800
+   name: { es: "Dragón volador Agheel", en: "Flying Dragon Agheel" }
+   dlc: base
+   region: limgrave
+@@ -68,6 +71,7 @@
+ 
+ - id: nights-cavalry-limgrave
+   kind: boss
++  marker: boss-1043370800
+   name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+   dlc: base
+   region: limgrave
+@@ -83,6 +87,7 @@
+ 
+ - id: erdtree-burial-watchdog-stormfoot
+   kind: boss
++  marker: boss-30020800
+   name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+   dlc: base
+   region: limgrave
+@@ -98,6 +103,7 @@
+ 
+ - id: ulcerated-tree-spirit-fringefolk
+   kind: boss
++  marker: boss-18000800
+   name: { es: "Espíritu de árbol ulcerado", en: "Ulcerated Tree Spirit" }
+   dlc: base
+   region: limgrave
+@@ -113,6 +119,7 @@
+ 
+ - id: beastman-of-farum-azula-groveside
+   kind: boss
++  marker: boss-31030800
+   name: { es: "Hombre bestia de Farum Azula", en: "Beastman of Farum Azula" }
+   dlc: base
+   region: limgrave
+@@ -128,6 +135,7 @@
+ 
+ - id: demi-human-chiefs-coastal-cave
+   kind: boss
++  marker: boss-31150800
+   name: { es: "Jefes semihumanos", en: "Demi-Human Chiefs" }
+   dlc: base
+   region: limgrave
+@@ -143,6 +151,7 @@
+ 
+ - id: patches-murkwater-cave
+   kind: boss
++  marker: boss-31000800
+   name: { es: "Patches", en: "Patches" }
+   dlc: base
+   region: limgrave
+@@ -158,6 +167,7 @@
+ 
+ - id: grave-warden-duelist-murkwater
+   kind: boss
++  marker: boss-30040800
+   name: { es: "Duelista guardián de tumbas", en: "Grave Warden Duelist" }
+   dlc: base
+   region: limgrave
+@@ -173,6 +183,7 @@
+ 
+ - id: stonedigger-troll-limgrave-tunnels
+   kind: boss
++  marker: boss-32010800
+   name: { es: "Trol picapedrero", en: "Stonedigger Troll" }
+   dlc: base
+   region: limgrave
+@@ -189,6 +200,7 @@
+ # --- Necrolimbo este y Bosque Brumoso ---
+ - id: tibia-mariner-summonwater
+   kind: boss
++  marker: boss-1045390800
+   name: { es: "Marinero de Tibia", en: "Tibia Mariner" }
+   dlc: base
+   region: limgrave
+@@ -204,6 +216,7 @@
+ 
+ - id: mad-pumpkin-head-waypoint
+   kind: boss
++  marker: boss-1044360800
+   name: { es: "Cabeza de calabaza loca", en: "Mad Pumpkin Head" }
+   dlc: base
+   region: limgrave
+@@ -219,6 +232,7 @@
+ 
+ - id: bloodhound-knight-darriwil
+   kind: boss
++  marker: boss-1044350800
+   name: { es: "Caballero sabueso Darriwil", en: "Bloodhound Knight Darriwil" }
+   dlc: base
+   region: limgrave
+@@ -234,6 +248,7 @@
+ 
+ - id: guardian-golem-highroad
+   kind: boss
++  marker: boss-31170800
+   name: { es: "Gólem guardián", en: "Guardian Golem" }
+   dlc: base
+   region: limgrave
+@@ -250,6 +265,7 @@
+ # --- Colina Tormentosa ---
+ - id: margit
+   kind: boss
++  marker: boss-10000850
+   name: { es: "Margit, el Augurio Caído", en: "Margit, the Fell Omen" }
+   dlc: base
+   region: limgrave
+@@ -265,6 +281,7 @@
+ 
+ - id: crucible-knight-stormhill-evergaol
+   kind: boss
++  marker: boss-1042370800
+   name: { es: "Caballero del Crisol", en: "Crucible Knight" }
+   dlc: base
+   region: limgrave
+@@ -280,6 +297,7 @@
+ 
+ - id: deathbird-stormhill
+   kind: boss
++  marker: boss-1042380800
+   name: { es: "Pájaro de la muerte", en: "Deathbird" }
+   dlc: base
+   region: limgrave
+@@ -295,6 +313,7 @@
+ 
+ - id: bell-bearing-hunter-warmasters-shack
+   kind: boss
++  marker: boss-1042380850
+   name: { es: "Cazador de campanas", en: "Bell Bearing Hunter" }
+   dlc: base
+   region: limgrave
+@@ -314,6 +333,7 @@
+ 
+ - id: black-knife-assassin-deathtouched
+   kind: boss
++  marker: boss-30110800
+   name: { es: "Asesina del Cuchillo Negro", en: "Black Knife Assassin" }
+   dlc: base
+   region: limgrave
+@@ -332,6 +352,7 @@
+ # ulcerado, el Vástago injertado y el Caballero del Crisol del castillo son enemigos normales.
+ - id: godrick
+   kind: boss
++  marker: boss-10000800
+   name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
+   dlc: base
+   region: limgrave
+@@ -354,6 +375,7 @@
+ # --- Península del Llanto ---
+ - id: leonine-misbegotten
+   kind: boss
++  marker: boss-1043300800
+   name: { es: "Engendro leonino", en: "Leonine Misbegotten" }
+   dlc: base
+   region: weeping-peninsula
+@@ -369,6 +391,7 @@
+ 
+ - id: erdtree-avatar-weeping-peninsula
+   kind: boss
++  marker: boss-1043330800
+   name: { es: "Avatar del Árbol Áureo", en: "Erdtree Avatar" }
+   dlc: base
+   region: weeping-peninsula
+@@ -384,6 +407,7 @@
+ 
+ - id: ancient-hero-of-zamor-weeping-evergaol
+   kind: boss
++  marker: boss-1042330800
+   name: { es: "Antiguo héroe de Zamor", en: "Ancient Hero of Zamor" }
+   dlc: base
+   region: weeping-peninsula
+@@ -399,6 +423,7 @@
+ 
+ - id: nights-cavalry-weeping-peninsula
+   kind: boss
++  marker: boss-1044320850
+   name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+   dlc: base
+   region: weeping-peninsula
+@@ -414,6 +439,7 @@
+ 
+ - id: deathbird-weeping-peninsula
+   kind: boss
++  marker: boss-1044320800
+   name: { es: "Pájaro de la muerte", en: "Deathbird" }
+   dlc: base
+   region: weeping-peninsula
+@@ -429,6 +455,7 @@
+ 
+ - id: erdtree-burial-watchdog-impalers
+   kind: boss
++  marker: boss-30010800
+   name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+   dlc: base
+   region: weeping-peninsula
+@@ -444,6 +471,7 @@
+ 
+ - id: cemetery-shade-tombsward
+   kind: boss
++  marker: boss-30000800
+   name: { es: "Sombra del cementerio", en: "Cemetery Shade" }
+   dlc: base
+   region: weeping-peninsula
+@@ -459,6 +487,7 @@
+ 
+ - id: runebear-earthbore
+   kind: boss
++  marker: boss-31010800
+   name: { es: "Oso rúnico", en: "Runebear" }
+   dlc: base
+   region: weeping-peninsula
+@@ -474,6 +503,7 @@
+ 
+ - id: miranda-the-blighted-bloom-tombsward
+   kind: boss
++  marker: boss-31020800
+   name: { es: "Miranda, la Flor Marchita", en: "Miranda the Blighted Bloom" }
+   dlc: base
+   region: weeping-peninsula
+@@ -489,6 +519,7 @@
+ 
+ - id: scaly-misbegotten
+   kind: boss
++  marker: boss-32000800
+   name: { es: "Engendro escamoso", en: "Scaly Misbegotten" }
+   dlc: base
+   region: weeping-peninsula
+diff --git a/scripts/build-cms-config.ts b/scripts/build-cms-config.ts
+index b795d45..589e952 100644
+--- a/scripts/build-cms-config.ts
++++ b/scripts/build-cms-config.ts
+@@ -26,8 +26,8 @@ import {
+   type NpcState,
+   type TagKind,
+ } from "../src/model";
+-import { buildCatalogIndex } from "./lib/cms-index";
+-import { ROOT, loadGenerated } from "./lib/data";
++import { buildCatalogIndex, buildMapIndexes } from "./lib/cms-index";
++import { ROOT, loadGenerated, loadMap } from "./lib/data";
+ 
+ // ---------------------------------------------------------------------------
+ // Ajustes del repositorio y del inicio de sesión
+@@ -317,6 +317,20 @@ const lostIfField = condition(
+ 
+ // --- Etiquetas de builds (item-extras) ---------------------------------------
+ 
++/** Desplegable que lee uno de los índices generados (catálogo, gracias o puntos de boss). */
++const indexField = (name: string, label: string, file: string, hint: string, required: boolean): Field => ({
++  name,
++  label,
++  hint,
++  widget: "relation",
++  required,
++  collection: "catalogo",
++  file,
++  value_field: "items.*.id",
++  display_fields: ["{{items.*.label}}"],
++  search_fields: ["items.*.label", "items.*.id"],
++});
++
+ /** Desplegable de un objeto del catálogo (armas, escudos, catalizadores y hechizos), con buscador. */
+ const catalogItemField: Field = {
+   name: "id",
+@@ -346,6 +360,13 @@ const itemExtraFields: Field[] = [
+     fields: [
+       localized("description", "Descripción"),
+       relation("zone", "Zona donde se consigue", "zones", { required: false }),
++      indexField(
++        "grace",
++        "Gracia más cercana",
++        "gracias",
++        "Solo si la web todavía no sabe dónde está.",
++        false,
++      ),
+       condition("requires", "Requisitos", "Lo que hay que haber hecho antes de poder conseguirlo."),
+       condition("lostIf", "Se pierde si…", "Lo que hace que ya no se pueda conseguir."),
+       ...urlFields,
+@@ -409,6 +430,28 @@ function dataFile(
+   };
+ }
+ 
++/** Un índice generado (solo lectura) de public/admin. */
++function indexFile(name: string, label: string, file: string) {
++  return {
++    name,
++    label,
++    file: `public/admin/${file}`,
++    format: "json",
++    fields: [
++      {
++        name: "items",
++        label: "Objetos",
++        widget: "list",
++        root: true,
++        fields: [
++          { name: "id", label: "Id", widget: "string" },
++          { name: "label", label: "Nombre", widget: "string" },
++        ],
++      },
++    ],
++  };
++}
++
+ // ---------------------------------------------------------------------------
+ // Configuración completa
+ // ---------------------------------------------------------------------------
+@@ -468,6 +511,7 @@ const config = {
+                 widget: "boolean",
+                 default: false,
+               },
++              indexField("marker", "Punto en el mapa", "puntos-boss", "Dónde se pelea contra él.", false),
+               { name: "remembrance", label: "Da un Recuerdo", widget: "boolean", default: false },
+               levelRangeField,
+             ],
+@@ -558,24 +602,9 @@ const config = {
+       label: "Índice del catálogo (generado)",
+       hide: true,
+       files: [
+-        {
+-          name: "indice",
+-          label: "Índice del catálogo",
+-          file: "public/admin/catalog-index.json",
+-          format: "json",
+-          fields: [
+-            {
+-              name: "items",
+-              label: "Objetos",
+-              widget: "list",
+-              root: true,
+-              fields: [
+-                { name: "id", label: "Id", widget: "string" },
+-                { name: "label", label: "Nombre", widget: "string" },
+-              ],
+-            },
+-          ],
+-        },
++        indexFile("indice", "Índice del catálogo", "catalog-index.json"),
++        indexFile("gracias", "Lugares de gracia", "graces-index.json"),
++        indexFile("puntos-boss", "Puntos de boss", "boss-markers-index.json"),
+       ],
+     },
+   ],
+@@ -583,11 +612,13 @@ const config = {
+ 
+ // Índice del catálogo (lo lee el desplegable «Objeto»). Sale de data/generated.
+ const generated = loadGenerated();
+-if (generated.errors.length > 0) {
++const map = loadMap();
++if (generated.errors.length + map.errors.length > 0) {
+   console.error("✖ data/generated no es válido: ejecuta npm run data:validate");
+   process.exit(1);
+ }
+ const catalogIndex = buildCatalogIndex(Object.values(generated.data).flat());
++const mapIndexes = buildMapIndexes(map.data);
+ 
+ const header =
+   "# GENERADO por scripts/build-cms-config.ts — no lo edites a mano: cambia el script y ejecuta\n" +
+@@ -596,5 +627,9 @@ const header =
+ const outDir = join(ROOT, "public", "admin");
+ mkdirSync(outDir, { recursive: true });
+ writeFileSync(join(outDir, "config.yml"), header + stringify(config, { lineWidth: 0 }));
+-writeFileSync(join(outDir, "catalog-index.json"), JSON.stringify(catalogIndex, null, 2) + "\n");
+-console.log(`✔ public/admin/config.yml y catalog-index.json (${catalogIndex.length} objetos) generados`);
++const writeIndex = (file: string, list: unknown[]) =>
++  writeFileSync(join(outDir, file), JSON.stringify(list, null, 2) + "\n");
++writeIndex("catalog-index.json", catalogIndex);
++writeIndex("graces-index.json", mapIndexes.graces);
++writeIndex("boss-markers-index.json", mapIndexes.bossMarkers);
++console.log(`✔ public/admin/config.yml y 3 índices generados (${catalogIndex.length} objetos)`);
+diff --git a/scripts/build-data.ts b/scripts/build-data.ts
+index 2c90030..6dceabe 100644
+--- a/scripts/build-data.ts
++++ b/scripts/build-data.ts
+@@ -7,15 +7,26 @@
+ import { createHash } from "node:crypto";
+ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+-import { checkIntegrity, progressNodes, type CatalogItem, type DataManifest } from "../src/model";
+-import { loadCurated, loadGenerated, OUTPUT_DIR, ROOT } from "./lib/data";
++import {
++  checkIntegrity,
++  checkMapIntegrity,
++  progressNodes,
++  type CatalogItem,
++  type DataManifest,
++} from "../src/model";
++import { loadCurated, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
+ 
+ const curated = loadCurated();
+ const generated = loadGenerated();
++const map = loadMap();
+ const errors = [
+   ...curated.errors.map((e) => `${e.file}  ${e.message}`),
+   ...generated.errors.map((e) => `${e.file}  ${e.message}`),
+-  ...checkIntegrity(curated.data, generated.data).map((i) => `${i.collection} [${i.id}]  ${i.message}`),
++  ...map.errors.map((e) => `${e.file}  ${e.message}`),
++  ...[
++    ...checkIntegrity(curated.data, generated.data),
++    ...checkMapIntegrity(curated.data, generated.data, map.data),
++  ].map((i) => `${i.collection} [${i.id}]  ${i.message}`),
+ ];
+ if (errors.length > 0) {
+   console.error("✖ Los datos no son válidos; ejecuta `npm run data:validate` para ver el detalle.");
+@@ -39,7 +50,9 @@ const collections = {
+   tags: curated.data.tags,
+   items,
+   builds: curated.data.builds,
+-} satisfies Record<keyof DataManifest["files"], unknown[]>;
++  // Un solo fichero para el mapa: la web lo descarga aparte (src/data/loadMap.ts).
++  map: map.data,
++} satisfies Record<keyof DataManifest["files"], unknown>;
+ 
+ const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string };
+ 
+@@ -47,7 +60,7 @@ rmSync(OUTPUT_DIR, { recursive: true, force: true });
+ mkdirSync(OUTPUT_DIR, { recursive: true });
+ 
+ const files = {} as DataManifest["files"];
+-for (const [name, list] of Object.entries(collections) as [keyof DataManifest["files"], unknown[]][]) {
++for (const [name, list] of Object.entries(collections) as [keyof DataManifest["files"], unknown][]) {
+   const json = JSON.stringify(list);
+   const hash = createHash("sha256").update(json).digest("hex").slice(0, 10);
+   const fileName = `${name}.${hash}.json`;
+@@ -61,6 +74,6 @@ writeFileSync(join(OUTPUT_DIR, "manifest.json"), JSON.stringify(manifest, null,
+ console.log(
+   `✔ public/data generado (datos v${pkg.version}): ` +
+     Object.entries(collections)
+-      .map(([name, list]) => `${name} ${list.length}`)
++      .map(([name, list]) => `${name} ${Array.isArray(list) ? list.length : "✔"}`)
+       .join(", "),
+ );
+diff --git a/scripts/import-locations.ts b/scripts/import-locations.ts
+new file mode 100644
+index 0000000..010181a
+--- /dev/null
++++ b/scripts/import-locations.ts
+@@ -0,0 +1,127 @@
++/**
++ * Importa las ubicaciones del mapa: gracias, bosses y dónde se consigue cada objeto del catálogo.
++ * Escribe data/generated/graces.json, boss-markers.json e item-locations.json.
++ *
++ * Uso: npm run data:locations  (después de data:import, porque cruza con el catálogo)
++ *   - Posiciones: elden-ring-compass, que las extrae de los ficheros del juego.
++ *   - Lotes, tiendas y NPC: los mismos parámetros que usa import-catalog.ts.
++ *   - Nombres en español: textos oficiales del juego (NpcName.fmg y PlaceName.fmg).
++ */
++import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { join } from "node:path";
++import { z } from "zod";
++import { BossMarkerSchema, GraceSchema, ItemLocationsSchema } from "../src/model";
++import { parseCsv } from "./lib/csv";
++import { GENERATED_DIR, ROOT, loadGenerated } from "./lib/data";
++import { convertLocations, parseCompassList } from "./lib/locations";
++import type { Fmg } from "./lib/names";
++
++const COMPASS_COMMIT = "43ea2265e0fc4afdbba4443eb3c21d2eec8c0556";
++const MSG_COMMIT = "4bbba478e478e9018d0293e0b18cd8cf706199e9";
++const PARAMS_COMMIT = "14f0744d2f3a2e5ce67f50cdeada4fbf44f5073d";
++
++const GITHUB = "https://raw.githubusercontent.com";
++const RAW_DIR = join(ROOT, "data", "raw");
++
++/** Descarga `url` en data/raw/`file` si aún no está, y devuelve el texto. */
++async function readOrDownload(url: string, file: string): Promise<string> {
++  const path = join(RAW_DIR, file);
++  if (!existsSync(path)) {
++    console.log(`Descargando ${url}…`);
++    const response = await fetch(url);
++    if (!response.ok) throw new Error(`Descarga fallida (${file}): HTTP ${response.status}`);
++    mkdirSync(RAW_DIR, { recursive: true });
++    writeFileSync(path, await response.text());
++  }
++  return readFileSync(path, "utf8");
++}
++
++// Se guarda como .txt para que ESLint y TypeScript no intenten analizarlo.
++async function compass<T>(name: string): Promise<T[]> {
++  const url = `${GITHUB}/EthanShoeDev/elden-ring-compass/${COMPASS_COMMIT}/packages/data/src/generated/${name}.ts`;
++  return parseCompassList<T>(await readOrDownload(url, `${COMPASS_COMMIT.slice(0, 7)}-${name}.ts.txt`));
++}
++
++async function params(name: string) {
++  const url = `${GITHUB}/pwalk0119/tarnishedbot/${PARAMS_COMMIT}/data/processed/${name}.csv`;
++  return parseCsv(await readOrDownload(url, `${PARAMS_COMMIT.slice(0, 7)}-${name}.csv`));
++}
++
++async function texts(lang: string): Promise<(table: string) => Fmg> {
++  const url = `${GITHUB}/elden-ring-data/msg/${MSG_COMMIT}/${lang}/item.msgbnd.dcx.json`;
++  const text = await readOrDownload(url, `${MSG_COMMIT.slice(0, 7)}-msg-${lang}-item.json`);
++  const bundle = JSON.parse(text) as Record<string, Fmg>;
++  return (table) => {
++    const entry = Object.entries(bundle).find(([file]) => file.endsWith(`\\${table}`));
++    if (!entry) throw new Error(`No hay ${table} en ${lang}`);
++    return entry[1];
++  };
++}
++
++/**
++ * Nombres ingleses de armas y hechizos por id del juego. Salen de EquipParam* porque incluye el DLC
++ * (los textos del juego que usamos, no). Los hechizos llevan un prefijo: "[Sorcery] Comet" → "Comet".
++ */
++const namesById = (rows: Record<string, string>[]): Fmg =>
++  Object.fromEntries(
++    rows.map((r) => [r.ID ?? "", (r.Name ?? "").replace(/^\[(Sorcery|Incantation)\]\s*/, "")]),
++  );
++
++async function main() {
++  const { data, errors } = loadGenerated();
++  if (errors.length > 0) throw new Error("data/generated no es válido: ejecuta npm run data:validate");
++  const items = [...data.weapons, ...data.shields, ...data.sorceries, ...data.incantations];
++
++  const [en, es] = await Promise.all([texts("engus"), texts("spaes")]);
++  const pair = (table: string) => ({ en: en(table), es: es(table) });
++
++  const result = convertLocations(
++    {
++      placements: await compass("placements"),
++      markers: await compass("markers"),
++      graces: await compass("graces"),
++      bosses: await compass("bosses"),
++      conv: await compass("world-map-legacy-conv"),
++      mapLots: await params("ItemLotParam_map"),
++      enemyLots: await params("ItemLotParam_enemy"),
++      shops: await params("ShopLineupParam"),
++      npcs: await params("NpcParam"),
++      weaponNames: namesById(await params("EquipParamWeapon")),
++      goodsNames: namesById(await params("EquipParamGoods")),
++      npcNames: pair("NpcName.fmg"),
++      placeNames: pair("PlaceName.fmg"),
++    },
++    items,
++  );
++
++  // Validar antes de escribir: si algo no cumple el esquema, no se toca data/generated.
++  z.array(GraceSchema).parse(result.graces);
++  z.array(BossMarkerSchema).parse(result.bossMarkers);
++  z.array(ItemLocationsSchema).parse(result.locations);
++  const write = (name: string, list: unknown[]) =>
++    // Una línea por registro: ocupa poco y el diff sigue siendo legible.
++    writeFileSync(
++      join(GENERATED_DIR, `${name}.json`),
++      `[\n${list.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`,
++    );
++  write("graces", result.graces);
++  write("boss-markers", result.bossMarkers);
++  write("item-locations", result.locations);
++
++  const located = new Set(result.locations.map((l) => l.id));
++  console.log(`✔ ${result.graces.length} gracias y ${result.bossMarkers.length} bosses con posición`);
++  for (const dlc of ["base", "sote"] as const) {
++    const all = items.filter((i) => i.dlc === dlc);
++    const missing = all.filter((i) => !located.has(i.id));
++    console.log(`✔ ${dlc}: ${all.length - missing.length} de ${all.length} objetos con ubicación`);
++    if (missing.length > 0) console.log(`  sin ubicación: ${missing.map((i) => i.name.en).join(", ")}`);
++  }
++  if (result.unknownSellers.length > 0) {
++    console.log(`  vendedores sin posición: ${result.unknownSellers.join(", ")}`);
++  }
++}
++
++main().catch((e: unknown) => {
++  console.error(`✖ ${(e as Error).message}`);
++  process.exit(1);
++});
+diff --git a/scripts/import-map-tiles.ts b/scripts/import-map-tiles.ts
+new file mode 100644
+index 0000000..0333b89
+--- /dev/null
++++ b/scripts/import-map-tiles.ts
+@@ -0,0 +1,74 @@
++/**
++ * Descarga las casillas (teselas) del mapa en public/media/game/map/<mapa>/<zoom>/<fila>/<columna>.webp
++ * y escribe data/generated/map-tiles.json con la lista de las que existen.
++ *
++ * Uso: npm run data:tiles  (solo hace falta una vez; las casillas se suben al repositorio)
++ * Son imágenes del juego: ver LICENSE-IMAGES.md. Fuente: elden-ring-compass.
++ */
++import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { MAP_SIZE, type MapId, type MapTiles } from "../src/model";
++import { GENERATED_DIR, ROOT } from "./lib/data";
++
++const COMMIT = "43ea2265e0fc4afdbba4443eb3c21d2eec8c0556";
++const BASE = `https://raw.githubusercontent.com/EthanShoeDev/elden-ring-compass/${COMMIT}/packages/data/images/map-tiles`;
++const SOURCES: [MapId, string][] = [
++  ["surface", "M00"],
++  ["underground", "M01"],
++  ["shadow", "M10"],
++];
++/** La resolución completa es el zoom 6; con el 5 (2 m por píxel) el repositorio crece 13 MB en vez de 45. */
++const MAX_ZOOM = 5;
++const TILE = 256;
++const PARALLEL = 16;
++const OUT = join(ROOT, "public", "media", "game", "map");
++
++async function main() {
++  const jobs: { map: MapId; tile: string; url: string }[] = [];
++  for (const [map, source] of SOURCES) {
++    for (let zoom = 0; zoom <= MAX_ZOOM; zoom++) {
++      const side = Math.ceil(MAP_SIZE / 2 ** (6 - zoom) / TILE);
++      for (let row = 0; row < side; row++)
++        for (let column = 0; column < side; column++) {
++          const tile = `${zoom}/${row}/${column}`;
++          jobs.push({ map, tile, url: `${BASE}/${source}/base/${tile}.webp` });
++        }
++    }
++  }
++
++  const found = new Set<string>();
++  let next = 0;
++  let downloaded = 0;
++  const worker = async () => {
++    while (next < jobs.length) {
++      const { map, tile, url } = jobs[next++]!;
++      const path = join(OUT, map, `${tile}.webp`);
++      if (!existsSync(path)) {
++        const response = await fetch(url);
++        if (response.status === 404) continue; // océano vacío: esa casilla no existe
++        if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
++        mkdirSync(dirname(path), { recursive: true });
++        writeFileSync(path, Buffer.from(await response.arrayBuffer()));
++        downloaded++;
++      }
++      if (readFileSync(path).length > 0) found.add(`${map}:${tile}`);
++    }
++  };
++  await Promise.all(Array.from({ length: PARALLEL }, worker));
++
++  const index: MapTiles[] = SOURCES.map(([map]) => ({
++    id: map,
++    tiles: jobs.filter((j) => j.map === map && found.has(`${map}:${j.tile}`)).map((j) => j.tile),
++  }));
++  writeFileSync(
++    join(GENERATED_DIR, "map-tiles.json"),
++    `[\n${index.map((m) => JSON.stringify(m)).join(",\n")}\n]\n`,
++  );
++  console.log(`✔ ${downloaded} casillas descargadas`);
++  for (const m of index) console.log(`  ${m.id}: ${m.tiles.length} casillas`);
++}
++
++main().catch((e: unknown) => {
++  console.error(`✖ ${(e as Error).message}`);
++  process.exit(1);
++});
+diff --git a/scripts/lib/cms-index.ts b/scripts/lib/cms-index.ts
+index a95eea7..5478be0 100644
+--- a/scripts/lib/cms-index.ts
++++ b/scripts/lib/cms-index.ts
+@@ -3,7 +3,7 @@
+  * El editor lo usa para el desplegable «Objeto» de las etiquetas de builds (item-extras),
+  * porque un desplegable de Sveltia solo puede leer un fichero y el catálogo está en cuatro.
+  */
+-import type { GeneratedItem, ItemCategory } from "../../src/model";
++import type { GeneratedItem, ItemCategory, ItemName, MapData } from "../../src/model";
+ 
+ export interface CatalogIndexEntry {
+   id: string;
+@@ -30,3 +30,20 @@ export function buildCatalogIndex(items: GeneratedItem[]): CatalogIndexEntry[] {
+     })
+     .sort((a, b) => a.label.localeCompare(b.label, "es"));
+ }
++
++const bilingual = (name: ItemName) => (name.es && name.es !== name.en ? `${name.es} · ${name.en}` : name.en);
++
++/** Índices del mapa para el editor: lugares de gracia y puntos de boss. */
++export function buildMapIndexes(map: MapData) {
++  const byLabel = (a: CatalogIndexEntry, b: CatalogIndexEntry) => a.label.localeCompare(b.label, "es");
++  const graces = map.graces.map((g) => ({ id: g.id, label: bilingual(g.name) }));
++  // Muchos bosses se repiten: la gracia más cercana dice cuál es cada uno.
++  const bossMarkers = map.bossMarkers.map((m) => {
++    const near = map.graces
++      .filter((g) => g.map === m.map)
++      .sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y))[0];
++    const place = near ? ` (cerca de ${near.name.es ?? near.name.en})` : "";
++    return { id: m.id, label: bilingual(m.name) + place };
++  });
++  return { graces: graces.sort(byLabel), bossMarkers: bossMarkers.sort(byLabel) };
++}
+diff --git a/scripts/lib/data.ts b/scripts/lib/data.ts
+index ba14563..9e11ae0 100644
+--- a/scripts/lib/data.ts
++++ b/scripts/lib/data.ts
+@@ -9,6 +9,9 @@ import {
+   type CuratedData,
+   type GeneratedCollectionName,
+   type GeneratedData,
++  MAP_FILES,
++  MapDataSchema,
++  type MapData,
+ } from "../../src/model";
+ 
+ export const ROOT = join(import.meta.dirname, "..", "..");
+@@ -98,3 +101,20 @@ export function loadGenerated(dir = GENERATED_DIR): LoadResult<GeneratedData> {
+   }
+   return { data: data as GeneratedData, errors };
+ }
++
++/** Lee los datos del mapa (salida de import-locations.ts e import-map-tiles.ts). */
++export function loadMap(dir = GENERATED_DIR): LoadResult<MapData> {
++  const raw = Object.fromEntries(
++    Object.entries(MAP_FILES).map(([key, file]) => {
++      const path = join(dir, `${file}.json`);
++      return [key, existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as unknown) : []];
++    }),
++  );
++  const result = MapDataSchema.safeParse(raw);
++  if (result.success) return { data: result.data, errors: [] };
++  const errors = result.error.issues.map((i) => ({
++    file: `generated/${MAP_FILES[i.path[0] as keyof MapData] ?? "mapa"}.json`,
++    message: `${i.path.slice(1).join(".")}: ${i.message}`,
++  }));
++  return { data: { graces: [], bossMarkers: [], itemLocations: [], tiles: [] }, errors };
++}
+diff --git a/scripts/lib/locations.ts b/scripts/lib/locations.ts
+new file mode 100644
+index 0000000..a005307
+--- /dev/null
++++ b/scripts/lib/locations.ts
+@@ -0,0 +1,454 @@
++/**
++ * Dónde está cada cosa: gracias, bosses y objetos del catálogo, en píxeles del mapa.
++ * Funciones puras: reciben los datos ya leídos (scripts/import-locations.ts los descarga).
++ *
++ * Coordenadas del juego → píxel del mapa (10496 × 10496, 1 píxel = 1 metro):
++ *   - Mundo abierto (m60 base, m61 DLC): cuadrícula de 256 m con origen abajo a la izquierda.
++ *   - Mazmorras y castillos: coordenadas propias que se trasladan con WorldMapLegacyConvParam.
++ */
++import type {
++  BossMarker,
++  Direction,
++  GeneratedItem,
++  Grace,
++  ItemLocations,
++  ItemName,
++  ItemPlace,
++  MapId,
++  MapPosition,
++  PlaceSource,
++} from "../../src/model";
++import { DIRECTIONS, MAP_SIZE } from "../../src/model";
++import type { Fmg } from "./names";
++
++// --- Lo que se usa de elden-ring-compass (packages/data/src/generated) ----------------------------
++
++export interface RawPlacement {
++  mapId: string;
++  entityId: number;
++  x: number;
++  z: number;
++  npcParamId: number | null;
++  lotId: number;
++  itemId: number;
++  itemType: string;
++  chance: number;
++  source: string;
++}
++export interface RawMarker {
++  mapId: string;
++  category: string;
++  displayName: string | null;
++  entityId: number;
++  x: number;
++  z: number;
++}
++export interface RawGrace {
++  flagId: number;
++  name: string;
++  bonfireEntityId: number;
++  isDlc: boolean;
++}
++export interface RawBoss {
++  defeatFlagId: number;
++  name: string | null;
++  mapId: string;
++  x: number;
++  z: number;
++  isDlc: boolean;
++}
++export interface RawConv {
++  srcMapId: string;
++  master: string;
++  srcX: number;
++  srcZ: number;
++  addX: number;
++  addZ: number;
++}
++
++export interface LocationSources {
++  placements: RawPlacement[];
++  markers: RawMarker[];
++  graces: RawGrace[];
++  bosses: RawBoss[];
++  conv: RawConv[];
++  /** Filas de ItemLotParam_map / ItemLotParam_enemy, ShopLineupParam y NpcParam. */
++  mapLots: Record<string, string>[];
++  enemyLots: Record<string, string>[];
++  shops: Record<string, string>[];
++  npcs: Record<string, string>[];
++  weaponNames: Fmg;
++  goodsNames: Fmg;
++  npcNames: { en: Fmg; es: Fmg };
++  placeNames: { en: Fmg; es: Fmg };
++}
++
++/**
++ * Lee la lista de un fichero generado de elden-ring-compass (TypeScript con un único `export const`).
++ * No ejecuta el fichero: solo recorta el JSON que lleva dentro.
++ */
++export function parseCompassList<T>(source: string): T[] {
++  const start = source.indexOf("[] =");
++  if (start < 0) throw new Error("Formato inesperado: no hay ninguna lista exportada");
++  const body = source.slice(start + 4).trim();
++  const json = body.startsWith("JSON.parse(")
++    ? (JSON.parse(body.slice(body.indexOf('"'), body.lastIndexOf('"') + 1)) as string)
++    : body.slice(0, body.lastIndexOf("]") + 1).replace(/,\s*\]$/, "]");
++  return JSON.parse(json) as T[];
++}
++
++// --- Proyección ------------------------------------------------------------------------------------
++
++/** Desfase entre las coordenadas del mundo y la imagen del mapa (número entero de casillas de 256). */
++const OFFSET_X = -7168;
++const OFFSET_Y = 16640;
++const MAP_BY_MASTER: Record<string, MapId | undefined> = {
++  M00: "surface",
++  M01: "underground",
++  M10: "shadow",
++};
++
++/** "m10_00_00_00" → "m10_00_00"; undefined si es mundo abierto. */
++export function dungeonOf(mapId: string): string | undefined {
++  return /^m6[01]_/.test(mapId) ? undefined : /^m\d\d_\d\d_\d\d/.exec(mapId)?.[0];
++}
++
++export type Project = (mapId: string, x: number, z: number) => MapPosition | undefined;
++
++export function createProject(conv: RawConv[]): Project {
++  const byDungeon = new Map<string, RawConv[]>();
++  for (const c of conv) byDungeon.set(c.srcMapId, [...(byDungeon.get(c.srcMapId) ?? []), c]);
++
++  const toPixel = (map: MapId | undefined, worldX: number, worldZ: number): MapPosition | undefined => {
++    const x = Math.round(worldX + OFFSET_X);
++    const y = Math.round(OFFSET_Y - worldZ);
++    if (!map || x < 0 || y < 0 || x > MAP_SIZE || y > MAP_SIZE) return undefined;
++    return { map, x, y };
++  };
++
++  return (mapId, x, z) => {
++    // El último dígito es el tamaño de la casilla: 0 = 256 m, 1 = 512 m, 2 = 1024 m.
++    const open = /^m(60|61)_(\d+)_(\d+)_\d([012])$/.exec(mapId);
++    if (open) {
++      const size = 256 * 2 ** Number(open[4]);
++      return toPixel(
++        open[1] === "60" ? "surface" : "shadow",
++        Number(open[2]) * size + size / 2 + x,
++        Number(open[3]) * size + size / 2 + z,
++      );
++    }
++    // Mazmorra: se aplica el traslado del punto de referencia más cercano.
++    let best: RawConv | undefined;
++    let bestDistance = Infinity;
++    for (const c of byDungeon.get(dungeonOf(mapId) ?? "") ?? []) {
++      const d = (x - c.srcX) ** 2 + (z - c.srcZ) ** 2;
++      if (d < bestDistance) {
++        bestDistance = d;
++        best = c;
++      }
++    }
++    return best && toPixel(MAP_BY_MASTER[best.master], x + best.addX, z + best.addZ);
++  };
++}
++
++/** Rumbo de `to` visto desde `from` (la y de la imagen crece hacia el sur). */
++export function directionOf(from: { x: number; y: number }, to: { x: number; y: number }): Direction {
++  const clockwiseFromNorth = Math.atan2(to.x - from.x, from.y - to.y);
++  return DIRECTIONS[(Math.round(clockwiseFromNorth / (Math.PI / 4)) + 8) % 8]!;
++}
++
++// --- Nombres ---------------------------------------------------------------------------------------
++
++export const plain = (text: string) =>
++  text.normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, "").toLowerCase().trim();
++
++/** Nombre inglés → { en, es } con el texto oficial del juego, si existe. */
++export function officialName(en: string, tables: { en: Fmg; es: Fmg }[]): ItemName {
++  for (const t of tables) {
++    const id = Object.keys(t.en).find((k) => t.en[k] && plain(t.en[k]) === plain(en) && t.es[k]?.trim());
++    if (id) return { en, es: t.es[id]!.trim() };
++  }
++  return { en };
++}
++
++// --- Vendedores y recuerdos ------------------------------------------------------------------------
++
++/** Vendedor en ShopLineupParam ("[Vendedor - detalle] Objeto") → nombre del NPC en el mapa. */
++const SELLERS: Record<string, string> = {
++  "Gatekeeper Gostoc": "Gatekeeper Gostoc",
++  "Sorceress Sellen": "Sorceress Sellen",
++  Patches: "Patches",
++  "D Hunter of The Dead": "D, Hunter of the Dead",
++  Gowry: "Sage Gowry",
++  "Preceptor Seluvis": "Preceptor Seluvis",
++  "Pidia Carian Servant": "Pidia, Carian Servant",
++  "Brother Corhyn": "Brother Corhyn",
++  Miriel: "Miriel, Pastor of Vows",
++  "Merchant Kale": "Merchant Kalé",
++  "Twin Maiden Husks": "Twin Maiden Husks",
++  "Dragon Communion": "Church of Dragon Communion",
++};
++
++/** Los mercaderes ambulantes comparten nombre: se elige el más cercano a este punto conocido. */
++const MERCHANTS: Record<string, [name: string, map: MapId, x: number, y: number]> = {
++  "Merchant - Coastal Cave": ["Nomadic Merchant", "surface", 3565, 7395],
++  "Merchant - North Limgrave": ["Nomadic Merchant", "surface", 4132, 6555],
++  "Merchant - East Limgrave": ["Nomadic Merchant", "surface", 4558, 7183],
++  "Merchant - East Weeping Peninsula": ["Nomadic Merchant", "surface", 4298, 8175],
++  "Isolated Merchant - Weeping Peninsula": ["Isolated Merchant", "surface", 3463, 8220],
++  "Isolated Merchant - Dragonbarrow": ["Isolated Merchant", "surface", 5159, 6095],
++  "Merchant - Liurnia of the Lakes": ["Nomadic Merchant", "surface", 2724, 6142],
++  "Merchant - North Liurnia": ["Nomadic Merchant", "surface", 2194, 3979],
++  "Merchant - Altus Plateau": ["Nomadic Merchant", "surface", 3303, 3075],
++  "Hermit Merchant - Leyndell": ["Hermit Merchant", "surface", 3947, 2943],
++  "Merchant - Siofra River": ["Abandoned Merchant", "underground", 5103, 6668],
++};
++
++/** Recuerdo → flag de derrota del boss que lo da. */
++const REMEMBRANCE_BOSS: Record<string, number> = {
++  "Remembrance of the Grafted": 10000800,
++  "Remembrance of the Starscourge": 1252380800,
++  "Remembrance of the Omen King": 11000800,
++  "Remembrance of the Blasphemous": 16000800,
++  "Remembrance of the Rot Goddess": 15000800,
++  "Remembrance of the Blood Lord": 12050800,
++  "Remembrance of the Black Blade": 13000800,
++  "Remembrance of Hoarah Loux": 11050800,
++  "Remembrance of the Dragonlord": 13000830,
++  "Remembrance of The Full Moon Queen": 14000800,
++  "Remembrance of the Lichdragon": 12030850,
++  "Remembrance of the Fire Giant": 1052520800,
++  "Remembrance of the Regal Ancestor": 12090800,
++  "Elden Remembrance": 19000800,
++  "Remembrance of the Naturalborn": 12040800,
++  "Remembrance of the Twin Moon Knight": 2048440800,
++  "Remembrance of the Wild Boar Rider": 2049480800,
++  "Remembrance of Putrescence": 22000800,
++  "Remembrance of the Saint of the Bud": 2044450800,
++  "Remembrance of the Lord of Frenzied Flame": 28000800,
++  "Remembrance of the Shadow Sunflower": 2050480800,
++  "Remembrance of the Impaler": 21010800,
++  "Remembrance of the Mother of Fingers": 25000800,
++  "Remembrance of a God and a Lord": 20010800,
++};
++
++/** Lotes cuya posición en la fuente es errónea (el evento está en otro mapa): posición correcta. */
++const LOT_FIXES: Record<number, { mapId: string; x: number; z: number }> = {
++  // Dark Moon Greatsword: la da Ranni bajo la Catedral de Manus Celes, no en el río Ainsel.
++  103930: { mapId: "m60_35_42_00", x: 32.7, z: 5.2 },
++};
++
++// --- Conversión ------------------------------------------------------------------------------------
++
++const LOT_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
++/** Más de esto no ayuda: son enemigos comunes repartidos por todo el mapa. */
++const MAX_PLACES = 6;
++/** Dos enemigos iguales a menos de esta distancia cuentan como el mismo sitio. */
++const SAME_PLACE = 200;
++const SOURCE_ORDER: PlaceSource[] = ["pickup", "reward", "remembrance", "shop", "drop"];
++
++interface Spot extends MapPosition {
++  dungeon?: string;
++}
++
++export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
++  const project = createProject(src.conv);
++  const locate = (mapId: string, x: number, z: number): Spot | undefined => {
++    const p = project(mapId, x, z);
++    return p && { ...p, dungeon: dungeonOf(mapId) };
++  };
++  const names = [src.npcNames, src.placeNames];
++
++  // Gracias.
++  const markerById = new Map(src.markers.map((m) => [m.entityId, m]));
++  const graces: Grace[] = [];
++  const graceDungeon = new Map<string, string | undefined>();
++  for (const g of src.graces) {
++    const m = markerById.get(g.bonfireEntityId);
++    const p = m && locate(m.mapId, m.x, m.z);
++    if (!p) continue;
++    const id = `grace-${g.flagId}`;
++    graceDungeon.set(id, p.dungeon);
++    const name = officialName(g.name, [src.placeNames, src.npcNames]);
++    graces.push({ id, name, dlc: g.isDlc ? "sote" : "base", map: p.map, x: p.x, y: p.y });
++  }
++
++  // Bosses: los que pelean en grupo salen repetidos con el mismo flag; basta el primero.
++  const bosses = new Map<string, BossMarker>();
++  const bossSpot = new Map<number, Spot>();
++  for (const b of src.bosses) {
++    const id = `boss-${b.defeatFlagId}`;
++    const p = locate(b.mapId, b.x, b.z);
++    if (!b.name || !p || bosses.has(id)) continue;
++    bossSpot.set(b.defeatFlagId, p);
++    bosses.set(id, {
++      id,
++      name: officialName(b.name, names),
++      dlc: b.isDlc ? "sote" : "base",
++      map: p.map,
++      x: p.x,
++      y: p.y,
++    });
++  }
++
++  /** Gracia de referencia: dentro de una mazmorra, la suya; fuera, la más cercana al aire libre. */
++  const withGrace = (p: Spot): Pick<ItemPlace, "grace" | "distance" | "direction"> | undefined => {
++    const sameMap = graces.filter((g) => g.map === p.map);
++    const preferred = sameMap.filter((g) => graceDungeon.get(g.id) === p.dungeon);
++    const candidates = preferred.length > 0 ? preferred : sameMap;
++    let best: Grace | undefined;
++    let distance = Infinity;
++    for (const g of candidates) {
++      const d = Math.hypot(g.x - p.x, g.y - p.y);
++      if (d < distance) {
++        distance = d;
++        best = g;
++      }
++    }
++    return best && { grace: best.id, distance: Math.round(distance), direction: directionOf(best, p) };
++  };
++
++  // Objetos del catálogo por nombre inglés (las armas y los hechizos van en tablas distintas).
++  const isSpell = (i: GeneratedItem) => i.category === "sorcery" || i.category === "incantation";
++  const armByName = new Map(items.filter((i) => !isSpell(i)).map((i) => [plain(i.name.en), i.id]));
++  const spellByName = new Map(items.filter(isSpell).map((i) => [plain(i.name.en), i.id]));
++  /** itemId del juego → id del catálogo. Las variantes por afinidad suman 100…1200 al id del arma. */
++  const catalogId = (kind: "weapon" | "goods", gameId: number): string | undefined => {
++    if (kind === "goods") return spellByName.get(plain(src.goodsNames[gameId] ?? ""));
++    const base = src.weaponNames[gameId - (gameId % 10000)];
++    return armByName.get(plain(base ?? ""));
++  };
++
++  const found = new Map<string, ItemPlace[]>();
++  const add = (
++    itemId: string | undefined,
++    p: Spot | undefined,
++    source: PlaceSource,
++    extra: Pick<ItemPlace, "chance" | "who" | "approx"> = {},
++  ) => {
++    const grace = p && withGrace(p);
++    if (!itemId || !p || !grace) return;
++    const list = found.get(itemId) ?? [];
++    found.set(itemId, list);
++    const same = list.find(
++      (o) =>
++        o.source === source &&
++        o.map === p.map &&
++        Math.hypot(o.x - p.x, o.y - p.y) <= (source === "drop" ? SAME_PLACE : 10),
++    );
++    if (same) return;
++    list.push({
++      map: p.map,
++      x: p.x,
++      y: p.y,
++      source,
++      ...extra,
++      ...(p.dungeon ? { indoors: true } : {}),
++      ...grace,
++    });
++  };
++
++  // 1. Objetos colocados en el mundo. El juego entrega juntas las filas consecutivas de un lote.
++  const lotTables = {
++    map: new Map(src.mapLots.map((r) => [Number(r.ID), r])),
++    enemy: new Map(src.enemyLots.map((r) => [Number(r.ID), r])),
++  };
++  const npcById = new Map(src.npcs.map((r) => [Number(r.ID), r]));
++  const enemyName = (npcParamId: number | null): ItemName | undefined => {
++    const id = npcById.get(npcParamId ?? -1)?.nameId ?? "";
++    const en = src.npcNames.en[id]?.trim();
++    const es = src.npcNames.es[id]?.trim();
++    return en ? { en, ...(es ? { es } : {}) } : undefined;
++  };
++  for (const pl of src.placements) {
++    const { mapId, x, z } = LOT_FIXES[pl.lotId] ?? pl;
++    const p = locate(mapId, x, z);
++    if (!p) continue;
++    const drop = pl.source === "enemy";
++    const table = drop ? lotTables.enemy : lotTables.map;
++    const kind = pl.itemType === "weapon" || pl.itemType === "goods" ? pl.itemType : undefined;
++    const approx = x === 0 && z === 0;
++    const who = drop ? enemyName(pl.npcParamId) : undefined;
++    const extra = { ...(who ? { who } : {}), ...(approx ? { approx } : {}) };
++    // Un enemigo que da algo seguro (chance 1) es una recompensa, no un botín al azar.
++    const sourceOf = (chance: number): PlaceSource =>
++      pl.source === "event" ? "reward" : !drop ? "pickup" : chance >= 1 ? "reward" : "drop";
++    const chanceOf = (chance: number) => (sourceOf(chance) === "drop" ? { chance } : {});
++    if (kind) add(catalogId(kind, pl.itemId), p, sourceOf(pl.chance), { ...extra, ...chanceOf(pl.chance) });
++
++    for (let lot = pl.lotId + 1; table.has(lot); lot++) {
++      const row = table.get(lot)!;
++      const total = LOT_SLOTS.reduce((sum, n) => sum + Number(row[`lotItemBasePoint0${n}`]), 0);
++      for (const n of LOT_SLOTS) {
++        const points = Number(row[`lotItemBasePoint0${n}`]);
++        // Categoría del lote: 1 = objetos (incluye hechizos), 2 = armas.
++        const category = Number(row[`lotItemCategory0${n}`]);
++        const gameId = Number(row[`lotItemId0${n}`]);
++        if (!points || !gameId || (category !== 1 && category !== 2)) continue;
++        const chance = Math.round((points / total) * 1000) / 1000;
++        if (chance <= 0) continue;
++        add(catalogId(category === 2 ? "weapon" : "goods", gameId), p, sourceOf(chance), {
++          ...extra,
++          ...chanceOf(chance),
++        });
++      }
++    }
++  }
++
++  // 2. Tiendas y recuerdos.
++  const npcSpots = new Map<string, Spot[]>();
++  for (const m of src.markers) {
++    if (m.category !== "npc" || !m.displayName) continue;
++    const p = locate(m.mapId, m.x, m.z);
++    if (p) npcSpots.set(m.displayName, [...(npcSpots.get(m.displayName) ?? []), p]);
++  }
++  const unknownSellers = new Set<string>();
++  for (const row of src.shops) {
++    const label = /^\[(.*?)\]/.exec(row.Name ?? "")?.[1]?.trim();
++    // equipType: 0 = arma, 3 = objeto (incluye hechizos).
++    const kind = row.equipType === "0" ? "weapon" : row.equipType === "3" ? "goods" : undefined;
++    const itemId = kind && catalogId(kind, Number(row.equipId));
++    if (!label || !itemId) continue;
++
++    if (label in REMEMBRANCE_BOSS) {
++      const flag = REMEMBRANCE_BOSS[label]!;
++      const who = bosses.get(`boss-${flag}`)?.name;
++      add(itemId, bossSpot.get(flag), "remembrance", who ? { who } : {});
++      continue;
++    }
++    const merchant = MERCHANTS[label];
++    const seller = merchant?.[0] ?? SELLERS[label] ?? SELLERS[label.split(" - ")[0]!];
++    let spot = seller ? npcSpots.get(seller)?.[0] : undefined;
++    if (merchant) {
++      const [, map, x, y] = merchant;
++      const distance = (s: Spot) => Math.hypot(s.x - x, s.y - y);
++      spot = npcSpots
++        .get(merchant[0])
++        ?.filter((s) => s.map === map)
++        .sort((a, b) => distance(a) - distance(b))[0];
++    }
++    if (!seller || !spot) unknownSellers.add(label);
++    else add(itemId, spot, "shop", { who: officialName(seller, names) });
++  }
++
++  const locations: ItemLocations[] = [...found.entries()]
++    .map(([id, places]) => {
++      places.sort(
++        (a, b) =>
++          SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source) ||
++          (b.chance ?? 1) - (a.chance ?? 1) ||
++          a.distance - b.distance,
++      );
++      const more = places.length - MAX_PLACES;
++      return { id, places: places.slice(0, MAX_PLACES), ...(more > 0 ? { more } : {}) };
++    })
++    .sort((a, b) => a.id.localeCompare(b.id));
++
++  const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
++  return {
++    graces: graces.sort(byId),
++    bossMarkers: [...bosses.values()].sort(byId),
++    locations,
++    unknownSellers: [...unknownSellers].sort(),
++  };
++}
+diff --git a/scripts/validate-data.ts b/scripts/validate-data.ts
+index f6234bc..c46758b 100644
+--- a/scripts/validate-data.ts
++++ b/scripts/validate-data.ts
+@@ -3,13 +3,14 @@
+  * Sale con código 1 si hay cualquier problema (lo usa la CI).
+  */
+ import { existsSync } from "node:fs";
+-import { checkIntegrity } from "../src/model";
+-import { loadCurated, loadGenerated } from "./lib/data";
++import { checkIntegrity, checkMapIntegrity } from "../src/model";
++import { loadCurated, loadGenerated, loadMap } from "./lib/data";
+ import { collectImageUses } from "./lib/game-images";
+ 
+ const curated = loadCurated();
+ const generated = loadGenerated();
+-const loadErrors = [...curated.errors, ...generated.errors];
++const map = loadMap();
++const loadErrors = [...curated.errors, ...generated.errors, ...map.errors];
+ 
+ if (loadErrors.length > 0) {
+   console.error(`✖ ${loadErrors.length} error(es) de esquema:\n`);
+@@ -17,7 +18,10 @@ if (loadErrors.length > 0) {
+   process.exit(1);
+ }
+ 
+-const issues = checkIntegrity(curated.data, generated.data);
++const issues = [
++  ...checkIntegrity(curated.data, generated.data),
++  ...checkMapIntegrity(curated.data, generated.data, map.data),
++];
+ if (issues.length > 0) {
+   console.error(`✖ ${issues.length} problema(s) de integridad:\n`);
+   for (const i of issues) console.error(`  ${i.collection} [${i.id}]  ${i.message}`);
+@@ -35,7 +39,7 @@ if (missing.length > 0) {
+   process.exit(1);
+ }
+ 
+-const counts = Object.entries({ ...curated.data, ...generated.data })
++const counts = Object.entries({ ...curated.data, ...generated.data, ...map.data })
+   .filter(([, list]) => list.length > 0)
+   .map(([name, list]) => `${name}: ${list.length}`)
+   .join(", ");
+diff --git a/src/model/catalog.ts b/src/model/catalog.ts
+index 04cf8b4..56f5a14 100644
+--- a/src/model/catalog.ts
++++ b/src/model/catalog.ts
+@@ -75,6 +75,8 @@ const ScalingSchema = z.partialRecord(StatSchema, GradeSchema);
+ export const AcquisitionSchema = z.strictObject({
+   description: LocalizedSchema,
+   zone: IdSchema.optional(),
++  /** Id de un lugar de gracia ("grace-76100"): referencia escrita a mano cuando no hay ubicación importada. */
++  grace: IdSchema.optional(),
+   requires: ConditionSchema.optional(),
+   lostIf: ConditionSchema.optional(),
+   videoUrl: UrlSchema.optional(),
+diff --git a/src/model/index.ts b/src/model/index.ts
+index 6116b69..01155a2 100644
+--- a/src/model/index.ts
++++ b/src/model/index.ts
+@@ -8,3 +8,4 @@ export * from "./save";
+ export * from "./collections";
+ export * from "./integrity";
+ export * from "./manifest";
++export * from "./location";
+diff --git a/src/model/integrity.ts b/src/model/integrity.ts
+index b90f7d0..77fe041 100644
+--- a/src/model/integrity.ts
++++ b/src/model/integrity.ts
+@@ -1,6 +1,7 @@
+ import type { Condition, ConditionRefKind } from "./condition";
+ import { collectConditionRefs } from "./condition";
+ import type { CuratedData, GeneratedData } from "./collections";
++import type { MapData } from "./location";
+ import type { ProgressNode } from "./progress";
+ 
+ /**
+@@ -225,3 +226,47 @@ export function findCycles(edges: Map<string, string[]>): string[][] {
+   }
+   return cycles;
+ }
++
++/** Referencias entre los datos curados y los del mapa (gracias, puntos de boss y objetos). */
++export function checkMapIntegrity(
++  curated: CuratedData,
++  generated: GeneratedData,
++  map: MapData,
++): IntegrityIssue[] {
++  const issues: IntegrityIssue[] = [];
++  const graceIds = new Set(map.graces.map((g) => g.id));
++  const markerIds = new Set(map.bossMarkers.map((m) => m.id));
++  const itemIds = new Set(
++    Object.values(generated)
++      .flat()
++      .map((i) => i.id),
++  );
++
++  const bossByMarker = new Map<string, string>();
++  for (const boss of curated.bosses) {
++    if (!boss.marker) continue;
++    const other = bossByMarker.get(boss.marker);
++    if (!markerIds.has(boss.marker))
++      issues.push({ collection: "bosses", id: boss.id, message: `marker: "${boss.marker}" no existe` });
++    else if (other)
++      issues.push({ collection: "bosses", id: boss.id, message: `marker: ya lo usa "${other}"` });
++    bossByMarker.set(boss.marker, boss.id);
++  }
++  for (const extra of curated["item-extras"]) {
++    const grace = extra.acquisition?.grace;
++    if (grace && !graceIds.has(grace))
++      issues.push({ collection: "item-extras", id: extra.id, message: `la gracia "${grace}" no existe` });
++  }
++  for (const item of map.itemLocations) {
++    if (!itemIds.has(item.id))
++      issues.push({ collection: "item-locations", id: item.id, message: "el objeto no existe" });
++    for (const place of item.places)
++      if (!graceIds.has(place.grace))
++        issues.push({
++          collection: "item-locations",
++          id: item.id,
++          message: `la gracia "${place.grace}" no existe`,
++        });
++  }
++  return issues;
++}
+diff --git a/src/model/location.ts b/src/model/location.ts
+new file mode 100644
+index 0000000..8c49a03
+--- /dev/null
++++ b/src/model/location.ts
+@@ -0,0 +1,97 @@
++import { z } from "zod";
++import { DlcSchema, IdSchema } from "./common";
++import { ItemNameSchema } from "./catalog";
++
++/** Los tres mapas del juego. Cada uno tiene su propia pirámide de teselas (public/media/game/map/<id>). */
++export const MAP_IDS = ["surface", "underground", "shadow"] as const;
++export const MapIdSchema = z.enum(MAP_IDS);
++export type MapId = z.infer<typeof MapIdSchema>;
++
++/** Lado del mapa en píxeles a resolución completa. 1 píxel = 1 metro del juego. */
++export const MAP_SIZE = 10496;
++
++const coordinate = z.number().min(0).max(MAP_SIZE);
++
++/** Posición en un mapa: x crece hacia el este, y crece hacia el sur (como en una imagen). */
++export const MapPositionSchema = z.strictObject({ map: MapIdSchema, x: coordinate, y: coordinate });
++export type MapPosition = z.infer<typeof MapPositionSchema>;
++
++/** Lugar de gracia. Id: "grace-<flag del juego>", estable entre versiones. */
++export const GraceSchema = z.strictObject({
++  id: IdSchema,
++  name: ItemNameSchema,
++  dlc: DlcSchema,
++  ...MapPositionSchema.shape,
++});
++export type Grace = z.infer<typeof GraceSchema>;
++
++/** Dónde se pelea contra un boss. Id: "boss-<flag de derrota>". Un Boss curado lo enlaza con `marker`. */
++export const BossMarkerSchema = z.strictObject({
++  id: IdSchema,
++  name: ItemNameSchema,
++  dlc: DlcSchema,
++  ...MapPositionSchema.shape,
++});
++export type BossMarker = z.infer<typeof BossMarkerSchema>;
++
++/**
++ * pickup: en el suelo, un cadáver o un cofre · reward: lo da un boss o un evento ·
++ * remembrance: se cambia por el recuerdo del boss (el punto es donde se pelea contra él) ·
++ * drop: lo suelta un enemigo · shop: lo vende o cambia un NPC
++ */
++export const PLACE_SOURCES = ["pickup", "reward", "remembrance", "shop", "drop"] as const;
++export const PlaceSourceSchema = z.enum(PLACE_SOURCES);
++export type PlaceSource = z.infer<typeof PlaceSourceSchema>;
++
++export const DIRECTIONS = ["n", "ne", "e", "se", "s", "sw", "w", "nw"] as const;
++export const DirectionSchema = z.enum(DIRECTIONS);
++export type Direction = z.infer<typeof DirectionSchema>;
++
++/** Un sitio donde se consigue un objeto, con la gracia de referencia ya calculada. */
++export const ItemPlaceSchema = z.strictObject({
++  ...MapPositionSchema.shape,
++  source: PlaceSourceSchema,
++  /** Probabilidad (0–1], solo en `drop`. */
++  chance: z.number().gt(0).max(1).optional(),
++  /** Quién lo suelta, lo vende o lo da, si se sabe. */
++  who: ItemNameSchema.optional(),
++  /** El juego no da la posición exacta: el punto es el centro de su cuadrícula. */
++  approx: z.boolean().optional(),
++  /** Dentro de una mazmorra o castillo: el punto cae sobre el mapa, pero el objeto está en su interior. */
++  indoors: z.boolean().optional(),
++  /** Gracia de referencia y dónde queda el objeto visto desde ella. */
++  grace: IdSchema,
++  distance: z.number().int().min(0),
++  direction: DirectionSchema,
++});
++export type ItemPlace = z.infer<typeof ItemPlaceSchema>;
++
++/** Casillas que existen de cada mapa ("zoom/fila/columna"): las de océano vacío no se descargan. */
++export const MapTilesSchema = z.strictObject({ id: MapIdSchema, tiles: z.array(z.string()) });
++export type MapTiles = z.infer<typeof MapTilesSchema>;
++
++export const ItemLocationsSchema = z.strictObject({
++  /** Id del objeto del catálogo. */
++  id: IdSchema,
++  places: z.array(ItemPlaceSchema).min(1),
++  /** Sitios que no se han guardado porque había demasiados (enemigos comunes). */
++  more: z.number().int().min(1).optional(),
++});
++export type ItemLocations = z.infer<typeof ItemLocationsSchema>;
++
++/** public/data/map.<hash>.json: se descarga aparte, solo al abrir el mapa o la ficha de un objeto. */
++export const MapDataSchema = z.strictObject({
++  graces: z.array(GraceSchema),
++  bossMarkers: z.array(BossMarkerSchema),
++  itemLocations: z.array(ItemLocationsSchema),
++  tiles: z.array(MapTilesSchema),
++});
++export type MapData = z.infer<typeof MapDataSchema>;
++
++/** Ficheros de data/generated que forman MapData. */
++export const MAP_FILES = {
++  graces: "graces",
++  bossMarkers: "boss-markers",
++  itemLocations: "item-locations",
++  tiles: "map-tiles",
++} as const satisfies Record<keyof MapData, string>;
+diff --git a/src/model/manifest.ts b/src/model/manifest.ts
+index 9a22c27..7ce8459 100644
+--- a/src/model/manifest.ts
++++ b/src/model/manifest.ts
+@@ -11,6 +11,7 @@ export const DataManifestSchema = z.object({
+     tags: z.string(),
+     items: z.string(),
+     builds: z.string(),
++    map: z.string(),
+   }),
+ });
+ export type DataManifest = z.infer<typeof DataManifestSchema>;
+diff --git a/src/model/progress.ts b/src/model/progress.ts
+index afc8149..4872607 100644
+--- a/src/model/progress.ts
++++ b/src/model/progress.ts
+@@ -61,6 +61,8 @@ export const BossSchema = z.strictObject({
+   ...nodeBase,
+   kind: z.literal("boss"),
+   zone: IdSchema,
++  /** Punto del mapa: id de data/generated/boss-markers.json ("boss-10000800"). */
++  marker: IdSchema.optional(),
+   mandatory: z.boolean(),
+   remembrance: z.boolean(),
+   recommendedLevel: LevelRangeSchema,
+diff --git a/tests/locations.test.ts b/tests/locations.test.ts
+new file mode 100644
+index 0000000..edfda03
+--- /dev/null
++++ b/tests/locations.test.ts
+@@ -0,0 +1,61 @@
++import { describe, expect, it } from "vitest";
++import { createProject, directionOf, parseCompassList, plain } from "../scripts/lib/locations";
++import { loadMap } from "../scripts/lib/data";
++
++describe("parseCompassList", () => {
++  it("lee las dos formas del fichero: lista directa y JSON.parse", () => {
++    const direct = `export const A: readonly T[] = [\n  {"id":1},\n  {"id":2},\n];`;
++    const packed = `export const A: readonly T[] =\n  JSON.parse(${JSON.stringify('[{"id":1},{"id":2}]')}) as readonly T[];`;
++    expect(parseCompassList(direct)).toEqual([{ id: 1 }, { id: 2 }]);
++    expect(parseCompassList(packed)).toEqual([{ id: 1 }, { id: 2 }]);
++  });
++});
++
++describe("createProject", () => {
++  const project = createProject([
++    { srcMapId: "m10_00_00", master: "M00", srcX: 0, srcZ: 0, addX: 10499, addZ: 9830 },
++  ]);
++
++  it("mundo abierto: casillas de 256, 512 y 1024 m", () => {
++    expect(project("m60_43_31_00", 0, 0)).toEqual({ map: "surface", x: 3968, y: 8576 });
++    expect(project("m60_10_08_02", 0, 0)).toEqual({ map: "surface", x: 3584, y: 7936 });
++  });
++
++  it("mazmorras: se trasladan con su punto de referencia; sin él no hay posición", () => {
++    expect(project("m10_00_00_00", -234, 350)).toEqual({ map: "surface", x: 3097, y: 6460 });
++    expect(project("m99_00_00_00", 0, 0)).toBeUndefined();
++  });
++});
++
++describe("directionOf", () => {
++  const from = { x: 100, y: 100 };
++  it("la y crece hacia el sur", () => {
++    expect(directionOf(from, { x: 100, y: 0 })).toBe("n");
++    expect(directionOf(from, { x: 200, y: 200 })).toBe("se");
++    expect(directionOf(from, { x: 0, y: 100 })).toBe("w");
++  });
++});
++
++it("plain ignora acentos, apóstrofos y mayúsculas", () => {
++  expect(plain("Varré’s Bouquet")).toBe("varres bouquet");
++});
++
++describe("datos importados", () => {
++  const { data } = loadMap();
++  const graceName = (id: string) => data.graces.find((g) => g.id === id)?.name.en;
++  const first = (id: string) => data.itemLocations.find((i) => i.id === id)?.places[0];
++
++  // Sitios conocidos del juego: si cambia la proyección o el cruce de datos, fallan.
++  it.each([
++    ["uchigatana", "pickup", "Deathtouched Catacombs"],
++    ["moonveil", "reward", "Rear Gael Tunnel Entrance"],
++    ["claymore", "pickup", "Behind the Castle"],
++    ["torch", "shop", "Church of Elleh"],
++    ["axe-of-godrick", "remembrance", "Godrick the Grafted"],
++    ["dark-moon-greatsword", "reward", "Cathedral of Manus Celes"],
++  ])("%s: %s cerca de %s", (id, source, grace) => {
++    const place = first(id);
++    expect(place?.source).toBe(source);
++    expect(graceName(place!.grace)).toBe(grace);
++  });
++});

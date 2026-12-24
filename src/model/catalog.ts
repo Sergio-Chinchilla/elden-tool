@@ -75,6 +75,8 @@ const ScalingSchema = z.partialRecord(StatSchema, GradeSchema);
 export const AcquisitionSchema = z.strictObject({
   description: LocalizedSchema,
   zone: IdSchema.optional(),
+  /** Id de un lugar de gracia ("grace-76100"): referencia escrita a mano cuando no hay ubicación importada. */
+  grace: IdSchema.optional(),
   requires: ConditionSchema.optional(),
   lostIf: ConditionSchema.optional(),
   videoUrl: UrlSchema.optional(),
@@ -113,13 +115,22 @@ export const GeneratedItemSchema = z.strictObject({
   upgrade: z.enum(["smithing", "somber"]).optional(),
   baseDamage: z.partialRecord(DamageTypeSchema, nonNegative).optional(),
   statusBuildup: z.partialRecord(StatusEffectSchema, nonNegative).optional(),
+  /** Se lleva una en cada mano: a dos manos no suma Fuerza. */
+  paired: z.boolean().optional(),
   /** Hechizos que potencia (sobre todo catalizadores). */
   boosts: z.array(BoostedSpellsSchema).min(1).optional(),
-  // Hechizos
+  // Hechizos (fpCost también en las cenizas de guerra)
   /** Familias a las que pertenece el hechizo: los catalizadores con esa familia en `boosts` lo potencian. */
   groups: z.array(BoostedSpellsSchema).min(1).optional(),
   fpCost: nonNegative.optional(),
   slots: z.number().int().min(1).max(3).optional(),
+  // Cenizas de guerra
+  /** Afinidad que propone la ceniza al ponerla. */
+  affinity: AffinitySchema.optional(),
+  /** Tipos de arma (`subtype`) en los que se puede poner. */
+  mountsOn: z.array(z.string()).min(1).optional(),
+  /** En armas y escudos: se les puede poner una ceniza de guerra. */
+  takesAsh: z.boolean().optional(),
 });
 export type GeneratedItem = z.infer<typeof GeneratedItemSchema>;
 

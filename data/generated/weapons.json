@@ -20,7 +20,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 25
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "alabaster-lords-sword",
@@ -69,7 +70,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 82
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "albinauric-staff",
@@ -94,7 +96,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 17
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ancient-meteoric-ore-greatsword",
@@ -229,7 +232,8 @@
     },
     "statusBuildup": {
       "rot": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "anvil-hammer",
@@ -300,7 +304,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 25
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "axe-of-godfrey",
@@ -389,6 +394,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -452,7 +458,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 105
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bandits-curved-sword",
@@ -535,7 +542,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 118
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "banished-knights-greatsword",
@@ -618,7 +626,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 142
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "banished-knights-halberd",
@@ -701,7 +710,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "barbed-staff-spear",
@@ -813,7 +823,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 138
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bastards-stars",
@@ -922,7 +933,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 128
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "battle-hammer",
@@ -1005,7 +1017,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 131
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beast-claw",
@@ -1025,6 +1038,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -1091,7 +1105,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beast-repellent-torch",
@@ -1115,7 +1130,8 @@
     "baseDamage": {
       "physical": 58,
       "fire": 104
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beastclaw-greathammer",
@@ -1215,7 +1231,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 143
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beastmans-curved-sword",
@@ -1298,7 +1315,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 113
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "black-bow",
@@ -1444,7 +1462,8 @@
     "baseDamage": {
       "physical": 140,
       "holy": 42
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "black-steel-twinblade",
@@ -1541,7 +1560,8 @@
     "baseDamage": {
       "physical": 112,
       "holy": 33
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "blade-of-calling",
@@ -1688,7 +1708,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 147
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bloodfiends-fork",
@@ -1783,7 +1804,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bloodfiends-sacred-spear",
@@ -1831,6 +1853,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -1897,7 +1920,8 @@
     },
     "statusBuildup": {
       "bleed": 60
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bloodhounds-fang",
@@ -2009,7 +2033,8 @@
     },
     "statusBuildup": {
       "bleed": 38
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "bloody-helice",
@@ -2180,7 +2205,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 122
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "broadsword",
@@ -2263,7 +2289,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 117
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "butchering-knife",
@@ -2346,7 +2373,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 134
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "caestus",
@@ -2366,6 +2394,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -2429,7 +2458,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 90
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cane-sword",
@@ -2512,7 +2542,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 96
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "carian-glintblade-staff",
@@ -2540,7 +2571,8 @@
     },
     "boosts": [
       "glintblade-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "carian-glintstone-staff",
@@ -2567,7 +2599,8 @@
     },
     "boosts": [
       "carian-sword-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "carian-knights-sword",
@@ -2730,7 +2763,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "celebrants-rib-rake",
@@ -2813,7 +2847,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 109
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "celebrants-sickle",
@@ -2896,7 +2931,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 79
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "celebrants-skull",
@@ -2979,7 +3015,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 138
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "chainlink-flail",
@@ -3065,7 +3102,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "chilling-perfume-bottle",
@@ -3086,13 +3124,15 @@
       "int": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "magic": 112
     },
     "statusBuildup": {
       "frost": 60
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cinquedea",
@@ -3133,6 +3173,7 @@
       "fai": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "holy": 85
@@ -3181,6 +3222,7 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 79,
@@ -3285,7 +3327,8 @@
     "baseDamage": {
       "physical": 99,
       "magic": 64
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "claymore",
@@ -3368,7 +3411,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 138
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cleanrot-knights-sword",
@@ -3451,7 +3495,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 109
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cleanrot-spear",
@@ -3499,6 +3544,7 @@
       "arc": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 80,
@@ -3576,7 +3622,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 103
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "coded-sword",
@@ -3643,7 +3690,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cranial-vessel-candlestand",
@@ -3772,7 +3820,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 146
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "cross-naginata",
@@ -3858,7 +3907,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "crystal-knife",
@@ -3982,6 +4032,7 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 108
@@ -4071,7 +4122,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 114
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "curved-great-club",
@@ -4154,7 +4206,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 145
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dagger",
@@ -4237,7 +4290,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 74
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dancing-blade-of-ranah",
@@ -4256,6 +4310,7 @@
       "dex": "B"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 88
@@ -4279,6 +4334,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -4342,7 +4398,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 86
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dark-moon-greatsword",
@@ -4392,6 +4449,7 @@
       "arc": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 98
@@ -4446,6 +4504,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 101,
@@ -4528,7 +4587,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 31
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "devonias-hammer",
@@ -4606,7 +4666,8 @@
     },
     "boosts": [
       "stonedigger-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "dismounter",
@@ -4689,7 +4750,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 138
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dragon-communion-seal",
@@ -4855,6 +4917,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -4918,7 +4981,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 86
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dryleaf-seal",
@@ -5027,7 +5091,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 170
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "eclipse-shotel",
@@ -5256,7 +5321,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 67
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "erdtree-bow",
@@ -5413,7 +5479,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 107
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "euporia",
@@ -5522,7 +5589,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 150
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "falchion",
@@ -5605,7 +5673,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 109
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "fallingstar-beast-jaw",
@@ -5651,6 +5720,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 107
@@ -5803,7 +5873,8 @@
     "baseDamage": {
       "physical": 147,
       "fire": 44
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "fire-knights-seal",
@@ -5925,7 +5996,8 @@
     "baseDamage": {
       "physical": 75,
       "fire": 22
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "firespark-perfume-bottle",
@@ -5944,10 +6016,12 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "fire": 118
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "flail",
@@ -6033,7 +6107,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "flamberge",
@@ -6119,7 +6194,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "flowerstone-gavel",
@@ -6227,7 +6303,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 109
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "forked-greatsword",
@@ -6313,7 +6390,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "forked-hatchet",
@@ -6399,7 +6477,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "forked-tongue-hatchet",
@@ -6477,13 +6556,15 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "fire": 112
     },
     "statusBuildup": {
       "madness": 60
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "freyjas-greatsword",
@@ -6566,7 +6647,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 146
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "frozen-needle",
@@ -6801,7 +6883,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 123
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gargoyles-greatsword",
@@ -6884,7 +6967,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 133
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gargoyles-halberd",
@@ -6967,7 +7051,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 131
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gargoyles-twinblade",
@@ -7050,7 +7135,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 123
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gazing-finger",
@@ -7105,7 +7191,8 @@
     },
     "boosts": [
       "lava-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "ghizas-wheel",
@@ -7160,7 +7247,8 @@
     },
     "statusBuildup": {
       "frost": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "giant-crusher",
@@ -7233,7 +7321,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 155
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "giants-red-braid",
@@ -7368,7 +7457,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 132
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "glintstone-kris",
@@ -7417,7 +7507,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 25
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "godskin-peeler",
@@ -7500,7 +7591,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 121
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "godskin-stitcher",
@@ -7583,7 +7675,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 127
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "godslayers-greatsword",
@@ -7789,6 +7882,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "C",
@@ -7874,7 +7968,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 110
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "golem-greatbow",
@@ -7980,7 +8075,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 158
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "grafted-blade-greatsword",
@@ -8025,6 +8121,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 89,
@@ -8115,7 +8212,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gravel-stone-seal",
@@ -8247,7 +8345,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 124
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "great-katana",
@@ -8333,7 +8432,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "great-knife",
@@ -8419,7 +8519,8 @@
     },
     "statusBuildup": {
       "bleed": 38
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "great-mace",
@@ -8492,7 +8593,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 134
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "great-omenkiller-cleaver",
@@ -8578,7 +8680,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "great-stars",
@@ -8664,7 +8767,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "greataxe",
@@ -8747,7 +8851,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 151
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "greatbow",
@@ -8770,7 +8875,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "greathorn-hammer",
@@ -8852,7 +8958,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 134
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "greatsword",
@@ -8935,7 +9042,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 164
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "greatsword-of-damnation",
@@ -8983,6 +9091,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 127,
@@ -9009,6 +9118,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 127,
@@ -9119,7 +9229,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "guardians-swordspear",
@@ -9201,7 +9312,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 139
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "halberd",
@@ -9284,7 +9396,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "halo-scythe",
@@ -9396,7 +9509,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 124
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "hand-axe",
@@ -9479,7 +9593,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 117
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "hand-ballista",
@@ -9650,7 +9765,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 135
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "helphens-steeple",
@@ -9759,7 +9875,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 128
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "hookclaws",
@@ -9779,6 +9896,7 @@
       "dex": "C"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -9845,7 +9963,8 @@
     },
     "statusBuildup": {
       "bleed": 60
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "horn-bow",
@@ -9871,7 +9990,8 @@
     "baseDamage": {
       "physical": 65,
       "magic": 30
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "horned-warriors-greatsword",
@@ -9918,6 +10038,7 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 108
@@ -10007,7 +10128,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "icerind-hatchet",
@@ -10116,7 +10238,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 124
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "igons-greatbow",
@@ -10139,7 +10262,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 120
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "inquisitors-girandole",
@@ -10214,6 +10338,7 @@
       "dex": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -10277,7 +10402,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 101
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "iron-cleaver",
@@ -10360,7 +10486,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "iron-greatsword",
@@ -10443,7 +10570,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 149
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "iron-spear",
@@ -10526,7 +10654,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 114
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ivory-sickle",
@@ -10655,7 +10784,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 130
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "katar",
@@ -10675,6 +10805,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -10738,7 +10869,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 97
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "knights-greatsword",
@@ -10821,7 +10953,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 141
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lamenting-visage",
@@ -10925,7 +11058,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 123
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "large-club",
@@ -10998,7 +11132,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 131
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lazuli-glintstone-sword",
@@ -11114,10 +11249,12 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "lightning": 118
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lion-greatbow",
@@ -11223,7 +11360,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 140
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "longbow",
@@ -11246,7 +11384,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 80
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "longhaft-axe",
@@ -11329,7 +11468,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 146
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "longsword",
@@ -11412,7 +11552,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 110
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lordsworns-greatsword",
@@ -11495,7 +11636,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 136
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lordsworns-straight-sword",
@@ -11578,7 +11720,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lorettas-war-sickle",
@@ -11687,7 +11830,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 121
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lusats-glintstone-staff",
@@ -11793,7 +11937,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "madding-hand",
@@ -11817,6 +11962,7 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 53,
@@ -11985,7 +12131,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 79
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "malikeths-black-blade",
@@ -12094,7 +12241,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 112
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "marais-executioners-sword",
@@ -12174,7 +12322,8 @@
     },
     "boosts": [
       "finger-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "messmer-soldiers-axe",
@@ -12257,7 +12406,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 133
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "messmer-soldiers-spear",
@@ -12340,7 +12490,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 122
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "meteoric-ore-blade",
@@ -12477,7 +12628,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 116
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "miquellan-knights-sword",
@@ -12526,7 +12678,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 68
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "misericorde",
@@ -12609,7 +12762,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 92
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "mohgwyns-sacred-spear",
@@ -12721,7 +12875,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 134
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "monks-flamemace",
@@ -12804,7 +12959,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 126
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "moonrithylls-knight-sword",
@@ -12973,7 +13129,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nagakiba",
@@ -13059,7 +13216,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nanayas-torch",
@@ -13176,7 +13334,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nightrider-glaive",
@@ -13259,7 +13418,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 129
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nobles-estoc",
@@ -13342,7 +13502,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 104
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nobles-slender-sword",
@@ -13425,7 +13586,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 101
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "nox-flowing-hammer",
@@ -13582,7 +13744,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 142
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "onyx-lords-greatsword",
@@ -13654,6 +13817,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 101
@@ -13740,7 +13904,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 75
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "partisan",
@@ -13823,7 +13988,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 123
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "pata",
@@ -13842,6 +14008,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -13905,7 +14072,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 104
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "pests-glaive",
@@ -13988,7 +14156,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 120
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "pickaxe",
@@ -14071,7 +14240,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 144
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "pike",
@@ -14154,7 +14324,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "poisoned-hand",
@@ -14175,6 +14346,7 @@
       "arc": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 76
@@ -14291,7 +14463,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 156
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "prince-of-deaths-staff",
@@ -14319,7 +14492,8 @@
     },
     "boosts": [
       "death-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "pulley-bow",
@@ -14487,7 +14661,8 @@
     "baseDamage": {
       "physical": 122,
       "fire": 36
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rabbaths-cannon",
@@ -14617,7 +14792,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 96
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "raptor-talons",
@@ -14637,6 +14813,7 @@
       "dex": "C"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -14703,7 +14880,8 @@
     },
     "statusBuildup": {
       "bleed": 60
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "red-bears-claw",
@@ -14723,6 +14901,7 @@
       "dex": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 104
@@ -14752,7 +14931,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "reduvia",
@@ -14866,7 +15046,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "regalia-of-eochaid",
@@ -14916,6 +15097,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 103,
@@ -14961,6 +15143,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -15024,7 +15207,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ringed-finger",
@@ -15205,7 +15389,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 93
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rosus-axe",
@@ -15317,7 +15502,8 @@
     },
     "statusBuildup": {
       "rot": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rotten-crystal-spear",
@@ -15490,7 +15676,8 @@
     },
     "statusBuildup": {
       "rot": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rotten-staff",
@@ -15649,7 +15836,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 147
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "sacred-relic-sword",
@@ -15758,7 +15946,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 133
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "scavengers-curved-sword",
@@ -15844,7 +16033,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "scepter-of-the-all-knowing",
@@ -15953,7 +16143,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 106
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "scorpions-stinger",
@@ -16065,7 +16256,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "sentrys-torch",
@@ -16225,7 +16417,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 113
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "serpent-hunter",
@@ -16380,7 +16573,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 108
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "short-spear",
@@ -16463,7 +16657,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 112
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "short-sword",
@@ -16546,7 +16741,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 102
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "shortbow",
@@ -16569,7 +16765,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 65
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "shotel",
@@ -16652,7 +16849,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 96
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "silurias-tree",
@@ -16787,7 +16985,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 131
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "smithscript-cirque",
@@ -16811,6 +17010,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -16896,7 +17096,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 100
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "smithscript-dagger",
@@ -16920,6 +17121,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -17005,7 +17207,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 62
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "smithscript-greathammer",
@@ -17114,7 +17317,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 141
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "smithscript-spear",
@@ -17223,7 +17427,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 107
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "soldiers-crossbow",
@@ -17326,7 +17531,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 114
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "spear-of-the-impaler",
@@ -17372,6 +17578,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -17438,7 +17645,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "spiked-club",
@@ -17524,7 +17732,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "spiked-spear",
@@ -17610,7 +17819,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "spiraltree-seal",
@@ -17765,7 +17975,8 @@
     },
     "boosts": [
       "invisibility-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "staff-of-the-avatar",
@@ -17845,7 +18056,8 @@
     },
     "boosts": [
       "thorn-sorcery"
-    ]
+    ],
+    "takesAsh": true
   },
   {
     "id": "star-fist",
@@ -17865,6 +18077,7 @@
       "dex": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -17931,7 +18144,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "star-lined-sword",
@@ -17982,6 +18196,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 129,
@@ -18093,7 +18308,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 122
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "stone-sheathed-sword",
@@ -18212,7 +18428,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 99
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "sword-lance",
@@ -18295,7 +18512,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 132
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "sword-of-darkness",
@@ -18479,6 +18697,7 @@
       "int": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 70,
@@ -18572,7 +18791,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "tooth-whip",
@@ -18622,7 +18842,8 @@
     "baseDamage": {
       "physical": 54,
       "fire": 97
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "torchpole",
@@ -18781,7 +19002,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 155
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "trolls-hammer",
@@ -18890,7 +19112,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 119
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "twinned-knight-swords",
@@ -18973,7 +19196,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 122
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "uchigatana",
@@ -19059,7 +19283,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "urumi",
@@ -19142,7 +19367,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 101
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "varres-bouquet",
@@ -19218,6 +19444,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -19284,7 +19511,8 @@
     },
     "statusBuildup": {
       "poison": 72
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "veterans-prosthesis",
@@ -19304,6 +19532,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 83,
@@ -19394,7 +19623,8 @@
     },
     "statusBuildup": {
       "bleed": 55
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "vulgar-militia-shotel",
@@ -19477,7 +19707,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 121
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "vykes-war-spear",
@@ -19592,7 +19823,8 @@
     },
     "statusBuildup": {
       "bleed": 38
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "warhawks-talon",
@@ -19675,7 +19907,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 101
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "warped-axe",
@@ -19749,7 +19982,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 124
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "warpick",
@@ -19832,7 +20066,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 108
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "watchdogs-greatsword",
@@ -19915,7 +20150,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 142
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "watchdogs-staff",
@@ -20021,7 +20257,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 103
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "whip",
@@ -20104,7 +20341,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 103
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "wing-of-astel",
@@ -20291,6 +20529,7 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 141
-    }
+    },
+    "takesAsh": true
   }
 ]

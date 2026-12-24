@@ -34,8 +34,36 @@ Al terminar, Claude Code debe dar la **explicación para principiantes** y la **
 | TAREA-008 · Tarjetas y ficha de hechizo | Componente de tarjeta, hechizos que potencia cada catalizador y ficha de hechizo | 007 |
 | TAREA-009 · Etiquetas de builds en el editor | Buscador de los 700 objetos y etiquetas en el editor visual | — |
 | TAREA-010 · Sección Bosses | Bosses por región y zona, requisitos en frases y casilla de derrotado | — |
+| TAREA-011 · Importar ubicaciones | Gracias, bosses, sitio de cada objeto y casillas del mapa | — |
+| TAREA-012 · Mapa interactivo | Sección Mapa con capas, filtros y buscador | 011 |
+| TAREA-013 · Dónde está cada arma | Fragmento de mapa con la gracia más cercana e instrucciones | 012 |
+| TAREA-014 · Progreso | Marcador de progreso y motor de deducciones | 012 |
+| TAREA-015 · Constructor de builds | Buscador por etiquetas, atributos mínimos, clase y enlace | 014 |
+| TAREA-016 · Nombres y documentación | Nombres oficiales en español y README al día | 015 |
+| TAREA-025 · Estética de menú del juego | Tarjetas, tablas, casillas y fichas con el aspecto de los menús de Elden Ring | 016 |
+| TAREA-026 · Ver las fotos del juego | Fotos en fichas, tarjetas y Bosses, con el aro si no hay | 003 y 025 |
+| TAREA-027 · Avisos de requisitos y navegación | Avisos al marcar, secciones plegables y menú quieto | 014 y 025 |
 
-La 004 no toca código y se puede lanzar en paralelo con las demás. La 009 y la 010 son independientes entre sí.
+Las tareas 001 a 016 y 025 a 027 están hechas (en `done/`).
+
+## Código de referencia
+
+Desde la 011, el código va en `referencia/TAREA-NNN.patch`, ya probado, en lugar de copiado en el `.md`. Claude Code lo aplica con `git apply`, lo revisa y completa los pasos que no van en el parche. Cuando una tarea pase a `done/`, su parche se puede borrar.
+
+## Pendiente de especificar
+
+Funciones del README que todavía no tienen tarea escrita, en el orden propuesto:
+
+| Tarea | Qué falta | Qué la frena |
+| --- | --- | --- |
+| TAREA-017 · Ruta y «Se pierden» | Las dos secciones siguen «En construcción» | Nada en el código: el motor llega con la 014. Lucirá más con datos |
+| TAREA-018 · Sin spoilers en toda la web | Solo funcionará en Progreso; en Bosses y Mapa se ven todos los nombres | 014 |
+| TAREA-019 · Cenizas de guerra | El README las promete en el catálogo y no están importadas | — |
+| TAREA-020 · Guía de finales | `endings.yaml` está vacío y la sección, sin hacer | Datos de misiones |
+| TAREA-021 · Semillas Doradas y Lágrimas Sagradas | `collectibles.yaml` está vacío | Probar si salen de la misma fuente que la 011 |
+| TAREA-022 · Datos de Liurnia en adelante | Solo hay bosses y misiones de Necrolimbo, Península del Llanto y Velo Tormentoso | Trabajo de datos, por regiones, como la 004 |
+| TAREA-023 · Filtros de Bosses | Faltan región, nivel y accesible / bloqueado / perdido | 014 |
+| TAREA-024 · Tests en el navegador | La documentación habla de Playwright, pero no está instalado | — |
 
 ## Estados
 

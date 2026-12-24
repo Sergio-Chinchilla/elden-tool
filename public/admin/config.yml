@@ -1075,6 +1075,19 @@ collections:
                 label: Obligatorio para acabar el juego
                 widget: boolean
                 default: false
+              - name: marker
+                label: Punto en el mapa
+                hint: Dónde se pelea contra él.
+                widget: relation
+                required: false
+                collection: catalogo
+                file: puntos-boss
+                value_field: items.*.id
+                display_fields:
+                  - "{{items.*.label}}"
+                search_fields:
+                  - items.*.label
+                  - items.*.id
               - name: remembrance
                 label: Da un Recuerdo
                 widget: boolean
@@ -1362,6 +1375,12 @@ collections:
                   - items.*.name.es
                   - items.*.id
                 required: true
+              - name: amount
+                label: Cuántas da
+                widget: number
+                value_type: int
+                min: 2
+                required: false
               - *a6
               - *a7
               - name: implies
@@ -2010,6 +2029,19 @@ collections:
                       - items.*.name.es
                       - items.*.id
                     required: false
+                  - name: grace
+                    label: Gracia más cercana
+                    hint: Solo si la web todavía no sabe dónde está.
+                    widget: relation
+                    required: false
+                    collection: catalogo
+                    file: gracias
+                    value_field: items.*.id
+                    display_fields:
+                      - "{{items.*.label}}"
+                    search_fields:
+                      - items.*.label
+                      - items.*.id
                   - name: requires
                     label: Requisitos
                     hint: Lo que hay que haber hecho antes de poder conseguirlo.
@@ -3679,6 +3711,38 @@ collections:
       - name: indice
         label: Índice del catálogo
         file: public/admin/catalog-index.json
+        format: json
+        fields:
+          - name: items
+            label: Objetos
+            widget: list
+            root: true
+            fields:
+              - name: id
+                label: Id
+                widget: string
+              - name: label
+                label: Nombre
+                widget: string
+      - name: gracias
+        label: Lugares de gracia
+        file: public/admin/graces-index.json
+        format: json
+        fields:
+          - name: items
+            label: Objetos
+            widget: list
+            root: true
+            fields:
+              - name: id
+                label: Id
+                widget: string
+              - name: label
+                label: Nombre
+                widget: string
+      - name: puntos-boss
+        label: Puntos de boss
+        file: public/admin/boss-markers-index.json
         format: json
         fields:
           - name: items

@@ -26,8 +26,8 @@ import {
   type NpcState,
   type TagKind,
 } from "../src/model";
-import { buildCatalogIndex } from "./lib/cms-index";
-import { ROOT, loadGenerated } from "./lib/data";
+import { buildCatalogIndex, buildMapIndexes } from "./lib/cms-index";
+import { ROOT, loadGenerated, loadMap } from "./lib/data";
 
 // ---------------------------------------------------------------------------
 // Ajustes del repositorio y del inicio de sesión
@@ -317,6 +317,20 @@ const lostIfField = condition(
 
 // --- Etiquetas de builds (item-extras) ---------------------------------------
 
+/** Desplegable que lee uno de los índices generados (catálogo, gracias o puntos de boss). */
+const indexField = (name: string, label: string, file: string, hint: string, required: boolean): Field => ({
+  name,
+  label,
+  hint,
+  widget: "relation",
+  required,
+  collection: "catalogo",
+  file,
+  value_field: "items.*.id",
+  display_fields: ["{{items.*.label}}"],
+  search_fields: ["items.*.label", "items.*.id"],
+});
+
 /** Desplegable de un objeto del catálogo (armas, escudos, catalizadores y hechizos), con buscador. */
 const catalogItemField: Field = {
   name: "id",
@@ -346,6 +360,13 @@ const itemExtraFields: Field[] = [
     fields: [
       localized("description", "Descripción"),
       relation("zone", "Zona donde se consigue", "zones", { required: false }),
+      indexField(
+        "grace",
+        "Gracia más cercana",
+        "gracias",
+        "Solo si la web todavía no sabe dónde está.",
+        false,
+      ),
       condition("requires", "Requisitos", "Lo que hay que haber hecho antes de poder conseguirlo."),
       condition("lostIf", "Se pierde si…", "Lo que hace que ya no se pueda conseguir."),
       ...urlFields,
@@ -404,6 +425,28 @@ function dataFile(
         collapsed: true,
         summary,
         fields,
+      },
+    ],
+  };
+}
+
+/** Un índice generado (solo lectura) de public/admin. */
+function indexFile(name: string, label: string, file: string) {
+  return {
+    name,
+    label,
+    file: `public/admin/${file}`,
+    format: "json",
+    fields: [
+      {
+        name: "items",
+        label: "Objetos",
+        widget: "list",
+        root: true,
+        fields: [
+          { name: "id", label: "Id", widget: "string" },
+          { name: "label", label: "Nombre", widget: "string" },
+        ],
       },
     ],
   };
@@ -468,6 +511,7 @@ const config = {
                 widget: "boolean",
                 default: false,
               },
+              indexField("marker", "Punto en el mapa", "puntos-boss", "Dónde se pelea contra él.", false),
               { name: "remembrance", label: "Da un Recuerdo", widget: "boolean", default: false },
               levelRangeField,
             ],
@@ -476,7 +520,26 @@ const config = {
         ),
         dataFile("events", "Eventos del mundo", "evento", nodeFields("event", [])),
         dataFile("key-items", "Objetos clave", "objeto clave", nodeFields("key-item", [])),
-        dataFile("collectibles", "Coleccionables", "coleccionable", nodeFields("collectible", [], true)),
+        dataFile(
+          "collectibles",
+          "Coleccionables",
+          "coleccionable",
+          // Las semillas y lágrimas no están aquí: se importan (data/generated/collectibles.json).
+          nodeFields(
+            "collectible",
+            [
+              {
+                name: "amount",
+                label: "Cuántas da",
+                widget: "number",
+                value_type: "int",
+                min: 2,
+                required: false,
+              },
+            ],
+            true,
+          ),
+        ),
         dataFile(
           "quest-steps",
           "Pasos de misión",
@@ -558,24 +621,9 @@ const config = {
       label: "Índice del catálogo (generado)",
       hide: true,
       files: [
-        {
-          name: "indice",
-          label: "Índice del catálogo",
-          file: "public/admin/catalog-index.json",
-          format: "json",
-          fields: [
-            {
-              name: "items",
-              label: "Objetos",
-              widget: "list",
-              root: true,
-              fields: [
-                { name: "id", label: "Id", widget: "string" },
-                { name: "label", label: "Nombre", widget: "string" },
-              ],
-            },
-          ],
-        },
+        indexFile("indice", "Índice del catálogo", "catalog-index.json"),
+        indexFile("gracias", "Lugares de gracia", "graces-index.json"),
+        indexFile("puntos-boss", "Puntos de boss", "boss-markers-index.json"),
       ],
     },
   ],
@@ -583,11 +631,13 @@ const config = {
 
 // Índice del catálogo (lo lee el desplegable «Objeto»). Sale de data/generated.
 const generated = loadGenerated();
-if (generated.errors.length > 0) {
+const map = loadMap();
+if (generated.errors.length + map.errors.length > 0) {
   console.error("✖ data/generated no es válido: ejecuta npm run data:validate");
   process.exit(1);
 }
 const catalogIndex = buildCatalogIndex(Object.values(generated.data).flat());
+const mapIndexes = buildMapIndexes(map.data);
 
 const header =
   "# GENERADO por scripts/build-cms-config.ts — no lo edites a mano: cambia el script y ejecuta\n" +
@@ -596,5 +646,9 @@ const header =
 const outDir = join(ROOT, "public", "admin");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "config.yml"), header + stringify(config, { lineWidth: 0 }));
-writeFileSync(join(outDir, "catalog-index.json"), JSON.stringify(catalogIndex, null, 2) + "\n");
-console.log(`✔ public/admin/config.yml y catalog-index.json (${catalogIndex.length} objetos) generados`);
+const writeIndex = (file: string, list: unknown[]) =>
+  writeFileSync(join(outDir, file), JSON.stringify(list, null, 2) + "\n");
+writeIndex("catalog-index.json", catalogIndex);
+writeIndex("graces-index.json", mapIndexes.graces);
+writeIndex("boss-markers-index.json", mapIndexes.bossMarkers);
+console.log(`✔ public/admin/config.yml y 3 índices generados (${catalogIndex.length} objetos)`);

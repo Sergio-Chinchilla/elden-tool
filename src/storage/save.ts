@@ -12,7 +12,7 @@ export function createEmptySave(dataVersion: string): SaveFile {
     player: { name: "Mi partida", level: 1, stats: {} },
     completed: [],
     npcStates: {},
-    build: { items: [], affinities: {} },
+    build: { name: "", items: [], affinities: {}, ashes: {}, twoHanded: false },
     settings: { spoilerMode: true, language: DEFAULT_LANGUAGE },
   };
 }
@@ -42,8 +42,12 @@ export function parseSave(raw: unknown, knownIds?: ReadonlySet<string>): ParseRe
     npcStates: Object.fromEntries(Object.entries(save.npcStates).filter(([id]) => keep(id))),
     targetEnding: save.targetEnding && keep(save.targetEnding) ? save.targetEnding : undefined,
     build: {
+      ...save.build,
       items: save.build.items.filter(keep),
       affinities: Object.fromEntries(Object.entries(save.build.affinities).filter(([id]) => keep(id))),
+      ashes: Object.fromEntries(
+        Object.entries(save.build.ashes).filter(([weapon, ash]) => keep(weapon) && keep(ash)),
+      ),
     },
   };
   return { ok: true, save: cleaned, discardedIds: [...discarded] };

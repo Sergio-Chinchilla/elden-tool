@@ -2,30 +2,30 @@
 # kind: progress (agrupa nodos de progresión) | mechanic | theme | type | stat (catálogo de builds)
 
 # --- Progresión ---
-- { id: great-rune, kind: progress, name: { es: "Gran Runa", en: "Great Rune" } }
-- { id: remembrance, kind: progress, name: { es: "Recuerdo", en: "Remembrance" } }
-- { id: golden-seed, kind: progress, name: { es: "Semilla Dorada", en: "Golden Seed" } }
-- { id: sacred-tear, kind: progress, name: { es: "Lágrima Sagrada", en: "Sacred Tear" } }
+- { id: great-rune, kind: progress, name: { ca: "Gran Runa", es: "Gran Runa", en: "Great Rune" } }
+- { id: remembrance, kind: progress, name: { ca: "Record", es: "Recuerdo", en: "Remembrance" } }
+- { id: golden-seed, kind: progress, name: { ca: "Llavor Daurada", es: "Semilla Dorada", en: "Golden Seed" } }
+- { id: sacred-tear, kind: progress, name: { ca: "Llàgrima Sagrada", es: "Lágrima Sagrada", en: "Sacred Tear" } }
 
 # --- Mecánicas ---
-- { id: lightning, kind: mechanic, name: { es: "Rayo", en: "Lightning" } }
-- { id: fire, kind: mechanic, name: { es: "Fuego", en: "Fire" } }
-- { id: magic, kind: mechanic, name: { es: "Magia", en: "Magic" } }
-- { id: holy, kind: mechanic, name: { es: "Sagrado", en: "Holy" } }
-- { id: bleed, kind: mechanic, name: { es: "Sangrado", en: "Bleed" } }
-- { id: frost, kind: mechanic, name: { es: "Congelación", en: "Frostbite" } }
-- { id: poison, kind: mechanic, name: { es: "Veneno", en: "Poison" } }
-- { id: scarlet-rot, kind: mechanic, name: { es: "Podredumbre escarlata", en: "Scarlet Rot" } }
-- { id: sleep, kind: mechanic, name: { es: "Sueño", en: "Sleep" } }
-- { id: madness, kind: mechanic, name: { es: "Locura", en: "Madness" } }
-- { id: death-blight, kind: mechanic, name: { es: "Mortalidad", en: "Death Blight" } }
+- { id: lightning, kind: mechanic, name: { ca: "Llamp", es: "Rayo", en: "Lightning" } }
+- { id: fire, kind: mechanic, name: { ca: "Foc", es: "Fuego", en: "Fire" } }
+- { id: magic, kind: mechanic, name: { ca: "Màgia", es: "Magia", en: "Magic" } }
+- { id: holy, kind: mechanic, name: { ca: "Sagrat", es: "Sagrado", en: "Holy" } }
+- { id: bleed, kind: mechanic, name: { ca: "Hemorràgia", es: "Sangrado", en: "Bleed" } }
+- { id: frost, kind: mechanic, name: { ca: "Congelació", es: "Congelación", en: "Frostbite" } }
+- { id: poison, kind: mechanic, name: { ca: "Verí", es: "Veneno", en: "Poison" } }
+- { id: scarlet-rot, kind: mechanic, name: { ca: "Putrefacció escarlata", es: "Podredumbre escarlata", en: "Scarlet Rot" } }
+- { id: sleep, kind: mechanic, name: { ca: "Son", es: "Sueño", en: "Sleep" } }
+- { id: madness, kind: mechanic, name: { ca: "Bogeria", es: "Locura", en: "Madness" } }
+- { id: death-blight, kind: mechanic, name: { ca: "Plaga mortal", es: "Mortalidad", en: "Death Blight" } }
 
 # --- Temáticas (se asignan a mano) ---
-- { id: death, kind: theme, name: { es: "Muerte", en: "Death" } }
+- { id: death, kind: theme, name: { ca: "Mort", es: "Muerte", en: "Death" } }
 
 # --- Atributos ---
-- { id: stat-str, kind: stat, name: { es: "FUE", en: "STR" } }
-- { id: stat-dex, kind: stat, name: { es: "DES", en: "DEX" } }
-- { id: stat-int, kind: stat, name: { es: "INT", en: "INT" } }
-- { id: stat-fai, kind: stat, name: { es: "FE", en: "FAI" } }
-- { id: stat-arc, kind: stat, name: { es: "ARC", en: "ARC" } }
+- { id: stat-str, kind: stat, name: { ca: "FOR", es: "FUE", en: "STR" } }
+- { id: stat-dex, kind: stat, name: { ca: "DES", es: "DES", en: "DEX" } }
+- { id: stat-int, kind: stat, name: { ca: "INT", es: "INT", en: "INT" } }
+- { id: stat-fai, kind: stat, name: { ca: "FE", es: "FE", en: "FAI" } }
+- { id: stat-arc, kind: stat, name: { ca: "ARC", es: "ARC", en: "ARC" } }

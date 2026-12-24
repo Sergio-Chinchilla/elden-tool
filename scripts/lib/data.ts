@@ -4,11 +4,15 @@ import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import {
   CURATED_COLLECTIONS,
+  CollectibleSchema,
   GENERATED_COLLECTIONS,
   type CuratedCollectionName,
   type CuratedData,
   type GeneratedCollectionName,
   type GeneratedData,
+  MAP_FILES,
+  MapDataSchema,
+  type MapData,
 } from "../../src/model";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
@@ -76,6 +80,20 @@ export function loadCurated(dir = CURATED_DIR): LoadResult<CuratedData> {
   return { data: data as CuratedData, errors };
 }
 
+/**
+ * Los datos curados más los coleccionables importados (data/generated/collectibles.json, salida de
+ * import-locations): para la integridad y la web son nodos de progreso como los demás.
+ */
+export function loadProgress(dir = CURATED_DIR, generatedDir = GENERATED_DIR): LoadResult<CuratedData> {
+  const curated = loadCurated(dir);
+  const file = "generated/collectibles.json";
+  const path = join(generatedDir, "collectibles.json");
+  const raw: unknown = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
+  const imported = loadList(file, raw, CollectibleSchema, curated.errors);
+  curated.data.collectibles = [...curated.data.collectibles, ...imported];
+  return curated;
+}
+
 /** Lee data/generated/*.json (salida de scripts/import-catalog.ts). */
 export function loadGenerated(dir = GENERATED_DIR): LoadResult<GeneratedData> {
   const errors: LoadError[] = [];
@@ -97,4 +115,21 @@ export function loadGenerated(dir = GENERATED_DIR): LoadResult<GeneratedData> {
     data[name] = loadList(file, raw, schema, errors);
   }
   return { data: data as GeneratedData, errors };
+}
+
+/** Lee los datos del mapa (salida de import-locations.ts e import-map-tiles.ts). */
+export function loadMap(dir = GENERATED_DIR): LoadResult<MapData> {
+  const raw = Object.fromEntries(
+    Object.entries(MAP_FILES).map(([key, file]) => {
+      const path = join(dir, `${file}.json`);
+      return [key, existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as unknown) : []];
+    }),
+  );
+  const result = MapDataSchema.safeParse(raw);
+  if (result.success) return { data: result.data, errors: [] };
+  const errors = result.error.issues.map((i) => ({
+    file: `generated/${MAP_FILES[i.path[0] as keyof MapData] ?? "mapa"}.json`,
+    message: `${i.path.slice(1).join(".")}: ${i.message}`,
+  }));
+  return { data: { graces: [], bossMarkers: [], itemLocations: [], tiles: [] }, errors };
 }

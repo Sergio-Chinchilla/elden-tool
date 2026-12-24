@@ -30,3 +30,85 @@
     en: "Recommended route: step 4. Melina takes you there after you face Margit (even if you lose) and rest, or when you first rest in Liurnia or Caelid."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roundtable_Hold"
+
+- id: radahn-festival-started
+  kind: event
+  name: { es: Empieza el Festival de Radahn, en: The Radahn Festival begins }
+  dlc: base
+  region: caelid
+  requires:
+    mode: any
+    conditions:
+      - { type: zone, zone: altus-plateau-overworld, state: reached }
+      - { type: quest-step, step: blaidd-meet-siofra, state: done }
+      - { type: quest-step, step: iji-ask-about-jerren, state: done }
+  notes:
+    es: Se abre al activar un lugar de gracia de la Meseta Altus, al hablar de Radahn con Blaidd en el Río Siofra o al preguntar a Iji por Jerren. Sin el festival no se puede combatir contra Radahn.
+    en: It opens by lighting a grace on the Altus Plateau, by discussing Radahn with Blaidd in Siofra River, or by asking Iji about Jerren. Radahn cannot be fought before it.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Starscourge_Radahn
+
+- id: erdtree-burned
+  kind: event
+  name: { es: Quemar el Árbol Áureo, en: Burn the Erdtree }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: fire-giant, state: defeated }
+  notes:
+    es: Tras vencer al Gigante de Fuego, se prende el Árbol en la Forja de los Gigantes y se llega a Farum Azula.
+    en: After beating the Fire Giant, set the Erdtree alight at the Forge of the Giants; this takes you to Farum Azula.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crumbling_Farum_Azula
+
+- id: frenzied-flame-received
+  kind: event
+  name: { es: Recibir la Llama Frenética, en: Receive the Frenzied Flame }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: mohg-the-omen, state: defeated }
+  notes:
+    es: "Tras Mohg el Augurio, baja por la pared ilusoria hasta los Tres Dedos y entra sin armadura. Cierra los demás finales salvo que la retires con la Aguja de Miquella. VERIFICAR: si además hace falta haber vencido a Morgott."
+    en: After Mohg, the Omen, go down through the illusory wall to the Three Fingers and enter with no armor. It locks every other ending unless removed with Miquella's Needle.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Three_Fingers
+
+- id: frenzied-flame-removed
+  kind: event
+  name: { es: Eliminar la Llama Frenética, en: Remove the Frenzied Flame }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: frenzied-flame-received, state: happened }
+      - { type: item, item: miquellas-needle, state: obtained }
+      - { type: boss, boss: dragonlord-placidusax, state: defeated }
+  notes:
+    es: "Usa la Aguja de Miquella en la arena del Señor dragón Placidusax. Es irreversible y cierra el final de la Llama Frenética. VERIFICAR: que haga falta haber vencido antes a Placidusax."
+    en: Use Miquella's Needle in Dragonlord Placidusax's arena. It is permanent and closes the Frenzied Flame ending.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Miquella%27s_Needle
+
+- id: leyndell-turned-to-ash
+  kind: event
+  name: { es: Leyndell queda reducida a cenizas, en: Leyndell turns to ash }
+  dlc: base
+  region: leyndell
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: maliketh, state: defeated }
+  notes:
+    es: Ocurre al vencer a Maliketh. Sustituye a la capital del Reino por la capital cinérea y se pierde lo que quedara en la superficie.
+    en: Happens when Maliketh falls. The Ashen Capital replaces the Royal Capital, and anything left above ground is lost.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Leyndell,_Ashen_Capital

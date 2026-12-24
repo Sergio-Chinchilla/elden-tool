@@ -1,0 +1,1067 @@
+diff --git a/data/i18n/ca.json b/data/i18n/ca.json
+index 3c505b4..396065e 100644
+--- a/data/i18n/ca.json
++++ b/data/i18n/ca.json
+@@ -326,5 +326,36 @@
+   "direction.s": "al sud",
+   "direction.sw": "al sud-oest",
+   "direction.w": "a l'oest",
+-  "direction.nw": "al nord-oest"
++  "direction.nw": "al nord-oest",
++  "progress.player": "El teu personatge · nivell {level}",
++  "progress.level": "Nivell",
++  "progress.what": "Què vols marcar",
++  "progress.statusFilter": "Estat",
++  "progress.tab.zone": "Zones",
++  "progress.tab.boss": "Bosses",
++  "progress.tab.event": "Esdeveniments",
++  "progress.tab.key-item": "Objectes clau",
++  "progress.tab.collectible": "Col·leccionables",
++  "progress.tab.quest-step": "Missions",
++  "progress.filter.all": "Tots",
++  "progress.filter.available": "Disponibles",
++  "progress.filter.completed": "Fets",
++  "progress.filter.locked": "Bloquejats",
++  "progress.filter.lost": "Perduts",
++  "progress.status.completed": "Fet",
++  "progress.status.deduced": "Deduït",
++  "progress.status.available": "Disponible",
++  "progress.status.locked": "Bloquejat",
++  "progress.status.lost": "Perdut",
++  "progress.deducedFrom": "Es dona per fet perquè has marcat: {name}.",
++  "progress.lostNpc": "Ja no pots: la missió de {name} ha acabat malament.",
++  "progress.lostBecause": "Ja no pots, per això:",
++  "progress.lockedBecause": "Et falta:",
++  "progress.npcState": "Estat de {name}",
++  "progress.npc.alive": "Viu",
++  "progress.npc.hostile": "Hostil",
++  "progress.npc.dead": "Mort",
++  "progress.npc.quest-completed": "Missió completada",
++  "progress.npc.quest-failed": "Missió fallida",
++  "progress.empty": "No hi ha res amb aquest filtre."
+ }
+diff --git a/data/i18n/en.json b/data/i18n/en.json
+index 66d313c..4ca0569 100644
+--- a/data/i18n/en.json
++++ b/data/i18n/en.json
+@@ -326,5 +326,36 @@
+   "direction.s": "south",
+   "direction.sw": "southwest",
+   "direction.w": "west",
+-  "direction.nw": "northwest"
++  "direction.nw": "northwest",
++  "progress.player": "Your character · level {level}",
++  "progress.level": "Level",
++  "progress.what": "What to track",
++  "progress.statusFilter": "Status",
++  "progress.tab.zone": "Areas",
++  "progress.tab.boss": "Bosses",
++  "progress.tab.event": "Events",
++  "progress.tab.key-item": "Key items",
++  "progress.tab.collectible": "Collectibles",
++  "progress.tab.quest-step": "Quests",
++  "progress.filter.all": "All",
++  "progress.filter.available": "Available",
++  "progress.filter.completed": "Done",
++  "progress.filter.locked": "Locked",
++  "progress.filter.lost": "Lost",
++  "progress.status.completed": "Done",
++  "progress.status.deduced": "Deduced",
++  "progress.status.available": "Available",
++  "progress.status.locked": "Locked",
++  "progress.status.lost": "Lost",
++  "progress.deducedFrom": "Assumed because you marked: {name}.",
++  "progress.lostNpc": "No longer possible: {name}'s quest has failed.",
++  "progress.lostBecause": "No longer possible because of this:",
++  "progress.lockedBecause": "Still needed:",
++  "progress.npcState": "{name}'s state",
++  "progress.npc.alive": "Alive",
++  "progress.npc.hostile": "Hostile",
++  "progress.npc.dead": "Dead",
++  "progress.npc.quest-completed": "Quest completed",
++  "progress.npc.quest-failed": "Quest failed",
++  "progress.empty": "Nothing matches this filter."
+ }
+diff --git a/data/i18n/es.json b/data/i18n/es.json
+index e659b0b..85edcf8 100644
+--- a/data/i18n/es.json
++++ b/data/i18n/es.json
+@@ -326,5 +326,36 @@
+   "direction.s": "al sur",
+   "direction.sw": "al suroeste",
+   "direction.w": "al oeste",
+-  "direction.nw": "al noroeste"
++  "direction.nw": "al noroeste",
++  "progress.player": "Tu personaje · nivel {level}",
++  "progress.level": "Nivel",
++  "progress.what": "Qué quieres marcar",
++  "progress.statusFilter": "Estado",
++  "progress.tab.zone": "Zonas",
++  "progress.tab.boss": "Bosses",
++  "progress.tab.event": "Eventos",
++  "progress.tab.key-item": "Objetos clave",
++  "progress.tab.collectible": "Coleccionables",
++  "progress.tab.quest-step": "Misiones",
++  "progress.filter.all": "Todos",
++  "progress.filter.available": "Disponibles",
++  "progress.filter.completed": "Hechos",
++  "progress.filter.locked": "Bloqueados",
++  "progress.filter.lost": "Perdidos",
++  "progress.status.completed": "Hecho",
++  "progress.status.deduced": "Deducido",
++  "progress.status.available": "Disponible",
++  "progress.status.locked": "Bloqueado",
++  "progress.status.lost": "Perdido",
++  "progress.deducedFrom": "Se da por hecho porque has marcado: {name}.",
++  "progress.lostNpc": "Ya no puedes: la misión de {name} ha terminado mal.",
++  "progress.lostBecause": "Ya no puedes, por esto:",
++  "progress.lockedBecause": "Te falta:",
++  "progress.npcState": "Estado de {name}",
++  "progress.npc.alive": "Vivo",
++  "progress.npc.hostile": "Hostil",
++  "progress.npc.dead": "Muerto",
++  "progress.npc.quest-completed": "Misión completada",
++  "progress.npc.quest-failed": "Misión fallida",
++  "progress.empty": "No hay nada con este filtro."
+ }
+diff --git a/src/App.tsx b/src/App.tsx
+index 1bacba8..72cbda6 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -5,6 +5,7 @@ import { I18nProvider, translate } from "./i18n";
+ import { DEFAULT_LANGUAGE } from "./model";
+ import { Layout } from "./components/Layout";
+ import { BossesPage } from "./pages/BossesPage";
++import { ProgressPage } from "./pages/ProgressPage";
+ import { SpellPage } from "./pages/SpellPage";
+ import { SpellsPage } from "./pages/SpellsPage";
+ import { WeaponPage } from "./pages/WeaponPage";
+@@ -21,6 +22,7 @@ const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.M
+ 
+ /** Secciones ya implementadas; el resto muestra «En construcción». */
+ const PAGES: Record<string, ReactElement> = {
++  progress: <ProgressPage />,
+   bosses: <BossesPage />,
+   map: (
+     <Suspense fallback={null}>
+diff --git a/src/components/progress/NodeRow.tsx b/src/components/progress/NodeRow.tsx
+new file mode 100644
+index 0000000..f3ff313
+--- /dev/null
++++ b/src/components/progress/NodeRow.tsx
+@@ -0,0 +1,55 @@
++import type { NodeResult } from "../../engine";
++import { useNameOf } from "../../hooks/useNameOf";
++import { useI18n, type MessageKey } from "../../i18n";
++import type { ProgressNode } from "../../model";
++import { describeCondition } from "../../progress/describe";
++import { ConditionView } from "../ConditionView";
++
++interface Props {
++  node: ProgressNode;
++  result: NodeResult;
++  /** true: el modo sin spoilers oculta el nombre. */
++  hidden: boolean;
++  onToggle: (id: string, done: boolean) => void;
++}
++
++/** Una línea de «Progreso»: casilla, nombre, estado y el motivo si está bloqueado o perdido. */
++export function NodeRow({ node, result, hidden, onToggle }: Props) {
++  const { t, l } = useI18n();
++  const nameOf = useNameOf();
++  const name = hidden ? "???" : l(node.name);
++  const deduced = result.deducedFrom !== undefined;
++
++  return (
++    <li className={`node-row is-${result.status}`}>
++      <label className="node-check">
++        <input
++          type="checkbox"
++          checked={result.status === "completed"}
++          // Lo deducido no se puede desmarcar aquí: hay que desmarcar aquello de lo que se deduce.
++          disabled={deduced}
++          onChange={(e) => onToggle(node.id, e.target.checked)}
++        />
++        <span>{name}</span>
++      </label>
++      <span className={`badge status-${result.status}`}>
++        {t((deduced ? "progress.status.deduced" : `progress.status.${result.status}`) as MessageKey)}
++      </span>
++      {!hidden && (
++        <div className="node-why">
++          {deduced && <p>{t("progress.deducedFrom", { name: nameOf(result.deducedFrom!) })}</p>}
++          {result.lostNpc && <p>{t("progress.lostNpc", { name: nameOf(result.lostNpc) })}</p>}
++          {result.because && (
++            <>
++              <p>{t(result.status === "lost" ? "progress.lostBecause" : "progress.lockedBecause")}</p>
++              <ConditionView condition={describeCondition(result.because, nameOf)} />
++            </>
++          )}
++          {node.kind === "quest-step" && node.notes && result.status === "available" && (
++            <p>{l(node.notes)}</p>
++          )}
++        </div>
++      )}
++    </li>
++  );
++}
+diff --git a/src/components/progress/PlayerPanel.tsx b/src/components/progress/PlayerPanel.tsx
+new file mode 100644
+index 0000000..ab4c3cd
+--- /dev/null
++++ b/src/components/progress/PlayerPanel.tsx
+@@ -0,0 +1,52 @@
++import { useI18n } from "../../i18n";
++import { labelKey } from "../../catalog/labels";
++import { STATS, type Player, type Stat } from "../../model";
++import { useSave } from "../../state/SaveContext";
++
++const clamp = (text: string, max: number) => Math.min(max, Math.max(1, Math.round(Number(text) || 1)));
++
++/** Nivel y atributos del personaje. Se usan en los requisitos de nivel y en el constructor de builds. */
++export function PlayerPanel() {
++  const { t } = useI18n();
++  const { save, update } = useSave();
++  const { player } = save;
++  const set = (change: Partial<Player>) => update((s) => ({ ...s, player: { ...s.player, ...change } }));
++  const setStat = (stat: Stat, text: string) => {
++    const stats = { ...player.stats };
++    if (text === "") delete stats[stat];
++    else stats[stat] = clamp(text, 99);
++    set({ stats });
++  };
++  return (
++    <details className="panel player-panel">
++      <summary>{t("progress.player", { level: player.level })}</summary>
++      <div className="player-fields">
++        <label className="field">
++          {t("progress.level")}
++          <input
++            type="number"
++            inputMode="numeric"
++            min={1}
++            max={713}
++            value={player.level}
++            onFocus={(e) => e.target.select()}
++            onChange={(e) => set({ level: clamp(e.target.value, 713) })}
++          />
++        </label>
++        {STATS.map((stat) => (
++          <label key={stat} className="field">
++            {t(labelKey("stat", stat))}
++            <input
++              type="number"
++              inputMode="numeric"
++              min={1}
++              max={99}
++              value={player.stats[stat] ?? ""}
++              onChange={(e) => setStat(stat, e.target.value)}
++            />
++          </label>
++        ))}
++      </div>
++    </details>
++  );
++}
+diff --git a/src/engine/index.ts b/src/engine/index.ts
+index fa91892..79470c9 100644
+--- a/src/engine/index.ts
++++ b/src/engine/index.ts
+@@ -1,9 +1,194 @@
+ /**
+- * Motor de progresión (fase 1). Código puro, sin React, cubierto por tests.
++ * Motor de progresión. Código puro, sin React, cubierto por tests (DOCUMENTATION.md §4).
+  *
+- * Previsto (DOCUMENTATION.md §4):
+- *   - closeImplications(): conjunto efectivo de nodos completados (implies + requires simples)
+- *   - nodeStatus(): completed | lost | available | locked, con explicación del motivo
+- *   - suggestedRoute(), nextBosses(), endingGuide()
++ * Entrada: los datos (nodos y NPC) y lo que el usuario ha marcado.
++ * Salida: qué está hecho, qué se deduce, qué está disponible, bloqueado o perdido, y por qué.
+  */
++import {
++  simpleRequirement,
++  type Check,
++  type Condition,
++  type Npc,
++  type NpcState,
++  type ProgressNode,
++} from "../model";
++
+ export type NodeStatus = "completed" | "lost" | "available" | "locked";
++
++export interface PlayerState {
++  /** Ids marcados por el usuario. */
++  completed: readonly string[];
++  npcStates: Readonly<Record<string, NpcState>>;
++  level: number;
++}
++
++export interface NodeResult {
++  status: NodeStatus;
++  /** Id del nodo del que se deduce; undefined si lo ha marcado el usuario o no está completado. */
++  deducedFrom?: string;
++  /** Si está bloqueado o perdido: la parte de la condición que lo explica. */
++  because?: Condition;
++  /** Perdido porque la misión de este NPC ha terminado mal. */
++  lostNpc?: string;
++}
++
++export interface Progress {
++  nodes: Map<string, NodeResult>;
++  npcs: Map<string, NpcState>;
++}
++
++/**
++ * Cierre de implicaciones: a partir de lo marcado, todo lo que se da por hecho.
++ * Devuelve cada nodo completado con el nodo del que se deduce (undefined = marcado a mano).
++ *
++ * De un nodo completado se deducen: sus `implies`, su requisito simple (una única comprobación
++ * positiva) y la zona donde está, con sus zonas contenedoras.
++ */
++export function closeImplications(
++  nodes: ReadonlyMap<string, ProgressNode>,
++  marked: readonly string[],
++): Map<string, string | undefined> {
++  const done = new Map<string, string | undefined>();
++  const queue: string[] = [];
++  for (const id of marked)
++    if (nodes.has(id) && !done.has(id)) {
++      done.set(id, undefined);
++      queue.push(id);
++    }
++  for (let i = 0; i < queue.length; i++) {
++    const id = queue[i]!;
++    const node = nodes.get(id)!;
++    const implied = [
++      ...(node.implies ?? []),
++      simpleRequirement(node.requires),
++      node.zone,
++      node.kind === "zone" ? node.parent : undefined,
++    ];
++    for (const next of implied)
++      if (next && nodes.has(next) && !done.has(next)) {
++        done.set(next, id);
++        queue.push(next);
++      }
++  }
++  return done;
++}
++
++interface Facts {
++  isDone: (id: string) => boolean;
++  npcState: (id: string) => NpcState;
++  countTag: (tag: string) => number;
++  level: number;
++}
++
++function checkHolds(check: Check, facts: Facts): boolean {
++  switch (check.type) {
++    case "boss":
++      return facts.isDone(check.boss) === (check.state === "defeated");
++    case "zone":
++      return facts.isDone(check.zone) === (check.state === "reached");
++    case "event":
++      return facts.isDone(check.event) === (check.state === "happened");
++    case "item":
++      return facts.isDone(check.item) === (check.state === "obtained");
++    case "quest-step":
++      return facts.isDone(check.step) === (check.state === "done");
++    case "npc": {
++      const state = facts.npcState(check.npc);
++      // "Vivo" también vale si su misión ha terminado, bien o mal, mientras siga siendo amistoso.
++      if (check.state === "alive") return state !== "dead" && state !== "hostile";
++      return state === check.state;
++    }
++    case "count":
++      return facts.countTag(check.tag) >= check.gte;
++    case "level":
++      return facts.level >= check.gte;
++  }
++}
++
++export function conditionHolds(condition: Condition, facts: Facts): boolean {
++  const holds = (c: Condition["conditions"][number]) =>
++    c.type === "group" ? conditionHolds(c, facts) : checkHolds(c, facts);
++  return condition.mode === "all" ? condition.conditions.every(holds) : condition.conditions.some(holds);
++}
++
++/** La parte de la condición que se cumple (`met`) o que falta (`!met`), con la misma estructura. */
++function part(condition: Condition, facts: Facts, met: boolean): Condition {
++  return {
++    mode: condition.mode,
++    conditions: condition.conditions.filter(
++      (c) => (c.type === "group" ? conditionHolds(c, facts) : checkHolds(c, facts)) === met,
++    ),
++  };
++}
++
++export function computeProgress(
++  nodeList: readonly ProgressNode[],
++  npcList: readonly Npc[],
++  player: PlayerState,
++): Progress {
++  const nodes = new Map(nodeList.map((n) => [n.id, n]));
++  const done = closeImplications(nodes, player.completed);
++
++  const tagCounts = new Map<string, number>();
++  for (const id of done.keys())
++    for (const tag of nodes.get(id)?.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
++
++  // Estado de los NPC en dos pasos: primero lo que dice el usuario y después lo que se deduce de
++  // `failsIf`, mirando solo lo primero. Así dos misiones que dependen una de otra no forman un bucle.
++  const baseFacts: Facts = {
++    isDone: (id) => done.has(id),
++    npcState: (id) => player.npcStates[id] ?? "alive",
++    countTag: (tag) => tagCounts.get(tag) ?? 0,
++    level: player.level,
++  };
++  const npcs = new Map<string, NpcState>();
++  for (const npc of npcList) {
++    const saved = player.npcStates[npc.id];
++    const allDone = npc.questSteps.length > 0 && npc.questSteps.every((s) => done.has(s));
++    const deduced: NpcState = allDone
++      ? "quest-completed"
++      : npc.failsIf && conditionHolds(npc.failsIf, baseFacts)
++        ? "quest-failed"
++        : "alive";
++    npcs.set(npc.id, saved && saved !== "alive" ? saved : deduced);
++  }
++  const facts: Facts = { ...baseFacts, npcState: (id) => npcs.get(id) ?? "alive" };
++
++  const results = new Map<string, NodeResult>();
++  for (const node of nodeList) {
++    if (done.has(node.id)) {
++      const from = done.get(node.id);
++      results.set(node.id, { status: "completed", ...(from ? { deducedFrom: from } : {}) });
++      continue;
++    }
++    const npcState = node.kind === "quest-step" ? facts.npcState(node.npc) : undefined;
++    if (node.lostIf && conditionHolds(node.lostIf, facts))
++      results.set(node.id, { status: "lost", because: part(node.lostIf, facts, true) });
++    else if (node.kind === "quest-step" && (npcState === "dead" || npcState === "quest-failed"))
++      results.set(node.id, { status: "lost", lostNpc: node.npc });
++    else if (node.requires && !conditionHolds(node.requires, facts))
++      results.set(node.id, { status: "locked", because: part(node.requires, facts, false) });
++    else results.set(node.id, { status: "available" });
++  }
++  return { nodes: results, npcs };
++}
++
++/** Ids de todo lo completado, marcado o deducido. */
++export function doneIds(progress: Progress): Set<string> {
++  return new Set([...progress.nodes].filter(([, r]) => r.status === "completed").map(([id]) => id));
++}
++
++/**
++ * Modo sin spoilers: hasta qué nivel de spoiler ha llegado la partida (el más alto entre lo completado).
++ * Un nodo bloqueado de un nivel superior se muestra como «???».
++ */
++export function reachedTier(nodeList: readonly ProgressNode[], progress: Progress): number {
++  return nodeList.reduce(
++    (tier, n) => (progress.nodes.get(n.id)?.status === "completed" ? Math.max(tier, n.spoilerTier) : tier),
++    0,
++  );
++}
++
++export function isSpoiler(node: ProgressNode, progress: Progress, tier: number): boolean {
++  return progress.nodes.get(node.id)?.status === "locked" && node.spoilerTier > tier;
++}
+diff --git a/src/hooks/useNameOf.ts b/src/hooks/useNameOf.ts
+new file mode 100644
+index 0000000..e41daf2
+--- /dev/null
++++ b/src/hooks/useNameOf.ts
+@@ -0,0 +1,19 @@
++import { useMemo } from "react";
++import { localize, useI18n } from "../i18n";
++import type { Localized } from "../model";
++import type { NameOf } from "../progress/describe";
++import { useGameData } from "../state/GameDataContext";
++
++/** Nombre de cualquier registro por su id, en el idioma actual (para las frases de condiciones). */
++export function useNameOf(): NameOf {
++  const { language } = useI18n();
++  const { nodes, npcs, tags } = useGameData();
++  return useMemo(() => {
++    const names = new Map<string, Localized>();
++    for (const x of [...nodes, ...npcs, ...tags]) names.set(x.id, x.name);
++    return (id) => {
++      const name = names.get(id);
++      return name ? localize(name, language) : id;
++    };
++  }, [nodes, npcs, tags, language]);
++}
+diff --git a/src/hooks/useProgress.ts b/src/hooks/useProgress.ts
+new file mode 100644
+index 0000000..1cd7a23
+--- /dev/null
++++ b/src/hooks/useProgress.ts
+@@ -0,0 +1,39 @@
++import { useMemo } from "react";
++import { computeProgress, doneIds, reachedTier } from "../engine";
++import type { NpcState } from "../model";
++import { useGameData } from "../state/GameDataContext";
++import { useSave } from "../state/SaveContext";
++
++/** Progreso calculado de la partida actual y las acciones para cambiarlo. */
++export function useProgress() {
++  const { nodes, npcs } = useGameData();
++  const { save, update } = useSave();
++  const { completed, npcStates } = save;
++  const { level } = save.player;
++
++  const progress = useMemo(
++    () => computeProgress(nodes, npcs, { completed, npcStates, level }),
++    [nodes, npcs, completed, npcStates, level],
++  );
++  const tier = useMemo(() => reachedTier(nodes, progress), [nodes, progress]);
++
++  /** Todo lo completado, también lo deducido. */
++  const done = useMemo(() => doneIds(progress), [progress]);
++
++  /** Marca o desmarca un nodo. Solo se guarda lo que marca el usuario; lo deducido se recalcula. */
++  const toggle = (id: string, isDone: boolean) =>
++    update((s) => ({
++      ...s,
++      completed: isDone ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
++    }));
++
++  const setNpcState = (id: string, state: NpcState) =>
++    update((s) => {
++      const next = { ...s.npcStates };
++      if (state === "alive") delete next[id];
++      else next[id] = state;
++      return { ...s, npcStates: next };
++    });
++
++  return { progress, done, tier, toggle, setNpcState };
++}
+diff --git a/src/pages/BossesPage.tsx b/src/pages/BossesPage.tsx
+index abb342f..cd983a5 100644
+--- a/src/pages/BossesPage.tsx
++++ b/src/pages/BossesPage.tsx
+@@ -2,8 +2,9 @@ import { useMemo } from "react";
+ import { useSearchParams } from "react-router-dom";
+ import { ChoiceChips } from "../components/ChoiceChips";
+ import { ConditionView } from "../components/ConditionView";
++import { useNameOf } from "../hooks/useNameOf";
++import { useProgress } from "../hooks/useProgress";
+ import { useI18n } from "../i18n";
+-import type { Localized } from "../model";
+ import {
+   BOSS_SCOPES,
+   DEFAULT_BOSS_FILTERS,
+@@ -14,7 +15,6 @@ import {
+ } from "../progress/bosses";
+ import { describeCondition } from "../progress/describe";
+ import { useGameData } from "../state/GameDataContext";
+-import { useSave } from "../state/SaveContext";
+ 
+ /** Lee los filtros de la URL (?q=…&scope=mandatory&hideDefeated=1). */
+ function parseFilters(params: URLSearchParams): BossFilters {
+@@ -36,36 +36,20 @@ function toParams(f: BossFilters): URLSearchParams {
+ 
+ export function BossesPage() {
+   const { t, l, language } = useI18n();
+-  const { nodes, regions, npcs, tags } = useGameData();
+-  const { save, update } = useSave();
++  const { nodes, regions } = useGameData();
++  const { progress: state, done: completed, toggle } = useProgress();
+   const [params, setParams] = useSearchParams();
+   const filters = useMemo(() => parseFilters(params), [params]);
+-  const completed = useMemo(() => new Set(save.completed), [save.completed]);
+   const groups = useMemo(
+     () => groupBosses(nodes, regions, filters, completed, language),
+     [nodes, regions, filters, completed, language],
+   );
+   const progress = bossProgress(nodes, completed);
+ 
+-  /** Nombre de cualquier registro por id, para las frases de requisitos. */
+-  const nameOf = useMemo(() => {
+-    const names = new Map<string, Localized>();
+-    for (const x of [...nodes, ...npcs, ...tags]) names.set(x.id, x.name);
+-    return (id: string) => {
+-      const name = names.get(id);
+-      return name ? l(name) : id;
+-    };
+-  }, [nodes, npcs, tags, l]);
++  const nameOf = useNameOf();
+ 
+   const set = (next: Partial<BossFilters>) => setParams(toParams({ ...filters, ...next }), { replace: true });
+ 
+-  /** Marca o desmarca un boss como derrotado (se guarda en la partida, como el resto del progreso). */
+-  const toggle = (id: string, defeated: boolean) =>
+-    update((s) => ({
+-      ...s,
+-      completed: defeated ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
+-    }));
+-
+   return (
+     <section className="page bosses-page" aria-labelledby="bosses-title">
+       <h2 id="bosses-title" className="page-title">
+@@ -130,6 +114,8 @@ export function BossesPage() {
+                           <input
+                             type="checkbox"
+                             checked={defeated}
++                            // Deducido de otra cosa marcada: se cambia en «Progreso».
++                            disabled={state.nodes.get(boss.id)?.deducedFrom !== undefined}
+                             onChange={(e) => toggle(boss.id, e.target.checked)}
+                           />
+                           <span className="visually-hidden">{t("bosses.markDefeated", { name })}</span>
+diff --git a/src/pages/MapPage.tsx b/src/pages/MapPage.tsx
+index a8922b8..ecc2a47 100644
+--- a/src/pages/MapPage.tsx
++++ b/src/pages/MapPage.tsx
+@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
+ import { ChoiceChips } from "../components/ChoiceChips";
+ import { GameMap } from "../components/map/GameMap";
+ import { useMapData } from "../hooks/useMapData";
++import { useProgress } from "../hooks/useProgress";
+ import { useI18n, type MessageKey } from "../i18n";
+ import { describePlace } from "../map/directions";
+ import { LAYER_COLORS } from "../map/leaflet";
+@@ -20,7 +21,6 @@ import {
+ import { MAP_IDS, type MapData } from "../model";
+ import { isBoss } from "../progress/bosses";
+ import { useGameData } from "../state/GameDataContext";
+-import { useSave } from "../state/SaveContext";
+ 
+ /** La lista de resultados no pasa de aquí: para más, se filtra o se usa el mapa. */
+ const MAX_LIST = 60;
+@@ -48,12 +48,11 @@ export function MapPage() {
+ function MapExplorer({ data }: { data: MapData }) {
+   const { t, n, language } = useI18n();
+   const { items, nodes } = useGameData();
+-  const { save, update } = useSave();
++  const { done: completed, toggle: toggleBoss } = useProgress();
+   const [params, setParams] = useSearchParams();
+   const filters = useMemo(() => parseMapFilters(params), [params]);
+   const pinKey = params.get("pin");
+ 
+-  const completed = useMemo(() => new Set(save.completed), [save.completed]);
+   const all = useMemo(
+     () => buildPins(data, items, nodes.filter(isBoss), completed),
+     [data, items, nodes, completed],
+@@ -80,12 +79,6 @@ function MapExplorer({ data }: { data: MapData }) {
+   const toggleLayer = (layer: Layer, on: boolean) =>
+     set({ layers: on ? [...filters.layers, layer] : filters.layers.filter((l) => l !== layer) });
+ 
+-  const toggleBoss = (id: string, defeated: boolean) =>
+-    update((s) => ({
+-      ...s,
+-      completed: defeated ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
+-    }));
+-
+   return (
+     <>
+       <div className="map-toolbar" role="search">
+diff --git a/src/pages/ProgressPage.tsx b/src/pages/ProgressPage.tsx
+new file mode 100644
+index 0000000..bdc0487
+--- /dev/null
++++ b/src/pages/ProgressPage.tsx
+@@ -0,0 +1,111 @@
++import { useMemo } from "react";
++import { useSearchParams } from "react-router-dom";
++import { ChoiceChips } from "../components/ChoiceChips";
++import { NodeRow } from "../components/progress/NodeRow";
++import { PlayerPanel } from "../components/progress/PlayerPanel";
++import { isSpoiler } from "../engine";
++import { useProgress } from "../hooks/useProgress";
++import { useI18n, type MessageKey } from "../i18n";
++import { NPC_STATES, type NpcState } from "../model";
++import {
++  PROGRESS_TABS,
++  STATUS_FILTERS,
++  countDone,
++  groupByRegion,
++  type ProgressTab,
++  type StatusFilter,
++} from "../progress/groups";
++import { useGameData } from "../state/GameDataContext";
++import { useSave } from "../state/SaveContext";
++
++const oneOf = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
++  values.find((v) => v === value) ?? fallback;
++
++export function ProgressPage() {
++  const { t, l } = useI18n();
++  const { nodes, regions, npcs } = useGameData();
++  const { save } = useSave();
++  const { progress, tier, toggle, setNpcState } = useProgress();
++  const [params, setParams] = useSearchParams();
++  const tab = oneOf<ProgressTab>(PROGRESS_TABS, params.get("tab"), "zone");
++  const status = oneOf<StatusFilter>(STATUS_FILTERS, params.get("status"), "all");
++  const go = (next: { tab?: ProgressTab; status?: StatusFilter }) =>
++    setParams({ tab, status, ...next }, { replace: true });
++
++  const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
++  const groups = useMemo(
++    () => groupByRegion(nodes, regions, progress, tab, status),
++    [nodes, regions, progress, tab, status],
++  );
++  const hidden = (id: string) => save.settings.spoilerMode && isSpoiler(byId.get(id)!, progress, tier);
++  const row = (id: string) => (
++    <NodeRow
++      key={id}
++      node={byId.get(id)!}
++      result={progress.nodes.get(id)!}
++      hidden={hidden(id)}
++      onToggle={toggle}
++    />
++  );
++  const visible = (id: string) => status === "all" || progress.nodes.get(id)?.status === status;
++  const quests = npcs.filter((npc) => npc.questSteps.some(visible));
++  const empty = tab === "quest-step" ? quests.length === 0 : groups.length === 0;
++
++  return (
++    <section className="page progress-page" aria-labelledby="progress-title">
++      <h2 id="progress-title" className="page-title">
++        {t("nav.progress")}
++      </h2>
++      <p className="page-lead">{t("section.progress")}</p>
++
++      <PlayerPanel />
++
++      <ChoiceChips
++        legend={t("progress.what")}
++        value={tab}
++        onChange={(next) => go({ tab: next })}
++        options={PROGRESS_TABS.map((kind) => {
++          const { done, total } = countDone(nodes, progress, kind);
++          return { value: kind, label: `${t(`progress.tab.${kind}` as MessageKey)} ${done}/${total}` };
++        })}
++      />
++      <ChoiceChips
++        legend={t("progress.statusFilter")}
++        value={status}
++        onChange={(next) => go({ status: next })}
++        options={STATUS_FILTERS.map((s) => ({ value: s, label: t(`progress.filter.${s}` as MessageKey) }))}
++      />
++
++      {empty && <p className="panel muted">{t("progress.empty")}</p>}
++
++      {tab === "quest-step"
++        ? quests.map((npc) => {
++            const state = progress.npcs.get(npc.id) ?? "alive";
++            return (
++              <section key={npc.id} className="progress-group">
++                <div className="progress-group-head">
++                  <h3>{l(npc.name)}</h3>
++                  <label className="field-inline field">
++                    <span className="visually-hidden">{t("progress.npcState", { name: l(npc.name) })}</span>
++                    <select value={state} onChange={(e) => setNpcState(npc.id, e.target.value as NpcState)}>
++                      {NPC_STATES.map((s) => (
++                        <option key={s} value={s}>
++                          {t(`progress.npc.${s}` as MessageKey)}
++                        </option>
++                      ))}
++                    </select>
++                  </label>
++                </div>
++                <ol className="node-list">{npc.questSteps.filter(visible).map(row)}</ol>
++              </section>
++            );
++          })
++        : groups.map(({ region, nodes: list }) => (
++            <section key={region?.id ?? "?"} className="progress-group">
++              <h3>{region ? l(region.name) : t("bosses.noRegion")}</h3>
++              <ul className="node-list">{list.map((n) => row(n.id))}</ul>
++            </section>
++          ))}
++    </section>
++  );
++}
+diff --git a/src/progress/groups.ts b/src/progress/groups.ts
+new file mode 100644
+index 0000000..24dd6a7
+--- /dev/null
++++ b/src/progress/groups.ts
+@@ -0,0 +1,51 @@
++/** Qué nodos enseña cada pestaña de «Progreso» y cómo se agrupan. Funciones puras. */
++import type { NodeStatus, Progress } from "../engine";
++import type { NodeKind, ProgressNode, Region } from "../model";
++
++/** Las misiones tienen su propia vista, agrupadas por NPC. */
++export const PROGRESS_TABS = ["zone", "boss", "event", "key-item", "collectible", "quest-step"] as const;
++export type ProgressTab = (typeof PROGRESS_TABS)[number] & NodeKind;
++
++export const STATUS_FILTERS = ["all", "available", "completed", "locked", "lost"] as const;
++export type StatusFilter = (typeof STATUS_FILTERS)[number];
++
++export interface NodeGroup {
++  region: Region | undefined;
++  nodes: ProgressNode[];
++}
++
++/** Región de un nodo: la suya o la de su zona. */
++export function regionOf(node: ProgressNode, byId: ReadonlyMap<string, ProgressNode>): string | undefined {
++  if (node.region) return node.region;
++  const zone = node.zone ? byId.get(node.zone) : undefined;
++  return zone?.region;
++}
++
++/** Agrupa por región, en el orden del mapa; dentro, el orden de los datos (el de la ruta recomendada). */
++export function groupByRegion(
++  nodes: readonly ProgressNode[],
++  regions: readonly Region[],
++  progress: Progress,
++  tab: ProgressTab,
++  status: StatusFilter,
++): NodeGroup[] {
++  const byId = new Map(nodes.map((n) => [n.id, n]));
++  const groups = new Map<string | undefined, ProgressNode[]>();
++  for (const node of nodes) {
++    if (node.kind !== tab) continue;
++    if (status !== "all" && progress.nodes.get(node.id)?.status !== status) continue;
++    const region = regionOf(node, byId);
++    groups.set(region, [...(groups.get(region) ?? []), node]);
++  }
++  const regionById = new Map(regions.map((r) => [r.id, r]));
++  return [...groups.entries()]
++    .map(([id, list]) => ({ region: id ? regionById.get(id) : undefined, nodes: list }))
++    .sort((a, b) => (a.region?.order ?? 999) - (b.region?.order ?? 999));
++}
++
++/** Completados y total de un tipo de nodo. */
++export function countDone(nodes: readonly ProgressNode[], progress: Progress, kind: NodeKind) {
++  const list = nodes.filter((n) => n.kind === kind);
++  const is = (status: NodeStatus) => list.filter((n) => progress.nodes.get(n.id)?.status === status).length;
++  return { total: list.length, done: is("completed"), available: is("available") };
++}
+diff --git a/src/styles.css b/src/styles.css
+index 99782e8..96f87ef 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -1681,3 +1681,92 @@ input[type="search"]:focus {
+ .leaflet-tooltip.map-label::before {
+   display: none;
+ }
++
++/* --- Progreso --------------------------------------------------------------- */
++
++.progress-page > * + * {
++  margin-top: 1rem;
++}
++
++.progress-page .filter-group {
++  border: 0;
++  margin-inline: 0;
++  padding: 0;
++}
++
++.player-panel summary {
++  min-height: 2.75rem;
++  display: flex;
++  align-items: center;
++  cursor: pointer;
++}
++
++.player-fields {
++  display: grid;
++  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
++  gap: 0.75rem;
++}
++
++input[type="number"] {
++  width: 100%;
++  min-height: 2.75rem;
++  padding: 0.25rem 0.6rem;
++  border: 1px solid var(--border-strong);
++  border-radius: var(--radius);
++  background: var(--surface-2);
++  color: var(--text);
++  font: inherit;
++}
++
++.progress-group-head {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 0.5rem 1rem;
++}
++
++.node-list {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.node-row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: center;
++  gap: 0 0.75rem;
++  padding: 0.25rem 0;
++  border-bottom: 1px solid var(--border);
++}
++
++.node-check {
++  display: flex;
++  align-items: center;
++  gap: 0.75rem;
++  min-height: 2.75rem;
++  cursor: pointer;
++}
++
++.node-row.is-lost .node-check span {
++  text-decoration: line-through;
++  color: var(--muted);
++}
++
++.node-why {
++  grid-column: 1 / -1;
++  padding-left: 2rem;
++  font-size: 0.875rem;
++  color: var(--muted);
++}
++
++.node-why p {
++  margin: 0 0 0.35rem;
++}
++
++.status-completed,
++.status-available {
++  border-color: var(--accent);
++  color: var(--accent);
++}
+diff --git a/tests/engine.test.ts b/tests/engine.test.ts
+new file mode 100644
+index 0000000..a5c4a1a
+--- /dev/null
++++ b/tests/engine.test.ts
+@@ -0,0 +1,132 @@
++import { describe, expect, it } from "vitest";
++import { loadCurated } from "../scripts/lib/data";
++import { computeProgress, isSpoiler, reachedTier, type PlayerState } from "../src/engine";
++import { progressNodes, type Condition, type Npc, type ProgressNode } from "../src/model";
++
++const name = { es: "x", en: "x" };
++const node = (id: string, kind: ProgressNode["kind"], extra: object = {}): ProgressNode =>
++  ({
++    id,
++    kind,
++    name,
++    dlc: "base",
++    spoilerTier: 0,
++    ...(kind === "boss" ? { zone: "stormhill", mandatory: false, remembrance: false } : {}),
++    ...extra,
++  }) as ProgressNode;
++const all = (...conditions: Condition["conditions"]): Condition => ({ mode: "all", conditions });
++const any = (...conditions: Condition["conditions"]): Condition => ({ mode: "any", conditions });
++
++const nodes = [
++  node("stormhill", "zone"),
++  node("castle", "zone", { requires: all({ type: "boss", boss: "margit", state: "defeated" }) }),
++  node("margit", "boss"),
++  node("godrick", "boss", { zone: "castle", implies: ["shortcut"], spoilerTier: 1 }),
++  node("shortcut", "event"),
++  node("rune", "key-item", {
++    requires: all({ type: "boss", boss: "godrick", state: "defeated" }),
++    tags: ["great-rune"],
++  }),
++  node("rune-2", "key-item", { tags: ["great-rune"] }),
++  node("burned", "event", { spoilerTier: 3, requires: all({ type: "level", gte: 90 }) }),
++  node("capital", "zone", {
++    spoilerTier: 2,
++    requires: all({ type: "count", tag: "great-rune", gte: 2 }),
++    lostIf: any({ type: "event", event: "burned", state: "happened" }),
++  }),
++  node("step-1", "quest-step", { npc: "irina" }),
++  node("step-2", "quest-step", {
++    npc: "irina",
++    requires: all({ type: "quest-step", step: "step-1", state: "done" }),
++  }),
++];
++const npcs: Npc[] = [
++  { id: "irina", name, dlc: "base", questSteps: ["step-1", "step-2"], spoilerTier: 0 },
++  {
++    id: "edgar",
++    name,
++    dlc: "base",
++    questSteps: [],
++    failsIf: any({ type: "npc", npc: "irina", state: "dead" }),
++    spoilerTier: 0,
++  },
++];
++const run = (state: Partial<PlayerState> = {}) =>
++  computeProgress(nodes, npcs, { completed: [], npcStates: {}, level: 1, ...state });
++const status = (id: string, state?: Partial<PlayerState>) => run(state).nodes.get(id)?.status;
++
++describe("computeProgress", () => {
++  it("deduce en cadena: requisito simple, implies y zona", () => {
++    const { nodes: r } = run({ completed: ["rune"] });
++    expect(r.get("rune")).toEqual({ status: "completed" });
++    expect(r.get("godrick")).toEqual({ status: "completed", deducedFrom: "rune" });
++    expect(r.get("shortcut")).toEqual({ status: "completed", deducedFrom: "godrick" });
++    expect(r.get("castle")).toEqual({ status: "completed", deducedFrom: "godrick" });
++    expect(r.get("margit")).toEqual({ status: "completed", deducedFrom: "castle" });
++    expect(r.get("stormhill")).toEqual({ status: "completed", deducedFrom: "margit" });
++  });
++
++  it("bloqueado: explica solo lo que falta", () => {
++    const requires = all({ type: "count", tag: "great-rune", gte: 2 });
++    expect(run({ completed: ["rune"] }).nodes.get("capital")).toEqual({
++      status: "locked",
++      because: requires,
++    });
++    expect(status("capital", { completed: ["rune", "rune-2"] })).toBe("available");
++  });
++
++  it("perdido gana a disponible, y explica qué lo provocó", () => {
++    const { nodes: r } = run({ completed: ["rune", "rune-2", "burned"] });
++    expect(r.get("capital")).toEqual({
++      status: "lost",
++      because: any({ type: "event", event: "burned", state: "happened" }),
++    });
++  });
++
++  it("lo completado nunca pasa a perdido", () => {
++    expect(status("capital", { completed: ["capital", "burned"] })).toBe("completed");
++  });
++
++  it("nivel del personaje", () => {
++    expect(status("burned")).toBe("locked");
++    expect(status("burned", { level: 90 })).toBe("available");
++  });
++
++  it("NPC muerto: sus pasos pendientes se pierden y falla la misión que depende de él", () => {
++    const r = run({ completed: ["step-1"], npcStates: { irina: "dead" } });
++    expect(r.nodes.get("step-1")?.status).toBe("completed");
++    expect(r.nodes.get("step-2")).toEqual({ status: "lost", lostNpc: "irina" });
++    expect(r.npcs.get("edgar")).toBe("quest-failed");
++  });
++
++  it("misión completada cuando están todos los pasos", () => {
++    expect(run({ completed: ["step-2"] }).npcs.get("irina")).toBe("quest-completed");
++  });
++
++  it("ignora ids que no existen", () => {
++    expect(status("margit", { completed: ["no-existe"] })).toBe("available");
++  });
++});
++
++describe("modo sin spoilers", () => {
++  it("oculta lo bloqueado de un nivel mayor que el alcanzado", () => {
++    const start = run();
++    expect(reachedTier(nodes, start)).toBe(0);
++    const capital = nodes.find((n) => n.id === "capital")!;
++    expect(isSpoiler(capital, start, 0)).toBe(true);
++    expect(isSpoiler(capital, start, 2)).toBe(false);
++    expect(isSpoiler(nodes[0]!, start, 0)).toBe(false);
++  });
++});
++
++describe("datos reales", () => {
++  const { data } = loadCurated();
++  it("la Gran Runa de Godrick deduce a Godrick, el castillo y a Margit", () => {
++    const { nodes: r } = computeProgress(progressNodes(data), data.npcs, {
++      completed: ["godricks-great-rune"],
++      npcStates: {},
++      level: 1,
++    });
++    for (const id of ["godrick", "stormveil-castle", "margit"]) expect(r.get(id)?.status).toBe("completed");
++  });
++});

@@ -1,5 +1,7 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import type { GameImage as GameImageData } from "../model/common";
+import { GameImage } from "./GameImage";
 
 interface Props {
   /** Ruta de la ficha del objeto ("/spells/comet"). */
@@ -7,32 +9,30 @@ interface Props {
   name: string;
   /** Línea pequeña bajo el nombre (tipo, coste de PF…). */
   meta?: ReactNode;
-  /** Foto del objeto. Si no hay, o no carga, se pinta el círculo por defecto. */
-  imageSrc?: string;
-  /** Etiqueta en la esquina (por ejemplo «DLC»). */
+  /** Foto del objeto. Si no hay, o no carga, se pinta el aro. */
+  image?: GameImageData;
+  /** Etiqueta junto al dato (por ejemplo «DLC»). */
   badge?: string;
 }
 
 /**
- * Tarjeta de un objeto: foto (o círculo por defecto), nombre y enlace a su ficha.
- * Toda la tarjeta es un enlace, así que se puede pulsar en cualquier parte.
+ * Fila de un objeto: hueco con la foto (o el aro por defecto) y, al lado, nombre y dato.
+ * Toda la fila es un enlace, así que se puede pulsar en cualquier parte.
  */
-export function ItemCard({ to, name, meta, imageSrc, badge }: Props) {
-  const [failed, setFailed] = useState(false);
-  const showImage = imageSrc && !failed;
+export function ItemCard({ to, name, meta, image, badge }: Props) {
   return (
     <li>
       <Link to={to} className="item-card">
-        {badge && <span className="item-card-badge">{badge}</span>}
-        <span className="item-card-media">
-          {showImage ? (
-            <img src={imageSrc} alt="" loading="lazy" onError={() => setFailed(true)} />
-          ) : (
-            <span className="item-card-placeholder" aria-hidden="true" />
+        <GameImage image={image} />
+        <span className="item-card-body">
+          <span className="item-card-name">{name}</span>
+          {(meta || badge) && (
+            <span className="item-card-meta">
+              {meta}
+              {badge && <span className="item-card-badge">{badge}</span>}
+            </span>
           )}
         </span>
-        <span className="item-card-name">{name}</span>
-        {meta && <span className="item-card-meta">{meta}</span>}
       </Link>
     </li>
   );

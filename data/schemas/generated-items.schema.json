@@ -194,6 +194,9 @@
           "minimum": 0
         }
       },
+      "paired": {
+        "type": "boolean"
+      },
       "boosts": {
         "minItems": 1,
         "type": "array",
@@ -262,6 +265,34 @@
         "type": "integer",
         "minimum": 1,
         "maximum": 3
+      },
+      "affinity": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "heavy",
+          "keen",
+          "quality",
+          "fire",
+          "flame-art",
+          "lightning",
+          "sacred",
+          "magic",
+          "cold",
+          "poison",
+          "blood",
+          "occult"
+        ]
+      },
+      "mountsOn": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "takesAsh": {
+        "type": "boolean"
       }
     },
     "required": [

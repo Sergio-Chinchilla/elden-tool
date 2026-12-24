@@ -1,0 +1,1198 @@
+diff --git a/data/i18n/ca.json b/data/i18n/ca.json
+index 18795c8..3c505b4 100644
+--- a/data/i18n/ca.json
++++ b/data/i18n/ca.json
+@@ -275,5 +275,56 @@
+   "condition.npc.quest-completed": "{name}: missió completada",
+   "condition.npc.quest-failed": "{name}: missió fallida",
+   "condition.count": "Almenys {count} de «{name}»",
+-  "condition.level": "Nivell {level} o més"
++  "condition.level": "Nivell {level} o més",
++  "nav.map": "Mapa",
++  "section.map": "On és cada arma, boss i lloc de gràcia. Filtra el que vulguis veure i prem un punt.",
++  "map.search": "Cerca al mapa",
++  "map.show": "Mostra",
++  "map.which": "Mapa",
++  "map.surface": "Superfície",
++  "map.underground": "Subsol",
++  "map.shadow": "Regne de les Ombres (DLC)",
++  "map.layer.weapon": "Armes",
++  "map.layer.shield": "Escuts",
++  "map.layer.catalyst": "Catalitzadors",
++  "map.layer.spell": "Encanteris",
++  "map.layer.boss": "Bosses",
++  "map.layer.grace": "Gràcies",
++  "map.drops": "Inclou el botí d'enemics comuns",
++  "map.label": "Mapa interactiu: {map}",
++  "map.hint": "Prem un punt del mapa o un resultat de la llista per veure com arribar-hi.",
++  "map.results": "{count} punts en aquest mapa",
++  "map.more": "Només es llisten els {count} primers: filtra o cerca per trobar la resta.",
++  "map.openItem": "Obre la fitxa",
++  "place.title": "On és",
++  "place.unknown": "Encara no tenim la ubicació d'aquest objecte.",
++  "place.loadError": "No s'han pogut carregar les dades del mapa.",
++  "place.choose": "Es pot aconseguir en {count} llocs",
++  "place.mapLabel": "Fragment del mapa amb {name} i la gràcia «{grace}»",
++  "place.openMap": "Veure-ho al mapa",
++  "place.source.pickup": "Recollir",
++  "place.source.reward": "Recompensa",
++  "place.source.remembrance": "Record",
++  "place.source.shop": "Botiga",
++  "place.source.drop": "Botí",
++  "place.start": "Viatja a la gràcia «{grace}».",
++  "place.nextTo": "És just al costat de la gràcia.",
++  "place.walk": "Avança uns {distance} m {direction}.",
++  "place.indoors": "És a l'interior: la distància és en línia recta i pot ser en una altra planta.",
++  "place.pickup": "Recull-ho de terra, d'un cadàver o d'un cofre.",
++  "place.reward": "És la recompensa de vèncer l'enemic o completar l'esdeveniment d'aquest punt.",
++  "place.rewardFrom": "Ho dona {who}, com a recompensa o en derrotar-lo.",
++  "place.remembrance": "Derrota {who} i canvia el seu record amb Enia, a la Taula Rodona.",
++  "place.shop": "Ho ven o ho canvia {who}. Pot dependre del punt de la història.",
++  "place.drop": "Ho deixen anar els enemics d'aquest punt, amb un {chance} % de probabilitat.",
++  "place.dropFrom": "Ho deixa anar {who}, amb un {chance} % de probabilitat.",
++  "place.approx": "Posició aproximada: el joc no en dona l'exacta.",
++  "direction.n": "al nord",
++  "direction.ne": "al nord-est",
++  "direction.e": "a l'est",
++  "direction.se": "al sud-est",
++  "direction.s": "al sud",
++  "direction.sw": "al sud-oest",
++  "direction.w": "a l'oest",
++  "direction.nw": "al nord-oest"
+ }
+diff --git a/data/i18n/en.json b/data/i18n/en.json
+index 828d71f..66d313c 100644
+--- a/data/i18n/en.json
++++ b/data/i18n/en.json
+@@ -275,5 +275,56 @@
+   "condition.npc.quest-completed": "{name}: quest completed",
+   "condition.npc.quest-failed": "{name}: quest failed",
+   "condition.count": "At least {count} × {name}",
+-  "condition.level": "Level {level} or higher"
++  "condition.level": "Level {level} or higher",
++  "nav.map": "Map",
++  "section.map": "Where every weapon, boss and Site of Grace is. Filter what you want to see and tap a point.",
++  "map.search": "Search the map",
++  "map.show": "Show",
++  "map.which": "Map",
++  "map.surface": "Surface",
++  "map.underground": "Underground",
++  "map.shadow": "Realm of Shadow (DLC)",
++  "map.layer.weapon": "Weapons",
++  "map.layer.shield": "Shields",
++  "map.layer.catalyst": "Catalysts",
++  "map.layer.spell": "Spells",
++  "map.layer.boss": "Bosses",
++  "map.layer.grace": "Graces",
++  "map.drops": "Include common enemy drops",
++  "map.label": "Interactive map: {map}",
++  "map.hint": "Tap a point on the map or a result in the list to see how to get there.",
++  "map.results": "{count} points on this map",
++  "map.more": "Only the first {count} are listed: filter or search to find the rest.",
++  "map.openItem": "Open details",
++  "place.title": "Where to find it",
++  "place.unknown": "We don't have a location for this item yet.",
++  "place.loadError": "The map data could not be loaded.",
++  "place.choose": "Available in {count} places",
++  "place.mapLabel": "Map excerpt with {name} and the “{grace}” grace",
++  "place.openMap": "View on the map",
++  "place.source.pickup": "Pick up",
++  "place.source.reward": "Reward",
++  "place.source.remembrance": "Remembrance",
++  "place.source.shop": "Shop",
++  "place.source.drop": "Drop",
++  "place.start": "Travel to the “{grace}” grace.",
++  "place.nextTo": "It is right next to the grace.",
++  "place.walk": "Go about {distance} m {direction}.",
++  "place.indoors": "It is indoors: the distance is a straight line and it may be on another floor.",
++  "place.pickup": "Pick it up from the ground, a corpse or a chest.",
++  "place.reward": "It is the reward for beating the enemy or finishing the event at this point.",
++  "place.rewardFrom": "You get it from {who}, as a reward or by defeating them.",
++  "place.remembrance": "Defeat {who} and trade their remembrance with Enia at Roundtable Hold.",
++  "place.shop": "Sold or traded by {who}. It may depend on your story progress.",
++  "place.drop": "Dropped by the enemies here, with a {chance}% chance.",
++  "place.dropFrom": "Dropped by {who}, with a {chance}% chance.",
++  "place.approx": "Approximate position: the game data doesn't give the exact one.",
++  "direction.n": "north",
++  "direction.ne": "northeast",
++  "direction.e": "east",
++  "direction.se": "southeast",
++  "direction.s": "south",
++  "direction.sw": "southwest",
++  "direction.w": "west",
++  "direction.nw": "northwest"
+ }
+diff --git a/data/i18n/es.json b/data/i18n/es.json
+index 98e5062..e659b0b 100644
+--- a/data/i18n/es.json
++++ b/data/i18n/es.json
+@@ -275,5 +275,56 @@
+   "condition.npc.quest-completed": "{name}: misión completada",
+   "condition.npc.quest-failed": "{name}: misión fallida",
+   "condition.count": "Al menos {count} de «{name}»",
+-  "condition.level": "Nivel {level} o más"
++  "condition.level": "Nivel {level} o más",
++  "nav.map": "Mapa",
++  "section.map": "Dónde está cada arma, boss y lugar de gracia. Filtra lo que quieras ver y pulsa un punto.",
++  "map.search": "Buscar en el mapa",
++  "map.show": "Mostrar",
++  "map.which": "Mapa",
++  "map.surface": "Superficie",
++  "map.underground": "Subsuelo",
++  "map.shadow": "Reino de las Sombras (DLC)",
++  "map.layer.weapon": "Armas",
++  "map.layer.shield": "Escudos",
++  "map.layer.catalyst": "Catalizadores",
++  "map.layer.spell": "Hechizos",
++  "map.layer.boss": "Bosses",
++  "map.layer.grace": "Gracias",
++  "map.drops": "Incluir el botín de enemigos comunes",
++  "map.label": "Mapa interactivo: {map}",
++  "map.hint": "Pulsa un punto del mapa o un resultado de la lista para ver cómo llegar.",
++  "map.results": "{count} puntos en este mapa",
++  "map.more": "Solo se listan los {count} primeros: filtra o busca para encontrar el resto.",
++  "map.openItem": "Abrir la ficha",
++  "place.title": "Dónde está",
++  "place.unknown": "Todavía no tenemos la ubicación de este objeto.",
++  "place.loadError": "No se han podido cargar los datos del mapa.",
++  "place.choose": "Se puede conseguir en {count} sitios",
++  "place.mapLabel": "Fragmento del mapa con {name} y la gracia «{grace}»",
++  "place.openMap": "Ver en el mapa",
++  "place.source.pickup": "Recoger",
++  "place.source.reward": "Recompensa",
++  "place.source.remembrance": "Recuerdo",
++  "place.source.shop": "Tienda",
++  "place.source.drop": "Botín",
++  "place.start": "Viaja a la gracia «{grace}».",
++  "place.nextTo": "Está justo al lado de la gracia.",
++  "place.walk": "Avanza unos {distance} m {direction}.",
++  "place.indoors": "Está en el interior: la distancia es en línea recta y puede ser en otra planta.",
++  "place.pickup": "Recógelo del suelo, de un cadáver o de un cofre.",
++  "place.reward": "Es la recompensa por vencer al enemigo o completar el evento de este punto.",
++  "place.rewardFrom": "Lo da {who}, como recompensa o al derrotarlo.",
++  "place.remembrance": "Derrota a {who} y cambia su recuerdo con Enia, en la Mesa Redonda.",
++  "place.shop": "Lo vende o lo cambia {who}. Puede depender del punto de la historia.",
++  "place.drop": "Lo sueltan los enemigos de este punto, con un {chance} % de probabilidad.",
++  "place.dropFrom": "Lo suelta {who}, con un {chance} % de probabilidad.",
++  "place.approx": "Posición aproximada: el juego no da la exacta.",
++  "direction.n": "al norte",
++  "direction.ne": "al noreste",
++  "direction.e": "al este",
++  "direction.se": "al sureste",
++  "direction.s": "al sur",
++  "direction.sw": "al suroeste",
++  "direction.w": "al oeste",
++  "direction.nw": "al noroeste"
+ }
+diff --git a/src/App.tsx b/src/App.tsx
+index 9916331..1bacba8 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState, type ReactElement } from "react";
++import { Suspense, lazy, useEffect, useState, type ReactElement } from "react";
+ import { HashRouter, Route, Routes } from "react-router-dom";
+ import { loadGameData, type GameData } from "./data/load";
+ import { I18nProvider, translate } from "./i18n";
+@@ -16,9 +16,17 @@ import { SettingsPage } from "./pages/SettingsPage";
+ import { GameDataContext } from "./state/GameDataContext";
+ import { SaveProvider, useSave } from "./state/SaveContext";
+ 
++/** El mapa lleva Leaflet: se descarga solo al entrar en él. */
++const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.MapPage })));
++
+ /** Secciones ya implementadas; el resto muestra «En construcción». */
+ const PAGES: Record<string, ReactElement> = {
+   bosses: <BossesPage />,
++  map: (
++    <Suspense fallback={null}>
++      <MapPage />
++    </Suspense>
++  ),
+   weapons: <WeaponsPage />,
+   spells: <SpellsPage />,
+ };
+diff --git a/src/components/map/GameMap.tsx b/src/components/map/GameMap.tsx
+new file mode 100644
+index 0000000..e0dcd1f
+--- /dev/null
++++ b/src/components/map/GameMap.tsx
+@@ -0,0 +1,119 @@
++import L from "leaflet";
++import { useEffect, useRef } from "react";
++import type { MapData, MapId } from "../../model";
++import type { Pin } from "../../map/pins";
++import { LAYER_COLORS, MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM, tileLayer, toLatLng } from "../../map/leaflet";
++
++interface Props {
++  data: MapData;
++  map: MapId;
++  pins: Pin[];
++  /** Pin marcado: el mapa se mueve hasta él y lo rodea con un anillo. */
++  selected?: Pin;
++  onSelect: (pin: Pin) => void;
++  nameOf: (pin: Pin) => string;
++  label: string;
++}
++
++/**
++ * Mapa grande. Leaflet dibuja y mueve el mapa por su cuenta, fuera de React: cada `useEffect`
++ * le pasa solo lo que ha cambiado (imagen, puntos o selección).
++ */
++export function GameMap({ data, map, pins, selected, onSelect, nameOf, label }: Props) {
++  const container = useRef<HTMLDivElement>(null);
++  const leaflet = useRef<L.Map | null>(null);
++  const pinLayer = useRef<L.LayerGroup | null>(null);
++  // Siempre la última versión de las funciones, sin volver a dibujar los puntos cuando cambian.
++  const latest = useRef({ onSelect, nameOf });
++  useEffect(() => {
++    latest.current = { onSelect, nameOf };
++  });
++
++  // Crear el mapa al montar y destruirlo al salir de la página.
++  useEffect(() => {
++    const instance = L.map(container.current!, {
++      crs: L.CRS.Simple,
++      zoomSnap: 0.5,
++      minZoom: MIN_ZOOM,
++      maxZoom: MAX_ZOOM,
++      maxBounds: MAP_BOUNDS.pad(0.1),
++      preferCanvas: true, // un solo lienzo para miles de puntos
++      attributionControl: false,
++    });
++    instance.fitBounds(MAP_BOUNDS);
++    pinLayer.current = L.layerGroup().addTo(instance);
++    leaflet.current = instance;
++    return () => {
++      instance.remove();
++      leaflet.current = null;
++    };
++  }, []);
++
++  // Imagen de fondo del mapa elegido, encuadrada en la zona con lugares de gracia (sin tanto océano).
++  useEffect(() => {
++    const instance = leaflet.current!;
++    const layer = tileLayer(data, map).addTo(instance);
++    const land = data.graces.filter((g) => g.map === map).map((g) => toLatLng(g.x, g.y));
++    instance.fitBounds(land.length > 0 ? L.latLngBounds(land) : MAP_BOUNDS, {
++      padding: [20, 20],
++      animate: false,
++    });
++    return () => {
++      layer.remove();
++    };
++  }, [data, map]);
++
++  // Puntos visibles.
++  useEffect(() => {
++    const instance = leaflet.current!;
++    const group = pinLayer.current!;
++    // De lejos, puntos pequeños para que no se tapen; de cerca, grandes para poder pulsarlos.
++    const radiusOf = (pin: Pin) => {
++      const size = pin.layer === "boss" ? 8 : pin.layer === "grace" ? 5 : 6;
++      return size * Math.min(1.25, Math.max(0.5, instance.getZoom() / 5));
++    };
++    const drawn: [Pin, L.CircleMarker][] = [];
++    group.clearLayers();
++    // Las gracias primero: quedan debajo y no tapan lo demás.
++    const ordered = [...pins].sort((a, b) => Number(b.layer === "grace") - Number(a.layer === "grace"));
++    for (const pin of ordered) {
++      const marker = L.circleMarker(toLatLng(pin.x, pin.y), {
++        radius: radiusOf(pin),
++        color: "#14110b",
++        weight: 1.5,
++        fillColor: LAYER_COLORS[pin.layer],
++        fillOpacity: pin.defeated ? 0.35 : 0.95,
++      })
++        .bindTooltip(() => document.createTextNode(latest.current.nameOf(pin)) as unknown as HTMLElement)
++        .on("click", () => latest.current.onSelect(pin))
++        .addTo(group);
++      drawn.push([pin, marker]);
++    }
++    const resize = () => drawn.forEach(([pin, marker]) => marker.setRadius(radiusOf(pin)));
++    instance.on("zoomend", resize);
++    return () => {
++      instance.off("zoomend", resize);
++    };
++  }, [pins]);
++
++  // Selección: anillo y desplazamiento.
++  useEffect(() => {
++    const instance = leaflet.current!;
++    if (!selected || selected.map !== map) return;
++    const at = toLatLng(selected.x, selected.y);
++    const ring = L.circleMarker(at, {
++      radius: 14,
++      color: "#ffffff",
++      weight: 3,
++      fill: false,
++      interactive: false,
++    }).addTo(instance);
++    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
++    instance.setView(at, Math.max(instance.getZoom(), 5), { animate: !still });
++    return () => {
++      ring.remove();
++    };
++  }, [selected, map]);
++
++  return <div ref={container} className="game-map" role="application" aria-label={label} />;
++}
+diff --git a/src/data/loadMap.ts b/src/data/loadMap.ts
+new file mode 100644
+index 0000000..fff83c2
+--- /dev/null
++++ b/src/data/loadMap.ts
+@@ -0,0 +1,23 @@
++import { DataManifestSchema, MapDataSchema, type MapData } from "../model";
++
++let cached: Promise<MapData> | undefined;
++
++async function download(): Promise<MapData> {
++  const base = `${import.meta.env.BASE_URL}data/`;
++  const get = async (file: string): Promise<unknown> => {
++    const response = await fetch(base + file);
++    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
++    return response.json();
++  };
++  const manifest = DataManifestSchema.parse(await get("manifest.json"));
++  return MapDataSchema.parse(await get(manifest.files.map));
++}
++
++/** Descarga los datos del mapa la primera vez que hacen falta; después devuelve los mismos. */
++export function loadMapData(): Promise<MapData> {
++  cached ??= download().catch((error: unknown) => {
++    cached = undefined; // si falla, la próxima vez se vuelve a intentar
++    throw error;
++  });
++  return cached;
++}
+diff --git a/src/hooks/useMapData.ts b/src/hooks/useMapData.ts
+new file mode 100644
+index 0000000..ae57814
+--- /dev/null
++++ b/src/hooks/useMapData.ts
+@@ -0,0 +1,23 @@
++import { useEffect, useState } from "react";
++import { loadMapData } from "../data/loadMap";
++import type { MapData } from "../model";
++
++export type MapDataState = { status: "loading" } | { status: "error" } | { status: "ready"; data: MapData };
++
++/** Datos del mapa para un componente: cargando, error o listos. */
++export function useMapData(): MapDataState {
++  const [state, setState] = useState<MapDataState>({ status: "loading" });
++  useEffect(() => {
++    let alive = true;
++    loadMapData()
++      .then((data) => alive && setState({ status: "ready", data }))
++      .catch((error: unknown) => {
++        console.error(error);
++        if (alive) setState({ status: "error" });
++      });
++    return () => {
++      alive = false;
++    };
++  }, []);
++  return state;
++}
+diff --git a/src/map/directions.ts b/src/map/directions.ts
+new file mode 100644
+index 0000000..1f0edbc
+--- /dev/null
++++ b/src/map/directions.ts
+@@ -0,0 +1,58 @@
++/**
++ * Instrucciones para llegar a un sitio, a partir de la gracia de referencia.
++ * Devuelve claves de traducción y parámetros; el componente las traduce.
++ */
++import type { MessageKey } from "../i18n/translate";
++import type { ItemPlace } from "../model";
++
++export interface Instruction {
++  key: MessageKey;
++  params: Record<string, string | number>;
++}
++
++/** Por debajo de esto no tiene sentido dar un rumbo. */
++const NEXT_TO = 25;
++
++export interface PlaceTexts {
++  graceName: string;
++  /** Rumbo ya traducido («al nordeste»). */
++  directionName: string;
++  whoName?: string;
++}
++
++export function describePlace(place: ItemPlace, texts: PlaceTexts): Instruction[] {
++  const steps: Instruction[] = [{ key: "place.start", params: { grace: texts.graceName } }];
++
++  if (place.distance < NEXT_TO) steps.push({ key: "place.nextTo", params: {} });
++  else {
++    // Redondeo a 10 m: el mapa no da más precisión útil.
++    const distance = Math.round(place.distance / 10) * 10;
++    steps.push({ key: "place.walk", params: { distance, direction: texts.directionName } });
++  }
++  if (place.indoors) steps.push({ key: "place.indoors", params: {} });
++
++  const who = texts.whoName;
++  switch (place.source) {
++    case "pickup":
++      steps.push({ key: "place.pickup", params: {} });
++      break;
++    case "reward":
++      steps.push(who ? { key: "place.rewardFrom", params: { who } } : { key: "place.reward", params: {} });
++      break;
++    case "remembrance":
++      steps.push({ key: "place.remembrance", params: { who: who ?? "" } });
++      break;
++    case "shop":
++      steps.push({ key: "place.shop", params: { who: who ?? "" } });
++      break;
++    case "drop": {
++      const chance = Math.round((place.chance ?? 0) * 1000) / 10;
++      steps.push(
++        who ? { key: "place.dropFrom", params: { who, chance } } : { key: "place.drop", params: { chance } },
++      );
++      break;
++    }
++  }
++  if (place.approx) steps.push({ key: "place.approx", params: {} });
++  return steps;
++}
+diff --git a/src/map/leaflet.ts b/src/map/leaflet.ts
+new file mode 100644
+index 0000000..38deb0a
+--- /dev/null
++++ b/src/map/leaflet.ts
+@@ -0,0 +1,57 @@
++/**
++ * Piezas de Leaflet compartidas por el mapa grande y los fragmentos de las fichas.
++ *
++ * Coordenadas: los datos van en píxeles del mapa completo (10496 × 10496), que es el zoom 6.
++ * Con CRS.Simple, en el zoom 0 una unidad es un píxel, así que se divide entre 2^6. La latitud
++ * de Leaflet crece hacia arriba y la y de la imagen hacia abajo: por eso cambia de signo.
++ */
++import L from "leaflet";
++import "leaflet/dist/leaflet.css";
++import { GAME_IMAGES_ENABLED } from "../media";
++import { MAP_SIZE, type MapData, type MapId } from "../model";
++
++const FULL_ZOOM = 6;
++const TILE_ZOOM = 5;
++export const MIN_ZOOM = 1;
++export const MAX_ZOOM = 7;
++
++export const toLatLng = (x: number, y: number): L.LatLng => L.latLng(-y / 2 ** FULL_ZOOM, x / 2 ** FULL_ZOOM);
++
++export const MAP_BOUNDS = L.latLngBounds(toLatLng(0, MAP_SIZE), toLatLng(MAP_SIZE, 0));
++
++/** Capa de imagen: solo pide las casillas que existen, para no llenar la consola de errores 404. */
++export function tileLayer(data: MapData, map: MapId): L.TileLayer {
++  const existing = new Set(GAME_IMAGES_ENABLED ? data.tiles.find((t) => t.id === map)?.tiles : []);
++  const Tiles = L.TileLayer.extend({
++    createTile(this: L.TileLayer, coords: L.Coords, done: L.DoneCallback) {
++      if (!existing.has(`${coords.z}/${coords.y}/${coords.x}`)) {
++        const empty = document.createElement("div");
++        setTimeout(() => done(undefined, empty), 0);
++        return empty;
++      }
++      return (
++        L.TileLayer.prototype as unknown as {
++          createTile(c: L.Coords, d: L.DoneCallback): HTMLElement;
++        }
++      ).createTile.call(this, coords, done);
++    },
++  }) as unknown as new (url: string, options: L.TileLayerOptions) => L.TileLayer;
++  return new Tiles(`${import.meta.env.BASE_URL}media/game/map/${map}/{z}/{y}/{x}.webp`, {
++    minZoom: 0,
++    minNativeZoom: 0,
++    maxNativeZoom: TILE_ZOOM,
++    maxZoom: MAX_ZOOM,
++    noWrap: true,
++    bounds: MAP_BOUNDS,
++  });
++}
++
++/** Colores de cada capa (mismos en la leyenda, el mapa y los fragmentos). Clases en styles.css. */
++export const LAYER_COLORS: Record<string, string> = {
++  weapon: "#ff7a5c",
++  shield: "#6fb7ff",
++  catalyst: "#c79bff",
++  spell: "#5fe0c0",
++  boss: "#ff3d5a",
++  grace: "#ffe27a",
++};
+diff --git a/src/map/pins.ts b/src/map/pins.ts
+new file mode 100644
+index 0000000..fa31dd7
+--- /dev/null
++++ b/src/map/pins.ts
+@@ -0,0 +1,156 @@
++/**
++ * Qué puntos se ven en el mapa según los filtros. Funciones puras, sin React ni Leaflet.
++ */
++import type { Boss, CatalogItem, ItemName, ItemPlace, MapData, MapId, PlaceSource } from "../model";
++import { MAP_IDS } from "../model";
++
++/** Capas que se pueden encender y apagar. */
++export const LAYERS = ["weapon", "shield", "catalyst", "spell", "boss", "grace"] as const;
++export type Layer = (typeof LAYERS)[number];
++
++export interface MapFilters {
++  map: MapId;
++  layers: Layer[];
++  q: string;
++  /** Incluir lo que sueltan enemigos al azar. */
++  drops: boolean;
++  /** Ocultar los bosses ya derrotados. */
++  hideDefeated: boolean;
++}
++
++export const DEFAULT_MAP_FILTERS: MapFilters = {
++  map: "surface",
++  layers: ["weapon", "boss", "grace"],
++  q: "",
++  drops: false,
++  hideDefeated: false,
++};
++
++export interface Pin {
++  /** Único en el mapa: sirve de `key` y para seleccionarlo. */
++  key: string;
++  layer: Layer;
++  /** Id del objeto, del boss curado (o su marcador) o de la gracia. */
++  id: string;
++  name: ItemName;
++  map: MapId;
++  x: number;
++  y: number;
++  place?: ItemPlace;
++  source?: PlaceSource;
++  defeated?: boolean;
++}
++
++export function layerOf(item: CatalogItem): Layer | undefined {
++  switch (item.category) {
++    case "weapon":
++    case "shield":
++    case "catalyst":
++      return item.category;
++    case "sorcery":
++    case "incantation":
++      return "spell";
++    default:
++      return undefined;
++  }
++}
++
++const normalize = (text: string) =>
++  text
++    .normalize("NFD")
++    .replace(/[\u0300-\u036f]/g, "")
++    .toLowerCase()
++    .trim();
++
++/** Todos los puntos de los tres mapas. Se calcula una vez por carga de datos (o al marcar un boss). */
++export function buildPins(
++  data: MapData,
++  items: CatalogItem[],
++  bosses: Boss[],
++  completed: ReadonlySet<string>,
++): Pin[] {
++  const itemById = new Map(items.map((i) => [i.id, i]));
++  const bossByMarker = new Map(bosses.filter((b) => b.marker).map((b) => [b.marker!, b]));
++  const pins: Pin[] = [];
++  for (const g of data.graces)
++    pins.push({ key: g.id, layer: "grace", id: g.id, name: g.name, map: g.map, x: g.x, y: g.y });
++  for (const m of data.bossMarkers) {
++    const boss = bossByMarker.get(m.id);
++    pins.push({
++      key: m.id,
++      layer: "boss",
++      id: boss?.id ?? m.id,
++      name: boss?.name ?? m.name,
++      map: m.map,
++      x: m.x,
++      y: m.y,
++      ...(boss ? { defeated: completed.has(boss.id) } : {}),
++    });
++  }
++  for (const { id, places } of data.itemLocations) {
++    const item = itemById.get(id);
++    const layer = item && layerOf(item);
++    if (!layer) continue;
++    places.forEach((place, i) =>
++      pins.push({
++        key: `${id}:${i}`,
++        layer,
++        id,
++        name: item.name,
++        map: place.map,
++        x: place.x,
++        y: place.y,
++        place,
++        source: place.source,
++      }),
++    );
++  }
++  return pins;
++}
++
++/** Filtros sin contar el mapa elegido: sirve para saber cuántos resultados hay en los otros mapas. */
++export function matchesPin(pin: Pin, f: MapFilters): boolean {
++  if (!f.layers.includes(pin.layer)) return false;
++  if (!f.drops && pin.source === "drop") return false;
++  if (f.hideDefeated && pin.defeated) return false;
++  if (f.q) {
++    const q = normalize(f.q);
++    const texts = [pin.name.en, pin.name.es ?? "", pin.name.ca ?? "", pin.id];
++    if (!texts.some((t) => normalize(t).includes(q))) return false;
++  }
++  return true;
++}
++
++/** Cuántos puntos que pasan los filtros hay en cada mapa. */
++export function countByMap(pins: Pin[], f: MapFilters): Record<MapId, number> {
++  const counts: Record<MapId, number> = { surface: 0, underground: 0, shadow: 0 };
++  for (const pin of pins) if (matchesPin(pin, f)) counts[pin.map]++;
++  return counts;
++}
++
++// --- Filtros ↔ URL -----------------------------------------------------------------------------
++
++export function parseMapFilters(params: URLSearchParams): MapFilters {
++  const map = params.get("map");
++  const layers = params.get("layers");
++  return {
++    map: (MAP_IDS as readonly string[]).includes(map ?? "") ? (map as MapId) : DEFAULT_MAP_FILTERS.map,
++    // "layers=" (vacío) es válido: todas las capas apagadas.
++    layers:
++      layers === null ? DEFAULT_MAP_FILTERS.layers : LAYERS.filter((l) => layers.split(",").includes(l)),
++    q: params.get("q") ?? "",
++    drops: params.get("drops") === "1",
++    hideDefeated: params.get("hideDefeated") === "1",
++  };
++}
++
++export function mapFiltersToParams(f: MapFilters): URLSearchParams {
++  const p = new URLSearchParams();
++  if (f.map !== DEFAULT_MAP_FILTERS.map) p.set("map", f.map);
++  const layers = LAYERS.filter((l) => f.layers.includes(l)).join(",");
++  if (layers !== DEFAULT_MAP_FILTERS.layers.join(",")) p.set("layers", layers);
++  if (f.q) p.set("q", f.q);
++  if (f.drops) p.set("drops", "1");
++  if (f.hideDefeated) p.set("hideDefeated", "1");
++  return p;
++}
+diff --git a/src/pages/MapPage.tsx b/src/pages/MapPage.tsx
+new file mode 100644
+index 0000000..a8922b8
+--- /dev/null
++++ b/src/pages/MapPage.tsx
+@@ -0,0 +1,237 @@
++import { useMemo, type CSSProperties } from "react";
++import { Link, useSearchParams } from "react-router-dom";
++import { ChoiceChips } from "../components/ChoiceChips";
++import { GameMap } from "../components/map/GameMap";
++import { useMapData } from "../hooks/useMapData";
++import { useI18n, type MessageKey } from "../i18n";
++import { describePlace } from "../map/directions";
++import { LAYER_COLORS } from "../map/leaflet";
++import {
++  LAYERS,
++  buildPins,
++  countByMap,
++  mapFiltersToParams,
++  matchesPin,
++  parseMapFilters,
++  type Layer,
++  type MapFilters,
++  type Pin,
++} from "../map/pins";
++import { MAP_IDS, type MapData } from "../model";
++import { isBoss } from "../progress/bosses";
++import { useGameData } from "../state/GameDataContext";
++import { useSave } from "../state/SaveContext";
++
++/** La lista de resultados no pasa de aquí: para más, se filtra o se usa el mapa. */
++const MAX_LIST = 60;
++
++export function MapPage() {
++  const { t } = useI18n();
++  const state = useMapData();
++  return (
++    <section className="page map-page" aria-labelledby="map-title">
++      <h2 id="map-title" className="page-title">
++        {t("nav.map")}
++      </h2>
++      <p className="page-lead">{t("section.map")}</p>
++      {state.status === "ready" ? (
++        <MapExplorer data={state.data} />
++      ) : (
++        <p className="panel muted" aria-live="polite">
++          {t(state.status === "loading" ? "common.loading" : "place.loadError")}
++        </p>
++      )}
++    </section>
++  );
++}
++
++function MapExplorer({ data }: { data: MapData }) {
++  const { t, n, language } = useI18n();
++  const { items, nodes } = useGameData();
++  const { save, update } = useSave();
++  const [params, setParams] = useSearchParams();
++  const filters = useMemo(() => parseMapFilters(params), [params]);
++  const pinKey = params.get("pin");
++
++  const completed = useMemo(() => new Set(save.completed), [save.completed]);
++  const all = useMemo(
++    () => buildPins(data, items, nodes.filter(isBoss), completed),
++    [data, items, nodes, completed],
++  );
++  const counts = useMemo(() => countByMap(all, filters), [all, filters]);
++  const selected = useMemo(() => all.find((p) => p.key === pinKey), [all, pinKey]);
++  const visible = useMemo(
++    () =>
++      all
++        .filter((p) => p.map === filters.map && (p.key === pinKey || matchesPin(p, filters)))
++        .sort((a, b) => n(a.name).localeCompare(n(b.name), language)),
++    // `n` cambia en cada render; lo que importa es el idioma.
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++    [all, filters, pinKey, language],
++  );
++
++  const write = (f: MapFilters, pin?: string | null) => {
++    const next = mapFiltersToParams(f);
++    if (pin) next.set("pin", pin);
++    setParams(next, { replace: true });
++  };
++  const set = (change: Partial<MapFilters>) => write({ ...filters, ...change });
++  const select = (pin: Pin) => write({ ...filters, map: pin.map }, pin.key);
++  const toggleLayer = (layer: Layer, on: boolean) =>
++    set({ layers: on ? [...filters.layers, layer] : filters.layers.filter((l) => l !== layer) });
++
++  const toggleBoss = (id: string, defeated: boolean) =>
++    update((s) => ({
++      ...s,
++      completed: defeated ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
++    }));
++
++  return (
++    <>
++      <div className="map-toolbar" role="search">
++        <input
++          type="search"
++          className="search-input"
++          aria-label={t("map.search")}
++          placeholder={t("map.search")}
++          value={filters.q}
++          onChange={(e) => set({ q: e.target.value })}
++        />
++        <fieldset className="filter-group">
++          <legend className="filter-label">{t("map.show")}</legend>
++          <div className="chips">
++            {LAYERS.map((layer) => (
++              <label
++                key={layer}
++                className="chip chip-dot"
++                style={{ "--pill": LAYER_COLORS[layer] } as CSSProperties}
++              >
++                <input
++                  type="checkbox"
++                  checked={filters.layers.includes(layer)}
++                  onChange={(e) => toggleLayer(layer, e.target.checked)}
++                />
++                <span>{t(`map.layer.${layer}` as MessageKey)}</span>
++              </label>
++            ))}
++          </div>
++        </fieldset>
++        <ChoiceChips
++          legend={t("map.which")}
++          value={filters.map}
++          onChange={(map) => set({ map })}
++          options={MAP_IDS.map((id) => ({
++            value: id,
++            label: `${t(`map.${id}` as MessageKey)} (${counts[id]})`,
++          }))}
++        />
++        <label className="switch">
++          <input type="checkbox" checked={filters.drops} onChange={(e) => set({ drops: e.target.checked })} />
++          <span>{t("map.drops")}</span>
++        </label>
++        <label className="switch">
++          <input
++            type="checkbox"
++            checked={filters.hideDefeated}
++            onChange={(e) => set({ hideDefeated: e.target.checked })}
++          />
++          <span>{t("bosses.hideDefeated")}</span>
++        </label>
++      </div>
++
++      <div className="map-layout">
++        <GameMap
++          data={data}
++          map={filters.map}
++          pins={visible}
++          selected={selected}
++          onSelect={select}
++          nameOf={(pin) => n(pin.name)}
++          label={t("map.label", { map: t(`map.${filters.map}` as MessageKey) })}
++        />
++        <aside className="map-side stack">
++          <div aria-live="polite">
++            {selected ? (
++              <PinCard pin={selected} data={data} onDefeated={toggleBoss} />
++            ) : (
++              <p className="panel muted">{t("map.hint")}</p>
++            )}
++          </div>
++          <p className="results-count">{t("map.results", { count: visible.length })}</p>
++          <ul className="map-list">
++            {visible.slice(0, MAX_LIST).map((pin) => (
++              <li key={pin.key}>
++                <button
++                  type="button"
++                  className="map-list-item"
++                  aria-pressed={pin.key === pinKey}
++                  onClick={() => select(pin)}
++                >
++                  <span
++                    className="map-dot"
++                    style={{ "--pill": LAYER_COLORS[pin.layer] } as CSSProperties}
++                    aria-hidden="true"
++                  />
++                  {n(pin.name)}
++                  <span className="muted">{t(`map.layer.${pin.layer}` as MessageKey)}</span>
++                </button>
++              </li>
++            ))}
++          </ul>
++          {visible.length > MAX_LIST && <p className="muted">{t("map.more", { count: MAX_LIST })}</p>}
++        </aside>
++      </div>
++    </>
++  );
++}
++
++/** Ficha del punto elegido: qué es, cómo se llega y a dónde ir desde aquí. */
++function PinCard({
++  pin,
++  data,
++  onDefeated,
++}: {
++  pin: Pin;
++  data: MapData;
++  onDefeated: (id: string, defeated: boolean) => void;
++}) {
++  const { t, n } = useI18n();
++  const grace = pin.place && data.graces.find((g) => g.id === pin.place!.grace);
++  const steps =
++    pin.place && grace
++      ? describePlace(pin.place, {
++          graceName: n(grace.name),
++          directionName: t(`direction.${pin.place.direction}` as MessageKey),
++          whoName: pin.place.who && n(pin.place.who),
++        })
++      : [];
++  const section = pin.layer === "spell" ? "spells" : "weapons";
++  return (
++    <article className="panel stack">
++      <h3 className="map-card-title">{n(pin.name)}</h3>
++      <p className="muted">{t(`map.layer.${pin.layer}` as MessageKey)}</p>
++      {steps.length > 0 && (
++        <ol className="place-steps">
++          {steps.map((s) => (
++            <li key={s.key}>{t(s.key, s.params)}</li>
++          ))}
++        </ol>
++      )}
++      {pin.place && (
++        <Link className="button" to={`/${section}/${pin.id}`}>
++          {t("map.openItem")}
++        </Link>
++      )}
++      {pin.defeated !== undefined && (
++        <label className="field-inline field">
++          <input
++            type="checkbox"
++            checked={pin.defeated}
++            onChange={(e) => onDefeated(pin.id, e.target.checked)}
++          />
++          {t("bosses.defeated")}
++        </label>
++      )}
++    </article>
++  );
++}
+diff --git a/src/sections.ts b/src/sections.ts
+index 00fe052..7ea0c5f 100644
+--- a/src/sections.ts
++++ b/src/sections.ts
+@@ -5,6 +5,7 @@ export const SECTIONS: { path: string; titleKey: MessageKey; descriptionKey: Mes
+   { path: "progress", titleKey: "nav.progress", descriptionKey: "section.progress" },
+   { path: "route", titleKey: "nav.route", descriptionKey: "section.route" },
+   { path: "bosses", titleKey: "nav.bosses", descriptionKey: "section.bosses" },
++  { path: "map", titleKey: "nav.map", descriptionKey: "section.map" },
+   { path: "endings", titleKey: "nav.endings", descriptionKey: "section.endings" },
+   { path: "missables", titleKey: "nav.missables", descriptionKey: "section.missables" },
+   { path: "weapons", titleKey: "nav.weapons", descriptionKey: "section.weapons" },
+diff --git a/src/styles.css b/src/styles.css
+index c2626f0..99782e8 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -565,11 +565,11 @@ input[type="search"]:focus {
+ /* ---------- Armas: estructura ---------- */
+ 
+ /* La página de armas usa más ancho que el resto para que quepan la barra lateral y la tabla. */
+-.content:has(.catalog-page) {
++.content:has(.catalog-page, .map-page) {
+   max-width: 82rem;
+ }
+ 
+-.layout:has(.catalog-page) .header > * {
++.layout:has(.catalog-page, .map-page) .header > * {
+   max-width: 80rem;
+ }
+ 
+@@ -1542,3 +1542,142 @@ input[type="search"]:focus {
+   font-size: 0.85rem;
+   color: var(--muted);
+ }
++
++/* --- Mapa ------------------------------------------------------------------ */
++
++.map-toolbar {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: end;
++  gap: 0.75rem 1.5rem;
++  margin-bottom: 1rem;
++}
++
++.map-toolbar .filter-group {
++  border: 0;
++  margin: 0;
++  padding: 0;
++}
++
++.map-layout {
++  display: grid;
++  gap: 1rem;
++}
++
++/* isolation: los controles de Leaflet (z-index 1000) no tapan la cabecera ni las ventanas. */
++.game-map.leaflet-container,
++.place-map.leaflet-container {
++  isolation: isolate;
++  background: #14130f;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++}
++
++.game-map {
++  height: 65vh;
++  min-height: 20rem;
++}
++
++.map-side {
++  min-width: 0;
++}
++
++.map-card-title {
++  margin: 0;
++  color: var(--accent);
++}
++
++.map-list {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  max-height: 22rem;
++  overflow-y: auto;
++}
++
++.map-list-item {
++  display: flex;
++  align-items: center;
++  gap: 0.6rem;
++  width: 100%;
++  min-height: 2.75rem;
++  padding: 0.25rem 0.5rem;
++  border: 0;
++  border-bottom: 1px solid var(--border);
++  background: none;
++  color: var(--text);
++  font: inherit;
++  text-align: left;
++  cursor: pointer;
++}
++
++.map-list-item:hover,
++.map-list-item[aria-pressed="true"] {
++  background: var(--surface-2);
++}
++
++.map-list-item .muted {
++  margin-left: auto;
++  font-size: 0.8rem;
++}
++
++.map-dot {
++  flex: none;
++  width: 0.7rem;
++  height: 0.7rem;
++  border: 1px solid #14110b;
++  border-radius: 50%;
++  background: var(--pill);
++}
++
++@media (min-width: 64rem) {
++  .map-layout {
++    grid-template-columns: minmax(0, 1fr) 20rem;
++  }
++}
++
++/* Fragmento de mapa en la ficha de un objeto. */
++.place {
++  display: grid;
++  gap: 1rem;
++}
++
++.place-map {
++  height: 20rem;
++}
++
++.place-steps {
++  margin: 0;
++  padding-left: 1.25rem;
++}
++
++.place-steps li + li {
++  margin-top: 0.4rem;
++}
++
++@media (min-width: 48rem) {
++  .place {
++    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
++  }
++}
++
++.leaflet-tooltip.map-label {
++  max-width: 11rem;
++  padding: 0.15rem 0.45rem;
++  border: 0;
++  background: rgb(14 13 11 / 0.88);
++  color: #fff;
++  font:
++    600 0.8rem/1.25 system-ui,
++    sans-serif;
++  white-space: normal;
++  width: max-content;
++}
++
++.leaflet-tooltip.map-label-grace {
++  color: #ffe27a;
++}
++
++.leaflet-tooltip.map-label::before {
++  display: none;
++}
+diff --git a/tests/map-pins.test.ts b/tests/map-pins.test.ts
+new file mode 100644
+index 0000000..116afa8
+--- /dev/null
++++ b/tests/map-pins.test.ts
+@@ -0,0 +1,90 @@
++import { describe, expect, it } from "vitest";
++import { describePlace } from "../src/map/directions";
++import {
++  DEFAULT_MAP_FILTERS,
++  buildPins,
++  countByMap,
++  mapFiltersToParams,
++  matchesPin,
++  parseMapFilters,
++} from "../src/map/pins";
++import type { Boss, CatalogItem, ItemPlace, MapData } from "../src/model";
++
++const place = (extra: Partial<ItemPlace> = {}): ItemPlace => ({
++  map: "surface",
++  x: 10,
++  y: 20,
++  source: "pickup",
++  grace: "grace-1",
++  distance: 123,
++  direction: "ne",
++  ...extra,
++});
++const data: MapData = {
++  graces: [{ id: "grace-1", name: { en: "Church" }, dlc: "base", map: "surface", x: 0, y: 0 }],
++  bossMarkers: [
++    { id: "boss-1", name: { en: "Margit" }, dlc: "base", map: "surface", x: 1, y: 1 },
++    { id: "boss-2", name: { en: "Astel" }, dlc: "base", map: "underground", x: 1, y: 1 },
++  ],
++  itemLocations: [{ id: "claymore", places: [place(), place({ source: "drop", chance: 0.04 })] }],
++  tiles: [],
++};
++const items = [
++  { id: "claymore", category: "weapon", name: { en: "Claymore", es: "Espadón" } },
++] as unknown as CatalogItem[];
++const bosses = [
++  { id: "margit", marker: "boss-1", name: { en: "Margit", es: "Margit" } },
++] as unknown as Boss[];
++const pins = buildPins(data, items, bosses, new Set(["margit"]));
++
++describe("buildPins", () => {
++  it("un punto por gracia, boss y sitio de cada objeto", () => {
++    expect(pins.map((p) => p.key)).toEqual(["grace-1", "boss-1", "boss-2", "claymore:0", "claymore:1"]);
++  });
++  it("el boss curado aporta su id y si está derrotado; los demás no se pueden marcar", () => {
++    expect(pins[1]).toMatchObject({ id: "margit", defeated: true });
++    expect(pins[2]!.defeated).toBeUndefined();
++  });
++});
++
++describe("filtros", () => {
++  const visible = (change: object) =>
++    pins.filter((p) => matchesPin(p, { ...DEFAULT_MAP_FILTERS, ...change })).map((p) => p.key);
++  it("capas, botín, bosses derrotados y búsqueda sin acentos", () => {
++    expect(visible({ layers: ["weapon"] })).toEqual(["claymore:0"]);
++    expect(visible({ layers: ["weapon"], drops: true })).toEqual(["claymore:0", "claymore:1"]);
++    expect(visible({ layers: ["boss"], hideDefeated: true })).toEqual(["boss-2"]);
++    expect(visible({ q: "espadon" })).toEqual(["claymore:0"]);
++  });
++  it("cuenta por mapa", () => {
++    expect(countByMap(pins, { ...DEFAULT_MAP_FILTERS, layers: ["boss"] })).toEqual({
++      surface: 1,
++      underground: 1,
++      shadow: 0,
++    });
++  });
++  it("van y vuelven de la URL, también sin ninguna capa", () => {
++    const f = { map: "shadow", layers: [], q: "a", drops: true, hideDefeated: true } as const;
++    expect(parseMapFilters(mapFiltersToParams({ ...f, layers: [] }))).toEqual(f);
++    expect(mapFiltersToParams(DEFAULT_MAP_FILTERS).toString()).toBe("");
++  });
++});
++
++describe("describePlace", () => {
++  const texts = { graceName: "Church", directionName: "al noreste" };
++  it("gracia, distancia redondeada y cómo se consigue", () => {
++    expect(describePlace(place(), texts)).toEqual([
++      { key: "place.start", params: { grace: "Church" } },
++      { key: "place.walk", params: { distance: 120, direction: "al noreste" } },
++      { key: "place.pickup", params: {} },
++    ]);
++  });
++  it("al lado de la gracia no da rumbo; avisa si es un interior o aproximado", () => {
++    const keys = describePlace(place({ distance: 5, indoors: true, approx: true }), texts).map((s) => s.key);
++    expect(keys).toEqual(["place.start", "place.nextTo", "place.indoors", "place.pickup", "place.approx"]);
++  });
++  it("probabilidad en tanto por ciento", () => {
++    const steps = describePlace(place({ source: "drop", chance: 0.025 }), texts);
++    expect(steps.at(-1)).toEqual({ key: "place.drop", params: { chance: 2.5 } });
++  });
++});

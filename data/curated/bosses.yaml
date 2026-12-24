@@ -3,7 +3,8 @@
 # Fuente: eldenring.wiki.gg (página Enemies/Bosses y la página de cada boss), redactado con palabras propias.
 # Niveles: el rango de la zona (wiki.gg no da otro). La división oeste/este de Necrolimbo es nuestra
 # (no existe en wiki.gg): se ha asignado por la posición en el mapa.
-# Lo marcado VERIFICAR está listado en tareas/TAREA-004-informe.md.
+# Desde Liurnia (TAREA-022): nombre y posición salen de data/generated/boss-markers.json.
+# Lo marcado VERIFICAR está listado en tareas/TAREA-004-informe.md y TAREA-022-informe.md.
 
 # --- Necrolimbo oeste, Cementerio Varado y Capilla de la Anticipación ---
 - id: grafted-scion-chapel-of-anticipation
@@ -16,13 +17,14 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key. VERIFICAR nombre ES."
+    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key."
     en: "The very first fight, at the Chapel of Anticipation; losing is expected. You can come back later through the Four Belfries (Liurnia) using an Imbued Sword Key."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Grafted_Scion"
 
 - id: soldier-of-godrick
   kind: boss
+  marker: boss-18000850
   name: { es: "Soldado de Godrick", en: "Soldier of Godrick" }
   dlc: base
   region: limgrave
@@ -31,14 +33,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado. VERIFICAR nombre ES."
+    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado."
     en: "Tutorial boss at the end of the Cave of Knowledge, in the Stranded Graveyard."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Soldier_of_Godrick"
 
 - id: tree-sentinel-limgrave
   kind: boss
-  name: { es: "Centinela del Árbol", en: "Tree Sentinel" }
+  marker: boss-1042360800
+  name: { es: "Centinela agreste", en: "Tree Sentinel" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -46,13 +49,14 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino. VERIFICAR nombre ES."
+    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino."
     en: "Rides along the path between the First Step and the Church of Elleh. You can avoid it by keeping off the road."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tree_Sentinel"
 
 - id: flying-dragon-agheel
   kind: boss
+  marker: boss-1043360800
   name: { es: "Dragón volador Agheel", en: "Flying Dragon Agheel" }
   dlc: base
   region: limgrave
@@ -61,14 +65,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart. VERIFICAR nombre ES."
+    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart."
     en: "Swoops down at Agheel Lake, by the Dragon-Burnt Ruins. Yura can help if you have talked to him first. Drops a Dragon Heart."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Flying_Dragon_Agheel"
 
 - id: nights-cavalry-limgrave
   kind: boss
-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+  marker: boss-1043370800
+  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -76,14 +81,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North. VERIFICAR nombre ES."
+    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North."
     en: "Night only. On the bridge south-east of the Agheel Lake North Site of Grace."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
 
 - id: erdtree-burial-watchdog-stormfoot
   kind: boss
-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+  marker: boss-30020800
+  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -91,14 +97,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta. VERIFICAR nombre ES."
+    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta."
     en: "In the Stormfoot Catacombs, at the foot of Stormhill (north-west of the Church of Elleh). Pull a lever inside to open its door."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
 
 - id: ulcerated-tree-spirit-fringefolk
   kind: boss
-  name: { es: "Espíritu de árbol ulcerado", en: "Ulcerated Tree Spirit" }
+  marker: boss-18000800
+  name: { es: "Espíritu del árbol ulcerado", en: "Ulcerated Tree Spirit" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -106,13 +113,14 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys. VERIFICAR nombre ES."
+    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys."
     en: "At the end of Fringefolk Hero's Grave, next to the Stranded Graveyard. The gate needs two Stonesword Keys."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ulcerated_Tree_Spirit"
 
 - id: beastman-of-farum-azula-groveside
   kind: boss
+  marker: boss-31030800
   name: { es: "Hombre bestia de Farum Azula", en: "Beastman of Farum Azula" }
   dlc: base
   region: limgrave
@@ -121,13 +129,14 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh. VERIFICAR nombre ES."
+    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh."
     en: "At the end of Groveside Cave, just west of the road heading north from the Church of Elleh."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Beastman_of_Farum_Azula"
 
 - id: demi-human-chiefs-coastal-cave
   kind: boss
+  marker: boss-31150800
   name: { es: "Jefes semihumanos", en: "Demi-Human Chiefs" }
   dlc: base
   region: limgrave
@@ -143,7 +152,8 @@
 
 - id: patches-murkwater-cave
   kind: boss
-  name: { es: "Patches", en: "Patches" }
+  marker: boss-31000800
+  name: { es: "Parches", en: "Patches" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -151,14 +161,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En la Murkwater Cave: aparece al abrir el cofre de la sala del boss. Si le bajas la vida a la mitad se rinde; perdonarlo abre su tienda y su misión (ver el NPC Patches)."
+    es: "En la Murkwater Cave: aparece al abrir el cofre de la sala del boss. Si le bajas la vida a la mitad se rinde; perdonarlo abre su tienda y su misión (ver el NPC Parches)."
     en: "In Murkwater Cave: he drops down when you open the chest in the boss room. At half health he surrenders; sparing him opens his shop and his quest (see the Patches NPC)."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
 
 - id: grave-warden-duelist-murkwater
   kind: boss
-  name: { es: "Duelista guardián de tumbas", en: "Grave Warden Duelist" }
+  marker: boss-30040800
+  name: { es: "Duelista guardián de las tumbas", en: "Grave Warden Duelist" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -166,14 +177,15 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR nombre ES. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
+    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
     en: "At the end of the Murkwater Catacombs, in a ravine."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Grave_Warden_Duelist"
 
 - id: stonedigger-troll-limgrave-tunnels
   kind: boss
-  name: { es: "Trol picapedrero", en: "Stonedigger Troll" }
+  marker: boss-32010800
+  name: { es: "Trol excavapiedra", en: "Stonedigger Troll" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -181,7 +193,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel. VERIFICAR nombre ES."
+    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel."
     en: "At the bottom of the Limgrave Tunnels, in the north-west corner of Agheel Lake."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Stonedigger_Troll"
@@ -189,7 +201,8 @@
 # --- Necrolimbo este y Bosque Brumoso ---
 - id: tibia-mariner-summonwater
   kind: boss
-  name: { es: "Marinero de Tibia", en: "Tibia Mariner" }
+  marker: boss-1045390800
+  name: { es: "Barquero tibial", en: "Tibia Mariner" }
   dlc: base
   region: limgrave
   zone: limgrave-east
@@ -197,14 +210,15 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí. VERIFICAR nombre ES."
+    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí."
     en: "In Summonwater Village, north-east Limgrave. Keeps raising skeletons during the fight; D warns you about it nearby."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tibia_Mariner"
 
 - id: mad-pumpkin-head-waypoint
   kind: boss
-  name: { es: "Cabeza de calabaza loca", en: "Mad Pumpkin Head" }
+  marker: boss-1044360800
+  name: { es: "Lunático calabezudo", en: "Mad Pumpkin Head" }
   dlc: base
   region: limgrave
   zone: limgrave-east
@@ -212,13 +226,14 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen. VERIFICAR nombre ES."
+    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen."
     en: "In the cellar under the Waypoint Ruins; Sorceress Sellen's room is behind it."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Mad_Pumpkin_Head"
 
 - id: bloodhound-knight-darriwil
   kind: boss
+  marker: boss-1044350800
   name: { es: "Caballero sabueso Darriwil", en: "Bloodhound Knight Darriwil" }
   dlc: base
   region: limgrave
@@ -227,13 +242,14 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
+    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
     en: "In the Forlorn Hound Evergaol, on a hill in southern Limgrave. Blaidd can be summoned if you met him in Mistwood first."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloodhound_Knight_Darriwil"
 
 - id: guardian-golem-highroad
   kind: boss
+  marker: boss-31170800
   name: { es: "Gólem guardián", en: "Guardian Golem" }
   dlc: base
   region: limgrave
@@ -242,7 +258,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
+    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
     en: "At the end of Highroad Cave, hidden by the northern mouth of a river in Limgrave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Guardian_Golem"
@@ -250,6 +266,7 @@
 # --- Colina Tormentosa ---
 - id: margit
   kind: boss
+  marker: boss-10000850
   name: { es: "Margit, el Augurio Caído", en: "Margit, the Fell Omen" }
   dlc: base
   region: limgrave
@@ -265,7 +282,8 @@
 
 - id: crucible-knight-stormhill-evergaol
   kind: boss
-  name: { es: "Caballero del Crisol", en: "Crucible Knight" }
+  marker: boss-1042370800
+  name: { es: "Caballero del crisol", en: "Crucible Knight" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -273,14 +291,15 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina. VERIFICAR nombre ES."
+    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina."
     en: "In the Stormhill Evergaol, on a cliff on the south-west side of the hill."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Crucible_Knight"
 
 - id: deathbird-stormhill
   kind: boss
-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
+  marker: boss-1042380800
+  name: { es: "Ave de la muerte", en: "Deathbird" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -288,14 +307,15 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas. VERIFICAR nombre ES."
+    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas."
     en: "Night only. From the Warmaster's Shack Site of Grace, head straight east to the first ruins."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
 
 - id: bell-bearing-hunter-warmasters-shack
   kind: boss
-  name: { es: "Cazador de campanas", en: "Bell Bearing Hunter" }
+  marker: boss-1042380850
+  name: { es: "Cazador de esferas", en: "Bell Bearing Hunter" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -307,14 +327,15 @@
     conditions:
       - { type: quest-step, step: bernahl-meet-warmasters-shack, state: done }
   notes:
-    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece. VERIFICAR nombre ES."
+    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece."
     en: "Night only: rest at night at Warmaster's Shack after exhausting Bernahl's dialogue. Bernahl is absent while it is there."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter"
 
 - id: black-knife-assassin-deathtouched
   kind: boss
-  name: { es: "Asesina del Cuchillo Negro", en: "Black Knife Assassin" }
+  marker: boss-30110800
+  name: { es: "Asesina de los Cuchillos Negros", en: "Black Knife Assassin" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -322,17 +343,18 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %. VERIFICAR nombre ES."
+    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %."
     en: "In the Deathtouched Catacombs, in Stormhill. Starts the fight at 60% health."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Black_Knife_Assassin"
 
 # --- Castillo de Velo Tormentoso ---
 # wiki.gg solo cuenta como boss del castillo a Godrick (y a Margit, en la puerta). El Espíritu de árbol
-# ulcerado, el Vástago injertado y el Caballero del Crisol del castillo son enemigos normales.
+# ulcerado, el Vástago injertado y el Caballero del crisol del castillo son enemigos normales.
 - id: godrick
   kind: boss
-  name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
+  marker: boss-10000800
+  name: { es: "Godrick, el Injertado", en: "Godrick the Grafted" }
   dlc: base
   region: limgrave
   zone: stormveil-castle
@@ -354,7 +376,8 @@
 # --- Península del Llanto ---
 - id: leonine-misbegotten
   kind: boss
-  name: { es: "Engendro leonino", en: "Leonine Misbegotten" }
+  marker: boss-1043300800
+  name: { es: "Bastardo leonino", en: "Leonine Misbegotten" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -362,13 +385,14 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina. VERIFICAR nombre ES."
+    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina."
     en: "Castle Morne's boss. Edgar can be summoned if you gave him Irina's letter."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Leonine_Misbegotten"
 
 - id: erdtree-avatar-weeping-peninsula
   kind: boss
+  marker: boss-1043330800
   name: { es: "Avatar del Árbol Áureo", en: "Erdtree Avatar" }
   dlc: base
   region: weeping-peninsula
@@ -377,14 +401,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Guarda el Minor Erdtree de la Península del Llanto. VERIFICAR nombre ES."
+    es: "Guarda el Minor Erdtree de la Península del Llanto."
     en: "Guards the Weeping Peninsula's Minor Erdtree."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Avatar"
 
 - id: ancient-hero-of-zamor-weeping-evergaol
   kind: boss
-  name: { es: "Antiguo héroe de Zamor", en: "Ancient Hero of Zamor" }
+  marker: boss-1042330800
+  name: { es: "Viejo héroe de Zamor", en: "Ancient Hero of Zamor" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -392,14 +417,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar. VERIFICAR nombre ES."
+    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar."
     en: "In the Weeping Evergaol. You need a Stonesword Key to get in."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ancient_Hero_of_Zamor"
 
 - id: nights-cavalry-weeping-peninsula
   kind: boss
-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+  marker: boss-1044320850
+  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -407,14 +433,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal. VERIFICAR nombre ES."
+    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal."
     en: "Night only. Patrols the road by the Castle Morne Rampart Site of Grace. Wields a flail."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
 
 - id: deathbird-weeping-peninsula
   kind: boss
-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
+  marker: boss-1044320800
+  name: { es: "Ave de la muerte", en: "Deathbird" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -422,14 +449,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas. VERIFICAR nombre ES."
+    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas."
     en: "Night only. On a cliff north-west of Castle Morne; it shows up when you walk near the ruins."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
 
 - id: erdtree-burial-watchdog-impalers
   kind: boss
-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+  marker: boss-30010800
+  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -437,14 +465,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos. VERIFICAR nombre ES."
+    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos."
     en: "In the Impaler's Catacombs: a three-headed, fire-breathing watchdog backed by four imps."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
 
 - id: cemetery-shade-tombsward
   kind: boss
-  name: { es: "Sombra del cementerio", en: "Cemetery Shade" }
+  marker: boss-30000800
+  name: { es: "Sombra de cementerio", en: "Cemetery Shade" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -452,13 +481,14 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En la sala sellada al final de las Tombsward Catacombs. VERIFICAR nombre ES."
+    es: "En la sala sellada al final de las Tombsward Catacombs."
     en: "In the sealed chamber at the end of the Tombsward Catacombs."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Cemetery_Shade"
 
 - id: runebear-earthbore
   kind: boss
+  marker: boss-31010800
   name: { es: "Oso rúnico", en: "Runebear" }
   dlc: base
   region: weeping-peninsula
@@ -467,14 +497,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final de la Earthbore Cave. VERIFICAR nombre ES."
+    es: "Al final de la Earthbore Cave."
     en: "At the end of Earthbore Cave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Runebear"
 
 - id: miranda-the-blighted-bloom-tombsward
   kind: boss
-  name: { es: "Miranda, la Flor Marchita", en: "Miranda the Blighted Bloom" }
+  marker: boss-31020800
+  name: { es: "Miranda, la flor marchita", en: "Miranda the Blighted Bloom" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -482,14 +513,15 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final de la Tombsward Cave. VERIFICAR nombre ES. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
+    es: "Al final de la Tombsward Cave. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
     en: "At the end of Tombsward Cave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tombsward_Cave"
 
 - id: scaly-misbegotten
   kind: boss
-  name: { es: "Engendro escamoso", en: "Scaly Misbegotten" }
+  marker: boss-32000800
+  name: { es: "Bastardo escamoso", en: "Scaly Misbegotten" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -497,7 +529,2135 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final del Morne Tunnel, una mina tomada por engendros. VERIFICAR nombre ES."
+    es: "Al final del Morne Tunnel, una mina tomada por bastardos."
     en: "At the end of Morne Tunnel, a mine overrun by Misbegotten."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Scaly_Misbegotten"
+
+- id: deathbird-liurnia
+  kind: boss
+  marker: boss-1037420800
+  name: { es: Ave de la muerte, en: Deathbird }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [40, 50]
+  notes:
+    es: Junto a la Isla pintoresca. Solo de noche.
+    en: Near the Scenic Isle. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Deathbird
+
+- id: adan-thief-of-fire
+  kind: boss
+  marker: boss-1038410800
+  name: { es: "Adan, el Ladrón del Fuego", en: "Adan, Thief of Fire" }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [40, 50]
+  notes:
+    es: En la Cárcel eterna del Malhechor.
+    en: Inside Malefactor's Evergaol.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Adan,_Thief_of_Fire
+
+- id: bloodhound-knight-lakeside-crystal-cave
+  kind: boss
+  marker: boss-31050800
+  name: { es: Caballero sabueso, en: Bloodhound Knight }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [40, 50]
+  notes:
+    es: En la Caverna de cristal del humedal.
+    en: In the Lakeside Crystal Cave.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bloodhound_Knight
+
+- id: cleanrot-knight-stillwater-cave
+  kind: boss
+  marker: boss-31040800
+  name: { es: Caballero Imputrescible, en: Cleanrot Knight }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [40, 50]
+  notes:
+    es: Al fondo de la Cueva de Aguaponzoña.
+    en: At the bottom of Stillwater Cave.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Cleanrot_Knight
+
+- id: erdtree-burial-watchdog-cliffbottom
+  kind: boss
+  marker: boss-30060800
+  name: { es: Perro guardián funerario del Árbol Áureo, en: Erdtree Burial Watchdog }
+  dlc: base
+  region: liurnia
+  zone: liurnia-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [40, 50]
+  notes:
+    es: En las Catacumbas al pie del acantilado.
+    en: In the Cliffbottom Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog
+
+- id: erdtree-avatar-liurnia-northeast
+  kind: boss
+  marker: boss-1038480800
+  name: { es: Avatar del Árbol Áureo, en: Erdtree Avatar }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Guarda el Árbol Áureo pequeño del noreste de Liurnia.
+    en: Guards the Minor Erdtree in north-eastern Liurnia.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Avatar
+
+- id: death-rite-bird-liurnia
+  kind: boss
+  marker: boss-1036450800
+  name: { es: Ave del ritual fúnebre, en: Death Rite Bird }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Al norte de la ciudad de las puertas, en la zona central del lago. Solo de noche.
+    en: North of the gate town, in the middle of the lake. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Death_Rite_Bird
+
+- id: nights-cavalry-liurnia-gate-town
+  kind: boss
+  marker: boss-1039430800
+  name: { es: Caballería nocturna, en: Night's Cavalry }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Patrulla junto al puente de la ciudad de las puertas. Solo de noche.
+    en: Patrols by the Gate Town Bridge. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night's_Cavalry
+
+- id: nights-cavalry-bellum-highway
+  kind: boss
+  marker: boss-1036480800
+  name: { es: Caballería nocturna, en: Night's Cavalry }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En el Camino de Bellum, cerca de la Iglesia de Bellum. Solo de noche.
+    en: On the Bellum Highway, near Bellum Church. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night's_Cavalry
+
+- id: tibia-mariner-liurnia
+  kind: boss
+  marker: boss-1039440800
+  name: { es: Barquero tibial, en: Tibia Mariner }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En las aguas cercanas a Tarroburgo.
+    en: In the shallows near Jarburg.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tibia_Mariner
+
+- id: bell-bearing-hunter-church-of-vows
+  kind: boss
+  marker: boss-1037460800
+  name: { es: Cazador de esferas, en: Bell Bearing Hunter }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la Iglesia de los votos. Solo de noche.
+    en: At the Church of Vows. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter
+
+- id: crystalian-raya-lucaria-tunnel
+  kind: boss
+  marker: boss-32020800
+  name: { es: Cristaliano, en: Crystalian }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Al final de la Mina de cristal de Raya Lucaria.
+    en: At the end of the Raya Lucaria Crystal Tunnel.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crystalian
+
+- id: black-knife-assassin-black-knife-catacombs
+  kind: boss
+  marker: boss-30050850
+  name: { es: Asesina de los Cuchillos Negros, en: Black Knife Assassin }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En las Catacumbas de los Cuchillos Negros. Suelta el aojo de puñal negro.
+    en: In the Black Knife Catacombs. Drops the Black Knifeprint.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Knife_Assassin
+
+- id: cemetery-shade-black-knife-catacombs
+  kind: boss
+  marker: boss-30050800
+  name: { es: Sombra de cementerio, en: Cemetery Shade }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Jefe final de las Catacumbas de los Cuchillos Negros.
+    en: End boss of the Black Knife Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Cemetery_Shade
+
+- id: onyx-lord-royal-grave-evergaol
+  kind: boss
+  marker: boss-1036500800
+  name: { es: Señor de ónice, en: Onyx Lord }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la Cárcel eterna de la Tumba Real, detrás de la Mansión de los Caria.
+    en: In the Royal Grave Evergaol, behind Caria Manor.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Onyx_Lord
+
+- id: magma-wyrm-makar
+  kind: boss
+  marker: boss-39200800
+  name: { es: Dragón de magma Makar, en: Magma Wyrm Makar }
+  dlc: base
+  region: liurnia
+  zone: liurnia-east
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Guarda la salida superior del Despeñarruinas, camino a la Meseta Altus.
+    en: Guards the top of the Ruin-Strewn Precipice on the way to the Altus Plateau.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Magma_Wyrm_Makar
+
+- id: glintstone-dragon-smarag
+  kind: boss
+  marker: boss-1034450800
+  name: { es: "Smarag, dragón de piedra refulgente", en: Glintstone Dragon Smarag }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la orilla oeste del lago, al sur de la Mansión de los Caria.
+    en: On the western side of the lake, south of Caria Manor.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Glintstone_Dragon_Smarag
+
+- id: royal-revenant-kingsrealm
+  kind: boss
+  marker: boss-1034480800
+  name: { es: Renacido regio, en: Royal Revenant }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Bajo tierra, en las Ruinas de los dominios reales.
+    en: Underground at the Kingsrealm Ruins.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Royal_Revenant
+
+- id: royal-knight-loretta
+  kind: boss
+  marker: boss-1035500800
+  name: { es: Guardia Real Loretta, en: Royal Knight Loretta }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Guarda la salida de la Mansión de los Caria.
+    en: Guards the far end of Caria Manor.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Royal_Knight_Loretta
+
+- id: glintstone-dragon-adula
+  kind: boss
+  marker: boss-1034420800
+  name: { es: "Adula, dragón de piedra refulgente", en: Glintstone Dragon Adula }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: astel-naturalborn-of-the-void, state: defeated }
+      - { type: item, item: dark-moon-ring, state: obtained }
+  notes:
+    es: Se deja ver primero en las Tres Hermanas y huye; se le remata en el Altar del claro de luna.
+    en: It first appears at the Three Sisters and flees; you finish it off at the Moonlight Altar.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Glintstone_Dragon_Adula
+
+- id: alecto-black-knife-ringleader
+  kind: boss
+  marker: boss-1033420800
+  name: { es: "Alecto, líder de los Cuchillos Negros", en: "Alecto, Black Knife Ringleader" }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: astel-naturalborn-of-the-void, state: defeated }
+      - { type: item, item: dark-moon-ring, state: obtained }
+  notes:
+    es: En la Cárcel eterna de la jefa conspiradora, en el Altar del claro de luna.
+    en: In the Ringleader's Evergaol at the Moonlight Altar.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Alecto,_Black_Knife_Ringleader
+
+- id: bols-carian-knight
+  kind: boss
+  marker: boss-1033450800
+  name: { es: "Bols, caballero cariano", en: "Bols, Carian Knight" }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la Cárcel eterna del Cuco.
+    en: Inside the Cuckoo's Evergaol.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bols,_Carian_Knight
+
+- id: erdtree-avatar-liurnia-southwest
+  kind: boss
+  marker: boss-1033430800
+  name: { es: Avatar del Árbol Áureo, en: Erdtree Avatar }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Guarda el Árbol Áureo pequeño del suroeste de Liurnia.
+    en: Guards the Minor Erdtree in south-western Liurnia.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Avatar
+
+- id: spiritcaller-snail-roads-end
+  kind: boss
+  marker: boss-30030800
+  name: { es: Caracola invocadora, en: Spiritcaller Snail }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En las Catacumbas de Finisenda.
+    en: In the Road's End Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Spiritcaller_Snail
+
+- id: omenkiller-village-of-the-albinaurics
+  kind: boss
+  marker: boss-1035420800
+  name: { es: Asesino de augurios, en: Omenkiller }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la Aldea de los albináuricos.
+    en: At the Village of the Albinaurics.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Omenkiller
+
+- id: crystalians-academy-crystal-cave
+  kind: boss
+  marker: boss-31060800
+  name: { es: Hechicero cristaliano, en: Crystalian (Staff) }
+  dlc: base
+  region: liurnia
+  zone: liurnia-west
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: Dos cristalianos en la Caverna de cristal de la Academia.
+    en: A pair of Crystalians in the Academy Crystal Cave.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crystalian
+
+- id: red-wolf-of-radagon
+  kind: boss
+  marker: boss-14000850
+  name: { es: Lobo Rojo de Radagon, en: Red Wolf of Radagon }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: "En el Salón de plenos. VERIFICAR: si es imprescindible vencerlo para llegar a Rennala (no se ha puesto como requisito)."
+    en: In the Debate Parlor.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Red_Wolf_of_Radagon
+
+- id: rennala
+  kind: boss
+  marker: boss-14000800
+  name: { es: "Rennala, Reina de la Luna Llena", en: "Rennala, Queen of the Full Moon" }
+  dlc: base
+  region: liurnia
+  zone: raya-lucaria-academy
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la Gran Biblioteca. Suelta la Gran Runa de la nonata.
+    en: In the Grand Library. Drops the Great Rune of the Unborn.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rennala,_Queen_of_the_Full_Moon
+
+- id: starscourge-radahn
+  kind: boss
+  marker: boss-1252380800
+  name: { es: "Radahn, Azote de las Estrellas", en: Starscourge Radahn }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [60, 70]
+  requires:
+    mode: all
+    conditions:
+      - { type: event, event: radahn-festival-started, state: happened }
+  notes:
+    es: En las Dunas de la Lamentación, durante el Festival de Radahn. Su muerte abre el camino a Nokron.
+    en: At the Wailing Dunes, during the Radahn Festival. His death opens the way to Nokron.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Starscourge_Radahn
+
+- id: crucible-knight-and-misbegotten-warrior-redmane
+  kind: boss
+  marker: boss-1051360800
+  name: { es: Caballero del crisol, en: Crucible Knight }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Combate doble en la plaza del Castillo de la Melena Roja, junto al Guerrero bastardo. No aparecen mientras dura el Festival de Radahn.
+    en: A two-on-one in the Redmane Castle plaza, alongside a Misbegotten Warrior. They are absent while the Radahn Festival is on.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Redmane_Castle
+
+- id: commander-oneil
+  kind: boss
+  marker: boss-1049380800
+  name: { es: Comandante O'Neil, en: Commander O'Neil }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En el Corazón de Aeonia, en el Pantano de Aeonia.
+    en: At the Heart of Aeonia, in the Swamp of Aeonia.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Commander_O'Neil
+
+- id: decaying-ekzykes
+  kind: boss
+  marker: boss-1048370800
+  name: { es: "Ekzykes, el decadente", en: Decaying Ekzykes }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Dragón junto al camino, en el oeste de Caelid.
+    en: A dragon by the road in western Caelid.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Decaying_Ekzykes
+
+- id: putrid-avatar-caelid
+  kind: boss
+  marker: boss-1047400800
+  name: { es: Avatar putrefacto, en: Putrid Avatar }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Guarda el Árbol Áureo pequeño de Caelid.
+    en: Guards the Minor Erdtree in Caelid.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Avatar
+
+- id: nights-cavalry-caelid
+  kind: boss
+  marker: boss-1049370800
+  name: { es: Caballería nocturna, en: Night's Cavalry }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Patrulla el sur de Caelid. Solo de noche.
+    en: Patrols southern Caelid. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night's_Cavalry
+
+- id: death-rite-bird-caelid
+  kind: boss
+  marker: boss-1049370850
+  name: { es: Ave del ritual fúnebre, en: Death Rite Bird }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Cerca de la ribera sur del pantano de Aeonia. Solo de noche.
+    en: Near the southern bank of the Aeonia swamp. Night only.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Death_Rite_Bird
+
+- id: mad-pumpkin-head-caelem-ruins
+  kind: boss
+  marker: boss-1048400800
+  name: { es: Lunático calabezudo con martillo, en: Mad Pumpkin Head (Hammer) }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En el sótano de las Ruinas de Caelem.
+    en: In the cellar at the Caelem Ruins.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Mad_Pumpkin_Head
+
+- id: nox-swordstress-and-nox-monk
+  kind: boss
+  marker: boss-1049390800
+  name: { es: Espadachina de Nox y Monje de Nox, en: Nox Swordstress & Nox Monk }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En la Cripta áulica de Sellia; antes hay que encender las llamas de las tres torres del pueblo.
+    en: In the Chair-Crypt of Sellia; first light the flames on the town's three towers.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sellia,_Town_of_Sorcery
+
+- id: battlemage-hugues
+  kind: boss
+  marker: boss-1049390850
+  name: { es: Mago guerrero Hugues, en: Battlemage Hugues }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En la Cárcel eterna de Sellia.
+    en: Inside the Sellia Evergaol.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Battlemage_Hugues
+
+- id: putrid-crystalians-sellia-hideaway
+  kind: boss
+  marker: boss-31110800
+  name: { es: Lancero cristaliano putrefacto, en: Putrid Crystalian (Spear) }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Trío de cristalianos en el Escondrijo de Sellia.
+    en: A trio of Crystalians in the Sellia Hideaway.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Crystalian
+
+- id: cleanrot-knights-abandoned-cave
+  kind: boss
+  marker: boss-31200800
+  name: { es: Caballero Imputrescible lancero, en: Cleanrot Knight (Spear) }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Dos caballeros a la vez en la Cueva abandonada.
+    en: A pair of knights in the Abandoned Cave.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Cleanrot_Knight
+
+- id: fallingstar-beast-sellia-crystal-tunnel
+  kind: boss
+  marker: boss-32080800
+  name: { es: Bestia de la Estrella fugaz, en: Fallingstar Beast }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Al final de la Mina de cristal de Sellia.
+    en: At the end of the Sellia Crystal Tunnel.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fallingstar_Beast
+
+- id: magma-wyrm-gael-tunnel
+  kind: boss
+  marker: boss-32070800
+  name: { es: Dragón de magma, en: Magma Wyrm }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En la Galería de Gael.
+    en: In Gael Tunnel.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Magma_Wyrm
+
+- id: frenzied-duelist-gaol-cave
+  kind: boss
+  marker: boss-31210800
+  name: { es: Duelista frenético, en: Frenzied Duelist }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Al fondo de la Cueva de la prisión.
+    en: At the bottom of the Gaol Cave.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Frenzied_Duelist
+
+- id: erdtree-burial-watchdogs-minor-erdtree
+  kind: boss
+  marker: boss-30140800
+  name: { es: Perro guardián funerario espadado del Árbol Áureo, en: Erdtree Burial Watchdog (Sword) }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: Dos perros guardianes en las Catacumbas del Árbol Áureo pequeño.
+    en: Two Watchdogs in the Minor Erdtree Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog
+
+- id: cemetery-shade-caelid
+  kind: boss
+  marker: boss-30150800
+  name: { es: Sombra de cementerio, en: Cemetery Shade }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En las Catacumbas de Caelid.
+    en: In the Caelid Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Cemetery_Shade
+
+- id: putrid-tree-spirit-war-dead
+  kind: boss
+  marker: boss-30160800
+  name: { es: Espíritu del árbol putrefacto, en: Putrid Tree Spirit }
+  dlc: base
+  region: caelid
+  zone: caelid-south
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 70]
+  notes:
+    es: En las Catacumbas de los caídos en guerra.
+    en: In the War-Dead Catacombs.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Tree_Spirit
+
+- id: flying-dragon-greyll
+  kind: boss
+  marker: boss-1052410800
+  name: { es: Dragón volador Greyll, en: Flying Dragon Greyll }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Vigila el puente de Montedrago.
+    en: Watches over the Dragonbarrow bridge.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Flying_Dragon_Greyll
+
+- id: black-blade-kindred-bestial-sanctum
+  kind: boss
+  marker: boss-1051430800
+  name: { es: Fiel de la Hoja Negra, en: Black Blade Kindred }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Ante el Santuario de la bestia.
+    en: Outside the Bestial Sanctum.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Blade_Kindred
+
+- id: putrid-avatar-dragonbarrow
+  kind: boss
+  marker: boss-1051400800
+  name: { es: Avatar putrefacto, en: Putrid Avatar }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Guarda el Árbol Áureo pequeño de Montedrago.
+    en: Guards the Minor Erdtree in Dragonbarrow.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Avatar
+
+- id: nights-cavalry-dragonbarrow
+  kind: boss
+  marker: boss-1052410850
+  name: { es: Caballería nocturna, en: Night's Cavalry }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Cerca de la Torre de Lenne. Solo de noche.
+    en: Near Lenne's Rise. Night only.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night's_Cavalry
+
+- id: bell-bearing-hunter-isolated-merchant
+  kind: boss
+  marker: boss-1048410800
+  name: { es: Cazador de esferas, en: Bell Bearing Hunter }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: En la Cabaña del comerciante solitario. Solo de noche.
+    en: At the Isolated Merchant's Shack. Night only.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter
+
+- id: beastmen-of-farum-azula-dragonbarrow-cave
+  kind: boss
+  marker: boss-31100800
+  name: { es: Hombre bestia de Farum Azula, en: Beastman of Farum Azula }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Dos hombres bestia en la Cueva de Montedrago.
+    en: A pair of Beastmen in Dragonbarrow Cave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Beastman_of_Farum_Azula
+
+- id: godskin-apostle-divine-tower-caelid
+  kind: boss
+  marker: boss-34130800
+  name: { es: Apóstol sacrodermo, en: Godskin Apostle }
+  dlc: base
+  region: caelid
+  zone: dragonbarrow
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 110]
+  notes:
+    es: Dentro de la Torre sagrada de Caelid.
+    en: Inside the Divine Tower of Caelid.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godskin_Apostle
+
+- id: onyx-lord-sealed-tunnel
+  kind: boss
+  marker: boss-34120800
+  name: { es: Señor de ónice, en: Onyx Lord }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Al final del Túnel sellado, camino de la Torre sagrada occidental de Altus.
+    en: At the end of the Sealed Tunnel, on the way to the Divine Tower of West Altus.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Onyx_Lord
+
+- id: fell-twins
+  kind: boss
+  marker: boss-34140850
+  name: { es: Gemelo Caído, en: Fell Twin }
+  dlc: base
+  region: mountaintops
+  zone: forbidden-lands
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Dos augurios en el puente de la Torre sagrada oriental de Altus.
+    en: Two Omen on the bridge to the Divine Tower of East Altus.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fell_Twin
+
+- id: dragonkin-soldier-siofra
+  kind: boss
+  marker: boss-12020830
+  name: { es: Soldado draconiano, en: Dragonkin Soldier }
+  dlc: base
+  region: underground
+  zone: siofra-river
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En la cuenca del Río Siofra.
+    en: Along the Siofra River.
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dragonkin_Soldier
+
+- id: ancestor-spirit
+  kind: boss
+  name: { es: Espíritu ancestral, en: Ancestor Spirit }
+  dlc: base
+  region: underground
+  zone: siofra-river
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: "En el Terreno Cornosacro del sur: enciende las ocho llamas de la zona y toca los restos con cuernos."
+    en: "In the southern Hallowhorn Grounds: light the eight flames around the area, then touch the horned remains."
+  spoilerTier: 1
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ancestor_Spirit
+
+- id: mimic-tear
+  kind: boss
+  marker: boss-12020850
+  name: { es: Lágrima mimética, en: Mimic Tear }
+  dlc: base
+  region: underground
+  zone: nokron-eternal-city
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [70, 80]
+  notes:
+    es: Una copia de tu personaje, en Nokron.
+    en: A copy of your own character, in Nokron.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Mimic_Tear
+
+- id: regal-ancestor-spirit
+  kind: boss
+  name: { es: Espíritu ancestral majestuoso, en: Regal Ancestor Spirit }
+  dlc: base
+  region: underground
+  zone: nokron-eternal-city
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [70, 80]
+  notes:
+    es: "En el Terreno Cornosacro del norte: enciende las seis hogueras y toca los restos con cuernos."
+    en: "In the northern Hallowhorn Grounds: light the six fires, then touch the horned remains."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Regal_Ancestor_Spirit
+
+- id: valiant-gargoyles
+  kind: boss
+  marker: boss-12020800
+  name: { es: Gárgola denodada, en: Valiant Gargoyle }
+  dlc: base
+  region: underground
+  zone: nokron-eternal-city
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [70, 80]
+  notes:
+    es: Dos gárgolas en el Acueducto de Siofra.
+    en: Two gargoyles at the Siofra Aqueduct.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Valiant_Gargoyle
+
+- id: dragonkin-soldier-of-nokstella
+  kind: boss
+  marker: boss-12010800
+  name: { es: Soldado draconiano de Nokstella, en: Dragonkin Soldier of Nokstella }
+  dlc: base
+  region: underground
+  zone: ainsel-river
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [50, 60]
+  notes:
+    es: En Nokstella, Ciudad Eterna.
+    en: In Nokstella, Eternal City.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dragonkin_Soldier_of_Nokstella
+
+- id: dragonkin-soldier-lake-of-rot
+  kind: boss
+  marker: boss-12010850
+  name: { es: Soldado draconiano, en: Dragonkin Soldier }
+  dlc: base
+  region: underground
+  zone: lake-of-rot
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En el Lago de la Putrefacción.
+    en: In the Lake of Rot.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dragonkin_Soldier
+
+- id: astel-naturalborn-of-the-void
+  kind: boss
+  marker: boss-12040800
+  name: { es: "Astel, Innato del Vacío", en: "Astel, Naturalborn of the Void" }
+  dlc: base
+  region: underground
+  zone: lake-of-rot
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la caverna bajo el Gran Claustro. Vencerlo da acceso al Altar del claro de luna.
+    en: In the cavern beneath the Grand Cloister. Beating it leads on to the Moonlight Altar.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Astel,_Naturalborn_of_the_Void
+
+- id: crucible-knight-siluria
+  kind: boss
+  name: { es: Caballera del crisol Siluria, en: Crucible Knight Siluria }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 90]
+  notes:
+    es: Caballera que custodia un árbol en Fondo de Raíz Profunda.
+    en: A knight standing guard by a tree in Deeproot Depths.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crucible_Knight_Siluria
+
+- id: fias-champions
+  kind: boss
+  marker: boss-12030800
+  name: { es: Campeón de Fia, en: Fia's Champion }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 90]
+  notes:
+    es: Una sucesión de campeones en el Trono del Príncipe de la Muerte.
+    en: A string of champions at the Prince of Death's Throne.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fia%27s_Champions
+
+- id: lichdragon-fortissax
+  kind: boss
+  marker: boss-12030850
+  name: { es: Dragón liche Fortissax, en: Lichdragon Fortissax }
+  dlc: base
+  region: underground
+  zone: deeproot-depths
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [80, 90]
+  notes:
+    es: Se combate dentro del sueño de Fia, tras entregarle el sello maldito de la muerte.
+    en: Fought inside Fia's deathbed dream, after giving her the Cursemark of Death.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Lichdragon_Fortissax
+  requires:
+    mode: all
+    conditions:
+      - { type: quest-step, step: fia-enter-deathbed-dream, state: done }
+
+- id: mohg-lord-of-blood
+  kind: boss
+  marker: boss-12050800
+  name: { es: "Mohg, Señor de la Sangre", en: "Mohg, Lord of Blood" }
+  dlc: base
+  region: underground
+  zone: mohgwyn-palace
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [110, 130]
+  notes:
+    es: En el Panteón de la dinastía Mohgwyn. Suelta una Gran Runa; hay que vencerlo para entrar al contenido adicional.
+    en: In the Mohgwyn Dynasty Mausoleum. Drops a Great Rune; beating him is required to enter the DLC.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Mohg,_Lord_of_Blood
+
+- id: ancient-dragon-lansseax
+  kind: boss
+  marker: boss-1041520800
+  name: { es: Antigua dragona Lansseax, en: Ancient Dragon Lansseax }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Primero aparece junto a los Sepulcros abandonados y huye tras recibir algo de daño; el combate final es en la ladera sobre la Iglesia del invocador de tormentas.
+    en: First appears near the Abandoned Coffin grace and flies off after taking some damage; the final fight is on the hillside above Stormcaller Church.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ancient_Dragon_Lansseax
+
+- id: tibia-mariner-wyndham-ruins
+  kind: boss
+  marker: boss-1038520800
+  name: { es: Barquero tibial, en: Tibia Mariner }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En las Ruinas de Wyndham.
+    en: At Wyndham Ruins.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tibia_Mariner
+
+- id: demi-human-queen-gilika
+  kind: boss
+  marker: boss-1038510800
+  name: { es: "Gilika, la reina semihumana", en: Demi-Human Queen Gilika }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En las Ruinas de Lux.
+    en: At Lux Ruins.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Demi-Human_Queen_Gilika
+
+- id: sanguine-noble-writheblood-ruins
+  kind: boss
+  marker: boss-1040530800
+  name: { es: Noble sanguino, en: Sanguine Noble }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En el sótano de las Ruinas de Sanguifuria.
+    en: In the cellar of Writheblood Ruins.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sanguine_Noble
+
+- id: tree-sentinel-duo-altus
+  kind: boss
+  marker: boss-1041510800
+  name: { es: Centinela agreste, en: Tree Sentinel }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Pareja de centinelas a caballo que patrulla cerca de la Gruta del Perfumista; se pelea contra los dos.
+    en: A pair of mounted sentinels patrolling near Perfumer's Grotto; you fight both.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Tree_Sentinel
+
+- id: fallingstar-beast-altus
+  kind: boss
+  marker: boss-1041500800
+  name: { es: Bestia de la Estrella fugaz, en: Fallingstar Beast }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En un cráter al sur de la Meseta Altus.
+    en: In a crater in the south of the Altus Plateau.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fallingstar_Beast
+
+- id: wormface-altus
+  kind: boss
+  marker: boss-1041530800
+  name: { es: Caragusano, en: Wormface }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Junto al Árbol Áureo pequeño de la meseta. Sus ataques causan aflicción letal.
+    en: By the Minor Erdtree on the plateau. Its attacks inflict Death Blight.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Wormface
+
+- id: godskin-apostle-dominula
+  kind: boss
+  marker: boss-1042550800
+  name: { es: Apóstol sacrodermo, en: Godskin Apostle }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En lo alto de Dominula, la aldea del molinar.
+    en: At the top of Dominula, Windmill Village.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godskin_Apostle
+
+- id: black-knife-assassin-sainted-heros-grave
+  kind: boss
+  marker: boss-1040520800
+  name: { es: Asesina de los Cuchillos Negros, en: Black Knife Assassin }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: A la entrada de la Tumba del héroe santificado.
+    en: At the entrance to the Sainted Hero's Grave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Knife_Assassin
+
+- id: godefroy-the-grafted
+  kind: boss
+  marker: boss-1039500800
+  name: { es: "Godefroy, el Injertado", en: Godefroy the Grafted }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Cárcel eterna del linaje dorado.
+    en: In the Golden Lineage Evergaol.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godefroy_the_Grafted
+
+- id: elemer-of-the-briar
+  kind: boss
+  marker: boss-1039540800
+  name: { es: Elemer de la Zarza, en: Elemer of the Briar }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Dentro del Castillo Sombrío.
+    en: Inside the Shaded Castle.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Elemer_of_the_Briar
+
+- id: bell-bearing-hunter-hermit-merchant
+  kind: boss
+  marker: boss-1043530800
+  name: { es: Cazador de esferas, en: Bell Bearing Hunter }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Cabaña del comerciante ermitaño. Solo de noche.
+    en: At the Hermit Merchant's Shack. Night only.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter
+
+- id: ancient-hero-of-zamor-sainted-heros-grave
+  kind: boss
+  marker: boss-30080800
+  name: { es: Viejo héroe de Zamor, en: Ancient Hero of Zamor }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Tumba del héroe santificado.
+    en: In the Sainted Hero's Grave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ancient_Hero_of_Zamor
+
+- id: perfumer-tricia-and-misbegotten-warrior
+  kind: boss
+  marker: boss-30120800
+  name: { es: Guerrero bastardo, en: Misbegotten Warrior }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En las Catacumbas repulsivas. Combate doble con la perfumista Tricia.
+    en: In the Unsightly Catacombs. A duo fight alongside Perfumer Tricia.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Perfumer_Tricia
+
+- id: necromancer-garris
+  kind: boss
+  marker: boss-31190850
+  name: { es: Nigromante Garris, en: Necromancer Garris }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Cueva del Sabio.
+    en: In the Sage's Cave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Necromancer_Garris
+
+- id: black-knife-assassin-sages-cave
+  kind: boss
+  marker: boss-31190800
+  name: { es: Asesina de los Cuchillos Negros, en: Black Knife Assassin }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Al fondo de la Cueva del Sabio, tras una pared ilusoria.
+    en: Deep in the Sage's Cave, behind an illusory wall.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Knife_Assassin
+
+- id: omenkiller-and-miranda-perfumers-grotto
+  kind: boss
+  marker: boss-31180800
+  name: { es: "Miranda, la flor marchita", en: Miranda the Blighted Bloom }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Gruta del Perfumista. Combate doble junto a un Asesino de augurios.
+    en: In Perfumer's Grotto. A duo fight together with an Omenkiller.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Miranda_the_Blighted_Bloom
+
+- id: stonedigger-troll-old-altus
+  kind: boss
+  marker: boss-32040800
+  name: { es: Trol excavapiedra, en: Stonedigger Troll }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Antigua galería de Altus.
+    en: In the Old Altus Tunnel.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Stonedigger_Troll
+
+- id: crystalians-altus-tunnel
+  kind: boss
+  marker: boss-32050800
+  name: { es: Danzarín cristaliano, en: Crystalian (Ringblade) }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: "En la Galería de Altus. Son dos: el de la hoja anular y el de la lanza."
+    en: "In the Altus Tunnel. Two of them: one with a ringblade and one with a spear."
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crystalian
+
+- id: crucible-knight-ordovis
+  kind: boss
+  marker: boss-30100800
+  name: { es: Caballero del crisol Ordovis, en: Crucible Knight Ordovis }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Tumba del héroe de Auriza, acompañado de otro Caballero del crisol.
+    en: In Auriza Hero's Grave, together with a second Crucible Knight.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Crucible_Knight_Ordovis
+
+- id: grave-warden-duelist-auriza
+  kind: boss
+  marker: boss-30130800
+  name: { es: Duelista guardián de las tumbas, en: Grave Warden Duelist }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: En la Tumba al borde de Auriza.
+    en: In the Auriza Side Tomb.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Grave_Warden_Duelist
+
+- id: draconic-tree-sentinel
+  kind: boss
+  marker: boss-1045520800
+  name: { es: Centinela agreste draconiano, en: Draconic Tree Sentinel }
+  dlc: base
+  region: altus-plateau
+  zone: altus-plateau-overworld
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [60, 80]
+  notes:
+    es: Guarda la entrada a Leyndell en las Afueras de la capital. Se puede evitar llegando desde el Fondo de Raíz Profunda por el portal del trono del Príncipe de la Muerte.
+    en: Guards the way into Leyndell in the Capital Outskirts. It can be bypassed by arriving from Deeproot Depths through the gateway at the Prince of Death's Throne.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Draconic_Tree_Sentinel
+
+- id: magma-wyrm-mt-gelmir
+  kind: boss
+  marker: boss-1035530800
+  name: { es: Dragón de magma, en: Magma Wyrm }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En el Monte Gelmir, cerca del Fuerte Laiedd.
+    en: On Mt. Gelmir, near Fort Laiedd.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Magma_Wyrm
+
+- id: full-grown-fallingstar-beast
+  kind: boss
+  marker: boss-1036540800
+  name: { es: Bestia adulta de la Estrella fugaz, en: Full-Grown Fallingstar Beast }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En un cráter en la cima del Monte Gelmir.
+    en: In a crater near the summit of Mt. Gelmir.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Full-Grown_Fallingstar_Beast
+
+- id: demi-human-queen-maggie
+  kind: boss
+  marker: boss-1037530800
+  name: { es: "Maggie, la reina semihumana", en: Demi-Human Queen Maggie }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Aldea del ermitaño.
+    en: At Hermit Village.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Demi-Human_Queen_Maggie
+
+- id: ulcerated-tree-spirit-mt-gelmir
+  kind: boss
+  marker: boss-1037540810
+  name: { es: Espíritu del árbol ulcerado, en: Ulcerated Tree Spirit }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: Junto al Árbol Áureo pequeño del Monte Gelmir.
+    en: By the Minor Erdtree on Mt. Gelmir.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ulcerated_Tree_Spirit
+
+- id: erdtree-burial-watchdog-wyndham
+  kind: boss
+  marker: boss-30070800
+  name: { es: Perro guardián funerario del Árbol Áureo, en: Erdtree Burial Watchdog }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En las Catacumbas de Wyndham.
+    en: In the Wyndham Catacombs.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog
+
+- id: red-wolf-of-the-champion
+  kind: boss
+  marker: boss-30090800
+  name: { es: Lobo Rojo del Campeón, en: Red Wolf of the Champion }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Tumba del héroe de Gelmir.
+    en: In the Gelmir Hero's Grave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Red_Wolf_of_the_Champion
+
+- id: kindred-of-rot-seethewater
+  kind: boss
+  marker: boss-31070800
+  name: { es: Ancestro de la putrefacción, en: Kindred of Rot }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Cueva de Aguahirviente. Son dos.
+    en: In Seethewater Cave. There are two of them.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Kindred_of_Rot
+
+- id: demi-human-queen-margot
+  kind: boss
+  marker: boss-31090800
+  name: { es: "Margot, la reina semihumana", en: Demi-Human Queen Margot }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Cueva del volcán.
+    en: In the Volcano Cave.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Demi-Human_Queen_Margot
+
+- id: abductor-virgins-volcano-manor
+  kind: boss
+  marker: boss-16000860
+  name: { es: Virgen raptora con guadañas pendulares, en: Abductor Virgin (Swinging Sickle) }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Mansión del Volcán. Combate doble; también se llega dejándose atrapar por la virgen raptora de la Academia de Raya Lucaria.
+    en: In Volcano Manor. A duo fight; you can also get there by letting the Abductor Virgin at Raya Lucaria Academy grab you.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Abductor_Virgin
+
+- id: godskin-noble-volcano-manor
+  kind: boss
+  marker: boss-16000850
+  name: { es: Noble sacrodermo, en: Godskin Noble }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [80, 100]
+  notes:
+    es: En la Mansión del Volcán, en el Templo de Eiglay.
+    en: In Volcano Manor, at the Temple of Eiglay.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godskin_Noble
+
+- id: rykard
+  kind: boss
+  marker: boss-16000800
+  name: { es: "Rykard, señor de la Blasfemia", en: "Rykard, Lord of Blasphemy" }
+  dlc: base
+  region: altus-plateau
+  zone: mt-gelmir
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [80, 100]
+  notes:
+    es: Al fondo de la Mansión del Volcán. Se puede llegar explorando o con la ayuda de Tanith; derrotarlo cierra los encargos de la mansión.
+    en: In the depths of Volcano Manor. Reachable by exploring or with Tanith's help; beating him ends the manor's assignments.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Rykard,_Lord_of_Blasphemy
+
+- id: godfrey-golden-shade
+  kind: boss
+  marker: boss-11000850
+  name: { es: "Godfrey, primer Señor del Círculo", en: "Godfrey, First Elden Lord" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  mandatory: true
+  remembrance: false
+  recommendedLevel: [90, 110]
+  notes:
+    es: Sombra dorada en el Santuario del Árbol Áureo; cierra el paso al Trono de Elden.
+    en: A golden phantom in the Erdtree Sanctuary, blocking the way to the Elden Throne.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godfrey,_First_Elden_Lord
+
+- id: morgott
+  kind: boss
+  marker: boss-11000800
+  name: { es: "Morgott, rey de los Augurios", en: "Morgott, the Omen King" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  mandatory: true
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [90, 110]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godfrey-golden-shade, state: defeated }
+  notes:
+    es: En el Trono de Elden. Abre el camino a las Tierras prohibidas.
+    en: At the Elden Throne. Beating him opens the way to the Forbidden Lands.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Morgott,_the_Omen_King
+
+- id: mohg-the-omen
+  kind: boss
+  marker: boss-35000800
+  name: { es: "Mohg, el Augurio", en: "Mohg, the Omen" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [90, 110]
+  notes:
+    es: En la Catedral de los Desamparados, al fondo del Subsuelo de los marginados. Sigue accesible en la Capital cinérea.
+    en: In the Cathedral of the Forsaken, deep in the Subterranean Shunning-Grounds. Still reachable in the Ashen Capital.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Mohg,_the_Omen
+
+- id: esgar-priest-of-blood
+  kind: boss
+  marker: boss-35000850
+  name: { es: "Esgar, Sacerdote de la Sangre", en: "Esgar, Priest of Blood" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-royal-capital
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [90, 110]
+  notes:
+    es: En las Catacumbas de Leyndell, dentro del Subsuelo de los marginados.
+    en: In the Leyndell Catacombs, inside the Subterranean Shunning-Grounds.
+  spoilerTier: 2
+  wikiUrl: https://eldenring.wiki.gg/wiki/Esgar,_Priest_of_Blood
+
+- id: nights-cavalry-forbidden-lands
+  kind: boss
+  marker: boss-1048510800
+  name: { es: Caballería nocturna, en: Night's Cavalry }
+  dlc: base
+  region: mountaintops
+  zone: forbidden-lands
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Patrulla el camino de las Tierras prohibidas. Solo de noche.
+    en: Patrols the road through the Forbidden Lands. Night only.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night%27s_Cavalry
+
+- id: black-blade-kindred-forbidden-lands
+  kind: boss
+  marker: boss-1049520800
+  name: { es: Fiel de la Hoja Negra, en: Black Blade Kindred }
+  dlc: base
+  region: mountaintops
+  zone: forbidden-lands
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Guarda la entrada del Gran elevador de Rold.
+    en: Guards the approach to the Grand Lift of Rold.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Black_Blade_Kindred
+
+- id: commander-niall
+  kind: boss
+  marker: boss-1051570800
+  name: { es: Comandante Niall, en: Commander Niall }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la azotea del Castillo de Sól. Guarda una mitad del medallón secreto del Árbol Hierático.
+    en: On the rooftop of Castle Sol. Holds one half of the Haligtree Secret Medallion.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Commander_Niall
+
+- id: fire-giant
+  kind: boss
+  marker: boss-1052520800
+  name: { es: Gigante de fuego, en: Fire Giant }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: true
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [100, 120]
+  notes:
+    es: En el Pico de la llama, antes de la Forja de los gigantes.
+    en: At Flame Peak, before the Forge of the Giants.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Fire_Giant
+
+- id: erdtree-avatar-mountaintops
+  kind: boss
+  marker: boss-1052560800
+  name: { es: Avatar del Árbol Áureo, en: Erdtree Avatar }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Junto al Árbol Áureo pequeño de los Picos de los gigantes.
+    en: By the Minor Erdtree in the Mountaintops of the Giants.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Erdtree_Avatar
+
+- id: death-rite-bird-mountaintops
+  kind: boss
+  marker: boss-1050570800
+  name: { es: Ave del ritual fúnebre, en: Death Rite Bird }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: "Cerca de la Cueva del Desolado. VERIFICAR: zona (Picos o Campo sacroníveo): el marcador cae junto a la Cueva del Desolado."
+    en: Near the Cave of the Forlorn.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Death_Rite_Bird
+
+- id: roundtable-knight-vyke
+  kind: boss
+  marker: boss-1053560800
+  name: { es: Caballero Vyke de la Mesa Redonda, en: Roundtable Knight Vyke }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la Cárcel eterna del señor Contendiente.
+    en: In the Lord Contender's Evergaol.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Roundtable_Knight_Vyke
+
+- id: borealis-the-freezing-fog
+  kind: boss
+  marker: boss-1254560800
+  name: { es: "Boreal, la niebla gélida", en: Borealis the Freezing Fog }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Dragón sobre el Lago glacial.
+    en: A dragon out on the Freezing Lake.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Borealis_the_Freezing_Fog
+
+- id: ancient-hero-of-zamor-giant-conquering
+  kind: boss
+  marker: boss-30170800
+  name: { es: Viejo héroe de Zamor, en: Ancient Hero of Zamor }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la Tumba del héroe matagigantes.
+    en: In the Giant-Conquering Hero's Grave.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ancient_Hero_of_Zamor
+
+- id: ulcerated-tree-spirit-giants-catacombs
+  kind: boss
+  marker: boss-30180800
+  name: { es: Espíritu del árbol ulcerado, en: Ulcerated Tree Spirit }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En las Catacumbas de los Picos de los gigantes.
+    en: In the Giants' Mountaintop Catacombs.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Ulcerated_Tree_Spirit
+
+- id: spiritcaller-snail-mountaintops
+  kind: boss
+  marker: boss-31220800
+  name: { es: Caracola invocadora, en: Spiritcaller Snail }
+  dlc: base
+  region: mountaintops
+  zone: mountaintops-of-the-giants
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la Cueva invocadora. La caracola invoca un apóstol y un noble sacrodermos; busca y mata a la caracola.
+    en: In Spiritcaller Cave. The snail summons a Godskin Apostle and then a Godskin Noble; find and kill the snail.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Spiritcaller_Cave
+
+- id: nights-cavalry-consecrated-snowfield
+  kind: boss
+  marker: boss-1248550800
+  name: { es: Caballería nocturna con guja, en: Night's Cavalry (Glaive) }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Pareja de jinetes (guja y mangual) en el Interior del campo sacroníveo. Solo de noche.
+    en: A pair of riders (glaive and flail) in the Inner Consecrated Snowfield. Night only.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Night%27s_Cavalry
+
+- id: death-rite-bird-consecrated-snowfield
+  kind: boss
+  marker: boss-1048570800
+  name: { es: Ave del ritual fúnebre, en: Death Rite Bird }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Al sureste de las Ruinas de la apostasía, al final del río helado. Solo de noche.
+    en: Southeast of the Apostate Derelict, at the end of the frozen river. Night only.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Death_Rite_Bird
+
+- id: putrid-avatar-consecrated-snowfield
+  kind: boss
+  marker: boss-1050570850
+  name: { es: Avatar putrefacto, en: Putrid Avatar }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: Junto al Árbol Áureo pequeño del Campo sacroníveo.
+    en: By the Minor Erdtree in the Consecrated Snowfield.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Avatar
+
+- id: great-wyrm-theodorix
+  kind: boss
+  marker: boss-1050560800
+  name: { es: Gran dragón de magma Theodorix, en: Great Wyrm Theodorix }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En el río helado, cerca de la Cueva del Desolado.
+    en: On the frozen river near the Cave of the Forlorn.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Great_Wyrm_Theodorix
+
+- id: misbegotten-crusader
+  kind: boss
+  marker: boss-31120800
+  name: { es: Paladín bastardo, en: Misbegotten Crusader }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la Cueva del Desolado.
+    en: In the Cave of the Forlorn.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Misbegotten_Crusader
+
+- id: putrid-grave-warden-duelist
+  kind: boss
+  marker: boss-30190800
+  name: { es: Duelista guardián de las tumbas putrefacto, en: Putrid Grave Warden Duelist }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En las Catacumbas sacroníveas.
+    en: In the Consecrated Snowfield Catacombs.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Putrid_Grave_Warden_Duelist
+
+- id: astel-stars-of-darkness
+  kind: boss
+  marker: boss-32110800
+  name: { es: "Astel, el astro fosco", en: "Astel, Stars of Darkness" }
+  dlc: base
+  region: mountaintops
+  zone: consecrated-snowfield
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [100, 120]
+  notes:
+    es: En la Galería de Yelough Anix.
+    en: In the Yelough Anix Tunnel.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Astel,_Stars_of_Darkness
+
+- id: loretta-knight-of-the-haligtree
+  kind: boss
+  marker: boss-15000850
+  name: { es: "Loretta, centinela del Árbol Hierático", en: "Loretta, Knight of the Haligtree" }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  mandatory: false
+  remembrance: false
+  recommendedLevel: [120, 150]
+  notes:
+    es: En la Avenida del Árbol Hierático; cierra el paso a Elphael.
+    en: On the Haligtree Promenade, blocking the way to Elphael.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Loretta,_Knight_of_the_Haligtree
+
+- id: malenia
+  kind: boss
+  marker: boss-15000800
+  name: { es: "Malenia, la Espada de Miquella", en: "Malenia, Blade of Miquella" }
+  dlc: base
+  region: haligtree
+  zone: miquellas-haligtree
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [120, 150]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: loretta-knight-of-the-haligtree, state: defeated }
+  notes:
+    es: En el fondo de Elphael, tutor del Árbol Hierático. Opcional; tiene dos fases.
+    en: At the bottom of Elphael, Brace of the Haligtree. Optional; a two-phase fight.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Malenia,_Blade_of_Miquella
+
+- id: godskin-duo
+  kind: boss
+  marker: boss-13000850
+  name: { es: Dúo sacrodermo, en: Godskin Duo }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  mandatory: true
+  remembrance: false
+  recommendedLevel: [120, 150]
+  notes:
+    es: En el Altar del Templo del Dragón. Un apóstol y un noble que comparten barra de vida y reaparecen.
+    en: At the Dragon Temple Altar. An Apostle and a Noble who share a health bar and keep returning.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godskin_Duo
+
+- id: dragonlord-placidusax
+  kind: boss
+  marker: boss-13000830
+  name: { es: Señor dragón Placidusax, en: Dragonlord Placidusax }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  mandatory: false
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [120, 150]
+  notes:
+    es: "Opcional y oculto: desde el Lateral del Gran Puente, baja hasta un hueco donde puedes tumbarte."
+    en: "Optional and hidden: from Beside the Great Bridge, climb down to a spot where you can lie down."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Dragonlord_Placidusax
+
+- id: maliketh
+  kind: boss
+  marker: boss-13000800
+  name: { es: "Maliketh, la Hoja Negra", en: "Maliketh, the Black Blade" }
+  dlc: base
+  region: farum-azula
+  zone: crumbling-farum-azula
+  mandatory: true
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [120, 150]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godskin-duo, state: defeated }
+  notes:
+    es: Al final de Farum Azula. Al vencerlo, Leyndell se convierte en la Capital cinérea.
+    en: At the end of Farum Azula. Defeating him turns Leyndell into the Ashen Capital.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Maliketh,_the_Black_Blade
+
+- id: sir-gideon-ofnir
+  kind: boss
+  marker: boss-11050850
+  name: { es: Sir Gideon Ofnir el Omnisciente, en: "Sir Gideon Ofnir, the All-Knowing" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-ashen-capital
+  mandatory: true
+  remembrance: false
+  recommendedLevel: [120, 150]
+  notes:
+    es: En el Santuario del Árbol Áureo de la Capital cinérea.
+    en: In the Erdtree Sanctuary of the Ashen Capital.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Sir_Gideon_Ofnir,_the_All-Knowing
+
+- id: godfrey-hoarah-loux
+  kind: boss
+  marker: boss-11050800
+  name: { es: "Godfrey, primer Señor del Círculo", en: "Godfrey, First Elden Lord" }
+  dlc: base
+  region: leyndell
+  zone: leyndell-ashen-capital
+  mandatory: true
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [120, 150]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: sir-gideon-ofnir, state: defeated }
+  notes:
+    es: En el Trono de Elden. En la segunda fase combate como Hoarah Loux.
+    en: At the Elden Throne. In the second phase he fights as Hoarah Loux.
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Godfrey,_First_Elden_Lord
+
+- id: radagon-elden-beast
+  kind: boss
+  name: { es: Radagon de la Orden Dorada y Bestia del Círculo, en: Radagon of the Golden Order and Elden Beast }
+  dlc: base
+  region: leyndell
+  zone: leyndell-ashen-capital
+  mandatory: true
+  remembrance: true
+  tags: [remembrance]
+  recommendedLevel: [120, 150]
+  requires:
+    mode: all
+    conditions:
+      - { type: boss, boss: godfrey-hoarah-loux, state: defeated }
+  notes:
+    es: "Combate final dentro del Árbol Áureo: primero Radagon y, sin pausa, la Bestia del Círculo."
+    en: "The final fight, inside the Erdtree: Radagon first and then, with no break, the Elden Beast."
+  spoilerTier: 3
+  wikiUrl: https://eldenring.wiki.gg/wiki/Elden_Beast

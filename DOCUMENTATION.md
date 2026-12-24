@@ -43,12 +43,13 @@ elden-tool/
 ├─ .github/ISSUE_TEMPLATE/      # Formulario de petición de retirada de contenido
 ├─ .claude/                     # Equipo de agentes (sección 12)
 ├─ data/
-│  ├─ generated/                # Armas y escudos importados (no se edita a mano)
+│  ├─ generated/                # Catálogo y mapa importados (no se edita a mano)
 │  │  ├─ weapons.json
 │  │  ├─ shields.json
 │  │  ├─ sorceries.json
 │  │  ├─ incantations.json
 │  │  ├─ ashes-of-war.json
+│  │  ├─ collectibles.json      # Semillas y lágrimas (nodos de progreso)
 │  │  └─ calc-correct-graphs.json
 │  ├─ curated/                  # Editado a mano (YAML)
 │  │  ├─ regions.yaml
@@ -88,7 +89,7 @@ elden-tool/
 │  ├─ i18n/
 │  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Armas, Hechizos, Builds, Ajustes
 │  ├─ hooks/                    # Hooks de React reutilizables (useMediaQuery)
-│  └─ components/               # Layout, GameImage (imagen del juego con interruptor), ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
+│  └─ components/               # Layout, GameImage (hueco con la foto del juego o el aro, con interruptor), ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
 ├─ public/media/game/           # Únicas imágenes del juego (retirables de golpe)
 ├─ public/data/                 # JSON compilado que descarga la web (no se edita)
 ├─ tests/
@@ -159,7 +160,7 @@ lostIf:
 | Llegar a una zona (o descansar en su primer lugar de gracia) | Llegar a la Meseta Altus adelanta o cierra muchas misiones tempranas; entrar en Liurnia mueve a varios NPC | `type: zone` |
 | Un evento del mundo | Quemar el Árbol Áureo; el Festival de Radahn; quemar el Árbol Sellado (DLC); Leyndell convertida en Capital Ceniza | `type: event` |
 | Tener un objeto clave | Medallón de Dectus, Grandes Runas | `type: item` o `type: count` |
-| Hablar hasta agotar el diálogo, dar o usar un objeto, elegir en un diálogo, invadir o invocar | Dar el Recuerdo de la Crisálida a Roderika; aceptar la oferta de Ranni; invadir para Varré | Un **paso de misión** (`quest-steps.yaml`) y `type: quest-step` |
+| Hablar hasta agotar el diálogo, dar o usar un objeto, elegir en un diálogo, invadir o invocar | Dar el Recuerdo de las crisálidas a Roderika; aceptar la oferta de Ranni; invadir para Varré | Un **paso de misión** (`quest-steps.yaml`) y `type: quest-step` |
 | Estado de un NPC | Matar a un NPC; volverlo hostil al atacarlo; misión terminada | `type: npc` |
 | Nivel del personaje | Recomendaciones de nivel | `type: level` |
 
@@ -223,7 +224,7 @@ Ejemplos:
 # zones.yaml
 - id: leyndell-royal-capital
   kind: zone
-  name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" }
+  name: { es: "Leyndell, capital del Reino", en: "Leyndell, Royal Capital" }
   recommendedLevel: [70, 90]
   requires:
     mode: all
@@ -287,7 +288,87 @@ interface AvoidRule {
 
 ### 3.5 Coleccionables
 
-Semillas Doradas (30) y Lágrimas Sagradas (12) son nodos `kind: "collectible"` con la etiqueta `golden-seed` o `sacred-tear`, su zona y sus requisitos. No bloquean la historia; sirven para la ruta sugerida y el seguimiento.
+Las Semillas Doradas y las Lágrimas Sagradas son nodos `kind: "collectible"` con la etiqueta `golden-seed` o `sacred-tear`, su zona, su sitio (`place`) y, si la recogida da más de una, `amount`. No bloquean la historia; sirven para la ruta sugerida, el progreso y el mapa (capa «Mejoras»).
+
+No se escriben a mano: `npm run data:locations` (`scripts/lib/collectibles.ts`) los saca de `ItemLotParam_map`/`_enemy` (objetos 10010 y 10020) y escribe `data/generated/collectibles.json`. `loadProgress` (`scripts/lib/data.ts`) los une a `collectibles.yaml` antes de comprobar la integridad y compilar.
+
+- **Id:** `golden-seed-<lote>` / `sacred-tear-<lote>`. Cada fila tiene su bandera (`getItemFlagId`): no hay dos filas de semilla o lágrima con la misma, así que no hay recogidas duplicadas. Las filas que comparten bandera con ellas dan otros objetos en la misma recogida (recompensas de boss).
+- **Zona:** la del boss curado más cercano, corregida a mano (`ZONE_FIXES`) donde fallaba: fronteras, la academia y Farum Azula, que se dibuja encima de parte de los Picos de los gigantes.
+- **Nombre:** con la gracia más cercana; si se repite, con el rumbo y, si aun así se repite, numerado.
+
+#### Recuento
+
+| | Filas en el juego | Incluidas | Excluidas |
+| --- | --- | --- | --- |
+| Semillas Doradas | 44 (43 del mapa y 1 de enemigo) | 41 | 3 |
+| Lágrimas Sagradas | 13 | 12 | 1 |
+
+Las 41 semillas superan las 30 que hacen falta para llevar los frascos al máximo de cargas; las 12 lágrimas son justo las que hacen falta para +12. No hay filas del DLC. Tampoco está la semilla que se puede elegir como regalo inicial (no es un lote ni se recoge) y ninguna tienda las vende.
+
+| Excluido | Motivo | Estado |
+| --- | --- | --- |
+| Lote de enemigo 40 (semilla) | Sin bandera y sin ningún NPC que lo use | Descartado |
+| Lote 112200 (semilla, «Corpse - Unknown») | Sin posición en la fuente | Pendiente |
+| Lote 12015997 (semilla, Ainsel) | La fuente lo coloca encima del lote 11000990, en Leyndell: la posición no es fiable | Pendiente |
+| Lote 39200170 (lágrima, Precipicio en ruinas) | Sin posición; con las otras 12 ya salen las del juego | Pendiente |
+
+#### Incluidos
+
+| Id | Nombre | Zona | Notas |
+| --- | --- | --- | --- |
+| `golden-seed-10280` | Semilla Dorada · Cueva del Conocimiento | `limgrave-west` | Recompensa de boss: Espíritu del árbol ulcerado (Fringefolk Hero's Grave) |
+| `golden-seed-1046360100` | Semilla Dorada · Alrededores del Fuerte de Haight | `limgrave-east` |  |
+| `sacred-tear-1046380100` | Lágrima Sagrada · Tercera iglesia de Márika | `limgrave-east` |  |
+| `golden-seed-101910` | Semilla Dorada · Cabaña en Colina Tormentosa | `stormhill` | Regalo de Roderika; la fuente lo sitúa en otro mapa y se pone en la Cabaña en Colina Tormentosa (si se marcha, la semilla queda en la choza) |
+| `golden-seed-1041380100` | Semilla Dorada · al sur de Cabaña en Colina Tormentosa | `stormhill` |  |
+| `golden-seed-1044320020` | Semilla Dorada · Muralla del castillo de Morne | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1041330200` | Lágrima Sagrada · Cuarta iglesia de Márika | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1043350100` | Lágrima Sagrada · Iglesia de peregrinación | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1044330100` | Lágrima Sagrada · Afueras de la aldea enfermada | `weeping-peninsula-overworld` |  |
+| `golden-seed-10000730` | Semilla Dorada · Celda recóndita | `stormveil-castle` |  |
+| `golden-seed-10001095` | Semilla Dorada · Torre de defensa | `stormveil-castle` |  |
+| `sacred-tear-1039390000` | Lágrima Sagrada · Acantilado frente al humedal | `liurnia-south` |  |
+| `golden-seed-14000990` | Semilla Dorada · Aula académica | `raya-lucaria-academy` |  |
+| `golden-seed-1035460100` | Semilla Dorada · Puente en arcos de la puerta este | `liurnia-east` |  |
+| `golden-seed-1036440300` | Semilla Dorada · Ruinas caídas del humedal | `liurnia-east` |  |
+| `golden-seed-1037500100` | Semilla Dorada · Aldea oculta en el desfiladero | `liurnia-east` |  |
+| `sacred-tear-1036490000` | Lágrima Sagrada · Iglesia de Bellum | `liurnia-east` |  |
+| `sacred-tear-1037490100` | Lágrima Sagrada · Iglesia de la Inhibición | `liurnia-east` |  |
+| `golden-seed-12010100` | Semilla Dorada · Cuenca de la cascada de Nokstella | `ainsel-river` |  |
+| `golden-seed-1035500300` | Semilla Dorada · Nivel superior de la mansión | `liurnia-west` |  |
+| `golden-seed-12020040` | Semilla Dorada · Bajo el pozo | `siofra-river` |  |
+| `golden-seed-1049370020` | Semilla Dorada · Ribera al sur del pantano de Aeonia | `caelid-south` |  |
+| `golden-seed-1050390100` | Semilla Dorada · Retaguardia de Sellia | `caelid-south` |  |
+| `golden-seed-20161` | Semilla Dorada · Catacumbas de los caídos en guerra | `caelid-south` | Recompensa de boss: Espíritu del árbol putrefacto (War-Dead Catacombs) (fila encadenada al lote 20160) |
+| `sacred-tear-1050380020` | Lágrima Sagrada · Iglesia de la Plaga | `caelid-south` |  |
+| `golden-seed-1051430020` | Semilla Dorada · Gran puente de Farum | `dragonbarrow` |  |
+| `golden-seed-1038510400` | Semilla Dorada · Colina frente al Árbol Áureo | `altus-plateau-overworld` |  |
+| `golden-seed-1039510400` | Semilla Dorada · Cruce de caminos de Altus | `altus-plateau-overworld` |  |
+| `golden-seed-1041540400` | Semilla Dorada · Desvío del camino de la iniquidad | `altus-plateau-overworld` |  |
+| `golden-seed-1042500020` | Semilla Dorada · Iglesia del Árbol Áureo pequeño | `altus-plateau-overworld` | Posición aproximada (centro de la casilla) |
+| `golden-seed-1042510400` | Semilla Dorada · Árbol fantasma del muro exterior (1) | `altus-plateau-overworld` |  |
+| `golden-seed-1042510410` | Semilla Dorada · Árbol fantasma del muro exterior (2) | `altus-plateau-overworld` |  |
+| `golden-seed-1042540400` | Semilla Dorada · Aldea del molinar | `altus-plateau-overworld` |  |
+| `golden-seed-1043520400` | Semilla Dorada · al sur de Muro exterior del campo de batalla (1) | `altus-plateau-overworld` |  |
+| `golden-seed-1043520410` | Semilla Dorada · al sur de Muro exterior del campo de batalla (2) | `altus-plateau-overworld` |  |
+| `sacred-tear-1039520400` | Lágrima Sagrada · Puente de la iniquidad | `altus-plateau-overworld` |  |
+| `sacred-tear-1040510400` | Lágrima Sagrada · Cruce de caminos de Altus | `altus-plateau-overworld` |  |
+| `golden-seed-1036540400` | Semilla Dorada · Camino de la iniquidad | `mt-gelmir` |  |
+| `golden-seed-1037530400` | Semilla Dorada · Hechicero primigenio Azur | `mt-gelmir` |  |
+| `golden-seed-11000990` | Semilla Dorada · Muralla oeste de la capital | `leyndell-royal-capital` |  |
+| `golden-seed-11001193` | Semilla Dorada · Mirador de la avenida | `leyndell-royal-capital` | Se pierde al quemar la capital |
+| `golden-seed-1049520800` | Semilla Dorada · Gran elevador de Rold | `forbidden-lands` |  |
+| `golden-seed-1052530800` | Semilla Dorada · Pie de la forja | `mountaintops-of-the-giants` |  |
+| `golden-seed-1052570800` | Semilla Dorada · Mirador de las ruinas de Valdeneva | `mountaintops-of-the-giants` |  |
+| `golden-seed-20180` | Semilla Dorada · Catacumbas de los Picos de los gigantes | `mountaintops-of-the-giants` | Recompensa de boss: Espíritu del árbol ulcerado (Giants' Mountaintop Catacombs) |
+| `sacred-tear-1051530800` | Lágrima Sagrada · Iglesia del Reposo | `mountaintops-of-the-giants` |  |
+| `sacred-tear-1054550800` | Lágrima Sagrada · Primera iglesia de Márika | `mountaintops-of-the-giants` |  |
+| `golden-seed-1048570800` | Semilla Dorada · Ordina, ciudad litúrgica | `consecrated-snowfield` |  |
+| `golden-seed-1049550800` | Semilla Dorada · Campo sacroníveo | `consecrated-snowfield` |  |
+| `golden-seed-12050010` | Semilla Dorada · Desfiladero hacia el templo | `mohgwyn-palace` | La fuente da dos posiciones (~130 m); se usa la primera |
+| `golden-seed-15001200` | Semilla Dorada · Sala de oración | `miquellas-haligtree` |  |
+| `golden-seed-13000980` | Semilla Dorada · Lateral del Gran Puente | `crumbling-farum-azula` |  |
+| `golden-seed-13000990` | Semilla Dorada · Altar del Templo del Dragón | `crumbling-farum-azula` |  |
 
 ### 3.6 Catálogo de objetos (builds)
 
@@ -314,10 +395,14 @@ interface CatalogItem {
   baseDamage?: Partial<Record<"physical" | "magic" | "fire" | "lightning" | "holy", number>>;
   statusBuildup?: Partial<Record<"bleed" | "frost" | "poison" | "rot" | "sleep" | "madness" | "death", number>>;
   boosts?: BoostedSpells[];                 // hechizos que potencia: "full-moon-sorcery"…
-  // Hechizos
+  // Hechizos (fpCost también en las cenizas de guerra)
   groups?: BoostedSpells[];                 // familia: la potencian las armas con ese valor en boosts
   fpCost?: number;
   slots?: number;
+  // Cenizas de guerra
+  affinity?: Affinity;                      // la que propone la ceniza
+  mountsOn?: string[];                      // subtypes de arma en los que se puede poner
+  takesAsh?: boolean;                       // en armas y escudos: admiten ceniza
   // Datos curados
   tags: Id[];
   acquisition: Acquisition;
@@ -354,7 +439,23 @@ El nombre de los objetos usa `ItemName`: el inglés es obligatorio (la fuente so
 
 Hechicerías y encantamientos (`sorceries.json`, `incantations.json`) salen de `EquipParamGoods` + `Magic` (`scripts/lib/spells.ts`). `groups` es la familia del hechizo según `Magic.subCategory1/2`; la tabla subcategoría → familia (`GROUP_BY_SUBCATEGORY` en `scripts/lib/boosts.ts`) sale de la cadena del juego arma → `residentSpEffectId` → `SpEffectParam.magicSubCategoryChange1`. Un arma potencia un hechizo si comparten valor entre `boosts` y `groups` (`src/catalog/spells.ts`): la ficha del arma lista los hechizos debajo de cada efecto y la del hechizo, las armas que lo potencian. Si el id de un hechizo coincide con el de un arma, se le añade el tipo (`beast-claw-incantation`).
 
+Las cenizas de guerra (`ashes-of-war.json`) salen de `EquipParamGem` + `SwordArtsParam` (`scripts/lib/ashes.ts`). Un arma admite una ceniza si `takesAsh` (`EquipParamWeapon.gemMountType = 2`: quedan fuera las somber y algunas de forja normal con habilidad fija) y su `subtype` está en `mountsOn` (`canMount` en `src/catalog/ashes.ts`). Las armas en pareja y los arcos admiten ceniza aunque no cambien de afinidad. `fpCost` es el coste de L2; en posturas y disparos (L2 = 0), el del ataque que la sigue. El nombre va sin el prefijo «Ash of War:» y, si el id ya existe, lleva el sufijo `-ash-of-war`.
+
 Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se usan en nodos de progresión; las demás, solo en el catálogo. Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de los datos generados). Las *theme* se asignan siempre a mano.
+
+---
+
+### 3.7 Mapa
+
+`npm run data:locations` (`scripts/lib/locations.ts`) escribe en `data/generated`:
+
+- `graces.json`: lugares de gracia, con id `grace-<flag del juego>`.
+- `boss-markers.json`: dónde se pelea contra cada boss, con id `boss-<flag de derrota>`. Un boss curado lo enlaza con `marker`.
+- `item-locations.json`: hasta 6 sitios por objeto, cada uno con su gracia de referencia, distancia y rumbo ya calculados.
+
+`npm run data:tiles` descarga las casillas de imagen en `public/media/game/map/` y escribe `map-tiles.json`. Coordenadas: píxeles sobre un mapa de 10496 × 10496 (1 píxel = 1 metro), x hacia el este e y hacia el sur. La web descarga todo junto en `map.<hash>.json`, solo al abrir el mapa o una ficha.
+
+Las etiquetas *mechanic* y *stat* del catálogo se deducen de los datos (`scripts/lib/auto-tags.ts`) y se suman a las de `item-extras.yaml`.
 
 ---
 
@@ -369,7 +470,7 @@ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tes
 
 ### 4.2 Cierre de implicaciones
 
-Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
+Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y **todos los requisitos obligatorios** (`requiredIds`: en modo `all`, cada comprobación positiva, también las de subgrupos `all`; en modo `any`, solo si hay un único elemento) hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. También se deduce la zona donde está el nodo (y su zona contenedora). Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen. Antes de marcar algo que arrastra otros nodos, o que tiene un grupo `any` sin cumplir, la web pregunta (`src/engine/mark.ts`, `planMark`).
 
 ### 4.3 Estado de cada nodo
 
@@ -377,28 +478,29 @@ Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados 
 | --- | --- |
 | `completed` | Está en el conjunto efectivo |
 | `lost` | `lostIf` se cumple y no está completado |
-| `available` | `requires` se cumple, no está completado ni perdido |
-| `locked` | `requires` no se cumple todavía |
+| `available` | `requires` se cumple, se puede entrar en su zona, y no está completado ni perdido |
+| `locked` | `requires` no se cumple todavía, o su zona (o la que la contiene) está bloqueada |
 
 El motor devuelve también el **motivo** (`explain`): qué parte de la condición falla o qué evento provocó la pérdida. Con eso se generan los mensajes "Ya no puedes: la capital quedó en cenizas al quemar el Árbol Áureo".
 
 ### 4.4 Ruta sugerida y próximos bosses
 
-- **Ruta:** zonas `available` ordenadas por distancia entre el nivel del jugador y `recommendedLevel`, priorizando las que contienen bosses obligatorios o coleccionables pendientes.
+- **Ruta:** zonas `available` (más las ya alcanzadas con algo pendiente) ordenadas por distancia entre el nivel del jugador y `recommendedLevel`, priorizando las que contienen bosses obligatorios o coleccionables pendientes (`src/progress/route.ts`).
+- **Se pierden:** cada comprobación de `lostIf`/`failsIf` es un desencadenante; las de un grupo `all` van juntas (`src/progress/missables.ts`). `planMark` avisa de lo que se perdería (`loses`).
 - **Próximos bosses:** bosses `available`, con filtros (obligatorio, región, nivel, estado).
 
 ### 4.5 Guía de finales
 
-Para el final elegido:
+Para el final elegido (`src/progress/endings.ts`):
 
-1. Si `blockedIf` se cumple → **bloqueado**, con el motivo.
+1. Si `blockedIf` se cumple o alguno de sus pasos se ha perdido → **bloqueado**, con el motivo. Está **hecho** con todos los pasos completados y no bloqueado; como los bosses finales son comunes, además tiene que ser el elegido o tener hechos sus pasos propios.
 2. **Pasos pendientes**: los `steps` no completados. Se destacan los "próximos" (`available` ya, o a una sola condición de estarlo).
 3. **Riesgos**: las `avoid` cuya `condition` es alcanzable ahora (sus requisitos están cumplidos) y cuyo `before` aún no está hecho. Se ordenan por cercanía.
 4. Los `lostIf` de los pasos pendientes también se muestran como riesgos ("si quemas el Árbol antes de este paso, pierdes la misión").
 
 ### 4.6 Validaciones del grafo (CI)
 
-`validate-data.ts` falla el build si:
+`validate-data.ts` (las dos últimas, en `src/engine/reachability.ts`) falla el build si:
 
 - Una condición referencia un `id` inexistente.
 - Hay ciclos en `requires` o en `implies` (se revisan por separado: "A implica B" y "B requiere A" es legítimo; en `requires` solo cuentan las comprobaciones positivas).
@@ -438,7 +540,7 @@ Se implementa la fórmula del juego con los parámetros de la fuente de datos ge
 
 ### 5.5 Compartir
 
-La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado en base64url en la URL: `/#/builds?b=…`.
+La build se serializa (nombre, ids, afinidades, cenizas de guerra, clase y «a dos manos») en JSON con claves cortas, codificado en base64url, en la URL: `/#/builds?b=…`.
 
 ---
 
@@ -448,7 +550,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "app": "elden-tool",
   "dataVersion": "1.0.0",
   "updatedAt": "2026-11-19T15:00:00+01:00",
@@ -461,7 +563,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
   "completed": ["margit", "godrick", "rennala", "erdtree-burned"],
   "npcStates": { "ranni": "alive", "fia": "quest-failed" },
   "targetEnding": "age-of-stars",
-  "build": { "items": ["meteorite-staff", "rock-sling"], "affinities": {} },
+  "build": { "name": "", "items": ["meteorite-staff", "rock-sling"], "affinities": {}, "ashes": {}, "twoHanded": false },
   "settings": { "spoilerMode": true, "language": "ca" }
 }
 ```
@@ -484,7 +586,7 @@ Solo se guardan los nodos marcados por el usuario; los deducidos se recalculan a
 ## 7. Fuentes de datos y pipeline
 
 1. `npm run data:import` descarga el fichero de Elden Ring Weapon Calculator fijado a un commit (copia en `data/raw/`).
-2. `scripts/import-catalog.ts` lo convierte con `scripts/lib/regulation.ts`, añade los nombres oficiales en español (`scripts/lib/names.ts`) y los hechizos que potencia cada catalizador (`scripts/lib/boosts.ts`), lo valida y escribe `data/generated/weapons.json` y `shields.json`. Hechizos y cenizas de guerra: fuente pendiente.
+2. `scripts/import-catalog.ts` lo convierte con `scripts/lib/regulation.ts`, añade los nombres oficiales en español (`scripts/lib/names.ts`) y los hechizos que potencia cada catalizador (`scripts/lib/boosts.ts`), lo valida y escribe `data/generated/weapons.json` y `shields.json`. Los hechizos (`scripts/lib/spells.ts`) y las cenizas de guerra (`scripts/lib/ashes.ts`) salen de los parámetros del juego.
 3. Los datos curados se escriben a mano en `data/curated/*.yaml`, usando como referencia la [Elden Ring Wiki de wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0). Los textos se redactan con palabras propias y se enlaza a la fuente.
 4. `scripts/build-data.ts` une ambas partes y escribe `public/data/*.json` (un fichero por colección, minificado, con hash en el nombre para la caché) y `public/data/manifest.json`, que indica la versión de datos y el nombre de cada fichero. Colecciones: `regions`, `nodes` (todos los nodos de progresión), `npcs`, `endings`, `tags`, `items` (catálogo ya unido) y `builds`.
 5. `scripts/validate-data.ts` valida todo (sección 4.6).
@@ -503,18 +605,21 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/progress` | Marcar bosses, eventos, objetos clave, NPC y coleccionables |
 | `/#/route` | Ruta sugerida por zonas |
 | `/#/bosses` | Lista de bosses por región y zona, con requisitos y casilla de derrotado |
+| `/#/map` | Mapa interactivo con capas, búsqueda y filtros en la URL |
 | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
 | `/#/missables` | Lo que se pierde si no se hace a tiempo |
 | `/#/weapons` | Armas: armas, escudos y catalizadores con filtros en la URL |
 | `/#/weapons/<id>` | Ficha de un arma con escalado por afinidad, efectos y los hechizos que potencia |
 | `/#/spells` | Hechicerías y encantamientos (búsqueda y tipo en la URL) |
 | `/#/spells/<id>` | Ficha de un hechizo con las armas que lo potencian |
+| `/#/ashes` | Cenizas de guerra (búsqueda, afinidad y tipo de arma en la URL) |
+| `/#/ashes/<id>` | Ficha de una ceniza: dónde está y en qué tipos de arma se pone |
 | `/#/builds` | Constructor de builds |
 | `/#/settings` | Idioma (catalán, español, inglés), modo sin spoilers, exportar/importar |
 
 - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
-- **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???".
-- Sin imágenes del juego: iconos propios o de una librería libre (por ejemplo Lucide).
+- **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???", igual que los NPC de nivel superior sin ningún paso hecho (y sus pasos). Lo mismo en Progreso, Bosses, Mapa, «Dónde está» y el aviso de requisitos (`src/progress/spoilers.ts`), con un botón para revelar; lo revelado no se guarda. Las gracias y los objetos no tienen nivel de spoiler y no se ocultan.
+- Imágenes del juego: solo desde `public/media/game/`, con el interruptor `GAME_IMAGES_ENABLED`. Iconos de interfaz propios o de una librería libre.
 - Los vídeos se enlazan, no se incrustan, para no cargar YouTube por defecto.
 
 ---
@@ -528,12 +633,14 @@ npm run data:validate   # esquemas + integridad
 npm run data:schemas    # regenera data/schemas tras cambiar src/model
 npm test                # Vitest
 npm run check           # lint + typecheck + data:validate + tests
+npm run test:e2e        # build y tests en el navegador (Playwright); la primera vez: npx playwright install chromium
 npm run build           # build de producción
 ```
 
 **Versión de la aplicación.** El número que se ve en el pie sale del campo `"version"` de `package.json` (Vite lo inyecta como `__APP_VERSION__` y se lee desde `src/appInfo.ts`). Para publicar una versión nueva: `npm version patch` (correcciones), `npm version minor` (funciones nuevas) o `npm version major` (cambios incompatibles). Ese comando cambia `package.json` y crea un commit y una etiqueta de git.
 
 - **ci.yml** (en cada pull request y push a `main`): lint (ESLint + Prettier), `tsc -b`, `data:validate`, comprobación de que `data/schemas` está al día, tests y build.
+- **Tests en el navegador** (`e2e/`, `playwright.config.ts`): Chromium a 1300 y 390 px contra `vite preview` del build, en los puertos 4173 y 4174. El segundo sirve un build en modo `no-images` (`vite.config.ts` pone `GAME_IMAGES_ENABLED` a `false`) para comprobar que no se pide ninguna imagen del juego. No entran en `npm run check`; en `ci.yml` van en un trabajo aparte, `e2e`, que sube el informe si falla.
 - **deploy.yml** (en cada push a `main`): build y publicación con `actions/deploy-pages`. En `vite.config.ts`, `base: "/elden-tool/"` (nombre del repositorio). Hay que activar Pages en el repositorio con *Source: GitHub Actions*.
 - Versiones: Node 22, Vite 8, React 19, Zod 4, Vitest 5, ESLint 10, TypeScript 5.9.
 - Versionado semántico; `dataVersion` en el JSON del usuario indica con qué datos se guardó.

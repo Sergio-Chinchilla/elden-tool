@@ -1,0 +1,802 @@
+[
+  {
+    "id": "boss-1038410800",
+    "label": "Adan, el Ladrón del Fuego · Adan, Thief of Fire (cerca de Orilla sur del humedal de Liurnia)"
+  },
+  {
+    "id": "boss-1034500800",
+    "label": "Adula, dragón de piedra refulgente · Glintstone Dragon Adula (cerca de Alcoba de Ranni)"
+  },
+  {
+    "id": "boss-1034420800",
+    "label": "Adula, dragón de piedra refulgente · Glintstone Dragon Adula (cerca de Aldea de los albináuricos)"
+  },
+  {
+    "id": "boss-1033420800",
+    "label": "Alecto, líder de los Cuchillos Negros · Alecto, Black Knife Ringleader (cerca de Catacumbas de Finisenda)"
+  },
+  {
+    "id": "boss-31070800",
+    "label": "Ancestro de la putrefacción · Kindred of Rot (cerca de Noveno campamento del monte Gelmir)"
+  },
+  {
+    "id": "boss-2054390850",
+    "label": "Ancient Dragon Senessax (cerca de Jagged Peak Summit)"
+  },
+  {
+    "id": "boss-43010800",
+    "label": "Ancient Dragon-Man (cerca de Dragon's Pit Terminus)"
+  },
+  {
+    "id": "boss-1037510800",
+    "label": "Antigua dragona Lansseax · Ancient Dragon Lansseax (cerca de Colina frente al Árbol Áureo)"
+  },
+  {
+    "id": "boss-1041520800",
+    "label": "Antigua dragona Lansseax · Ancient Dragon Lansseax (cerca de Gruta del Perfumista)"
+  },
+  {
+    "id": "boss-1042550800",
+    "label": "Apóstol sacrodermo · Godskin Apostle (cerca de Atalaya del molinar)"
+  },
+  {
+    "id": "boss-34130800",
+    "label": "Apóstol sacrodermo · Godskin Apostle (cerca de Base de la torre sagrada de Caelid)"
+  },
+  {
+    "id": "boss-30050850",
+    "label": "Asesina de los Cuchillos Negros · Black Knife Assassin (cerca de Afueras de la aldea de la llama frenética)"
+  },
+  {
+    "id": "boss-30110800",
+    "label": "Asesina de los Cuchillos Negros · Black Knife Assassin (cerca de Catacumbas de la Muerte)"
+  },
+  {
+    "id": "boss-31190800",
+    "label": "Asesina de los Cuchillos Negros · Black Knife Assassin (cerca de Cueva del Sabio)"
+  },
+  {
+    "id": "boss-1040520800",
+    "label": "Asesina de los Cuchillos Negros · Black Knife Assassin (cerca de Tumba del héroe santificado)"
+  },
+  {
+    "id": "boss-1035420800",
+    "label": "Asesino de augurios · Omenkiller (cerca de Catedral de Manus Celes)"
+  },
+  {
+    "id": "boss-32110800",
+    "label": "Astel, el astro fosco · Astel, Stars of Darkness (cerca de Galería de Yelough Anix)"
+  },
+  {
+    "id": "boss-12040800",
+    "label": "Astel, Innato del Vacío · Astel, Naturalborn of the Void (cerca de Astel, Innato del Vacío)"
+  },
+  {
+    "id": "boss-1033430800",
+    "label": "Avatar del Árbol Áureo · Erdtree Avatar (cerca de Catacumbas de Finisenda)"
+  },
+  {
+    "id": "boss-1043330800",
+    "label": "Avatar del Árbol Áureo · Erdtree Avatar (cerca de Catacumbas de la necrohondonada)"
+  },
+  {
+    "id": "boss-1038480800",
+    "label": "Avatar del Árbol Áureo · Erdtree Avatar (cerca de Laberinto en ruinas)"
+  },
+  {
+    "id": "boss-1052560800",
+    "label": "Avatar del Árbol Áureo · Erdtree Avatar (cerca de Mirador de las ruinas de Valdeneva)"
+  },
+  {
+    "id": "boss-1047400800",
+    "label": "Avatar putrefacto · Putrid Avatar (cerca de Catacumbas del Árbol Áureo pequeño)"
+  },
+  {
+    "id": "boss-1051400800",
+    "label": "Avatar putrefacto · Putrid Avatar (cerca de Cueva de Montedrago)"
+  },
+  {
+    "id": "boss-1050570850",
+    "label": "Avatar putrefacto · Putrid Avatar (cerca de Cueva del Desolado)"
+  },
+  {
+    "id": "boss-1042380800",
+    "label": "Ave de la muerte · Deathbird (cerca de Cabaña del Señor de la Guerra)"
+  },
+  {
+    "id": "boss-1044320800",
+    "label": "Ave de la muerte · Deathbird (cerca de Galería de Morne)"
+  },
+  {
+    "id": "boss-1037420800",
+    "label": "Ave de la muerte · Deathbird (cerca de Isla pintoresca)"
+  },
+  {
+    "id": "boss-2047390800",
+    "label": "Ave del ritual fúnebre · Death Rite Bird (cerca de Cerulean Coast)"
+  },
+  {
+    "id": "boss-1050570800",
+    "label": "Ave del ritual fúnebre · Death Rite Bird (cerca de Cueva del Desolado)"
+  },
+  {
+    "id": "boss-1036450800",
+    "label": "Ave del ritual fúnebre · Death Rite Bird (cerca de Norte del asentamiento)"
+  },
+  {
+    "id": "boss-1049370850",
+    "label": "Ave del ritual fúnebre · Death Rite Bird (cerca de Ribera al sur del pantano de Aeonia)"
+  },
+  {
+    "id": "boss-1048570800",
+    "label": "Ave del ritual fúnebre · Death Rite Bird (cerca de Ruinas de la apostasía)"
+  },
+  {
+    "id": "boss-1045390800",
+    "label": "Barquero tibial · Tibia Mariner (cerca de Afueras de la Aldea de Aguainvocante)"
+  },
+  {
+    "id": "boss-1038520800",
+    "label": "Barquero tibial · Tibia Mariner (cerca de Catacumbas de Wyndham)"
+  },
+  {
+    "id": "boss-1039440800",
+    "label": "Barquero tibial · Tibia Mariner (cerca de Tarroburgo)"
+  },
+  {
+    "id": "boss-21010800",
+    "label": "Base Serpent Messmer (cerca de Messmer's Dark Chamber)"
+  },
+  {
+    "id": "boss-32000800",
+    "label": "Bastardo escamoso · Scaly Misbegotten (cerca de Galería de Morne)"
+  },
+  {
+    "id": "boss-1043300800",
+    "label": "Bastardo leonino · Leonine Misbegotten (cerca de Fosa de los lamentos de Morne)"
+  },
+  {
+    "id": "boss-2054390800",
+    "label": "Bayle the Dread (cerca de Rest of the Dread Dragon)"
+  },
+  {
+    "id": "boss-31100800",
+    "label": "Beastman of Farum Azula (Cleaver) (cerca de Cueva de Montedrago)"
+  },
+  {
+    "id": "boss-1036540800",
+    "label": "Bestia adulta de la Estrella fugaz · Full-Grown Fallingstar Beast (cerca de Noveno campamento del monte Gelmir)"
+  },
+  {
+    "id": "boss-2052480800",
+    "label": "Bestia de la Estrella fugaz · Fallingstar Beast (cerca de Fingerstone Hill)"
+  },
+  {
+    "id": "boss-1041500800",
+    "label": "Bestia de la Estrella fugaz · Fallingstar Beast (cerca de Gruta del Perfumista)"
+  },
+  {
+    "id": "boss-32080800",
+    "label": "Bestia de la Estrella fugaz · Fallingstar Beast (cerca de Pozo profundo de Siofra)"
+  },
+  {
+    "id": "boss-2049430850",
+    "label": "Black Knight Edredd (cerca de Behind the Fort of Reprimand)"
+  },
+  {
+    "id": "boss-2047450800",
+    "label": "Black Knight Garrew (cerca de Scadu Altus, West)"
+  },
+  {
+    "id": "boss-1033450800",
+    "label": "Bols, caballero cariano · Bols, Carian Knight (cerca de Cabaña del vengador)"
+  },
+  {
+    "id": "boss-1254560800",
+    "label": "Boreal, la niebla gélida · Borealis the Freezing Fog (cerca de Cueva invocadora)"
+  },
+  {
+    "id": "boss-1043370800",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Cueva de Agualóbrega)"
+  },
+  {
+    "id": "boss-1036480800",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Iglesia de Bellum)"
+  },
+  {
+    "id": "boss-1044320850",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Muralla del castillo de Morne)"
+  },
+  {
+    "id": "boss-1039430800",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Puente hacia el asentamiento)"
+  },
+  {
+    "id": "boss-1049370800",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Ribera al sur del pantano de Aeonia)"
+  },
+  {
+    "id": "boss-1048510800",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Tierras prohibidas)"
+  },
+  {
+    "id": "boss-1052410850",
+    "label": "Caballería nocturna · Night's Cavalry (cerca de Torre de Lenne)"
+  },
+  {
+    "id": "boss-1248550800",
+    "label": "Caballería nocturna con guja · Night's Cavalry (Glaive) (cerca de Interior del campo sacroníveo)"
+  },
+  {
+    "id": "boss-1042370800",
+    "label": "Caballero del crisol · Crucible Knight (cerca de Cueva de la arboleda)"
+  },
+  {
+    "id": "boss-1051360800",
+    "label": "Caballero del crisol · Crucible Knight (cerca de Plaza del Castillo de la Melena Roja)"
+  },
+  {
+    "id": "boss-30100800",
+    "label": "Caballero del crisol Ordovis · Crucible Knight Ordovis (cerca de Muralla de la capital)"
+  },
+  {
+    "id": "boss-31040800",
+    "label": "Caballero Imputrescible · Cleanrot Knight (cerca de Godrick, el Injertado)"
+  },
+  {
+    "id": "boss-31200800",
+    "label": "Caballero Imputrescible lancero · Cleanrot Knight (Spear) (cerca de Mina de cristal de Sellia)"
+  },
+  {
+    "id": "boss-31050800",
+    "label": "Caballero sabueso · Bloodhound Knight (cerca de Caverna de cristal del humedal)"
+  },
+  {
+    "id": "boss-1044350800",
+    "label": "Caballero sabueso Darriwil · Bloodhound Knight Darriwil (cerca de Puente del sacrificio)"
+  },
+  {
+    "id": "boss-1053560800",
+    "label": "Caballero Vyke de la Mesa Redonda · Roundtable Knight Vyke (cerca de Camino a Crestablanca)"
+  },
+  {
+    "id": "boss-12030800",
+    "label": "Campeón de Fia · Fia's Champion (cerca de Trono del Príncipe de la Muerte)"
+  },
+  {
+    "id": "boss-31220800",
+    "label": "Caracola invocadora · Spiritcaller Snail (cerca de Camino a Crestablanca)"
+  },
+  {
+    "id": "boss-30030800",
+    "label": "Caracola invocadora · Spiritcaller Snail (cerca de Catacumbas de Finisenda)"
+  },
+  {
+    "id": "boss-1041530800",
+    "label": "Caragusano · Wormface (cerca de Gran puente del bosque)"
+  },
+  {
+    "id": "boss-1048410800",
+    "label": "Cazador de esferas · Bell Bearing Hunter (cerca de Cabaña del comerciante solitario)"
+  },
+  {
+    "id": "boss-1042380850",
+    "label": "Cazador de esferas · Bell Bearing Hunter (cerca de Cabaña del Señor de la Guerra)"
+  },
+  {
+    "id": "boss-1043530800",
+    "label": "Cazador de esferas · Bell Bearing Hunter (cerca de Cruce de caminos de Altus)"
+  },
+  {
+    "id": "boss-1037460800",
+    "label": "Cazador de esferas · Bell Bearing Hunter (cerca de Iglesia de los Juramentos)"
+  },
+  {
+    "id": "boss-2050470800",
+    "label": "Centinela agreste · Tree Sentinel (cerca de Church District Entrance)"
+  },
+  {
+    "id": "boss-1041510800",
+    "label": "Centinela agreste · Tree Sentinel (cerca de Gruta del Perfumista)"
+  },
+  {
+    "id": "boss-1042360800",
+    "label": "Centinela agreste · Tree Sentinel (cerca de Iglesia de Elleh)"
+  },
+  {
+    "id": "boss-2050480860",
+    "label": "Centinela agreste · Tree Sentinel (cerca de Tree-Worship Sanctum)"
+  },
+  {
+    "id": "boss-1045520800",
+    "label": "Centinela agreste draconiano · Draconic Tree Sentinel (cerca de Tumba al borde de Auriza)"
+  },
+  {
+    "id": "boss-43000800",
+    "label": "Chief Bloodfiend (cerca de Scadu Altus, West)"
+  },
+  {
+    "id": "boss-1051570800",
+    "label": "Comandante Niall · Commander Niall (cerca de Azotea del castillo de Sól)"
+  },
+  {
+    "id": "boss-1049380800",
+    "label": "Comandante O'Neil · Commander O'Neil (cerca de Corazón de Aeonia)"
+  },
+  {
+    "id": "boss-2049480800",
+    "label": "Commander Gaius (cerca de Shadow Keep, Back Gate)"
+  },
+  {
+    "id": "boss-2051450800",
+    "label": "Count Ymir, Mother of Fingers (cerca de Cathedral of Manus Metyr)"
+  },
+  {
+    "id": "boss-32020800",
+    "label": "Cristaliano · Crystalian (cerca de Mina de cristal de Raya Lucaria)"
+  },
+  {
+    "id": "boss-41010800",
+    "label": "Curseblade Labirith (cerca de Moorth Highway, South)"
+  },
+  {
+    "id": "boss-2046380800",
+    "label": "Dancer of Ranah (cerca de Cerulean Coast West)"
+  },
+  {
+    "id": "boss-32050800",
+    "label": "Danzarín cristaliano · Crystalian (Ringblade) (cerca de Camino de la muralla)"
+  },
+  {
+    "id": "boss-40010800",
+    "label": "Death Knight (cerca de Rauh Ancient Ruins, West)"
+  },
+  {
+    "id": "boss-40000800",
+    "label": "Death Knight (cerca de Temple Town Ruins)"
+  },
+  {
+    "id": "boss-2046400800",
+    "label": "Demi-Human Queen Marigga (cerca de Gravesite Plain)"
+  },
+  {
+    "id": "boss-41000800",
+    "label": "Demi-Human Swordmaster Onze (cerca de Small Private Altar)"
+  },
+  {
+    "id": "boss-2046460800",
+    "label": "Divine Beast Dancing Lion (cerca de Temple Town Ruins)"
+  },
+  {
+    "id": "boss-20000800",
+    "label": "Divine Beast Dancing Lion (cerca de Theatre of the Divine Beast)"
+  },
+  {
+    "id": "boss-32070800",
+    "label": "Dragón de magma · Magma Wyrm (cerca de Entrada trasera a la galería)"
+  },
+  {
+    "id": "boss-1035530800",
+    "label": "Dragón de magma · Magma Wyrm (cerca de Sala de invitados)"
+  },
+  {
+    "id": "boss-39200800",
+    "label": "Dragón de magma Makar · Magma Wyrm Makar (cerca de Dragón de magma Makar)"
+  },
+  {
+    "id": "boss-12030850",
+    "label": "Dragón liche Fortissax · Lichdragon Fortissax (cerca de Encrucijada de raíces)"
+  },
+  {
+    "id": "boss-1043360800",
+    "label": "Dragón volador Agheel · Flying Dragon Agheel (cerca de Cueva del Conocimiento)"
+  },
+  {
+    "id": "boss-1052410800",
+    "label": "Dragón volador Greyll · Flying Dragon Greyll (cerca de Torre de Lenne)"
+  },
+  {
+    "id": "boss-31210800",
+    "label": "Duelista frenético · Frenzied Duelist (cerca de Cueva de la prisión)"
+  },
+  {
+    "id": "boss-30040800",
+    "label": "Duelista guardián de las tumbas · Grave Warden Duelist (cerca de Catacumbas de Agualóbrega)"
+  },
+  {
+    "id": "boss-30130800",
+    "label": "Duelista guardián de las tumbas · Grave Warden Duelist (cerca de Tumba al borde de Auriza)"
+  },
+  {
+    "id": "boss-30190800",
+    "label": "Duelista guardián de las tumbas putrefacto · Putrid Grave Warden Duelist (cerca de Catacumbas sacroníveas)"
+  },
+  {
+    "id": "boss-13000850",
+    "label": "Dúo sacrodermo · Godskin Duo (cerca de Altar del Templo del Dragón)"
+  },
+  {
+    "id": "boss-1048370800",
+    "label": "Ekzykes, el decadente · Decaying Ekzykes (cerca de Calzada sur de Caelid)"
+  },
+  {
+    "id": "boss-1039540800",
+    "label": "Elemer de la Zarza · Elemer of the Briar (cerca de Salón del señor del castillo)"
+  },
+  {
+    "id": "boss-35000850",
+    "label": "Esgar, Sacerdote de la Sangre · Esgar, Priest of Blood (cerca de Muralla oeste de la capital)"
+  },
+  {
+    "id": "boss-30160800",
+    "label": "Espíritu del árbol putrefacto · Putrid Tree Spirit (cerca de Cueva de Montedrago)"
+  },
+  {
+    "id": "boss-1037540810",
+    "label": "Espíritu del árbol ulcerado · Ulcerated Tree Spirit (cerca de Cueva de Aguahirviente)"
+  },
+  {
+    "id": "boss-18000800",
+    "label": "Espíritu del árbol ulcerado · Ulcerated Tree Spirit (cerca de Cueva del Conocimiento)"
+  },
+  {
+    "id": "boss-30180800",
+    "label": "Espíritu del árbol ulcerado · Ulcerated Tree Spirit (cerca de Tumba del héroe matagigantes)"
+  },
+  {
+    "id": "boss-1049520800",
+    "label": "Fiel de la Hoja Negra · Black Blade Kindred (cerca de Gran elevador de Rold)"
+  },
+  {
+    "id": "boss-1051430800",
+    "label": "Fiel de la Hoja Negra · Black Blade Kindred (cerca de Santuario de la bestia)"
+  },
+  {
+    "id": "boss-31020800",
+    "label": "Flor de Miranda · Miranda Blossom (cerca de Cueva de la necrohondonada)"
+  },
+  {
+    "id": "boss-12020800",
+    "label": "Gárgola denodada · Valiant Gargoyle (cerca de Cuenca de la Gran Cascada)"
+  },
+  {
+    "id": "boss-34140850",
+    "label": "Gemelo Caído · Fell Twin (cerca de Puerta de la torre sagrada oriental de Altus)"
+  },
+  {
+    "id": "boss-2048380850",
+    "label": "Ghostflame Dragon (cerca de Charo's Hidden Grave)"
+  },
+  {
+    "id": "boss-2045440800",
+    "label": "Ghostflame Dragon (cerca de Greatbridge, North)"
+  },
+  {
+    "id": "boss-2049430800",
+    "label": "Ghostflame Dragon (cerca de Moorth Highway, South)"
+  },
+  {
+    "id": "boss-1052520800",
+    "label": "Gigante de fuego · Fire Giant (cerca de Gigante de fuego)"
+  },
+  {
+    "id": "boss-1038510800",
+    "label": "Gilika, la reina semihumana · Demi-Human Queen Gilika (cerca de Colina frente al Árbol Áureo)"
+  },
+  {
+    "id": "boss-1039500800",
+    "label": "Godefroy, el Injertado · Godefroy the Grafted (cerca de Gran Elevador de Dectus)"
+  },
+  {
+    "id": "boss-11000850",
+    "label": "Godfrey, primer Señor del Círculo · Godfrey, First Elden Lord (cerca de Santuario del Árbol Áureo)"
+  },
+  {
+    "id": "boss-11050800",
+    "label": "Godfrey, primer Señor del Círculo · Godfrey, First Elden Lord (cerca de Trono de Elden)"
+  },
+  {
+    "id": "boss-10000800",
+    "label": "Godrick, el Injertado · Godrick the Grafted (cerca de Godrick, el Injertado)"
+  },
+  {
+    "id": "boss-21000850",
+    "label": "Golden Hippopotamus (cerca de Main Gate Plaza)"
+  },
+  {
+    "id": "boss-31170800",
+    "label": "Gólem guardián · Guardian Golem (cerca de Cueva de Altasenda)"
+  },
+  {
+    "id": "boss-1050560800",
+    "label": "Gran dragón de magma Theodorix · Great Wyrm Theodorix (cerca de Cueva del Desolado)"
+  },
+  {
+    "id": "boss-1035500800",
+    "label": "Guardia Real Loretta · Royal Knight Loretta (cerca de Patio-observatorio lunar real)"
+  },
+  {
+    "id": "boss-30120800",
+    "label": "Guerrero bastardo · Misbegotten Warrior (cerca de Cabaña del artesano)"
+  },
+  {
+    "id": "boss-31060800",
+    "label": "Hechicero cristaliano · Crystalian (Staff) (cerca de Iglesia del Cuco)"
+  },
+  {
+    "id": "boss-31030800",
+    "label": "Hombre bestia de Farum Azula · Beastman of Farum Azula (cerca de Cueva de la arboleda)"
+  },
+  {
+    "id": "boss-2052400800",
+    "label": "Jagged Peak Drake (cerca de Foot of the Jagged Peak)"
+  },
+  {
+    "id": "boss-2049410800",
+    "label": "Jagged Peak Drake (cerca de Manse Hall)"
+  },
+  {
+    "id": "boss-31150800",
+    "label": "Jefe semihumano · Demi-Human Chief (cerca de Cueva del litoral)"
+  },
+  {
+    "id": "boss-2052430800",
+    "label": "Jori, Elder Inquisitor (cerca de Forsaken Graveyard)"
+  },
+  {
+    "id": "boss-2046410800",
+    "label": "Knight of the Solitary Gaol (cerca de Cliffroad Terminus)"
+  },
+  {
+    "id": "boss-12020850",
+    "label": "Lágrima mimética · Mimic Tear (cerca de Lágrima mimética)"
+  },
+  {
+    "id": "boss-41020800",
+    "label": "Lamenter (cerca de Lamenter's Gaol)"
+  },
+  {
+    "id": "boss-31110800",
+    "label": "Lancero cristaliano putrefacto · Putrid Crystalian (Spear) (cerca de Cripta áulica de Sellia)"
+  },
+  {
+    "id": "boss-14000850",
+    "label": "Lobo Rojo de Radagon · Red Wolf of Radagon (cerca de Salón de plenos)"
+  },
+  {
+    "id": "boss-30090800",
+    "label": "Lobo Rojo del Campeón · Red Wolf of the Champion (cerca de Camino del auditorio)"
+  },
+  {
+    "id": "boss-15000850",
+    "label": "Loretta, centinela del Árbol Hierático · Loretta, Knight of the Haligtree (cerca de Avenida del Árbol Hierático)"
+  },
+  {
+    "id": "boss-1044360800",
+    "label": "Lunático calabezudo · Mad Pumpkin Head (cerca de Sótano de las ruinas de la posta)"
+  },
+  {
+    "id": "boss-1048400800",
+    "label": "Lunático calabezudo con martillo · Mad Pumpkin Head (Hammer) (cerca de Ruinas de Caelem)"
+  },
+  {
+    "id": "boss-1037530800",
+    "label": "Maggie, la reina semihumana · Demi-Human Queen Maggie (cerca de Hechicero primigenio Azur)"
+  },
+  {
+    "id": "boss-1049390850",
+    "label": "Mago guerrero Hugues · Battlemage Hugues (cerca de Cueva abandonada)"
+  },
+  {
+    "id": "boss-15000800",
+    "label": "Malenia, la Espada de Miquella · Malenia, Blade of Miquella (cerca de Malenia, Diosa de la Putrefacción)"
+  },
+  {
+    "id": "boss-13000800",
+    "label": "Maliketh, la Hoja Negra · Maliketh, the Black Blade (cerca de Maliketh, la Hoja Negra)"
+  },
+  {
+    "id": "boss-10000850",
+    "label": "Margit, el Augurio Caído · Margit, the Fell Omen (cerca de Margit, el Augurio Caído)"
+  },
+  {
+    "id": "boss-31090800",
+    "label": "Margot, la reina semihumana · Demi-Human Queen Margot (cerca de Cueva del volcán)"
+  },
+  {
+    "id": "boss-25000800",
+    "label": "Metyr, Mother of Fingers (cerca de Scaduview)"
+  },
+  {
+    "id": "boss-28000800",
+    "label": "Midra, Lord of Frenzied Flame (cerca de Discussion Chamber)"
+  },
+  {
+    "id": "boss-31180800",
+    "label": "Miranda, la flor marchita · Miranda the Blighted Bloom (cerca de Galería de Altus)"
+  },
+  {
+    "id": "boss-35000800",
+    "label": "Mohg, el Augurio · Mohg, the Omen (cerca de Catedral de los Desamparados)"
+  },
+  {
+    "id": "boss-12050800",
+    "label": "Mohg, Señor de la Sangre · Mohg, Lord of Blood (cerca de Crisálida de Empíreo)"
+  },
+  {
+    "id": "boss-11000800",
+    "label": "Morgott, rey de los Augurios · Morgott, the Omen King (cerca de Trono de Elden)"
+  },
+  {
+    "id": "boss-20010850",
+    "label": "Needle Knight Leda (cerca de Belurat, Tower Settlement)"
+  },
+  {
+    "id": "boss-31190850",
+    "label": "Nigromante Garris · Necromancer Garris (cerca de Cueva del Sabio)"
+  },
+  {
+    "id": "boss-16000850",
+    "label": "Noble sacrodermo · Godskin Noble (cerca de Templo de Eiglay)"
+  },
+  {
+    "id": "boss-1040530800",
+    "label": "Noble sanguino · Sanguine Noble (cerca de Arboleda de la abundancia)"
+  },
+  {
+    "id": "boss-1049390800",
+    "label": "Nox Monk (cerca de Cripta áulica de Sellia)"
+  },
+  {
+    "id": "boss-31010800",
+    "label": "Oso rúnico · Runebear (cerca de Afueras de la aldea enfermada)"
+  },
+  {
+    "id": "boss-31120800",
+    "label": "Paladín bastardo · Misbegotten Crusader (cerca de Cueva del Desolado)"
+  },
+  {
+    "id": "boss-31000800",
+    "label": "Parches · Patches (cerca de Mina de Necrolimbo)"
+  },
+  {
+    "id": "boss-30060800",
+    "label": "Perro guardián funerario del Árbol Áureo · Erdtree Burial Watchdog (cerca de Catacumbas al pie del acantilado)"
+  },
+  {
+    "id": "boss-30020800",
+    "label": "Perro guardián funerario del Árbol Áureo · Erdtree Burial Watchdog (cerca de Catacumbas de Escarpe Tormentoso)"
+  },
+  {
+    "id": "boss-30010800",
+    "label": "Perro guardián funerario del Árbol Áureo · Erdtree Burial Watchdog (cerca de Claro impactado por meteoros)"
+  },
+  {
+    "id": "boss-30070800",
+    "label": "Perro guardián funerario del Árbol Áureo · Erdtree Burial Watchdog (cerca de Tumba del héroe de Gelmir)"
+  },
+  {
+    "id": "boss-30140800",
+    "label": "Perro guardián funerario espadado del Árbol Áureo · Erdtree Burial Watchdog (Sword) (cerca de Mirador a la putrefacción)"
+  },
+  {
+    "id": "boss-22000800",
+    "label": "Putrescent Knight (cerca de Garden of Deep Purple)"
+  },
+  {
+    "id": "boss-1252380800",
+    "label": "Radahn, Azote de las Estrellas · Starscourge Radahn (cerca de Radahn, Azote de las Estrellas)"
+  },
+  {
+    "id": "boss-20010800",
+    "label": "Radahn, Consort of Miquella (cerca de Spiral Rise)"
+  },
+  {
+    "id": "boss-2051440800",
+    "label": "Rakshasa (cerca de Bridge Leading to the Village)"
+  },
+  {
+    "id": "boss-2049450800",
+    "label": "Ralva the Great Red Bear (cerca de Recluses' River Upstream)"
+  },
+  {
+    "id": "boss-2046450800",
+    "label": "Red Bear (cerca de Scadu Altus, West)"
+  },
+  {
+    "id": "boss-2048440800",
+    "label": "Rellana, Twin Moon Knight (cerca de Ensis Moongazing Grounds)"
+  },
+  {
+    "id": "boss-1034480800",
+    "label": "Renacido regio · Royal Revenant (cerca de Camino a la mansión)"
+  },
+  {
+    "id": "boss-14000800",
+    "label": "Rennala, Reina de la Luna Llena · Rennala, Queen of the Full Moon (cerca de Gran Biblioteca de Raya Lucaria)"
+  },
+  {
+    "id": "boss-2044450800",
+    "label": "Romina, Saint of the Bud (cerca de Church of the Bud)"
+  },
+  {
+    "id": "boss-2044470800",
+    "label": "Rugalea the Great Red Bear (cerca de Ravine North)"
+  },
+  {
+    "id": "boss-16000800",
+    "label": "Rykard, señor de la Blasfemia · Rykard, Lord of Blasphemy (cerca de Rykard, señor de la Blasfemia)"
+  },
+  {
+    "id": "boss-1036500800",
+    "label": "Señor de ónice · Onyx Lord (cerca de Dragón de magma Makar)"
+  },
+  {
+    "id": "boss-34120800",
+    "label": "Señor de ónice · Onyx Lord (cerca de Puerta de la torre sagrada occidental de Altus)"
+  },
+  {
+    "id": "boss-13000830",
+    "label": "Señor dragón Placidusax · Dragonlord Placidusax (cerca de Señor dragón Placidusax)"
+  },
+  {
+    "id": "boss-11050850",
+    "label": "Sir Gideon Ofnir el Omnisciente · Sir Gideon Ofnir, the All-Knowing (cerca de Santuario del Árbol Áureo)"
+  },
+  {
+    "id": "boss-1034450800",
+    "label": "Smarag, dragón de piedra refulgente · Glintstone Dragon Smarag (cerca de Barrio de los templos)"
+  },
+  {
+    "id": "boss-18000850",
+    "label": "Soldado de Godrick · Soldier of Godrick (cerca de Cueva del Conocimiento)"
+  },
+  {
+    "id": "boss-12020830",
+    "label": "Soldado draconiano · Dragonkin Soldier (cerca de Acantilado frente al acueducto)"
+  },
+  {
+    "id": "boss-12010850",
+    "label": "Soldado draconiano · Dragonkin Soldier (cerca de Ribera del lago de la Putrefacción)"
+  },
+  {
+    "id": "boss-12010800",
+    "label": "Soldado draconiano de Nokstella · Dragonkin Soldier of Nokstella (cerca de Soldado draconiano de Nokstella)"
+  },
+  {
+    "id": "boss-30050800",
+    "label": "Sombra de cementerio · Cemetery Shade (cerca de Afueras de la aldea de la llama frenética)"
+  },
+  {
+    "id": "boss-30000800",
+    "label": "Sombra de cementerio · Cemetery Shade (cerca de Catacumbas de la necrohondonada)"
+  },
+  {
+    "id": "boss-30150800",
+    "label": "Sombra de cementerio · Cemetery Shade (cerca de Ribera al sur del pantano de Aeonia)"
+  },
+  {
+    "id": "boss-32040800",
+    "label": "Trol excavapiedra · Stonedigger Troll (cerca de Catacumbas de Wyndham)"
+  },
+  {
+    "id": "boss-32010800",
+    "label": "Trol excavapiedra · Stonedigger Troll (cerca de Mina de Necrolimbo)"
+  },
+  {
+    "id": "boss-30080800",
+    "label": "Viejo héroe de Zamor · Ancient Hero of Zamor (cerca de Camino de la muralla)"
+  },
+  {
+    "id": "boss-30170800",
+    "label": "Viejo héroe de Zamor · Ancient Hero of Zamor (cerca de Catacumbas de los Picos de los gigantes)"
+  },
+  {
+    "id": "boss-1042330800",
+    "label": "Viejo héroe de Zamor · Ancient Hero of Zamor (cerca de Cuarta iglesia de Márika)"
+  },
+  {
+    "id": "boss-16000860",
+    "label": "Virgen raptora con guadañas pendulares · Abductor Virgin (Swinging Sickle) (cerca de Vírgenes raptoras)"
+  }
+]

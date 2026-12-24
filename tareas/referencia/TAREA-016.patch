@@ -1,0 +1,937 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 5d42db6..e13fb51 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -9,6 +9,8 @@ npm run dev            # genera public/data y arranca Vite
+ npm run data:validate  # esquemas + integridad referencial + ciclos
+ npm run data:schemas   # regenera data/schemas desde los esquemas Zod
+ npm run cms:config     # regenera public/admin/config.yml (editor visual)
++npm run data:locations # importa gracias, bosses y ubicaciones de objetos
++npm run data:tiles     # descarga las casillas del mapa (una vez)
+ npm run data:build     # compila data/ → public/data
+ npm run check          # lint + typecheck + data:validate + tests (debe quedar en verde)
+ npm run format         # Prettier
+@@ -17,13 +19,14 @@ npm run format         # Prettier
+ ## Mapa
+ 
+ - `src/model/` — esquemas Zod: **única fuente de verdad** del modelo. `integrity.ts` sustituye a las claves foráneas.
+-- `src/engine/` — motor de progresión (fase 1). Funciones puras, sin React.
+-- `src/builds/` — calculadora de builds (fase 4). Funciones puras, sin React.
++- `src/engine/` — motor de progresión: deducciones, estados y motivos. Funciones puras, sin React.
++- `src/builds/` — calculadora de builds y compartir por URL. Funciones puras, sin React.
++- `src/map/` — puntos, filtros e instrucciones del mapa (puro) y piezas de Leaflet (`leaflet.ts`).
+ - `src/storage/` — partida guardada, localStorage, export/import, migraciones.
+ - `src/data/load.ts` — descarga `public/data` (manifest con hash + una colección por fichero).
+ - `src/state/`, `src/pages/`, `src/components/`, `src/i18n/` — interfaz React. `src/sections.ts` es la lista única de secciones (menú, rutas y portada).
+ - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
+-- `data/generated/*.json` — salida de scripts/import-catalog.ts. No se edita a mano.
++- `data/generated/*.json` — salida de import-catalog, import-locations e import-map-tiles. No se edita a mano.
+ - `data/schemas/` — JSON Schema generados. No se editan a mano.
+ - `docs/como-funciona.md` — explicación del código para principiantes, con trazas.
+ - `docs/guia-colaborador.md` — guía del editor para colaboradores (pensada para pasarla a un chatbot).
+@@ -42,11 +45,11 @@ npm run format         # Prettier
+ - Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Un requisito simple (modo `all` con una sola comprobación positiva) ya se da por hecho al completar el nodo: no lo repitas en `implies`.
+ - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
+ - No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: Elden Ring Weapon Calculator (datos generados), los textos y parámetros del juego que cita `scripts/import-catalog.ts`, y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
+-- Sin imágenes, iconos, mapas ni música del juego. Vídeos enlazados, no incrustados.
++- Imágenes del juego: solo en `public/media/game/` y siempre detrás de `GAME_IMAGES_ENABLED` (`src/media.ts`), para poder retirarlas de golpe (LICENSE-IMAGES.md). Sin música. Vídeos enlazados, no incrustados.
+ - TypeScript estricto (`noUncheckedIndexedAccess`); localStorage siempre en `try/catch`.
+ - Interfaz mobile first y accesible (contraste AA, teclado, `aria-live` para mensajes).
+ - **Comprobar en el navegador**: todo cambio visible se prueba con la skill `playwright-cli` contra `npm run dev` (flujo principal, móvil a 390 px y escritorio, consola sin errores) antes de darlo por terminado.
+-- **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (sin imágenes del juego, textos en i18n).
++- **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (textos en i18n).
+ 
+ ## Explicaciones para el usuario
+ 
+diff --git a/DOCUMENTATION.md b/DOCUMENTATION.md
+index fa3cf73..7051fc8 100644
+--- a/DOCUMENTATION.md
++++ b/DOCUMENTATION.md
+@@ -358,6 +358,20 @@ Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se
+ 
+ ---
+ 
++### 3.7 Mapa
++
++`npm run data:locations` (`scripts/lib/locations.ts`) escribe en `data/generated`:
++
++- `graces.json`: lugares de gracia, con id `grace-<flag del juego>`.
++- `boss-markers.json`: dónde se pelea contra cada boss, con id `boss-<flag de derrota>`. Un boss curado lo enlaza con `marker`.
++- `item-locations.json`: hasta 6 sitios por objeto, cada uno con su gracia de referencia, distancia y rumbo ya calculados.
++
++`npm run data:tiles` descarga las casillas de imagen en `public/media/game/map/` y escribe `map-tiles.json`. Coordenadas: píxeles sobre un mapa de 10496 × 10496 (1 píxel = 1 metro), x hacia el este e y hacia el sur. La web descarga todo junto en `map.<hash>.json`, solo al abrir el mapa o una ficha.
++
++Las etiquetas *mechanic* y *stat* del catálogo se deducen de los datos (`scripts/lib/auto-tags.ts`) y se suman a las de `item-extras.yaml`.
++
++---
++
+ ## 4. Motor de progresión
+ 
+ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tests.
+@@ -369,7 +383,7 @@ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tes
+ 
+ ### 4.2 Cierre de implicaciones
+ 
+-Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
++Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. También se deduce la zona donde está el nodo (y su zona contenedora). Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
+ 
+ ### 4.3 Estado de cada nodo
+ 
+@@ -438,7 +452,7 @@ Se implementa la fórmula del juego con los parámetros de la fuente de datos ge
+ 
+ ### 5.5 Compartir
+ 
+-La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado en base64url en la URL: `/#/builds?b=…`.
++La build se serializa (nombre, ids, afinidades, clase y «a dos manos») en JSON con claves cortas, codificado en base64url, en la URL: `/#/builds?b=…`.
+ 
+ ---
+ 
+@@ -448,7 +462,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
+ 
+ ```json
+ {
+-  "schemaVersion": 1,
++  "schemaVersion": 2,
+   "app": "elden-tool",
+   "dataVersion": "1.0.0",
+   "updatedAt": "2026-11-19T15:00:00+01:00",
+@@ -461,7 +475,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
+   "completed": ["margit", "godrick", "rennala", "erdtree-burned"],
+   "npcStates": { "ranni": "alive", "fia": "quest-failed" },
+   "targetEnding": "age-of-stars",
+-  "build": { "items": ["meteorite-staff", "rock-sling"], "affinities": {} },
++  "build": { "name": "", "items": ["meteorite-staff", "rock-sling"], "affinities": {}, "twoHanded": false },
+   "settings": { "spoilerMode": true, "language": "ca" }
+ }
+ ```
+@@ -503,6 +517,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más
+ | `/#/progress` | Marcar bosses, eventos, objetos clave, NPC y coleccionables |
+ | `/#/route` | Ruta sugerida por zonas |
+ | `/#/bosses` | Lista de bosses por región y zona, con requisitos y casilla de derrotado |
++| `/#/map` | Mapa interactivo con capas, búsqueda y filtros en la URL |
+ | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
+ | `/#/missables` | Lo que se pierde si no se hace a tiempo |
+ | `/#/weapons` | Armas: armas, escudos y catalizadores con filtros en la URL |
+@@ -514,7 +529,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más
+ 
+ - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
+ - **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???".
+-- Sin imágenes del juego: iconos propios o de una librería libre (por ejemplo Lucide).
++- Imágenes del juego: solo desde `public/media/game/`, con el interruptor `GAME_IMAGES_ENABLED`. Iconos de interfaz propios o de una librería libre.
+ - Los vídeos se enlazan, no se incrustan, para no cargar YouTube por defecto.
+ 
+ ---
+diff --git a/README.md b/README.md
+index 0a3dced..c8110c3 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Guía interactiva y gratuita para **Elden Ring** que te dice qué hacer a continuación según *tu* partida: qué zonas explorar, qué bosses te tocan, qué tienes que hacer (y evitar) para conseguir el final que quieres, y cómo montar tu build.
+ 
+-> Proyecto de fans, de código abierto y sin ánimo de lucro. No está afiliado a FromSoftware ni a Bandai Namco. No usa imágenes, iconos, mapas, música ni otros recursos del juego.
++> Proyecto de fans, de código abierto y sin ánimo de lucro. No está afiliado a FromSoftware ni a Bandai Namco. El mapa y las imágenes del juego que se muestran pertenecen a sus propietarios y se retiran si lo piden ([LICENSE-IMAGES.md](LICENSE-IMAGES.md)).
+ 
+ **Versión 1.x:** juego base. **Versión 2.0:** *Shadow of the Erdtree* (DLC).
+ 
+@@ -73,13 +73,19 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden
+ - **Builds predefinidas** para empezar (por ejemplo, "Rayo de fe", "Sangrado DES/ARC", "Hechicero de hielo").
+ - Comparte tu build con un enlace.
+ 
+-### 7. Guardar y cargar tu partida
++### 7. Mapa interactivo
++
++- Los tres mapas del juego (superficie, subsuelo y Reino de las Sombras) con **armas, escudos, catalizadores, hechizos, bosses y lugares de gracia**.
++- **Filtros** para ver solo lo que buscas (solo armas, solo bosses, solo gracias…) y buscador por nombre.
++- En la ficha de cada arma o hechizo, un **fragmento del mapa** con el objeto y la gracia más cercana, e instrucciones para llegar.
++
++### 8. Guardar y cargar tu partida
+ 
+ - Tu progreso se **guarda automáticamente en tu navegador**.
+ - Puedes **descargarlo como fichero JSON** y **volver a cargarlo** en otro dispositivo o navegador.
+ - Más adelante: cuentas de usuario para sincronizar el progreso.
+ 
+-### 8. Otras características
++### 9. Otras características
+ 
+ - **Modo sin spoilers**: oculta nombres de bosses, zonas y eventos que todavía no has alcanzado.
+ - **Catalán** por defecto, con **español** e **inglés** como alternativas. Los nombres del juego usan la traducción oficial de cada idioma; como el juego no está traducido al catalán, en catalán se muestran los nombres oficiales en español.
+@@ -87,11 +93,24 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden
+ 
+ ---
+ 
++## Estado actual
++
++| Función | Estado |
++| --- | --- |
++| Catálogo de armas, escudos y hechizos | ✅ Hecho |
++| Lista de bosses | 🟡 Hecha; faltan los datos de las regiones a partir de Liurnia |
++| Mapa interactivo y «Dónde está» en cada ficha | ✅ Hecho |
++| Progreso | 🟡 Hecho; faltan datos de eventos, coleccionables y regiones |
++| Constructor de builds | 🟡 Hecho; faltan las cenizas de guerra |
++| Guardar, exportar e importar la partida | ✅ Hecho |
++| Ruta sugerida, «Se pierden» y guía de finales | ⬜ Pendiente |
++| Modo sin spoilers | 🟡 Solo en «Progreso» |
++
+ ## Hoja de ruta
+ 
+ | Versión | Contenido |
+ | --- | --- |
+-| 1.0 | Progreso, ruta sugerida, próximos bosses, avisos de bloqueo, guía de finales, catálogo con etiquetas, constructor de builds, guardar/cargar JSON |
++| 1.0 | Progreso, ruta sugerida, próximos bosses, avisos de bloqueo, guía de finales, catálogo con etiquetas, constructor de builds, mapa interactivo, guardar/cargar JSON |
+ | 1.x | Calculadora de daño (AR) completa, más builds predefinidas |
+ | 2.0 | *Shadow of the Erdtree*: nuevas zonas, bosses, misiones, armas y la Bendición del Scaduárbol |
+ | 3.0 | Cuentas de usuario y sincronización |
+@@ -113,6 +132,8 @@ Las contribuciones son bienvenidas, sobre todo para revisar datos (requisitos, b
+ - **Código:** [MIT](LICENSE).
+ - **Datos curados:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+ - Datos numéricos de armas y escudos de [Elden Ring Weapon Calculator](https://github.com/ThomasJClark/elden-ring-weapon-calculator) (MIT).
++- Posiciones del mapa y casillas de imagen: [elden-ring-compass](https://github.com/EthanShoeDev/elden-ring-compass), extraídas de los ficheros del juego.
++- Mapa dibujado con [Leaflet](https://leafletjs.com/) (BSD-2).
+ - **Imágenes del juego** (`public/media/game/`): propiedad de FromSoftware / Bandai Namco, fuera de las licencias anteriores. Ver [LICENSE-IMAGES.md](LICENSE-IMAGES.md).
+ - Referencia de la comunidad: [Elden Ring Wiki en wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0).
+ 
+diff --git a/data/curated/bosses.yaml b/data/curated/bosses.yaml
+index 371249c..13f297e 100644
+--- a/data/curated/bosses.yaml
++++ b/data/curated/bosses.yaml
+@@ -16,7 +16,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key. VERIFICAR nombre ES."
++    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key."
+     en: "The very first fight, at the Chapel of Anticipation; losing is expected. You can come back later through the Four Belfries (Liurnia) using an Imbued Sword Key."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Grafted_Scion"
+@@ -32,7 +32,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado. VERIFICAR nombre ES."
++    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado."
+     en: "Tutorial boss at the end of the Cave of Knowledge, in the Stranded Graveyard."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Soldier_of_Godrick"
+@@ -40,7 +40,7 @@
+ - id: tree-sentinel-limgrave
+   kind: boss
+   marker: boss-1042360800
+-  name: { es: "Centinela del Árbol", en: "Tree Sentinel" }
++  name: { es: "Centinela agreste", en: "Tree Sentinel" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -48,7 +48,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino. VERIFICAR nombre ES."
++    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino."
+     en: "Rides along the path between the First Step and the Church of Elleh. You can avoid it by keeping off the road."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Tree_Sentinel"
+@@ -64,7 +64,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart. VERIFICAR nombre ES."
++    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart."
+     en: "Swoops down at Agheel Lake, by the Dragon-Burnt Ruins. Yura can help if you have talked to him first. Drops a Dragon Heart."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Flying_Dragon_Agheel"
+@@ -72,7 +72,7 @@
+ - id: nights-cavalry-limgrave
+   kind: boss
+   marker: boss-1043370800
+-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
++  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -80,7 +80,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North. VERIFICAR nombre ES."
++    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North."
+     en: "Night only. On the bridge south-east of the Agheel Lake North Site of Grace."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
+@@ -88,7 +88,7 @@
+ - id: erdtree-burial-watchdog-stormfoot
+   kind: boss
+   marker: boss-30020800
+-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
++  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -96,7 +96,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta. VERIFICAR nombre ES."
++    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta."
+     en: "In the Stormfoot Catacombs, at the foot of Stormhill (north-west of the Church of Elleh). Pull a lever inside to open its door."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
+@@ -104,7 +104,7 @@
+ - id: ulcerated-tree-spirit-fringefolk
+   kind: boss
+   marker: boss-18000800
+-  name: { es: "Espíritu de árbol ulcerado", en: "Ulcerated Tree Spirit" }
++  name: { es: "Espíritu del árbol ulcerado", en: "Ulcerated Tree Spirit" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -112,7 +112,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys. VERIFICAR nombre ES."
++    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys."
+     en: "At the end of Fringefolk Hero's Grave, next to the Stranded Graveyard. The gate needs two Stonesword Keys."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Ulcerated_Tree_Spirit"
+@@ -128,7 +128,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh. VERIFICAR nombre ES."
++    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh."
+     en: "At the end of Groveside Cave, just west of the road heading north from the Church of Elleh."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Beastman_of_Farum_Azula"
+@@ -152,7 +152,7 @@
+ - id: patches-murkwater-cave
+   kind: boss
+   marker: boss-31000800
+-  name: { es: "Patches", en: "Patches" }
++  name: { es: "Parches", en: "Patches" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -168,7 +168,7 @@
+ - id: grave-warden-duelist-murkwater
+   kind: boss
+   marker: boss-30040800
+-  name: { es: "Duelista guardián de tumbas", en: "Grave Warden Duelist" }
++  name: { es: "Duelista guardián de las tumbas", en: "Grave Warden Duelist" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -176,7 +176,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR nombre ES. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
++    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
+     en: "At the end of the Murkwater Catacombs, in a ravine."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Grave_Warden_Duelist"
+@@ -184,7 +184,7 @@
+ - id: stonedigger-troll-limgrave-tunnels
+   kind: boss
+   marker: boss-32010800
+-  name: { es: "Trol picapedrero", en: "Stonedigger Troll" }
++  name: { es: "Trol excavapiedra", en: "Stonedigger Troll" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-west
+@@ -192,7 +192,7 @@
+   remembrance: false
+   recommendedLevel: [1, 15]
+   notes:
+-    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel. VERIFICAR nombre ES."
++    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel."
+     en: "At the bottom of the Limgrave Tunnels, in the north-west corner of Agheel Lake."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Stonedigger_Troll"
+@@ -201,7 +201,7 @@
+ - id: tibia-mariner-summonwater
+   kind: boss
+   marker: boss-1045390800
+-  name: { es: "Marinero de Tibia", en: "Tibia Mariner" }
++  name: { es: "Barquero tibial", en: "Tibia Mariner" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-east
+@@ -209,7 +209,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí. VERIFICAR nombre ES."
++    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí."
+     en: "In Summonwater Village, north-east Limgrave. Keeps raising skeletons during the fight; D warns you about it nearby."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Tibia_Mariner"
+@@ -217,7 +217,7 @@
+ - id: mad-pumpkin-head-waypoint
+   kind: boss
+   marker: boss-1044360800
+-  name: { es: "Cabeza de calabaza loca", en: "Mad Pumpkin Head" }
++  name: { es: "Lunático calabezudo", en: "Mad Pumpkin Head" }
+   dlc: base
+   region: limgrave
+   zone: limgrave-east
+@@ -225,7 +225,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen. VERIFICAR nombre ES."
++    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen."
+     en: "In the cellar under the Waypoint Ruins; Sorceress Sellen's room is behind it."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Mad_Pumpkin_Head"
+@@ -241,7 +241,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
++    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
+     en: "In the Forlorn Hound Evergaol, on a hill in southern Limgrave. Blaidd can be summoned if you met him in Mistwood first."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloodhound_Knight_Darriwil"
+@@ -257,7 +257,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
++    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
+     en: "At the end of Highroad Cave, hidden by the northern mouth of a river in Limgrave."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Guardian_Golem"
+@@ -282,7 +282,7 @@
+ - id: crucible-knight-stormhill-evergaol
+   kind: boss
+   marker: boss-1042370800
+-  name: { es: "Caballero del Crisol", en: "Crucible Knight" }
++  name: { es: "Caballero del crisol", en: "Crucible Knight" }
+   dlc: base
+   region: limgrave
+   zone: stormhill
+@@ -290,7 +290,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina. VERIFICAR nombre ES."
++    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina."
+     en: "In the Stormhill Evergaol, on a cliff on the south-west side of the hill."
+   spoilerTier: 1
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Crucible_Knight"
+@@ -298,7 +298,7 @@
+ - id: deathbird-stormhill
+   kind: boss
+   marker: boss-1042380800
+-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
++  name: { es: "Ave de la muerte", en: "Deathbird" }
+   dlc: base
+   region: limgrave
+   zone: stormhill
+@@ -306,7 +306,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas. VERIFICAR nombre ES."
++    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas."
+     en: "Night only. From the Warmaster's Shack Site of Grace, head straight east to the first ruins."
+   spoilerTier: 1
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
+@@ -314,7 +314,7 @@
+ - id: bell-bearing-hunter-warmasters-shack
+   kind: boss
+   marker: boss-1042380850
+-  name: { es: "Cazador de campanas", en: "Bell Bearing Hunter" }
++  name: { es: "Cazador de esferas", en: "Bell Bearing Hunter" }
+   dlc: base
+   region: limgrave
+   zone: stormhill
+@@ -326,7 +326,7 @@
+     conditions:
+       - { type: quest-step, step: bernahl-meet-warmasters-shack, state: done }
+   notes:
+-    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece. VERIFICAR nombre ES."
++    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece."
+     en: "Night only: rest at night at Warmaster's Shack after exhausting Bernahl's dialogue. Bernahl is absent while it is there."
+   spoilerTier: 1
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter"
+@@ -334,7 +334,7 @@
+ - id: black-knife-assassin-deathtouched
+   kind: boss
+   marker: boss-30110800
+-  name: { es: "Asesina del Cuchillo Negro", en: "Black Knife Assassin" }
++  name: { es: "Asesina de los Cuchillos Negros", en: "Black Knife Assassin" }
+   dlc: base
+   region: limgrave
+   zone: stormhill
+@@ -342,7 +342,7 @@
+   remembrance: false
+   recommendedLevel: [10, 20]
+   notes:
+-    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %. VERIFICAR nombre ES."
++    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %."
+     en: "In the Deathtouched Catacombs, in Stormhill. Starts the fight at 60% health."
+   spoilerTier: 1
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Black_Knife_Assassin"
+@@ -353,7 +353,7 @@
+ - id: godrick
+   kind: boss
+   marker: boss-10000800
+-  name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
++  name: { es: "Godrick, el Injertado", en: "Godrick the Grafted" }
+   dlc: base
+   region: limgrave
+   zone: stormveil-castle
+@@ -376,7 +376,7 @@
+ - id: leonine-misbegotten
+   kind: boss
+   marker: boss-1043300800
+-  name: { es: "Engendro leonino", en: "Leonine Misbegotten" }
++  name: { es: "Bastardo leonino", en: "Leonine Misbegotten" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -384,7 +384,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina. VERIFICAR nombre ES."
++    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina."
+     en: "Castle Morne's boss. Edgar can be summoned if you gave him Irina's letter."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Leonine_Misbegotten"
+@@ -400,7 +400,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Guarda el Minor Erdtree de la Península del Llanto. VERIFICAR nombre ES."
++    es: "Guarda el Minor Erdtree de la Península del Llanto."
+     en: "Guards the Weeping Peninsula's Minor Erdtree."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Avatar"
+@@ -408,7 +408,7 @@
+ - id: ancient-hero-of-zamor-weeping-evergaol
+   kind: boss
+   marker: boss-1042330800
+-  name: { es: "Antiguo héroe de Zamor", en: "Ancient Hero of Zamor" }
++  name: { es: "Viejo héroe de Zamor", en: "Ancient Hero of Zamor" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -416,7 +416,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar. VERIFICAR nombre ES."
++    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar."
+     en: "In the Weeping Evergaol. You need a Stonesword Key to get in."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Ancient_Hero_of_Zamor"
+@@ -424,7 +424,7 @@
+ - id: nights-cavalry-weeping-peninsula
+   kind: boss
+   marker: boss-1044320850
+-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
++  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -432,7 +432,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal. VERIFICAR nombre ES."
++    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal."
+     en: "Night only. Patrols the road by the Castle Morne Rampart Site of Grace. Wields a flail."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
+@@ -440,7 +440,7 @@
+ - id: deathbird-weeping-peninsula
+   kind: boss
+   marker: boss-1044320800
+-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
++  name: { es: "Ave de la muerte", en: "Deathbird" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -448,7 +448,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas. VERIFICAR nombre ES."
++    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas."
+     en: "Night only. On a cliff north-west of Castle Morne; it shows up when you walk near the ruins."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
+@@ -456,7 +456,7 @@
+ - id: erdtree-burial-watchdog-impalers
+   kind: boss
+   marker: boss-30010800
+-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
++  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -464,7 +464,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos. VERIFICAR nombre ES."
++    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos."
+     en: "In the Impaler's Catacombs: a three-headed, fire-breathing watchdog backed by four imps."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
+@@ -472,7 +472,7 @@
+ - id: cemetery-shade-tombsward
+   kind: boss
+   marker: boss-30000800
+-  name: { es: "Sombra del cementerio", en: "Cemetery Shade" }
++  name: { es: "Sombra de cementerio", en: "Cemetery Shade" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -480,7 +480,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "En la sala sellada al final de las Tombsward Catacombs. VERIFICAR nombre ES."
++    es: "En la sala sellada al final de las Tombsward Catacombs."
+     en: "In the sealed chamber at the end of the Tombsward Catacombs."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Cemetery_Shade"
+@@ -496,7 +496,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Al final de la Earthbore Cave. VERIFICAR nombre ES."
++    es: "Al final de la Earthbore Cave."
+     en: "At the end of Earthbore Cave."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Runebear"
+@@ -504,7 +504,7 @@
+ - id: miranda-the-blighted-bloom-tombsward
+   kind: boss
+   marker: boss-31020800
+-  name: { es: "Miranda, la Flor Marchita", en: "Miranda the Blighted Bloom" }
++  name: { es: "Miranda, la flor marchita", en: "Miranda the Blighted Bloom" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -512,7 +512,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Al final de la Tombsward Cave. VERIFICAR nombre ES. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
++    es: "Al final de la Tombsward Cave. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
+     en: "At the end of Tombsward Cave."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Tombsward_Cave"
+@@ -520,7 +520,7 @@
+ - id: scaly-misbegotten
+   kind: boss
+   marker: boss-32000800
+-  name: { es: "Engendro escamoso", en: "Scaly Misbegotten" }
++  name: { es: "Bastardo escamoso", en: "Scaly Misbegotten" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+@@ -528,7 +528,7 @@
+   remembrance: false
+   recommendedLevel: [20, 30]
+   notes:
+-    es: "Al final del Morne Tunnel, una mina tomada por engendros. VERIFICAR nombre ES."
++    es: "Al final del Morne Tunnel, una mina tomada por engendros."
+     en: "At the end of Morne Tunnel, a mine overrun by Misbegotten."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Scaly_Misbegotten"
+diff --git a/data/curated/key-items.yaml b/data/curated/key-items.yaml
+index 55a9fc8..dd4a4ab 100644
+--- a/data/curated/key-items.yaml
++++ b/data/curated/key-items.yaml
+@@ -17,7 +17,7 @@
+ 
+ - id: spectral-steed-whistle
+   kind: key-item
+-  name: { es: "Silbato del corcel espectral", en: "Spectral Steed Whistle" }
++  name: { es: "Silbato de corcel espectral", en: "Spectral Steed Whistle" }
+   dlc: base
+   region: limgrave
+   requires:
+@@ -25,14 +25,14 @@
+     conditions:
+       - { type: event, event: melina-accord-accepted, state: happened }
+   notes:
+-    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent. VERIFICAR nombre ES."
++    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent."
+     en: "Melina gives it when you accept her accord; it summons Torrent."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Spectral_Steed_Whistle"
+ 
+ - id: chrysalids-memento
+   kind: key-item
+-  name: { es: "Recuerdo de la Crisálida", en: "Chrysalids' Memento" }
++  name: { es: "Recuerdo de las crisálidas", en: "Chrysalids' Memento" }
+   dlc: base
+   region: limgrave
+   zone: stormveil-castle
+@@ -41,7 +41,7 @@
+     conditions:
+       - { type: zone, zone: stormveil-castle, state: reached }
+   notes:
+-    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika. VERIFICAR nombre ES."
++    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika."
+     en: "In Stormveil, in a room off the large hall with a Grafted Scion. Bring it to Roderika."
+   spoilerTier: 1
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+diff --git a/data/curated/npcs.yaml b/data/curated/npcs.yaml
+index 1d9702a..e65f8eb 100644
+--- a/data/curated/npcs.yaml
++++ b/data/curated/npcs.yaml
+@@ -13,7 +13,7 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
+ 
+ - id: varre
+-  name: { es: "Varré, el de la Máscara Blanca", en: "White Mask Varré" } # VERIFICAR nombre ES
++  name: { es: "Varré, el Rostro Alabastrado", en: "White Mask Varré" }
+   dlc: base
+   questSteps: [varre-meet-first-step, varre-meet-two-fingers]
+   spoilerTier: 0
+@@ -27,28 +27,28 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
+ 
+ - id: boc
+-  name: { es: "Boc el Costurero", en: "Boc the Seamster" } # VERIFICAR nombre ES
++  name: { es: "Boc, el costurero", en: "Boc the Seamster" }
+   dlc: base
+   questSteps: [boc-free-at-gatefront, boc-give-sewing-needle]
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
+ 
+ - id: sellen
+-  name: { es: "Hechicera Sellen", en: "Sorceress Sellen" } # VERIFICAR nombre ES
++  name: { es: "Hechicera Sellen", en: "Sorceress Sellen" }
+   dlc: base
+   questSteps: [sellen-become-apprentice]
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
+ 
+ - id: patches
+-  name: { es: "Patches", en: "Patches" }
++  name: { es: "Parches", en: "Patches" }
+   dlc: base
+   questSteps: [patches-spare-murkwater]
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
+ 
+ - id: blaidd
+-  name: { es: "Blaidd, el Medio Lobo", en: "Blaidd the Half-Wolf" } # VERIFICAR nombre ES
++  name: { es: "Blaidd, el Semilobo", en: "Blaidd the Half-Wolf" }
+   dlc: base
+   questSteps: [blaidd-ask-kale-about-howling, blaidd-meet-mistwood, blaidd-reward-after-darriwil]
+   spoilerTier: 0
+@@ -67,14 +67,14 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
+ 
+ - id: ranni
+-  name: { es: "Ranni la Bruja", en: "Ranni the Witch" } # VERIFICAR nombre ES
++  name: { es: "Ranni, la Bruja", en: "Ranni the Witch" }
+   dlc: base
+   questSteps: [ranni-meet-church-of-elleh]
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Ranni_the_Witch"
+ 
+ - id: d-hunter-of-the-dead
+-  name: { es: "D, cazador de los muertos", en: "D, Hunter of the Dead" } # VERIFICAR nombre ES
++  name: { es: "D, cazador de los muertos", en: "D, Hunter of the Dead" }
+   dlc: base
+   questSteps: [d-meet-saintsbridge, d-talk-after-tibia-mariner, d-accept-gurranq-introduction]
+   spoilerTier: 0
+@@ -101,7 +101,7 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
+ 
+ - id: gostoc
+-  name: { es: "Gostoc, el Guardián", en: "Gatekeeper Gostoc" } # VERIFICAR nombre ES
++  name: { es: "Guardián Gostoc", en: "Gatekeeper Gostoc" }
+   dlc: base
+   questSteps: [gostoc-meet-gatehouse, gostoc-talk-after-godrick]
+   spoilerTier: 1
+@@ -120,7 +120,7 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
+ 
+ - id: rogier
+-  name: { es: "Hechicero Rogier", en: "Sorcerer Rogier" } # VERIFICAR nombre ES
++  name: { es: "Hechicero Rogier", en: "Sorcerer Rogier" }
+   dlc: base
+   questSteps: [rogier-meet-stormveil, rogier-tell-godrick-defeated, rogier-ask-fia-about-knifeprint]
+   spoilerTier: 1
+@@ -140,7 +140,7 @@
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
+ 
+ - id: edgar
+-  name: { es: "Castellano Edgar", en: "Castellan Edgar" } # VERIFICAR nombre ES
++  name: { es: "Guardián Edgar", en: "Castellan Edgar" }
+   dlc: base
+   # Su primer paso depende de un paso de Irina (irina-give-letter-to-edgar).
+   questSteps: [edgar-talk-after-misbegotten, edgar-find-irina]
+diff --git a/data/curated/quest-steps.yaml b/data/curated/quest-steps.yaml
+index 6e9ebc2..94b5ee3 100644
+--- a/data/curated/quest-steps.yaml
++++ b/data/curated/quest-steps.yaml
+@@ -608,7 +608,7 @@
+       - { type: zone, zone: liurnia-east, state: reached }
+       - { type: zone, zone: liurnia-west, state: reached }
+   notes:
+-    es: "Lleva la carta a Edgar, en lo alto de una torre de Castle Morne, antes de vencer al Engendro leonino; así se puede invocar a Edgar contra él. VERIFICAR: qué pasa si vences al boss antes de entregarla (wiki.gg aconseja no hacerlo, pero no dice la consecuencia)."
++    es: "Lleva la carta a Edgar, en lo alto de una torre de Castle Morne, antes de vencer al Bastardo leonino; así se puede invocar a Edgar contra él. VERIFICAR: qué pasa si vences al boss antes de entregarla (wiki.gg aconseja no hacerlo, pero no dice la consecuencia)."
+     en: "Take the letter to Edgar, atop a tower in Castle Morne, before beating the Leonine Misbegotten; this lets you summon Edgar against it."
+   spoilerTier: 0
+   wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
+@@ -617,7 +617,7 @@
+ - id: edgar-talk-after-misbegotten
+   kind: quest-step
+   npc: edgar
+-  name: { es: "Hablar con Edgar tras el Engendro leonino", en: "Talk to Edgar after the Leonine Misbegotten" }
++  name: { es: "Hablar con Edgar tras el Bastardo leonino", en: "Talk to Edgar after the Leonine Misbegotten" }
+   dlc: base
+   region: weeping-peninsula
+   zone: weeping-peninsula-overworld
+diff --git a/data/curated/regions.yaml b/data/curated/regions.yaml
+index c6e002f..c8cf9a0 100644
+--- a/data/curated/regions.yaml
++++ b/data/curated/regions.yaml
+@@ -17,7 +17,7 @@
+   spoilerTier: 0
+ 
+ - id: liurnia
+-  name: { es: "Liurnia de los Lagos", en: "Liurnia of the Lakes" }
++  name: { es: "Liurnia, tierra encharcada", en: "Liurnia of the Lakes" }
+   dlc: base
+   order: 3
+   spoilerTier: 1
+@@ -29,7 +29,7 @@
+   spoilerTier: 1
+ 
+ - id: altus-plateau
+-  name: { es: "Meseta de Altus", en: "Altus Plateau" }
++  name: { es: "Meseta Altus", en: "Altus Plateau" }
+   dlc: base
+   order: 5
+   spoilerTier: 2
+@@ -41,19 +41,19 @@
+   spoilerTier: 2
+ 
+ - id: mountaintops
+-  name: { es: "Cumbres de los Gigantes", en: "Mountaintops of the Giants" }
++  name: { es: "Picos de los gigantes", en: "Mountaintops of the Giants" }
+   dlc: base
+   order: 7
+   spoilerTier: 3
+ 
+ - id: haligtree
+-  name: { es: "Árbol Sacro de Miquella", en: "Miquella's Haligtree" } # VERIFICAR nombre ES
++  name: { es: "Árbol Hierático de Miquella", en: "Miquella's Haligtree" }
+   dlc: base
+   order: 8
+   spoilerTier: 3
+ 
+ - id: farum-azula
+-  name: { es: "Farum Azula Derruida", en: "Crumbling Farum Azula" } # VERIFICAR nombre ES
++  name: { es: "Farum Azula, la ciudad en ruinas", en: "Crumbling Farum Azula" }
+   dlc: base
+   order: 9
+   spoilerTier: 3
+diff --git a/data/curated/zones.yaml b/data/curated/zones.yaml
+index b487629..fb4c89b 100644
+--- a/data/curated/zones.yaml
++++ b/data/curated/zones.yaml
+@@ -168,7 +168,7 @@
+ # 14. Deeproot Depths
+ - id: deeproot-depths
+   kind: zone
+-  name: { es: "Profundidades de Raíz Honda", en: "Deeproot Depths" } # VERIFICAR nombre ES
++  name: { es: "Fondo de Raíz Profunda", en: "Deeproot Depths" }
+   dlc: base
+   region: underground
+   recommendedLevel: [80, 90]
+@@ -179,7 +179,7 @@
+ # 15. Lake of Rot
+ - id: lake-of-rot
+   kind: zone
+-  name: { es: "Lago de la Putrefacción", en: "Lake of Rot" } # VERIFICAR nombre ES
++  name: { es: "Lago de la Putrefacción", en: "Lake of Rot" }
+   dlc: base
+   region: underground
+   recommendedLevel: [80, 100]
+@@ -190,7 +190,7 @@
+ # 16. Altus Plateau
+ - id: altus-plateau-overworld
+   kind: zone
+-  name: { es: "Meseta de Altus", en: "Altus Plateau" }
++  name: { es: "Meseta Altus", en: "Altus Plateau" }
+   dlc: base
+   region: altus-plateau
+   recommendedLevel: [60, 80]
+@@ -212,7 +212,7 @@
+ # 18. Leyndell, Royal Capital
+ - id: leyndell-royal-capital
+   kind: zone
+-  name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" }
++  name: { es: "Leyndell, capital del Reino", en: "Leyndell, Royal Capital" }
+   dlc: base
+   region: leyndell
+   recommendedLevel: [90, 110]
+@@ -223,7 +223,7 @@
+ # 19. Forbidden Lands
+ - id: forbidden-lands
+   kind: zone
+-  name: { es: "Tierras Prohibidas", en: "Forbidden Lands" }
++  name: { es: "Tierras prohibidas", en: "Forbidden Lands" }
+   dlc: base
+   region: mountaintops
+   recommendedLevel: [100, 120]
+@@ -234,7 +234,7 @@
+ # 20. Mountaintops of the Giants
+ - id: mountaintops-of-the-giants
+   kind: zone
+-  name: { es: "Cumbres de los Gigantes", en: "Mountaintops of the Giants" }
++  name: { es: "Picos de los gigantes", en: "Mountaintops of the Giants" }
+   dlc: base
+   region: mountaintops
+   recommendedLevel: [100, 120]
+@@ -245,7 +245,7 @@
+ # 21. Consecrated Snowfield
+ - id: consecrated-snowfield
+   kind: zone
+-  name: { es: "Campo Nevado Consagrado", en: "Consecrated Snowfield" }
++  name: { es: "Campo sacroníveo", en: "Consecrated Snowfield" }
+   dlc: base
+   region: mountaintops
+   recommendedLevel: [100, 120]
+@@ -267,7 +267,7 @@
+ # 23. Miquella's Haligtree
+ - id: miquellas-haligtree
+   kind: zone
+-  name: { es: "Árbol Sacro de Miquella", en: "Miquella's Haligtree" } # VERIFICAR nombre ES
++  name: { es: "Árbol Hierático de Miquella", en: "Miquella's Haligtree" }
+   dlc: base
+   region: haligtree
+   recommendedLevel: [120, 150]
+@@ -278,7 +278,7 @@
+ # 24. Crumbling Farum Azula
+ - id: crumbling-farum-azula
+   kind: zone
+-  name: { es: "Farum Azula Derruida", en: "Crumbling Farum Azula" } # VERIFICAR nombre ES
++  name: { es: "Farum Azula, la ciudad en ruinas", en: "Crumbling Farum Azula" }
+   dlc: base
+   region: farum-azula
+   recommendedLevel: [120, 150]
+@@ -289,7 +289,7 @@
+ # 25. Leyndell, Ashen Capital
+ - id: leyndell-ashen-capital
+   kind: zone
+-  name: { es: "Leyndell, Capital de Ceniza", en: "Leyndell, Ashen Capital" }
++  name: { es: "Leyndell, capital cinérea", en: "Leyndell, Ashen Capital" }
+   dlc: base
+   region: leyndell
+   recommendedLevel: [120, 150]

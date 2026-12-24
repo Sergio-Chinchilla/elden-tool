@@ -2,6 +2,7 @@
  * Importa el catálogo de armas, escudos y catalizadores desde
  * Elden Ring Weapon Calculator (https://github.com/ThomasJClark/elden-ring-weapon-calculator, MIT)
  * y lo escribe en data/generated/weapons.json y shields.json.
+ * Las cenizas de guerra (EquipParamGem + SwordArtsParam → ashes-of-war.json) salen de los mismos parámetros.
  * Los nombres en español salen de los textos del juego extraídos en
  * https://github.com/elden-ring-data/msg (WeaponName.fmg y GoodsName.fmg, juego base: el DLC queda en inglés).
  * Qué hechizos potencia cada catalizador (EquipParamWeapon) y las hechicerías y encantamientos
@@ -17,6 +18,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { GeneratedItemSchema } from "../src/model";
 import { GENERATED_DIR, ROOT } from "./lib/data";
+import { addTakesAsh, convertAshes } from "./lib/ashes";
 import { addBoosts } from "./lib/boosts";
 import { addSpanishNames, type Fmg } from "./lib/names";
 import { addExtraSpanishNames } from "./lib/names-es-extra";
@@ -89,8 +91,21 @@ async function main() {
   // Nombres que no están en los textos del juego base (DLC y parches).
   const extraNamed = addExtraSpanishNames([...weapons, ...shields, ...sorceries, ...incantations]);
 
+  const [gemEn, gemEs] = await Promise.all([
+    msgTable("engus", "GemName.fmg"),
+    msgTable("spaes", "GemName.fmg"),
+  ]);
+  const ashes = convertAshes(
+    await params("EquipParamGem"),
+    await params("SwordArtsParam"),
+    gemEn,
+    gemEs,
+    new Set([...weapons, ...shields, ...sorceries, ...incantations].map((i) => i.id)),
+  );
+  const takesAsh = addTakesAsh([...weapons, ...shields], await params("EquipParamWeapon"));
+
   // Validar antes de escribir: si algo no cumple el esquema, no se toca data/generated.
-  const files = { weapons, shields, sorceries, incantations };
+  const files = { weapons, shields, sorceries, incantations, "ashes-of-war": ashes };
   for (const list of Object.values(files)) z.array(GeneratedItemSchema).parse(list);
 
   mkdirSync(GENERATED_DIR, { recursive: true });
@@ -107,6 +122,7 @@ async function main() {
   );
   console.log(`  ${boosted} potencian algún tipo de hechizo`);
   console.log(`✔ ${sorceries.length} hechicerías y ${incantations.length} encantamientos importados`);
+  console.log(`✔ ${ashes.length} cenizas de guerra; ${takesAsh} armas y escudos las admiten`);
 }
 
 main().catch((e: unknown) => {
