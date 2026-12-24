@@ -391,8 +391,8 @@ Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados 
 | --- | --- |
 | `completed` | Está en el conjunto efectivo |
 | `lost` | `lostIf` se cumple y no está completado |
-| `available` | `requires` se cumple, no está completado ni perdido |
-| `locked` | `requires` no se cumple todavía |
+| `available` | `requires` se cumple, se puede entrar en su zona, y no está completado ni perdido |
+| `locked` | `requires` no se cumple todavía, o su zona (o la que la contiene) está bloqueada |
 
 El motor devuelve también el **motivo** (`explain`): qué parte de la condición falla o qué evento provocó la pérdida. Con eso se generan los mensajes "Ya no puedes: la capital quedó en cenizas al quemar el Árbol Áureo".
 

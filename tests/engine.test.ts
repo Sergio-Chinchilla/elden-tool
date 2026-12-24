@@ -108,6 +108,42 @@ describe("computeProgress", () => {
   });
 });
 
+describe("zona bloqueada", () => {
+  const closed = all({ type: "level", gte: 50 });
+  const list = [
+    node("castle", "zone", { requires: closed }),
+    node("tower", "zone", { parent: "castle" }),
+    node("king", "boss", { zone: "castle" }),
+    node("ghost", "boss", {
+      zone: "tower",
+      requires: any({ type: "level", gte: 60 }, { type: "level", gte: 70 }),
+    }),
+  ];
+  const at = (level: number, completed: string[] = []) =>
+    computeProgress(list, [], { completed, npcStates: {}, level }).nodes;
+
+  it("lo que hay dentro también está bloqueado, y el motivo es la zona", () => {
+    expect(at(1).get("king")).toEqual({
+      status: "locked",
+      because: all({ type: "zone", zone: "castle", state: "reached" }),
+    });
+    expect(at(1).get("tower")?.status).toBe("locked");
+  });
+
+  it("suma los requisitos propios sin perder que basta con uno", () => {
+    expect(at(1).get("ghost")?.because?.conditions).toEqual([
+      { type: "zone", zone: "tower", state: "reached" },
+      { type: "group", ...any({ type: "level", gte: 60 }, { type: "level", gte: 70 }) },
+    ]);
+  });
+
+  it("se abre cuando se puede entrar en la zona, aunque no se haya marcado", () => {
+    expect(at(50).get("king")?.status).toBe("available");
+    expect(at(50).get("ghost")?.status).toBe("locked");
+    expect(at(1, ["castle"]).get("king")?.status).toBe("available");
+  });
+});
+
 describe("modo sin spoilers", () => {
   it("oculta lo bloqueado de un nivel mayor que el alcanzado", () => {
     const start = run();

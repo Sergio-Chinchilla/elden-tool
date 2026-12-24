@@ -121,6 +121,39 @@ function part(condition: Condition, facts: Facts, met: boolean): Condition {
   };
 }
 
+/** Zona donde está un nodo (o zona contenedora, si el nodo es una zona). */
+const placeOf = (node: ProgressNode) => node.zone ?? (node.kind === "zone" ? node.parent : undefined);
+
+/** true si todavía no se puede entrar en la zona: le faltan requisitos a ella o a la que la contiene. */
+function zoneLocked(
+  id: string | undefined,
+  nodes: ReadonlyMap<string, ProgressNode>,
+  facts: Facts,
+): boolean {
+  const zone = id === undefined ? undefined : nodes.get(id);
+  if (!zone || facts.isDone(zone.id)) return false;
+  if (zone.requires && !conditionHolds(zone.requires, facts)) return true;
+  return zoneLocked(placeOf(zone), nodes, facts);
+}
+
+/** Lo que le falta a un nodo para estar disponible: llegar a su zona, si está cerrada, y sus requisitos. */
+function missing(
+  node: ProgressNode,
+  nodes: ReadonlyMap<string, ProgressNode>,
+  facts: Facts,
+): Condition | undefined {
+  const own =
+    node.requires && !conditionHolds(node.requires, facts) ? part(node.requires, facts, false) : undefined;
+  const place = placeOf(node);
+  if (!place || !zoneLocked(place, nodes, facts)) return own;
+  const zone = { type: "zone", zone: place, state: "reached" } as const;
+  if (!own) return { mode: "all", conditions: [zone] };
+  return {
+    mode: "all",
+    conditions: [zone, ...(own.mode === "all" ? own.conditions : [{ type: "group" as const, ...own }])],
+  };
+}
+
 /** Lo completado, el estado de cada NPC y los hechos contra los que se comprueban las condiciones. */
 export function evaluate(nodeList: readonly ProgressNode[], npcList: readonly Npc[], player: PlayerState) {
   const nodes = new Map(nodeList.map((n) => [n.id, n]));
@@ -159,6 +192,7 @@ export function computeProgress(
   player: PlayerState,
 ): Progress {
   const { done, npcs, facts } = evaluate(nodeList, npcList, player);
+  const nodes = new Map(nodeList.map((n) => [n.id, n]));
   const results = new Map<string, NodeResult>();
   for (const node of nodeList) {
     if (done.has(node.id)) {
@@ -171,9 +205,10 @@ export function computeProgress(
       results.set(node.id, { status: "lost", because: part(node.lostIf, facts, true) });
     else if (node.kind === "quest-step" && (npcState === "dead" || npcState === "quest-failed"))
       results.set(node.id, { status: "lost", lostNpc: node.npc });
-    else if (node.requires && !conditionHolds(node.requires, facts))
-      results.set(node.id, { status: "locked", because: part(node.requires, facts, false) });
-    else results.set(node.id, { status: "available" });
+    else {
+      const because = missing(node, nodes, facts);
+      results.set(node.id, because ? { status: "locked", because } : { status: "available" });
+    }
   }
   return { nodes: results, npcs };
 }

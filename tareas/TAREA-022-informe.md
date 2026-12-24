@@ -37,7 +37,7 @@ Comprobado con el motor: los seis finales se completan desde una partida vacía 
 - `morgott`, `maliketh` y `malenia` exigen al boss que les cierra el paso (Godfrey dorado, Dúo sacrodermo y Loretta). Es conocimiento del juego: las páginas leídas no lo dicen.
 - Las pérdidas por `leyndell-turned-to-ash` de Máscara Dorada, Corhyn y Boc salen de que la capital desaparece; la wiki no las señala.
 - La Gran Runa de los Nonatos cuenta para entrar en Leyndell según varias guías; wiki.gg no lo menciona.
-- Muchas `wikiUrl` de bosses siguen el nombre del artículo y no se han abierto una a una.
+- Muchas `wikiUrl` siguen el nombre del artículo y no se han abierto una a una. Una comprobación automática se detuvo casi al principio porque la wiki pidió ir más despacio (429).
 - Las descripciones de lugar de algunas mazmorras vienen en parte de conocimiento del juego.
 
 ## Decisiones
