@@ -3,7 +3,7 @@
  * El editor lo usa para el desplegable «Objeto» de las etiquetas de builds (item-extras),
  * porque un desplegable de Sveltia solo puede leer un fichero y el catálogo está en cuatro.
  */
-import type { GeneratedItem, ItemCategory } from "../../src/model";
+import type { GeneratedItem, ItemCategory, ItemName, MapData } from "../../src/model";
 
 export interface CatalogIndexEntry {
   id: string;
@@ -29,4 +29,21 @@ export function buildCatalogIndex(items: GeneratedItem[]): CatalogIndexEntry[] {
       return { id: item.id, label: `${names} (${category}${dlc})` };
     })
     .sort((a, b) => a.label.localeCompare(b.label, "es"));
+}
+
+const bilingual = (name: ItemName) => (name.es && name.es !== name.en ? `${name.es} · ${name.en}` : name.en);
+
+/** Índices del mapa para el editor: lugares de gracia y puntos de boss. */
+export function buildMapIndexes(map: MapData) {
+  const byLabel = (a: CatalogIndexEntry, b: CatalogIndexEntry) => a.label.localeCompare(b.label, "es");
+  const graces = map.graces.map((g) => ({ id: g.id, label: bilingual(g.name) }));
+  // Muchos bosses se repiten: la gracia más cercana dice cuál es cada uno.
+  const bossMarkers = map.bossMarkers.map((m) => {
+    const near = map.graces
+      .filter((g) => g.map === m.map)
+      .sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y))[0];
+    const place = near ? ` (cerca de ${near.name.es ?? near.name.en})` : "";
+    return { id: m.id, label: bilingual(m.name) + place };
+  });
+  return { graces: graces.sort(byLabel), bossMarkers: bossMarkers.sort(byLabel) };
 }

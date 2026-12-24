@@ -1,6 +1,7 @@
 import type { Condition, ConditionRefKind } from "./condition";
 import { collectConditionRefs } from "./condition";
 import type { CuratedData, GeneratedData } from "./collections";
+import type { MapData } from "./location";
 import type { ProgressNode } from "./progress";
 
 /**
@@ -224,4 +225,48 @@ export function findCycles(edges: Map<string, string[]>): string[][] {
     }
   }
   return cycles;
+}
+
+/** Referencias entre los datos curados y los del mapa (gracias, puntos de boss y objetos). */
+export function checkMapIntegrity(
+  curated: CuratedData,
+  generated: GeneratedData,
+  map: MapData,
+): IntegrityIssue[] {
+  const issues: IntegrityIssue[] = [];
+  const graceIds = new Set(map.graces.map((g) => g.id));
+  const markerIds = new Set(map.bossMarkers.map((m) => m.id));
+  const itemIds = new Set(
+    Object.values(generated)
+      .flat()
+      .map((i) => i.id),
+  );
+
+  const bossByMarker = new Map<string, string>();
+  for (const boss of curated.bosses) {
+    if (!boss.marker) continue;
+    const other = bossByMarker.get(boss.marker);
+    if (!markerIds.has(boss.marker))
+      issues.push({ collection: "bosses", id: boss.id, message: `marker: "${boss.marker}" no existe` });
+    else if (other)
+      issues.push({ collection: "bosses", id: boss.id, message: `marker: ya lo usa "${other}"` });
+    bossByMarker.set(boss.marker, boss.id);
+  }
+  for (const extra of curated["item-extras"]) {
+    const grace = extra.acquisition?.grace;
+    if (grace && !graceIds.has(grace))
+      issues.push({ collection: "item-extras", id: extra.id, message: `la gracia "${grace}" no existe` });
+  }
+  for (const item of map.itemLocations) {
+    if (!itemIds.has(item.id))
+      issues.push({ collection: "item-locations", id: item.id, message: "el objeto no existe" });
+    for (const place of item.places)
+      if (!graceIds.has(place.grace))
+        issues.push({
+          collection: "item-locations",
+          id: item.id,
+          message: `la gracia "${place.grace}" no existe`,
+        });
+  }
+  return issues;
 }

@@ -8,3 +8,4 @@ export * from "./save";
 export * from "./collections";
 export * from "./integrity";
 export * from "./manifest";
+export * from "./location";

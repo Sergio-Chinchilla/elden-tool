@@ -1,6 +1,6 @@
 # TAREA-011 · Importar ubicaciones: gracias, bosses, objetos y casillas del mapa
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: ninguna. La necesitan la 012 y la 013.
 
 ## Objetivo

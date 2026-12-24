@@ -9,6 +9,9 @@ import {
   type CuratedData,
   type GeneratedCollectionName,
   type GeneratedData,
+  MAP_FILES,
+  MapDataSchema,
+  type MapData,
 } from "../../src/model";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
@@ -97,4 +100,21 @@ export function loadGenerated(dir = GENERATED_DIR): LoadResult<GeneratedData> {
     data[name] = loadList(file, raw, schema, errors);
   }
   return { data: data as GeneratedData, errors };
+}
+
+/** Lee los datos del mapa (salida de import-locations.ts e import-map-tiles.ts). */
+export function loadMap(dir = GENERATED_DIR): LoadResult<MapData> {
+  const raw = Object.fromEntries(
+    Object.entries(MAP_FILES).map(([key, file]) => {
+      const path = join(dir, `${file}.json`);
+      return [key, existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as unknown) : []];
+    }),
+  );
+  const result = MapDataSchema.safeParse(raw);
+  if (result.success) return { data: result.data, errors: [] };
+  const errors = result.error.issues.map((i) => ({
+    file: `generated/${MAP_FILES[i.path[0] as keyof MapData] ?? "mapa"}.json`,
+    message: `${i.path.slice(1).join(".")}: ${i.message}`,
+  }));
+  return { data: { graces: [], bossMarkers: [], itemLocations: [], tiles: [] }, errors };
 }

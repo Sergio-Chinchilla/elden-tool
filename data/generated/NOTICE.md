@@ -23,7 +23,14 @@ requisitos, PF, huecos y familia (`groups`, por `subCategory1/2`). Nombres: `Goo
 (inglés y español del juego base; los del DLC, en inglés de Smithbox). La lista coincide con las
 categorías Sorceries (84) e Incantations (129) de eldenring.wiki.gg.
 
-Licencia de la fuente:
+`graces.json`, `boss-markers.json`, `item-locations.json` y `map-tiles.json` se generan con
+`npm run data:locations` y `npm run data:tiles` a partir de
+https://github.com/EthanShoeDev/elden-ring-compass (commit 43ea226), combinado con los parámetros y
+textos del juego ya citados (commits 14f0744 y 4bbba47). Ese repositorio no indica licencia. Las
+casillas del mapa (`public/media/game/map/`) son imágenes del juego y se rigen por
+`LICENSE-IMAGES.md`.
+
+Licencia de Elden Ring Weapon Calculator:
 
 ```
 Copyright (c) 2022 Tom Clark <tom@tclark.io>

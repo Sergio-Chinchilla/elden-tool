@@ -3,13 +3,14 @@
  * Sale con código 1 si hay cualquier problema (lo usa la CI).
  */
 import { existsSync } from "node:fs";
-import { checkIntegrity } from "../src/model";
-import { loadCurated, loadGenerated } from "./lib/data";
+import { checkIntegrity, checkMapIntegrity } from "../src/model";
+import { loadCurated, loadGenerated, loadMap } from "./lib/data";
 import { collectImageUses } from "./lib/game-images";
 
 const curated = loadCurated();
 const generated = loadGenerated();
-const loadErrors = [...curated.errors, ...generated.errors];
+const map = loadMap();
+const loadErrors = [...curated.errors, ...generated.errors, ...map.errors];
 
 if (loadErrors.length > 0) {
   console.error(`✖ ${loadErrors.length} error(es) de esquema:\n`);
@@ -17,7 +18,10 @@ if (loadErrors.length > 0) {
   process.exit(1);
 }
 
-const issues = checkIntegrity(curated.data, generated.data);
+const issues = [
+  ...checkIntegrity(curated.data, generated.data),
+  ...checkMapIntegrity(curated.data, generated.data, map.data),
+];
 if (issues.length > 0) {
   console.error(`✖ ${issues.length} problema(s) de integridad:\n`);
   for (const i of issues) console.error(`  ${i.collection} [${i.id}]  ${i.message}`);
@@ -35,7 +39,7 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-const counts = Object.entries({ ...curated.data, ...generated.data })
+const counts = Object.entries({ ...curated.data, ...generated.data, ...map.data })
   .filter(([, list]) => list.length > 0)
   .map(([name, list]) => `${name}: ${list.length}`)
   .join(", ");

@@ -23,6 +23,7 @@
 
 - id: soldier-of-godrick
   kind: boss
+  marker: boss-18000850
   name: { es: "Soldado de Godrick", en: "Soldier of Godrick" }
   dlc: base
   region: limgrave
@@ -38,6 +39,7 @@
 
 - id: tree-sentinel-limgrave
   kind: boss
+  marker: boss-1042360800
   name: { es: "Centinela del Árbol", en: "Tree Sentinel" }
   dlc: base
   region: limgrave
@@ -53,6 +55,7 @@
 
 - id: flying-dragon-agheel
   kind: boss
+  marker: boss-1043360800
   name: { es: "Dragón volador Agheel", en: "Flying Dragon Agheel" }
   dlc: base
   region: limgrave
@@ -68,6 +71,7 @@
 
 - id: nights-cavalry-limgrave
   kind: boss
+  marker: boss-1043370800
   name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
   dlc: base
   region: limgrave
@@ -83,6 +87,7 @@
 
 - id: erdtree-burial-watchdog-stormfoot
   kind: boss
+  marker: boss-30020800
   name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: limgrave
@@ -98,6 +103,7 @@
 
 - id: ulcerated-tree-spirit-fringefolk
   kind: boss
+  marker: boss-18000800
   name: { es: "Espíritu de árbol ulcerado", en: "Ulcerated Tree Spirit" }
   dlc: base
   region: limgrave
@@ -113,6 +119,7 @@
 
 - id: beastman-of-farum-azula-groveside
   kind: boss
+  marker: boss-31030800
   name: { es: "Hombre bestia de Farum Azula", en: "Beastman of Farum Azula" }
   dlc: base
   region: limgrave
@@ -128,6 +135,7 @@
 
 - id: demi-human-chiefs-coastal-cave
   kind: boss
+  marker: boss-31150800
   name: { es: "Jefes semihumanos", en: "Demi-Human Chiefs" }
   dlc: base
   region: limgrave
@@ -143,6 +151,7 @@
 
 - id: patches-murkwater-cave
   kind: boss
+  marker: boss-31000800
   name: { es: "Patches", en: "Patches" }
   dlc: base
   region: limgrave
@@ -158,6 +167,7 @@
 
 - id: grave-warden-duelist-murkwater
   kind: boss
+  marker: boss-30040800
   name: { es: "Duelista guardián de tumbas", en: "Grave Warden Duelist" }
   dlc: base
   region: limgrave
@@ -173,6 +183,7 @@
 
 - id: stonedigger-troll-limgrave-tunnels
   kind: boss
+  marker: boss-32010800
   name: { es: "Trol picapedrero", en: "Stonedigger Troll" }
   dlc: base
   region: limgrave
@@ -189,6 +200,7 @@
 # --- Necrolimbo este y Bosque Brumoso ---
 - id: tibia-mariner-summonwater
   kind: boss
+  marker: boss-1045390800
   name: { es: "Marinero de Tibia", en: "Tibia Mariner" }
   dlc: base
   region: limgrave
@@ -204,6 +216,7 @@
 
 - id: mad-pumpkin-head-waypoint
   kind: boss
+  marker: boss-1044360800
   name: { es: "Cabeza de calabaza loca", en: "Mad Pumpkin Head" }
   dlc: base
   region: limgrave
@@ -219,6 +232,7 @@
 
 - id: bloodhound-knight-darriwil
   kind: boss
+  marker: boss-1044350800
   name: { es: "Caballero sabueso Darriwil", en: "Bloodhound Knight Darriwil" }
   dlc: base
   region: limgrave
@@ -234,6 +248,7 @@
 
 - id: guardian-golem-highroad
   kind: boss
+  marker: boss-31170800
   name: { es: "Gólem guardián", en: "Guardian Golem" }
   dlc: base
   region: limgrave
@@ -250,6 +265,7 @@
 # --- Colina Tormentosa ---
 - id: margit
   kind: boss
+  marker: boss-10000850
   name: { es: "Margit, el Augurio Caído", en: "Margit, the Fell Omen" }
   dlc: base
   region: limgrave
@@ -265,6 +281,7 @@
 
 - id: crucible-knight-stormhill-evergaol
   kind: boss
+  marker: boss-1042370800
   name: { es: "Caballero del Crisol", en: "Crucible Knight" }
   dlc: base
   region: limgrave
@@ -280,6 +297,7 @@
 
 - id: deathbird-stormhill
   kind: boss
+  marker: boss-1042380800
   name: { es: "Pájaro de la muerte", en: "Deathbird" }
   dlc: base
   region: limgrave
@@ -295,6 +313,7 @@
 
 - id: bell-bearing-hunter-warmasters-shack
   kind: boss
+  marker: boss-1042380850
   name: { es: "Cazador de campanas", en: "Bell Bearing Hunter" }
   dlc: base
   region: limgrave
@@ -314,6 +333,7 @@
 
 - id: black-knife-assassin-deathtouched
   kind: boss
+  marker: boss-30110800
   name: { es: "Asesina del Cuchillo Negro", en: "Black Knife Assassin" }
   dlc: base
   region: limgrave
@@ -332,6 +352,7 @@
 # ulcerado, el Vástago injertado y el Caballero del Crisol del castillo son enemigos normales.
 - id: godrick
   kind: boss
+  marker: boss-10000800
   name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
   dlc: base
   region: limgrave
@@ -354,6 +375,7 @@
 # --- Península del Llanto ---
 - id: leonine-misbegotten
   kind: boss
+  marker: boss-1043300800
   name: { es: "Engendro leonino", en: "Leonine Misbegotten" }
   dlc: base
   region: weeping-peninsula
@@ -369,6 +391,7 @@
 
 - id: erdtree-avatar-weeping-peninsula
   kind: boss
+  marker: boss-1043330800
   name: { es: "Avatar del Árbol Áureo", en: "Erdtree Avatar" }
   dlc: base
   region: weeping-peninsula
@@ -384,6 +407,7 @@
 
 - id: ancient-hero-of-zamor-weeping-evergaol
   kind: boss
+  marker: boss-1042330800
   name: { es: "Antiguo héroe de Zamor", en: "Ancient Hero of Zamor" }
   dlc: base
   region: weeping-peninsula
@@ -399,6 +423,7 @@
 
 - id: nights-cavalry-weeping-peninsula
   kind: boss
+  marker: boss-1044320850
   name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
   dlc: base
   region: weeping-peninsula
@@ -414,6 +439,7 @@
 
 - id: deathbird-weeping-peninsula
   kind: boss
+  marker: boss-1044320800
   name: { es: "Pájaro de la muerte", en: "Deathbird" }
   dlc: base
   region: weeping-peninsula
@@ -429,6 +455,7 @@
 
 - id: erdtree-burial-watchdog-impalers
   kind: boss
+  marker: boss-30010800
   name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: weeping-peninsula
@@ -444,6 +471,7 @@
 
 - id: cemetery-shade-tombsward
   kind: boss
+  marker: boss-30000800
   name: { es: "Sombra del cementerio", en: "Cemetery Shade" }
   dlc: base
   region: weeping-peninsula
@@ -459,6 +487,7 @@
 
 - id: runebear-earthbore
   kind: boss
+  marker: boss-31010800
   name: { es: "Oso rúnico", en: "Runebear" }
   dlc: base
   region: weeping-peninsula
@@ -474,6 +503,7 @@
 
 - id: miranda-the-blighted-bloom-tombsward
   kind: boss
+  marker: boss-31020800
   name: { es: "Miranda, la Flor Marchita", en: "Miranda the Blighted Bloom" }
   dlc: base
   region: weeping-peninsula
@@ -489,6 +519,7 @@
 
 - id: scaly-misbegotten
   kind: boss
+  marker: boss-32000800
   name: { es: "Engendro escamoso", en: "Scaly Misbegotten" }
   dlc: base
   region: weeping-peninsula

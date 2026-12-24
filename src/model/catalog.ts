@@ -75,6 +75,8 @@ const ScalingSchema = z.partialRecord(StatSchema, GradeSchema);
 export const AcquisitionSchema = z.strictObject({
   description: LocalizedSchema,
   zone: IdSchema.optional(),
+  /** Id de un lugar de gracia ("grace-76100"): referencia escrita a mano cuando no hay ubicación importada. */
+  grace: IdSchema.optional(),
   requires: ConditionSchema.optional(),
   lostIf: ConditionSchema.optional(),
   videoUrl: UrlSchema.optional(),

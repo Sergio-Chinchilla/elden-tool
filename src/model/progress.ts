@@ -61,6 +61,8 @@ export const BossSchema = z.strictObject({
   ...nodeBase,
   kind: z.literal("boss"),
   zone: IdSchema,
+  /** Punto del mapa: id de data/generated/boss-markers.json ("boss-10000800"). */
+  marker: IdSchema.optional(),
   mandatory: z.boolean(),
   remembrance: z.boolean(),
   recommendedLevel: LevelRangeSchema,
