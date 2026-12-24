@@ -17,7 +17,7 @@
 
 - id: spectral-steed-whistle
   kind: key-item
-  name: { es: "Silbato del corcel espectral", en: "Spectral Steed Whistle" }
+  name: { es: "Silbato de corcel espectral", en: "Spectral Steed Whistle" }
   dlc: base
   region: limgrave
   requires:
@@ -25,14 +25,14 @@
     conditions:
       - { type: event, event: melina-accord-accepted, state: happened }
   notes:
-    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent. VERIFICAR nombre ES."
+    es: "Melina lo da al aceptar su oferta; sirve para llamar a Torrent."
     en: "Melina gives it when you accept her accord; it summons Torrent."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Spectral_Steed_Whistle"
 
 - id: chrysalids-memento
   kind: key-item
-  name: { es: "Recuerdo de la Crisálida", en: "Chrysalids' Memento" }
+  name: { es: "Recuerdo de las crisálidas", en: "Chrysalids' Memento" }
   dlc: base
   region: limgrave
   zone: stormveil-castle
@@ -41,7 +41,7 @@
     conditions:
       - { type: zone, zone: stormveil-castle, state: reached }
   notes:
-    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika. VERIFICAR nombre ES."
+    es: "En Velo Tormentoso, en una sala junto al gran salón donde está un Vástago injertado. Se lleva a Roderika."
     en: "In Stormveil, in a room off the large hall with a Grafted Scion. Bring it to Roderika."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"

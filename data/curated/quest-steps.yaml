@@ -13,7 +13,7 @@
   region: limgrave
   zone: stormhill
   notes:
-    es: "Agota su diálogo en Warmaster's Shack: abre su tienda de cenizas de guerra y permite que aparezca el Cazador de campanas de noche. La misión continúa en la Meseta de Altus (Volcano Manor); pendiente de añadir."
+    es: "Agota su diálogo en Warmaster's Shack: abre su tienda de cenizas de guerra y permite que aparezca el Cazador de esferas de noche. La misión continúa en la Meseta Altus (Volcano Manor); pendiente de añadir."
     en: "Exhaust his dialogue at Warmaster's Shack: it opens his Ashes of War shop and lets the Bell Bearing Hunter appear at night. The quest continues in Altus Plateau (Volcano Manor); to be added."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
@@ -158,16 +158,16 @@
     conditions:
       - { type: boss, boss: mad-pumpkin-head-waypoint, state: defeated }
   notes:
-    es: "En el sótano de las Waypoint Ruins, pide aprender hechicerías e insiste: abre su tienda. Si la atacas, desaparece. La misión continúa en la Meseta de Altus (Mt. Gelmir); pendiente de añadir."
+    es: "En el sótano de las Waypoint Ruins, pide aprender hechicerías e insiste: abre su tienda. Si la atacas, desaparece. La misión continúa en la Meseta Altus (Mt. Gelmir); pendiente de añadir."
     en: "In the Waypoint Ruins cellar, ask to learn sorceries and insist: her shop opens. Attacking her makes her vanish. The quest continues in Altus Plateau (Mt. Gelmir); to be added."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
 
-# --- Patches ---
+# --- Parches ---
 - id: patches-spare-murkwater
   kind: quest-step
   npc: patches
-  name: { es: "Perdonar a Patches", en: "Spare Patches" }
+  name: { es: "Perdonar a Parches", en: "Spare Patches" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -315,7 +315,7 @@
     conditions:
       - { type: boss, boss: tibia-mariner-summonwater, state: defeated }
   notes:
-    es: "Opcional. Tras vencer al Marinero de Tibia, D aparece en la aldea y ofrece presentarte a Gurranq."
+    es: "Opcional. Tras vencer al Barquero tibial, D aparece en la aldea y ofrece presentarte a Gurranq."
     en: "Optional. After beating the Tibia Mariner, D shows up in the village and offers to introduce you to Gurranq."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/D,_Hunter_of_the_Dead"
@@ -608,7 +608,7 @@
       - { type: zone, zone: liurnia-east, state: reached }
       - { type: zone, zone: liurnia-west, state: reached }
   notes:
-    es: "Lleva la carta a Edgar, en lo alto de una torre de Castle Morne, antes de vencer al Engendro leonino; así se puede invocar a Edgar contra él. VERIFICAR: qué pasa si vences al boss antes de entregarla (wiki.gg aconseja no hacerlo, pero no dice la consecuencia)."
+    es: "Lleva la carta a Edgar, en lo alto de una torre de Castle Morne, antes de vencer al Bastardo leonino; así se puede invocar a Edgar contra él. VERIFICAR: qué pasa si vences al boss antes de entregarla (wiki.gg aconseja no hacerlo, pero no dice la consecuencia)."
     en: "Take the letter to Edgar, atop a tower in Castle Morne, before beating the Leonine Misbegotten; this lets you summon Edgar against it."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
@@ -617,7 +617,7 @@
 - id: edgar-talk-after-misbegotten
   kind: quest-step
   npc: edgar
-  name: { es: "Hablar con Edgar tras el Engendro leonino", en: "Talk to Edgar after the Leonine Misbegotten" }
+  name: { es: "Hablar con Edgar tras el Bastardo leonino", en: "Talk to Edgar after the Leonine Misbegotten" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld

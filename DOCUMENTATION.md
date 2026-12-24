@@ -159,7 +159,7 @@ lostIf:
 | Llegar a una zona (o descansar en su primer lugar de gracia) | Llegar a la Meseta Altus adelanta o cierra muchas misiones tempranas; entrar en Liurnia mueve a varios NPC | `type: zone` |
 | Un evento del mundo | Quemar el Árbol Áureo; el Festival de Radahn; quemar el Árbol Sellado (DLC); Leyndell convertida en Capital Ceniza | `type: event` |
 | Tener un objeto clave | Medallón de Dectus, Grandes Runas | `type: item` o `type: count` |
-| Hablar hasta agotar el diálogo, dar o usar un objeto, elegir en un diálogo, invadir o invocar | Dar el Recuerdo de la Crisálida a Roderika; aceptar la oferta de Ranni; invadir para Varré | Un **paso de misión** (`quest-steps.yaml`) y `type: quest-step` |
+| Hablar hasta agotar el diálogo, dar o usar un objeto, elegir en un diálogo, invadir o invocar | Dar el Recuerdo de las crisálidas a Roderika; aceptar la oferta de Ranni; invadir para Varré | Un **paso de misión** (`quest-steps.yaml`) y `type: quest-step` |
 | Estado de un NPC | Matar a un NPC; volverlo hostil al atacarlo; misión terminada | `type: npc` |
 | Nivel del personaje | Recomendaciones de nivel | `type: level` |
 
@@ -223,7 +223,7 @@ Ejemplos:
 # zones.yaml
 - id: leyndell-royal-capital
   kind: zone
-  name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" }
+  name: { es: "Leyndell, capital del Reino", en: "Leyndell, Royal Capital" }
   recommendedLevel: [70, 90]
   requires:
     mode: all
@@ -358,6 +358,20 @@ Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se
 
 ---
 
+### 3.7 Mapa
+
+`npm run data:locations` (`scripts/lib/locations.ts`) escribe en `data/generated`:
+
+- `graces.json`: lugares de gracia, con id `grace-<flag del juego>`.
+- `boss-markers.json`: dónde se pelea contra cada boss, con id `boss-<flag de derrota>`. Un boss curado lo enlaza con `marker`.
+- `item-locations.json`: hasta 6 sitios por objeto, cada uno con su gracia de referencia, distancia y rumbo ya calculados.
+
+`npm run data:tiles` descarga las casillas de imagen en `public/media/game/map/` y escribe `map-tiles.json`. Coordenadas: píxeles sobre un mapa de 10496 × 10496 (1 píxel = 1 metro), x hacia el este e y hacia el sur. La web descarga todo junto en `map.<hash>.json`, solo al abrir el mapa o una ficha.
+
+Las etiquetas *mechanic* y *stat* del catálogo se deducen de los datos (`scripts/lib/auto-tags.ts`) y se suman a las de `item-extras.yaml`.
+
+---
+
 ## 4. Motor de progresión
 
 Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tests.
@@ -369,7 +383,7 @@ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tes
 
 ### 4.2 Cierre de implicaciones
 
-Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
+Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. También se deduce la zona donde está el nodo (y su zona contenedora). Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
 
 ### 4.3 Estado de cada nodo
 
@@ -438,7 +452,7 @@ Se implementa la fórmula del juego con los parámetros de la fuente de datos ge
 
 ### 5.5 Compartir
 
-La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado en base64url en la URL: `/#/builds?b=…`.
+La build se serializa (nombre, ids, afinidades, clase y «a dos manos») en JSON con claves cortas, codificado en base64url, en la URL: `/#/builds?b=…`.
 
 ---
 
@@ -448,7 +462,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "app": "elden-tool",
   "dataVersion": "1.0.0",
   "updatedAt": "2026-11-19T15:00:00+01:00",
@@ -461,7 +475,7 @@ La build se serializa (ids + stats + afinidades) en JSON comprimido y codificado
   "completed": ["margit", "godrick", "rennala", "erdtree-burned"],
   "npcStates": { "ranni": "alive", "fia": "quest-failed" },
   "targetEnding": "age-of-stars",
-  "build": { "items": ["meteorite-staff", "rock-sling"], "affinities": {} },
+  "build": { "name": "", "items": ["meteorite-staff", "rock-sling"], "affinities": {}, "twoHanded": false },
   "settings": { "spoilerMode": true, "language": "ca" }
 }
 ```
@@ -503,6 +517,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/progress` | Marcar bosses, eventos, objetos clave, NPC y coleccionables |
 | `/#/route` | Ruta sugerida por zonas |
 | `/#/bosses` | Lista de bosses por región y zona, con requisitos y casilla de derrotado |
+| `/#/map` | Mapa interactivo con capas, búsqueda y filtros en la URL |
 | `/#/endings` | Elegir final y ver pasos, riesgos y bloqueos |
 | `/#/missables` | Lo que se pierde si no se hace a tiempo |
 | `/#/weapons` | Armas: armas, escudos y catalizadores con filtros en la URL |
@@ -514,7 +529,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 
 - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
 - **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???".
-- Sin imágenes del juego: iconos propios o de una librería libre (por ejemplo Lucide).
+- Imágenes del juego: solo desde `public/media/game/`, con el interruptor `GAME_IMAGES_ENABLED`. Iconos de interfaz propios o de una librería libre.
 - Los vídeos se enlazan, no se incrustan, para no cargar YouTube por defecto.
 
 ---

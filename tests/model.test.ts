@@ -96,7 +96,7 @@ describe("nodos de progresión", () => {
   const zone = {
     id: "leyndell-royal-capital",
     kind: "zone",
-    name: { es: "Leyndell, Capital Real", en: "Leyndell, Royal Capital" },
+    name: { es: "Leyndell, capital del Reino", en: "Leyndell, Royal Capital" },
     dlc: "base",
     region: "altus-plateau",
     recommendedLevel: [70, 90],

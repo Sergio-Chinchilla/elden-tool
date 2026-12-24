@@ -13,7 +13,7 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Knight_Bernahl"
 
 - id: varre
-  name: { es: "Varré, el de la Máscara Blanca", en: "White Mask Varré" } # VERIFICAR nombre ES
+  name: { es: "Varré, el Rostro Alabastrado", en: "White Mask Varré" }
   dlc: base
   questSteps: [varre-meet-first-step, varre-meet-two-fingers]
   spoilerTier: 0
@@ -27,28 +27,28 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Kenneth_Haight"
 
 - id: boc
-  name: { es: "Boc el Costurero", en: "Boc the Seamster" } # VERIFICAR nombre ES
+  name: { es: "Boc, el costurero", en: "Boc the Seamster" }
   dlc: base
   questSteps: [boc-free-at-gatefront, boc-give-sewing-needle]
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Boc_the_Seamster"
 
 - id: sellen
-  name: { es: "Hechicera Sellen", en: "Sorceress Sellen" } # VERIFICAR nombre ES
+  name: { es: "Hechicera Sellen", en: "Sorceress Sellen" }
   dlc: base
   questSteps: [sellen-become-apprentice]
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Sorceress_Sellen"
 
 - id: patches
-  name: { es: "Patches", en: "Patches" }
+  name: { es: "Parches", en: "Patches" }
   dlc: base
   questSteps: [patches-spare-murkwater]
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
 
 - id: blaidd
-  name: { es: "Blaidd, el Medio Lobo", en: "Blaidd the Half-Wolf" } # VERIFICAR nombre ES
+  name: { es: "Blaidd, el Semilobo", en: "Blaidd the Half-Wolf" }
   dlc: base
   questSteps: [blaidd-ask-kale-about-howling, blaidd-meet-mistwood, blaidd-reward-after-darriwil]
   spoilerTier: 0
@@ -58,7 +58,7 @@
   name: { es: "Yura, cazador de Dedos Sangrientos", en: "Bloody Finger Hunter Yura" } # VERIFICAR nombre ES
   dlc: base
   questSteps: [yura-meet-seaside-ruins, yura-talk-after-agheel, yura-help-against-nerijus]
-  # wiki.gg: viajar a las Cumbres de los Gigantes cierra la misión, vaya por donde vaya.
+  # wiki.gg: viajar a los Picos de los gigantes cierra la misión, vaya por donde vaya.
   failsIf:
     mode: any
     conditions:
@@ -67,14 +67,14 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloody_Finger_Hunter_Yura"
 
 - id: ranni
-  name: { es: "Ranni la Bruja", en: "Ranni the Witch" } # VERIFICAR nombre ES
+  name: { es: "Ranni, la Bruja", en: "Ranni the Witch" }
   dlc: base
   questSteps: [ranni-meet-church-of-elleh]
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ranni_the_Witch"
 
 - id: d-hunter-of-the-dead
-  name: { es: "D, cazador de los muertos", en: "D, Hunter of the Dead" } # VERIFICAR nombre ES
+  name: { es: "D, cazador de los muertos", en: "D, Hunter of the Dead" }
   dlc: base
   questSteps: [d-meet-saintsbridge, d-talk-after-tibia-mariner, d-accept-gurranq-introduction]
   spoilerTier: 0
@@ -101,7 +101,7 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Roderika"
 
 - id: gostoc
-  name: { es: "Gostoc, el Guardián", en: "Gatekeeper Gostoc" } # VERIFICAR nombre ES
+  name: { es: "Guardián Gostoc", en: "Gatekeeper Gostoc" }
   dlc: base
   questSteps: [gostoc-meet-gatehouse, gostoc-talk-after-godrick]
   spoilerTier: 1
@@ -120,7 +120,7 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Nepheli_Loux"
 
 - id: rogier
-  name: { es: "Hechicero Rogier", en: "Sorcerer Rogier" } # VERIFICAR nombre ES
+  name: { es: "Hechicero Rogier", en: "Sorcerer Rogier" }
   dlc: base
   questSteps: [rogier-meet-stormveil, rogier-tell-godrick-defeated, rogier-ask-fia-about-knifeprint]
   spoilerTier: 1
@@ -140,7 +140,7 @@
   wikiUrl: "https://eldenring.wiki.gg/wiki/Irina"
 
 - id: edgar
-  name: { es: "Castellano Edgar", en: "Castellan Edgar" } # VERIFICAR nombre ES
+  name: { es: "Guardián Edgar", en: "Castellan Edgar" }
   dlc: base
   # Su primer paso depende de un paso de Irina (irina-give-letter-to-edgar).
   questSteps: [edgar-talk-after-misbegotten, edgar-find-irina]

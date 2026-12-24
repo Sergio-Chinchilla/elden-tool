@@ -1,6 +1,6 @@
 # TAREA-016 · Nombres oficiales, README y documentación al día
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-015 (el README describe lo que hacen las tareas 011 a 015).
 
 ## Objetivo

@@ -17,7 +17,7 @@
   spoilerTier: 0
 
 - id: liurnia
-  name: { es: "Liurnia de los Lagos", en: "Liurnia of the Lakes" }
+  name: { es: "Liurnia, tierra encharcada", en: "Liurnia of the Lakes" }
   dlc: base
   order: 3
   spoilerTier: 1
@@ -29,7 +29,7 @@
   spoilerTier: 1
 
 - id: altus-plateau
-  name: { es: "Meseta de Altus", en: "Altus Plateau" }
+  name: { es: "Meseta Altus", en: "Altus Plateau" }
   dlc: base
   order: 5
   spoilerTier: 2
@@ -41,19 +41,19 @@
   spoilerTier: 2
 
 - id: mountaintops
-  name: { es: "Cumbres de los Gigantes", en: "Mountaintops of the Giants" }
+  name: { es: "Picos de los gigantes", en: "Mountaintops of the Giants" }
   dlc: base
   order: 7
   spoilerTier: 3
 
 - id: haligtree
-  name: { es: "Árbol Sacro de Miquella", en: "Miquella's Haligtree" } # VERIFICAR nombre ES
+  name: { es: "Árbol Hierático de Miquella", en: "Miquella's Haligtree" }
   dlc: base
   order: 8
   spoilerTier: 3
 
 - id: farum-azula
-  name: { es: "Farum Azula Derruida", en: "Crumbling Farum Azula" } # VERIFICAR nombre ES
+  name: { es: "Farum Azula, la ciudad en ruinas", en: "Crumbling Farum Azula" }
   dlc: base
   order: 9
   spoilerTier: 3

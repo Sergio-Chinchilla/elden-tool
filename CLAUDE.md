@@ -9,6 +9,8 @@ npm run dev            # genera public/data y arranca Vite
 npm run data:validate  # esquemas + integridad referencial + ciclos
 npm run data:schemas   # regenera data/schemas desde los esquemas Zod
 npm run cms:config     # regenera public/admin/config.yml (editor visual)
+npm run data:locations # importa gracias, bosses y ubicaciones de objetos
+npm run data:tiles     # descarga las casillas del mapa (una vez)
 npm run data:build     # compila data/ → public/data
 npm run check          # lint + typecheck + data:validate + tests (debe quedar en verde)
 npm run format         # Prettier
@@ -17,13 +19,14 @@ npm run format         # Prettier
 ## Mapa
 
 - `src/model/` — esquemas Zod: **única fuente de verdad** del modelo. `integrity.ts` sustituye a las claves foráneas.
-- `src/engine/` — motor de progresión (fase 1). Funciones puras, sin React.
-- `src/builds/` — calculadora de builds (fase 4). Funciones puras, sin React.
+- `src/engine/` — motor de progresión: deducciones, estados y motivos. Funciones puras, sin React.
+- `src/builds/` — calculadora de builds y compartir por URL. Funciones puras, sin React.
+- `src/map/` — puntos, filtros e instrucciones del mapa (puro) y piezas de Leaflet (`leaflet.ts`).
 - `src/storage/` — partida guardada, localStorage, export/import, migraciones.
 - `src/data/load.ts` — descarga `public/data` (manifest con hash + una colección por fichero).
 - `src/state/`, `src/pages/`, `src/components/`, `src/i18n/` — interfaz React. `src/sections.ts` es la lista única de secciones (menú, rutas y portada).
 - `data/curated/*.yaml` — datos escritos a mano (CC BY-SA 4.0). Primera línea: referencia a su JSON Schema.
-- `data/generated/*.json` — salida de scripts/import-catalog.ts. No se edita a mano.
+- `data/generated/*.json` — salida de import-catalog, import-locations e import-map-tiles. No se edita a mano.
 - `data/schemas/` — JSON Schema generados. No se editan a mano.
 - `docs/como-funciona.md` — explicación del código para principiantes, con trazas.
 - `docs/guia-colaborador.md` — guía del editor para colaboradores (pensada para pasarla a un chatbot).
@@ -42,11 +45,11 @@ npm run format         # Prettier
 - Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Un requisito simple (modo `all` con una sola comprobación positiva) ya se da por hecho al completar el nodo: no lo repitas en `implies`.
 - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
 - No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: Elden Ring Weapon Calculator (datos generados), los textos y parámetros del juego que cita `scripts/import-catalog.ts`, y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
-- Sin imágenes, iconos, mapas ni música del juego. Vídeos enlazados, no incrustados.
+- Imágenes del juego: solo en `public/media/game/` y siempre detrás de `GAME_IMAGES_ENABLED` (`src/media.ts`), para poder retirarlas de golpe (LICENSE-IMAGES.md). Sin música. Vídeos enlazados, no incrustados.
 - TypeScript estricto (`noUncheckedIndexedAccess`); localStorage siempre en `try/catch`.
 - Interfaz mobile first y accesible (contraste AA, teclado, `aria-live` para mensajes).
 - **Comprobar en el navegador**: todo cambio visible se prueba con la skill `playwright-cli` contra `npm run dev` (flujo principal, móvil a 390 px y escritorio, consola sin errores) antes de darlo por terminado.
-- **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (sin imágenes del juego, textos en i18n).
+- **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (textos en i18n).
 
 ## Explicaciones para el usuario
 

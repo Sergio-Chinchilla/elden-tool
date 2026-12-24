@@ -16,7 +16,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key. VERIFICAR nombre ES."
+    es: "Primer combate del juego, en la Capilla de la Anticipación; perder es lo normal. Se puede volver más tarde desde los Four Belfries (Liurnia) con una Imbued Sword Key."
     en: "The very first fight, at the Chapel of Anticipation; losing is expected. You can come back later through the Four Belfries (Liurnia) using an Imbued Sword Key."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Grafted_Scion"
@@ -32,7 +32,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado. VERIFICAR nombre ES."
+    es: "Boss de tutorial al final de la Cave of Knowledge, en el Cementerio Varado."
     en: "Tutorial boss at the end of the Cave of Knowledge, in the Stranded Graveyard."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Soldier_of_Godrick"
@@ -40,7 +40,7 @@
 - id: tree-sentinel-limgrave
   kind: boss
   marker: boss-1042360800
-  name: { es: "Centinela del Árbol", en: "Tree Sentinel" }
+  name: { es: "Centinela agreste", en: "Tree Sentinel" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -48,7 +48,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino. VERIFICAR nombre ES."
+    es: "Patrulla a caballo el camino entre el First Step y la Iglesia de Elleh. Se puede esquivar apartándose del camino."
     en: "Rides along the path between the First Step and the Church of Elleh. You can avoid it by keeping off the road."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tree_Sentinel"
@@ -64,7 +64,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart. VERIFICAR nombre ES."
+    es: "Baja del cielo en el lago Agheel, junto a las Dragon-Burnt Ruins. Yura puede ayudar si antes hablas con él. Suelta un Dragon Heart."
     en: "Swoops down at Agheel Lake, by the Dragon-Burnt Ruins. Yura can help if you have talked to him first. Drops a Dragon Heart."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Flying_Dragon_Agheel"
@@ -72,7 +72,7 @@
 - id: nights-cavalry-limgrave
   kind: boss
   marker: boss-1043370800
-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -80,7 +80,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North. VERIFICAR nombre ES."
+    es: "Solo de noche. En el puente al sureste del lugar de gracia Agheel Lake North."
     en: "Night only. On the bridge south-east of the Agheel Lake North Site of Grace."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
@@ -88,7 +88,7 @@
 - id: erdtree-burial-watchdog-stormfoot
   kind: boss
   marker: boss-30020800
-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -96,7 +96,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta. VERIFICAR nombre ES."
+    es: "En las Stormfoot Catacombs, al pie de la Colina Tormentosa (al noroeste de la Iglesia de Elleh). Hay que tirar de una palanca para abrir su puerta."
     en: "In the Stormfoot Catacombs, at the foot of Stormhill (north-west of the Church of Elleh). Pull a lever inside to open its door."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
@@ -104,7 +104,7 @@
 - id: ulcerated-tree-spirit-fringefolk
   kind: boss
   marker: boss-18000800
-  name: { es: "Espíritu de árbol ulcerado", en: "Ulcerated Tree Spirit" }
+  name: { es: "Espíritu del árbol ulcerado", en: "Ulcerated Tree Spirit" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -112,7 +112,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys. VERIFICAR nombre ES."
+    es: "Al final de la Fringefolk Hero's Grave, junto al Cementerio Varado. La entrada pide dos Stonesword Keys."
     en: "At the end of Fringefolk Hero's Grave, next to the Stranded Graveyard. The gate needs two Stonesword Keys."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ulcerated_Tree_Spirit"
@@ -128,7 +128,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh. VERIFICAR nombre ES."
+    es: "Al final de la Groveside Cave, un poco al oeste del camino que sube al norte desde la Iglesia de Elleh."
     en: "At the end of Groveside Cave, just west of the road heading north from the Church of Elleh."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Beastman_of_Farum_Azula"
@@ -152,7 +152,7 @@
 - id: patches-murkwater-cave
   kind: boss
   marker: boss-31000800
-  name: { es: "Patches", en: "Patches" }
+  name: { es: "Parches", en: "Patches" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -160,7 +160,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En la Murkwater Cave: aparece al abrir el cofre de la sala del boss. Si le bajas la vida a la mitad se rinde; perdonarlo abre su tienda y su misión (ver el NPC Patches)."
+    es: "En la Murkwater Cave: aparece al abrir el cofre de la sala del boss. Si le bajas la vida a la mitad se rinde; perdonarlo abre su tienda y su misión (ver el NPC Parches)."
     en: "In Murkwater Cave: he drops down when you open the chest in the boss room. At half health he surrenders; sparing him opens his shop and his quest (see the Patches NPC)."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Patches"
@@ -168,7 +168,7 @@
 - id: grave-warden-duelist-murkwater
   kind: boss
   marker: boss-30040800
-  name: { es: "Duelista guardián de tumbas", en: "Grave Warden Duelist" }
+  name: { es: "Duelista guardián de las tumbas", en: "Grave Warden Duelist" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -176,7 +176,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR nombre ES. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
+    es: "Al final de las Murkwater Catacombs, en un barranco. VERIFICAR zona: el barranco queda entre el oeste y el este de Necrolimbo."
     en: "At the end of the Murkwater Catacombs, in a ravine."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Grave_Warden_Duelist"
@@ -184,7 +184,7 @@
 - id: stonedigger-troll-limgrave-tunnels
   kind: boss
   marker: boss-32010800
-  name: { es: "Trol picapedrero", en: "Stonedigger Troll" }
+  name: { es: "Trol excavapiedra", en: "Stonedigger Troll" }
   dlc: base
   region: limgrave
   zone: limgrave-west
@@ -192,7 +192,7 @@
   remembrance: false
   recommendedLevel: [1, 15]
   notes:
-    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel. VERIFICAR nombre ES."
+    es: "En el fondo de los Limgrave Tunnels, en la esquina noroeste del lago Agheel."
     en: "At the bottom of the Limgrave Tunnels, in the north-west corner of Agheel Lake."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Stonedigger_Troll"
@@ -201,7 +201,7 @@
 - id: tibia-mariner-summonwater
   kind: boss
   marker: boss-1045390800
-  name: { es: "Marinero de Tibia", en: "Tibia Mariner" }
+  name: { es: "Barquero tibial", en: "Tibia Mariner" }
   dlc: base
   region: limgrave
   zone: limgrave-east
@@ -209,7 +209,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí. VERIFICAR nombre ES."
+    es: "En Summonwater Village, al noreste de Necrolimbo. Invoca esqueletos durante el combate; D avisa de él cerca de allí."
     en: "In Summonwater Village, north-east Limgrave. Keeps raising skeletons during the fight; D warns you about it nearby."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tibia_Mariner"
@@ -217,7 +217,7 @@
 - id: mad-pumpkin-head-waypoint
   kind: boss
   marker: boss-1044360800
-  name: { es: "Cabeza de calabaza loca", en: "Mad Pumpkin Head" }
+  name: { es: "Lunático calabezudo", en: "Mad Pumpkin Head" }
   dlc: base
   region: limgrave
   zone: limgrave-east
@@ -225,7 +225,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen. VERIFICAR nombre ES."
+    es: "En el sótano de las Waypoint Ruins; tras él está la sala de la hechicera Sellen."
     en: "In the cellar under the Waypoint Ruins; Sorceress Sellen's room is behind it."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Mad_Pumpkin_Head"
@@ -241,7 +241,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
+    es: "En la Forlorn Hound Evergaol, en una colina del sur de Necrolimbo. Blaidd se puede invocar si antes lo has encontrado en el Bosque Brumoso. VERIFICAR zona: wiki.gg solo dice «sur de Necrolimbo»."
     en: "In the Forlorn Hound Evergaol, on a hill in southern Limgrave. Blaidd can be summoned if you met him in Mistwood first."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bloodhound_Knight_Darriwil"
@@ -257,7 +257,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR nombre ES. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
+    es: "Al final de la Highroad Cave, escondida junto a la desembocadura norte de un río de Necrolimbo. VERIFICAR zona: wiki.gg no dice si queda al oeste o al este."
     en: "At the end of Highroad Cave, hidden by the northern mouth of a river in Limgrave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Guardian_Golem"
@@ -282,7 +282,7 @@
 - id: crucible-knight-stormhill-evergaol
   kind: boss
   marker: boss-1042370800
-  name: { es: "Caballero del Crisol", en: "Crucible Knight" }
+  name: { es: "Caballero del crisol", en: "Crucible Knight" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -290,7 +290,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina. VERIFICAR nombre ES."
+    es: "En la Stormhill Evergaol, en un acantilado del suroeste de la colina."
     en: "In the Stormhill Evergaol, on a cliff on the south-west side of the hill."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Crucible_Knight"
@@ -298,7 +298,7 @@
 - id: deathbird-stormhill
   kind: boss
   marker: boss-1042380800
-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
+  name: { es: "Ave de la muerte", en: "Deathbird" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -306,7 +306,7 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas. VERIFICAR nombre ES."
+    es: "Solo de noche. Desde el lugar de gracia de Warmaster's Shack, recto hacia el este, en las primeras ruinas."
     en: "Night only. From the Warmaster's Shack Site of Grace, head straight east to the first ruins."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
@@ -314,7 +314,7 @@
 - id: bell-bearing-hunter-warmasters-shack
   kind: boss
   marker: boss-1042380850
-  name: { es: "Cazador de campanas", en: "Bell Bearing Hunter" }
+  name: { es: "Cazador de esferas", en: "Bell Bearing Hunter" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -326,7 +326,7 @@
     conditions:
       - { type: quest-step, step: bernahl-meet-warmasters-shack, state: done }
   notes:
-    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece. VERIFICAR nombre ES."
+    es: "Solo de noche: descansa de noche en Warmaster's Shack tras agotar el diálogo de Bernahl. Mientras está, Bernahl no aparece."
     en: "Night only: rest at night at Warmaster's Shack after exhausting Bernahl's dialogue. Bernahl is absent while it is there."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Bell_Bearing_Hunter"
@@ -334,7 +334,7 @@
 - id: black-knife-assassin-deathtouched
   kind: boss
   marker: boss-30110800
-  name: { es: "Asesina del Cuchillo Negro", en: "Black Knife Assassin" }
+  name: { es: "Asesina de los Cuchillos Negros", en: "Black Knife Assassin" }
   dlc: base
   region: limgrave
   zone: stormhill
@@ -342,18 +342,18 @@
   remembrance: false
   recommendedLevel: [10, 20]
   notes:
-    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %. VERIFICAR nombre ES."
+    es: "En las Deathtouched Catacombs, en la Colina Tormentosa. Empieza el combate con la vida al 60 %."
     en: "In the Deathtouched Catacombs, in Stormhill. Starts the fight at 60% health."
   spoilerTier: 1
   wikiUrl: "https://eldenring.wiki.gg/wiki/Black_Knife_Assassin"
 
 # --- Castillo de Velo Tormentoso ---
 # wiki.gg solo cuenta como boss del castillo a Godrick (y a Margit, en la puerta). El Espíritu de árbol
-# ulcerado, el Vástago injertado y el Caballero del Crisol del castillo son enemigos normales.
+# ulcerado, el Vástago injertado y el Caballero del crisol del castillo son enemigos normales.
 - id: godrick
   kind: boss
   marker: boss-10000800
-  name: { es: "Godrick el Injertado", en: "Godrick the Grafted" }
+  name: { es: "Godrick, el Injertado", en: "Godrick the Grafted" }
   dlc: base
   region: limgrave
   zone: stormveil-castle
@@ -376,7 +376,7 @@
 - id: leonine-misbegotten
   kind: boss
   marker: boss-1043300800
-  name: { es: "Engendro leonino", en: "Leonine Misbegotten" }
+  name: { es: "Bastardo leonino", en: "Leonine Misbegotten" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -384,7 +384,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina. VERIFICAR nombre ES."
+    es: "Boss de Castle Morne. Edgar se puede invocar si le has dado la carta de Irina."
     en: "Castle Morne's boss. Edgar can be summoned if you gave him Irina's letter."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Leonine_Misbegotten"
@@ -400,7 +400,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Guarda el Minor Erdtree de la Península del Llanto. VERIFICAR nombre ES."
+    es: "Guarda el Minor Erdtree de la Península del Llanto."
     en: "Guards the Weeping Peninsula's Minor Erdtree."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Avatar"
@@ -408,7 +408,7 @@
 - id: ancient-hero-of-zamor-weeping-evergaol
   kind: boss
   marker: boss-1042330800
-  name: { es: "Antiguo héroe de Zamor", en: "Ancient Hero of Zamor" }
+  name: { es: "Viejo héroe de Zamor", en: "Ancient Hero of Zamor" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -416,7 +416,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar. VERIFICAR nombre ES."
+    es: "En la Weeping Evergaol. Hace falta una Stonesword Key para entrar."
     en: "In the Weeping Evergaol. You need a Stonesword Key to get in."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Ancient_Hero_of_Zamor"
@@ -424,7 +424,7 @@
 - id: nights-cavalry-weeping-peninsula
   kind: boss
   marker: boss-1044320850
-  name: { es: "Caballería Nocturna", en: "Night's Cavalry" }
+  name: { es: "Caballería nocturna", en: "Night's Cavalry" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -432,7 +432,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal. VERIFICAR nombre ES."
+    es: "Solo de noche. Recorre el camino junto al lugar de gracia de Castle Morne Rampart. Lleva mayal."
     en: "Night only. Patrols the road by the Castle Morne Rampart Site of Grace. Wields a flail."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Night%27s_Cavalry"
@@ -440,7 +440,7 @@
 - id: deathbird-weeping-peninsula
   kind: boss
   marker: boss-1044320800
-  name: { es: "Pájaro de la muerte", en: "Deathbird" }
+  name: { es: "Ave de la muerte", en: "Deathbird" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -448,7 +448,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas. VERIFICAR nombre ES."
+    es: "Solo de noche. En un acantilado al noroeste de Castle Morne; aparece al acercarte a las ruinas."
     en: "Night only. On a cliff north-west of Castle Morne; it shows up when you walk near the ruins."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Deathbird"
@@ -456,7 +456,7 @@
 - id: erdtree-burial-watchdog-impalers
   kind: boss
   marker: boss-30010800
-  name: { es: "Perro guardián del Árbol Áureo", en: "Erdtree Burial Watchdog" }
+  name: { es: "Perro guardián funerario del Árbol Áureo", en: "Erdtree Burial Watchdog" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -464,7 +464,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos. VERIFICAR nombre ES."
+    es: "En las Impaler's Catacombs: un perro de tres cabezas que escupe fuego, acompañado de cuatro diablillos."
     en: "In the Impaler's Catacombs: a three-headed, fire-breathing watchdog backed by four imps."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Erdtree_Burial_Watchdog"
@@ -472,7 +472,7 @@
 - id: cemetery-shade-tombsward
   kind: boss
   marker: boss-30000800
-  name: { es: "Sombra del cementerio", en: "Cemetery Shade" }
+  name: { es: "Sombra de cementerio", en: "Cemetery Shade" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -480,7 +480,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "En la sala sellada al final de las Tombsward Catacombs. VERIFICAR nombre ES."
+    es: "En la sala sellada al final de las Tombsward Catacombs."
     en: "In the sealed chamber at the end of the Tombsward Catacombs."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Cemetery_Shade"
@@ -496,7 +496,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final de la Earthbore Cave. VERIFICAR nombre ES."
+    es: "Al final de la Earthbore Cave."
     en: "At the end of Earthbore Cave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Runebear"
@@ -504,7 +504,7 @@
 - id: miranda-the-blighted-bloom-tombsward
   kind: boss
   marker: boss-31020800
-  name: { es: "Miranda, la Flor Marchita", en: "Miranda the Blighted Bloom" }
+  name: { es: "Miranda, la flor marchita", en: "Miranda the Blighted Bloom" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -512,7 +512,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final de la Tombsward Cave. VERIFICAR nombre ES. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
+    es: "Al final de la Tombsward Cave. VERIFICAR nombre EN: la página de Miranda en wiki.gg habla del boss de Perfumer's Grotto y dice que el de esta cueva se llamaba así en una versión anterior."
     en: "At the end of Tombsward Cave."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Tombsward_Cave"
@@ -520,7 +520,7 @@
 - id: scaly-misbegotten
   kind: boss
   marker: boss-32000800
-  name: { es: "Engendro escamoso", en: "Scaly Misbegotten" }
+  name: { es: "Bastardo escamoso", en: "Scaly Misbegotten" }
   dlc: base
   region: weeping-peninsula
   zone: weeping-peninsula-overworld
@@ -528,7 +528,7 @@
   remembrance: false
   recommendedLevel: [20, 30]
   notes:
-    es: "Al final del Morne Tunnel, una mina tomada por engendros. VERIFICAR nombre ES."
+    es: "Al final del Morne Tunnel, una mina tomada por bastardos."
     en: "At the end of Morne Tunnel, a mine overrun by Misbegotten."
   spoilerTier: 0
   wikiUrl: "https://eldenring.wiki.gg/wiki/Scaly_Misbegotten"

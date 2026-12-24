@@ -2,7 +2,7 @@
 
 Guía interactiva y gratuita para **Elden Ring** que te dice qué hacer a continuación según *tu* partida: qué zonas explorar, qué bosses te tocan, qué tienes que hacer (y evitar) para conseguir el final que quieres, y cómo montar tu build.
 
-> Proyecto de fans, de código abierto y sin ánimo de lucro. No está afiliado a FromSoftware ni a Bandai Namco. No usa imágenes, iconos, mapas, música ni otros recursos del juego.
+> Proyecto de fans, de código abierto y sin ánimo de lucro. No está afiliado a FromSoftware ni a Bandai Namco. El mapa y las imágenes del juego que se muestran pertenecen a sus propietarios y se retiran si lo piden ([LICENSE-IMAGES.md](LICENSE-IMAGES.md)).
 
 **Versión 1.x:** juego base. **Versión 2.0:** *Shadow of the Erdtree* (DLC).
 
@@ -43,7 +43,7 @@ Lista de **los siguientes bosses a los que puedes enfrentarte**, con filtros por
 
 ### 4. Avisos de bloqueo
 
-Si algo **ya no es accesible** por cómo has avanzado, la guía lo dice claramente y explica por qué. Ejemplo: has matado a Maliketh e intentas explorar la Capital Real de Leyndell → *"Ya no puedes: la capital quedó en cenizas al quemar el Árbol Áureo."*
+Si algo **ya no es accesible** por cómo has avanzado, la guía lo dice claramente y explica por qué. Ejemplo: has matado a Maliketh e intentas explorar Leyndell, capital del Reino → *"Ya no puedes: la capital quedó en cenizas al quemar el Árbol Áureo."*
 
 También hay una lista de **cosas que se pierden** si no las haces a tiempo, para que puedas revisarla antes de un punto de no retorno.
 
@@ -73,13 +73,19 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 - **Builds predefinidas** para empezar (por ejemplo, "Rayo de fe", "Sangrado DES/ARC", "Hechicero de hielo").
 - Comparte tu build con un enlace.
 
-### 7. Guardar y cargar tu partida
+### 7. Mapa interactivo
+
+- Los tres mapas del juego (superficie, subsuelo y Reino de las Sombras) con **armas, escudos, catalizadores, hechizos, bosses y lugares de gracia**.
+- **Filtros** para ver solo lo que buscas (solo armas, solo bosses, solo gracias…) y buscador por nombre.
+- En la ficha de cada arma o hechizo, un **fragmento del mapa** con el objeto y la gracia más cercana, e instrucciones para llegar.
+
+### 8. Guardar y cargar tu partida
 
 - Tu progreso se **guarda automáticamente en tu navegador**.
 - Puedes **descargarlo como fichero JSON** y **volver a cargarlo** en otro dispositivo o navegador.
 - Más adelante: cuentas de usuario para sincronizar el progreso.
 
-### 8. Otras características
+### 9. Otras características
 
 - **Modo sin spoilers**: oculta nombres de bosses, zonas y eventos que todavía no has alcanzado.
 - **Catalán** por defecto, con **español** e **inglés** como alternativas. Los nombres del juego usan la traducción oficial de cada idioma; como el juego no está traducido al catalán, en catalán se muestran los nombres oficiales en español.
@@ -87,11 +93,24 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 
 ---
 
+## Estado actual
+
+| Función | Estado |
+| --- | --- |
+| Catálogo de armas, escudos y hechizos | ✅ Hecho |
+| Lista de bosses | 🟡 Hecha; faltan los datos de las regiones a partir de Liurnia |
+| Mapa interactivo y «Dónde está» en cada ficha | ✅ Hecho |
+| Progreso | 🟡 Hecho; faltan datos de eventos, coleccionables y regiones |
+| Constructor de builds | 🟡 Hecho; faltan las cenizas de guerra |
+| Guardar, exportar e importar la partida | ✅ Hecho |
+| Ruta sugerida, «Se pierden» y guía de finales | ⬜ Pendiente |
+| Modo sin spoilers | 🟡 Solo en «Progreso» |
+
 ## Hoja de ruta
 
 | Versión | Contenido |
 | --- | --- |
-| 1.0 | Progreso, ruta sugerida, próximos bosses, avisos de bloqueo, guía de finales, catálogo con etiquetas, constructor de builds, guardar/cargar JSON |
+| 1.0 | Progreso, ruta sugerida, próximos bosses, avisos de bloqueo, guía de finales, catálogo con etiquetas, constructor de builds, mapa interactivo, guardar/cargar JSON |
 | 1.x | Calculadora de daño (AR) completa, más builds predefinidas |
 | 2.0 | *Shadow of the Erdtree*: nuevas zonas, bosses, misiones, armas y la Bendición del Scaduárbol |
 | 3.0 | Cuentas de usuario y sincronización |
@@ -113,6 +132,8 @@ Las contribuciones son bienvenidas, sobre todo para revisar datos (requisitos, b
 - **Código:** [MIT](LICENSE).
 - **Datos curados:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - Datos numéricos de armas y escudos de [Elden Ring Weapon Calculator](https://github.com/ThomasJClark/elden-ring-weapon-calculator) (MIT).
+- Posiciones del mapa y casillas de imagen: [elden-ring-compass](https://github.com/EthanShoeDev/elden-ring-compass), extraídas de los ficheros del juego.
+- Mapa dibujado con [Leaflet](https://leafletjs.com/) (BSD-2).
 - **Imágenes del juego** (`public/media/game/`): propiedad de FromSoftware / Bandai Namco, fuera de las licencias anteriores. Ver [LICENSE-IMAGES.md](LICENSE-IMAGES.md).
 - Referencia de la comunidad: [Elden Ring Wiki en wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0).
 

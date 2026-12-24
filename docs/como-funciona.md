@@ -51,7 +51,7 @@ Solo lo que aparece en este proyecto.
 
 ```
 data/curated/*.yaml     Datos escritos a mano (bosses, zonas…)        ← los editas tú o el editor visual
-data/generated/*.json   Armas y escudos (npm run data:import)
+data/generated/*.json   Armas, escudos, hechizos y datos del mapa (scripts de importación)
 data/i18n/*.json        Textos de la interfaz en ca / es / en
 data/schemas/           JSON Schema generados (autocompletado en VS Code)
 scripts/                Programas que se ejecutan en tu ordenador (no en la web)
@@ -59,6 +59,9 @@ src/model/              Esquemas Zod: la "ley" de cómo son los datos
 src/data/load.ts        Descarga los datos en el navegador
 src/state/              Contextos de React (datos del juego, partida)
 src/storage/            Guardar / cargar / migrar la partida
+src/engine/             Motor de progreso: qué está hecho, disponible, bloqueado o perdido
+src/builds/             Cálculos de builds y enlace para compartir
+src/map/                Puntos, filtros e instrucciones del mapa, y piezas de Leaflet
 src/i18n/               Traducciones
 src/components/, pages/ Interfaz
 public/                 Se copia tal cual a la web (public/data se genera; public/admin es el editor)
@@ -151,3 +154,32 @@ Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` 
 5. La tabla se vuelve a pintar con los resultados. Cada nombre es un `Link` a `/weapons/<id>` que guarda los filtros en `state` (`WeaponsPage.tsx:229`).
 6. `WeaponPage` (`src/pages/WeaponPage.tsx:9`) lee el `:id` con `useParams` (`:12`) y monta el enlace de vuelta con esos filtros (`:16`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:66`) traduciendo cada valor con `labelKey("boost", …)`.
 
+## 12. Flujo G — El mapa y «Dónde está»
+
+Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/build-data.ts:56` los junta en `public/data/map.<hash>.json`, aparte del resto para que solo se descarguen cuando hacen falta. El mapa lo dibuja **Leaflet**, una librería que trabaja por su cuenta, fuera de React: un `useRef` guarda el `<div>` donde pinta y varios `useEffect` le pasan los cambios.
+
+1. `src/App.tsx:22`: `lazy()` descarga el código del mapa solo al entrar en `#/map`.
+2. `src/pages/MapPage.tsx:31`: `useMapData()` llama a `loadMapData` (`src/data/loadMap.ts:17`), que descarga el fichero una sola vez.
+3. `MapPage.tsx:54` lee los filtros de la URL; `:58` crea los puntos con `buildPins` (`src/map/pins.ts:66`) y `:63` se queda con los visibles.
+4. `src/components/map/GameMap.tsx:33` crea el mapa; `:53` pone la imagen de fondo y `:67` dibuja los puntos.
+5. Al pulsar un punto (`GameMap.tsx:88`), `select` (`MapPage.tsx:79`) escribe `pin=…` en la URL; `GameMap.tsx:100` pone el anillo y centra el mapa.
+6. En la ficha de un arma (`src/pages/WeaponPage.tsx:88`) o hechizo (`SpellPage.tsx:62`), `ItemPlaces` busca el sitio, `describePlace` (`src/map/directions.ts:23`) escribe los pasos y `PlaceSnippet` pinta el fragmento de mapa.
+
+## 13. Flujo H — Marcar el progreso
+
+La partida solo guarda lo que marcas tú. Todo lo demás se calcula cada vez.
+
+1. En `#/progress`, el `onChange` de una casilla (`src/components/progress/NodeRow.tsx:31`) llama a `toggle` (`src/hooks/useProgress.ts:24`), que cambia la lista `completed` de la partida.
+2. `useProgress.ts:15` vuelve a ejecutar `computeProgress` (`src/engine/index.ts:124`). `useMemo` significa «recalcula solo si cambian estos datos».
+3. `closeImplications` (`engine/index.ts:47`) deduce en cadena: la Gran Runa de Godrick implica a Godrick, este el castillo, el castillo a Margit y Margit a Colina Tormentosa.
+4. Cada nodo queda como hecho, disponible, bloqueado o perdido, con el motivo. Bosses y Mapa usan el mismo cálculo, así que coinciden.
+5. Con el modo sin spoilers, `isSpoiler` (`engine/index.ts:192`) decide qué nombres salen como «???» (`src/pages/ProgressPage.tsx:40`).
+
+## 14. Flujo I — Builds y enlace para compartir
+
+1. En `#/builds`, añadir o quitar un objeto llama a `change` (`src/pages/BuildsPage.tsx:51`), que guarda la build en la partida.
+2. `BuildsPage.tsx:253-254`: `minimumStats` (`src/builds/index.ts:53`) toma el mayor requisito de cada atributo y `rankClasses` (`:84`) calcula con qué clase se llega con menos nivel. Ejemplo: si la build pide INT 38 y el Astrólogo empieza en INT 16 a nivel 6, hay que subir 22 puntos.
+3. «Compartir» (`BuildsPage.tsx:65-66`) mete la build en la URL con `encodeBuild` (`builds/index.ts:125`): JSON escrito en base64url, un alfabeto que cabe en un enlace.
+4. Al abrir el enlace, `BuildsPage.tsx:49` la lee con `decodeBuild` (`builds/index.ts:140`) y la enseña sin tocar la tuya hasta que pulses «Quedármela» (`:91`).
+
+El formato de la partida pasó a la versión 2. Una **migración** (`src/storage/migrations.ts:11`) convierte las partidas antiguas al cargarlas; sin ella se rechazarían por no tener los campos nuevos.

@@ -68,7 +68,7 @@ Si en el futuro aparece un botón para entrar directamente con GitHub, también 
 El editor puede mostrar algunos botones en inglés (`Add` = añadir, `Save` = guardar, `Delete` = borrar, `Expand All` = desplegar todo, `Collapse All` = plegar todo).
 
 - A la izquierda, en **Collections**, está **Datos del juego**. Al pulsarlo verás una lista de **ficheros**: Regiones, Zonas, Bosses, Eventos del mundo, Objetos clave, Coleccionables, Pasos de misión, NPC, Finales y Etiquetas.
-- Al abrir un fichero ves sus **registros** como tarjetas (por ejemplo, en Bosses: "Margit, el Augurio Caído", "Godrick el Injertado").
+- Al abrir un fichero ves sus **registros** como tarjetas (por ejemplo, en Bosses: "Margit, el Augurio Caído", "Godrick, el Injertado").
   - Pulsa la flecha de una tarjeta para desplegarla y editarla.
   - **Add …** (al final de la lista) crea un registro nuevo.
   - El menú de cada tarjeta (tres puntos) permite moverla, duplicarla o borrarla.
@@ -196,8 +196,15 @@ Pasos de misión → el paso → *Se pierde si…* → **Basta con que se cumpla
 1. En **Armas y objetos: etiquetas para builds**, pulsa **Añadir objeto**.
 2. En **Objeto**, escribe parte del nombre (en español o en inglés) y elígelo de la lista.
 3. En **Etiquetas para builds**, elige una o más (magia, sangrado, INT…).
-4. **Cómo conseguirlo** se puede dejar vacío.
+4. **Cómo conseguirlo** se puede dejar vacío. La web ya sabe dónde está la mayoría de las armas y hechizos: rellénalo solo si quieres añadir una explicación (se muestra en la sección «Dónde está» de la ficha).
 5. Guarda.
+
+## 7 ter. Los dos desplegables del mapa
+
+Son opcionales y tienen buscador: escribe parte del nombre y elige de la lista.
+
+- **Punto en el mapa** (en **Bosses**): el sitio del mapa del juego donde se pelea contra ese boss. Cada opción indica el nombre y un lugar de gracia cercano. Con él, la web une ese punto con tu boss: en el mapa sale con su nombre y se puede marcar como derrotado. Dos bosses no pueden usar el mismo punto. Si el sitio no está en la lista (por ejemplo, la Capilla de la Anticipación), déjalo vacío.
+- **Gracia más cercana** (dentro de **Cómo conseguirlo**, en **Armas y objetos: etiquetas para builds**): solo para objetos cuya ubicación la web todavía no sabe. El dato se guarda y se comprueba, pero **la web aún no lo muestra**: escribe también en la descripción cómo llegar.
 
 Avisos:
 
@@ -212,7 +219,7 @@ Avisos:
 3. Por detrás, el editor crea en GitHub una **pull request**: una propuesta de cambio que Sergio puede ver y aprobar.
 4. GitHub **comprueba automáticamente** tus datos. Si hay un error (un identificador repetido, un campo con un formato raro…), la propuesta sale con una **cruz roja** y el motivo. Sergio te lo dirá, o puedes verlo tú en GitHub, en la pestaña *Pull requests* del proyecto.
 5. Cuando Sergio la aprueba y la fusiona, el cambio aparece en la web en unos minutos.
-6. Cuando Sergio aprueba tu cambio y la web se publica (un par de minutos), los bosses que hayas añadido salen en la sección Bosses de la web, con sus requisitos en frases: es la mejor forma de comprobar que están bien.
+6. Cuando Sergio aprueba tu cambio y la web se publica (un par de minutos), los bosses que hayas añadido salen en las secciones Bosses y Progreso, con sus requisitos en frases: es la mejor forma de comprobar que están bien. Si elegiste su **Punto en el mapa**, comprueba también que sale bien en Mapa.
 
 Puedes seguir editando un borrador ya guardado: los cambios se añaden a la misma propuesta.
 
@@ -224,7 +231,7 @@ Puedes seguir editando un borrador ya guardado: los cambios se añaden a la mism
 - **Cambios pequeños**: mejor varias propuestas pequeñas (por ejemplo, "bosses de Necrolimbo") que una enorme; se revisan antes.
 - **No cambies identificadores** que ya existen ni borres registros sin hablarlo con Sergio.
 - **Comentarios**: el editor borra los comentarios internos de los ficheros (las líneas que empiezan por `#`). Lo que quieras que se conserve va en **Notas**.
-- Sin imágenes ni capturas del juego: el proyecto no usa recursos del juego.
+- **Imágenes**: solo las del propio juego y siguiendo el apartado 6 (campo **Imagen del juego**). Nada de imágenes de terceros, y nada de música.
 
 ## 10. Problemas frecuentes
 
