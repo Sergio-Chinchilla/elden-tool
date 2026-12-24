@@ -1,0 +1,1232 @@
+diff --git a/data/curated/builds.yaml b/data/curated/builds.yaml
+index bb2de78..c622d49 100644
+--- a/data/curated/builds.yaml
++++ b/data/curated/builds.yaml
+@@ -1,2 +1,25 @@
+ # yaml-language-server: $schema=../schemas/builds.schema.json
+-[]
++# Builds predefinidas para empezar. Solo objetos del juego base que comparten atributos.
++- id: faith-lightning
++  name: { es: "Rayo de fe", en: "Faith Lightning" }
++  description:
++    es: "Encantamientos de rayo a distancia y una alabarda, que admite afinidades de Fe, para cuando se acercan."
++    en: "Ranged lightning incantations, plus a halberd (it takes Faith affinities) for when enemies get close."
++  tags: [lightning, stat-fai]
++  items: [gravel-stone-seal, lightning-spear, honed-bolt, electrify-armament, halberd]
++
++- id: dex-arcane-bleed
++  name: { es: "Sangrado DES/ARC", en: "DEX/ARC Bleed" }
++  description:
++    es: "Golpes rápidos que acumulan hemorragia; el Arcano aumenta la acumulación."
++    en: "Fast hits that build up bleed; Arcane raises the buildup."
++  tags: [bleed, stat-dex, stat-arc]
++  items: [rivers-of-blood, reduvia, dragon-communion-seal, bloodflame-blade, swarm-of-flies]
++
++- id: ice-sorcerer
++  name: { es: "Hechicero de hielo", en: "Ice Sorcerer" }
++  description:
++    es: "Hechicerías que congelan y un espadón mágico que también acumula congelación."
++    en: "Sorceries that inflict frostbite and a magic greatsword that builds it up too."
++  tags: [frost, magic, stat-int]
++  items: [academy-glintstone-staff, dark-moon-greatsword, glintstone-icecrag, freezing-mist, adulas-moonblade]
+diff --git a/data/i18n/ca.json b/data/i18n/ca.json
+index 396065e..ca821bc 100644
+--- a/data/i18n/ca.json
++++ b/data/i18n/ca.json
+@@ -357,5 +357,51 @@
+   "progress.npc.dead": "Mort",
+   "progress.npc.quest-completed": "Missió completada",
+   "progress.npc.quest-failed": "Missió fallida",
+-  "progress.empty": "No hi ha res amb aquest filtre."
++  "progress.empty": "No hi ha res amb aquest filtre.",
++  "builds.mine": "La meva build",
++  "builds.name": "Nom de la build",
++  "builds.empty": "Encara no hi ha res. Afegeix armes i encanteris des del cercador o comença amb una build predefinida.",
++  "builds.presets": "Builds predefinides",
++  "builds.usePreset": "Comença amb aquesta",
++  "builds.replaceConfirm": "Se substituirà la build que tens ara. Vols continuar?",
++  "builds.clear": "Buida la build",
++  "builds.clearConfirm": "Vols buidar la build?",
++  "builds.share": "Copia l'enllaç",
++  "builds.copied": "Enllaç copiat.",
++  "builds.copyManually": "Copia aquest enllaç:",
++  "builds.badLink": "L'enllaç no conté cap build vàlida. Et mostrem la teva.",
++  "builds.sharedNotice": "Estàs veient una build compartida.",
++  "builds.keep": "Queda-me-la",
++  "builds.backToMine": "Torna a la meva",
++  "builds.affinityOf": "Afinitat de {name}",
++  "builds.noAffinity": "No admet canviar l'afinitat.",
++  "builds.remove": "Treu",
++  "builds.removeItem": "Treu {name}",
++  "builds.summary": "Què necessites",
++  "builds.twoHanded": "Armes a dues mans (cal menys Força)",
++  "builds.class": "Classe inicial",
++  "builds.bestClass": "La millor: {name} (nivell {level})",
++  "builds.minLevel": "Nivell mínim: {level}",
++  "builds.slots": "Espais de memòria: {count}",
++  "builds.missing": "Al teu personatge li falten:",
++  "builds.add": "Afegeix objectes",
++  "builds.addShort": "Afegeix",
++  "builds.added": "Afegit",
++  "builds.addItem": "Afegeix {name}",
++  "builds.search": "Cerca al catàleg",
++  "builds.category": "Categoria",
++  "builds.results": "{count} objectes",
++  "builds.tags.mechanic": "Mecànica",
++  "builds.tags.theme": "Temàtica",
++  "builds.tags.stat": "Atribut",
++  "class.vagabond": "Vagabund",
++  "class.warrior": "Guerrer",
++  "class.hero": "Heroi",
++  "class.bandit": "Bandit",
++  "class.astrologer": "Astròleg",
++  "class.prophet": "Profeta",
++  "class.samurai": "Samurai",
++  "class.prisoner": "Presoner",
++  "class.confessor": "Confessor",
++  "class.wretch": "Miserable"
+ }
+diff --git a/data/i18n/en.json b/data/i18n/en.json
+index 4ca0569..1fc9fc1 100644
+--- a/data/i18n/en.json
++++ b/data/i18n/en.json
+@@ -357,5 +357,51 @@
+   "progress.npc.dead": "Dead",
+   "progress.npc.quest-completed": "Quest completed",
+   "progress.npc.quest-failed": "Quest failed",
+-  "progress.empty": "Nothing matches this filter."
++  "progress.empty": "Nothing matches this filter.",
++  "builds.mine": "My build",
++  "builds.name": "Build name",
++  "builds.empty": "Nothing here yet. Add weapons and spells from the search, or start from a preset build.",
++  "builds.presets": "Preset builds",
++  "builds.usePreset": "Start with this one",
++  "builds.replaceConfirm": "This will replace your current build. Continue?",
++  "builds.clear": "Clear build",
++  "builds.clearConfirm": "Clear the build?",
++  "builds.share": "Copy link",
++  "builds.copied": "Link copied.",
++  "builds.copyManually": "Copy this link:",
++  "builds.badLink": "The link has no valid build. Showing yours instead.",
++  "builds.sharedNotice": "You are viewing a shared build.",
++  "builds.keep": "Keep it",
++  "builds.backToMine": "Back to mine",
++  "builds.affinityOf": "{name} affinity",
++  "builds.noAffinity": "Its affinity can't be changed.",
++  "builds.remove": "Remove",
++  "builds.removeItem": "Remove {name}",
++  "builds.summary": "What you need",
++  "builds.twoHanded": "Two-handing weapons (needs less Strength)",
++  "builds.class": "Starting class",
++  "builds.bestClass": "Best: {name} (level {level})",
++  "builds.minLevel": "Minimum level: {level}",
++  "builds.slots": "Memory slots: {count}",
++  "builds.missing": "Your character is missing:",
++  "builds.add": "Add items",
++  "builds.addShort": "Add",
++  "builds.added": "Added",
++  "builds.addItem": "Add {name}",
++  "builds.search": "Search the catalog",
++  "builds.category": "Category",
++  "builds.results": "{count} items",
++  "builds.tags.mechanic": "Mechanic",
++  "builds.tags.theme": "Theme",
++  "builds.tags.stat": "Attribute",
++  "class.vagabond": "Vagabond",
++  "class.warrior": "Warrior",
++  "class.hero": "Hero",
++  "class.bandit": "Bandit",
++  "class.astrologer": "Astrologer",
++  "class.prophet": "Prophet",
++  "class.samurai": "Samurai",
++  "class.prisoner": "Prisoner",
++  "class.confessor": "Confessor",
++  "class.wretch": "Wretch"
+ }
+diff --git a/data/i18n/es.json b/data/i18n/es.json
+index 85edcf8..a6226fd 100644
+--- a/data/i18n/es.json
++++ b/data/i18n/es.json
+@@ -357,5 +357,51 @@
+   "progress.npc.dead": "Muerto",
+   "progress.npc.quest-completed": "Misión completada",
+   "progress.npc.quest-failed": "Misión fallida",
+-  "progress.empty": "No hay nada con este filtro."
++  "progress.empty": "No hay nada con este filtro.",
++  "builds.mine": "Mi build",
++  "builds.name": "Nombre de la build",
++  "builds.empty": "Todavía no hay nada. Añade armas y hechizos desde el buscador o empieza con una build predefinida.",
++  "builds.presets": "Builds predefinidas",
++  "builds.usePreset": "Empezar con esta",
++  "builds.replaceConfirm": "Se sustituirá la build que tienes ahora. ¿Quieres continuar?",
++  "builds.clear": "Vaciar la build",
++  "builds.clearConfirm": "¿Vaciar la build?",
++  "builds.share": "Copiar enlace",
++  "builds.copied": "Enlace copiado.",
++  "builds.copyManually": "Copia este enlace:",
++  "builds.badLink": "El enlace no contiene una build válida. Te mostramos la tuya.",
++  "builds.sharedNotice": "Estás viendo una build compartida.",
++  "builds.keep": "Quedármela",
++  "builds.backToMine": "Volver a la mía",
++  "builds.affinityOf": "Afinidad de {name}",
++  "builds.noAffinity": "No admite cambiar la afinidad.",
++  "builds.remove": "Quitar",
++  "builds.removeItem": "Quitar {name}",
++  "builds.summary": "Qué necesitas",
++  "builds.twoHanded": "Armas a dos manos (hace falta menos Fuerza)",
++  "builds.class": "Clase inicial",
++  "builds.bestClass": "La mejor: {name} (nivel {level})",
++  "builds.minLevel": "Nivel mínimo: {level}",
++  "builds.slots": "Huecos de memoria: {count}",
++  "builds.missing": "A tu personaje le faltan:",
++  "builds.add": "Añadir objetos",
++  "builds.addShort": "Añadir",
++  "builds.added": "Añadido",
++  "builds.addItem": "Añadir {name}",
++  "builds.search": "Buscar en el catálogo",
++  "builds.category": "Categoría",
++  "builds.results": "{count} objetos",
++  "builds.tags.mechanic": "Mecánica",
++  "builds.tags.theme": "Temática",
++  "builds.tags.stat": "Atributo",
++  "class.vagabond": "Vagabundo",
++  "class.warrior": "Guerrero",
++  "class.hero": "Héroe",
++  "class.bandit": "Bandido",
++  "class.astrologer": "Astrólogo",
++  "class.prophet": "Profeta",
++  "class.samurai": "Samurái",
++  "class.prisoner": "Prisionero",
++  "class.confessor": "Confesor",
++  "class.wretch": "Miserable"
+ }
+diff --git a/scripts/build-data.ts b/scripts/build-data.ts
+index 6dceabe..d40bae0 100644
+--- a/scripts/build-data.ts
++++ b/scripts/build-data.ts
+@@ -14,6 +14,7 @@ import {
+   type CatalogItem,
+   type DataManifest,
+ } from "../src/model";
++import { autoTags } from "./lib/auto-tags";
+ import { loadCurated, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
+ 
+ const curated = loadCurated();
+@@ -39,7 +40,8 @@ const items: CatalogItem[] = Object.values(generated.data)
+   .flat()
+   .map((item) => {
+     const extra = extras.get(item.id);
+-    return { ...item, tags: extra?.tags ?? [], acquisition: extra?.acquisition, image: extra?.image };
++    const tags = [...new Set([...autoTags(item), ...(extra?.tags ?? [])])];
++    return { ...item, tags, acquisition: extra?.acquisition, image: extra?.image };
+   });
+ 
+ const collections = {
+diff --git a/scripts/lib/auto-tags.ts b/scripts/lib/auto-tags.ts
+new file mode 100644
+index 0000000..1960f1f
+--- /dev/null
++++ b/scripts/lib/auto-tags.ts
+@@ -0,0 +1,66 @@
++/**
++ * Etiquetas de builds que se deducen de los datos del juego, para no escribirlas a mano:
++ * tipo de daño, alteración, atributo y familia del hechizo. Las temáticas y los casos especiales
++ * se siguen poniendo en item-extras.yaml, y se suman a estas.
++ */
++import type { BoostedSpells, DamageType, GeneratedItem, Grade, Stat, StatusEffect } from "../../src/model";
++
++const BY_DAMAGE: Partial<Record<DamageType, string>> = {
++  magic: "magic",
++  fire: "fire",
++  lightning: "lightning",
++  holy: "holy",
++};
++
++const BY_STATUS: Record<StatusEffect, string> = {
++  bleed: "bleed",
++  frost: "frost",
++  poison: "poison",
++  rot: "scarlet-rot",
++  sleep: "sleep",
++  madness: "madness",
++  death: "death-blight",
++};
++
++/** Solo familias en las que todos los hechizos comparten la mecánica o el tema. */
++const BY_FAMILY: Partial<Record<BoostedSpells, string[]>> = {
++  "crystalian-sorcery": ["magic"],
++  "glintblade-sorcery": ["magic"],
++  "carian-sword-sorcery": ["magic"],
++  "full-moon-sorcery": ["magic"],
++  "death-sorcery": ["magic", "death"],
++  "lava-sorcery": ["fire"],
++  "giants-flame-incantations": ["fire"],
++  "godslayer-incantations": ["fire"],
++  "messmer-flame-incantations": ["fire"],
++  "dragon-cult-incantations": ["lightning"],
++  "frenzied-flame-incantations": ["fire", "madness"],
++};
++
++const GRADES: Grade[] = ["-", "E", "D", "C", "B", "A", "S"];
++const rank = (grade: Grade | undefined) => (grade ? GRADES.indexOf(grade) : 0);
++
++function statTags(item: GeneratedItem): string[] {
++  const { requirements, scaling = {} } = item;
++  const uses = (stat: Stat) => (requirements[stat] ?? 0) > 0 || rank(scaling[stat]) > 0;
++  const tags = (["int", "fai", "arc"] as const).filter(uses).map((s) => `stat-${s}`);
++  // Casi todas las armas piden algo de FUE y DES: solo cuenta el atributo que mejor escala de los dos.
++  const str = rank(scaling.str);
++  const dex = rank(scaling.dex);
++  if (str > 0 && str >= dex) tags.push("stat-str");
++  if (dex > 0 && dex >= str) tags.push("stat-dex");
++  return tags;
++}
++
++export function autoTags(item: GeneratedItem): string[] {
++  const tags = new Set<string>();
++  for (const [type, value] of Object.entries(item.baseDamage ?? {})) {
++    const tag = BY_DAMAGE[type as DamageType];
++    if (tag && value > 0) tags.add(tag);
++  }
++  for (const [status, value] of Object.entries(item.statusBuildup ?? {}))
++    if (value > 0) tags.add(BY_STATUS[status as StatusEffect]);
++  for (const family of item.groups ?? []) for (const tag of BY_FAMILY[family] ?? []) tags.add(tag);
++  for (const tag of statTags(item)) tags.add(tag);
++  return [...tags];
++}
+diff --git a/scripts/lib/regulation.ts b/scripts/lib/regulation.ts
+index 44ae3eb..5554ac7 100644
+--- a/scripts/lib/regulation.ts
++++ b/scripts/lib/regulation.ts
+@@ -25,6 +25,7 @@ export interface RegulationWeapon {
+   reinforceTypeId: number;
+   sorceryTool?: boolean;
+   incantationTool?: boolean;
++  paired?: boolean;
+   dlc?: boolean;
+ }
+ 
+@@ -183,6 +184,8 @@ export function convertRegulation(data: RegulationJson): {
+       canInfuse: base.affinityId === 0 && others.length > 0,
+     };
+ 
++    if (base.paired) item.paired = true;
++
+     if (item.canInfuse) {
+       const byAffinity: Partial<Record<Affinity, Partial<Record<Stat, Grade>>>> = {};
+       for (const row of [base, ...others]) {
+diff --git a/src/App.tsx b/src/App.tsx
+index 72cbda6..2df6534 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -10,6 +10,7 @@ import { SpellPage } from "./pages/SpellPage";
+ import { SpellsPage } from "./pages/SpellsPage";
+ import { WeaponPage } from "./pages/WeaponPage";
+ import { WeaponsPage } from "./pages/WeaponsPage";
++import { BuildsPage } from "./pages/BuildsPage";
+ import { HomePage } from "./pages/HomePage";
+ import { PlaceholderPage } from "./pages/PlaceholderPage";
+ import { SECTIONS } from "./sections";
+@@ -31,6 +32,7 @@ const PAGES: Record<string, ReactElement> = {
+   ),
+   weapons: <WeaponsPage />,
+   spells: <SpellsPage />,
++  builds: <BuildsPage />,
+ };
+ 
+ type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; data: GameData };
+diff --git a/src/builds/index.ts b/src/builds/index.ts
+index 203cf89..0edbfa0 100644
+--- a/src/builds/index.ts
++++ b/src/builds/index.ts
+@@ -1,6 +1,156 @@
+ /**
+- * Calculadora de builds (fase 4): requisitos mínimos, escalado por afinidad,
+- * filtros por etiquetas y compartir por URL. El daño (AR) llega en la v1.x.
+- * Ver DOCUMENTATION.md §5.
++ * Calculadora de builds: requisitos mínimos, clase inicial sugerida, filtros por etiquetas
++ * y compartir por URL. Código puro, sin React. El daño (AR) llega en la v1.x (DOCUMENTATION.md §5).
+  */
+-export {};
++import { z } from "zod";
++import {
++  AffinitySchema,
++  IdSchema,
++  STARTING_CLASSES,
++  STATS,
++  StartingClassSchema,
++  type CatalogItem,
++  type SavedBuild,
++  type StartingClass,
++  type Stat,
++  type Tag,
++} from "../model";
++
++export type Stats = Record<Stat, number>;
++
++/** Nivel y atributos iniciales de cada clase. Fuente: CharaInitParam (filas 3000–3009). */
++export const CLASS_STATS: Record<StartingClass, { level: number; stats: Stats }> = {
++  vagabond: { level: 9, stats: { vig: 15, min: 10, end: 11, str: 14, dex: 13, int: 9, fai: 9, arc: 7 } },
++  warrior: { level: 8, stats: { vig: 11, min: 12, end: 11, str: 10, dex: 16, int: 10, fai: 8, arc: 9 } },
++  hero: { level: 7, stats: { vig: 14, min: 9, end: 12, str: 16, dex: 9, int: 7, fai: 8, arc: 11 } },
++  bandit: { level: 5, stats: { vig: 10, min: 11, end: 10, str: 9, dex: 13, int: 9, fai: 8, arc: 14 } },
++  astrologer: { level: 6, stats: { vig: 9, min: 15, end: 9, str: 8, dex: 12, int: 16, fai: 7, arc: 9 } },
++  prophet: { level: 7, stats: { vig: 10, min: 14, end: 8, str: 11, dex: 10, int: 7, fai: 16, arc: 10 } },
++  confessor: { level: 10, stats: { vig: 10, min: 13, end: 10, str: 12, dex: 12, int: 9, fai: 14, arc: 9 } },
++  samurai: { level: 9, stats: { vig: 12, min: 11, end: 13, str: 12, dex: 15, int: 9, fai: 8, arc: 8 } },
++  prisoner: { level: 9, stats: { vig: 11, min: 12, end: 11, str: 11, dex: 14, int: 14, fai: 6, arc: 9 } },
++  wretch: { level: 1, stats: { vig: 10, min: 10, end: 10, str: 10, dex: 10, int: 10, fai: 10, arc: 10 } },
++};
++
++/** Fuerza necesaria a dos manos: el juego cuenta floor(FUE × 1,5). */
++export function twoHandedStrength(required: number): number {
++  return Math.ceil(required / 1.5);
++}
++
++/** ¿Se beneficia de cogerla a dos manos? Las armas en pareja (`paired`) y los hechizos, no. */
++export function canTwoHand(item: CatalogItem): boolean {
++  return item.category !== "sorcery" && item.category !== "incantation" && !item.paired;
++}
++
++/** Requisitos de un objeto, a una o a dos manos. */
++export function itemRequirements(item: CatalogItem, twoHanded: boolean): Partial<Stats> {
++  const { str } = item.requirements;
++  if (!twoHanded || !str || !canTwoHand(item)) return item.requirements;
++  return { ...item.requirements, str: twoHandedStrength(str) };
++}
++
++/** Mínimos de la build: el mayor requisito de cada atributo entre todos los objetos. */
++export function minimumStats(items: readonly CatalogItem[], twoHanded: boolean): Partial<Stats> {
++  const result: Partial<Stats> = {};
++  for (const item of items)
++    for (const [stat, value] of Object.entries(itemRequirements(item, twoHanded)) as [Stat, number][])
++      if (value > (result[stat] ?? 0)) result[stat] = value;
++  return result;
++}
++
++export interface ClassResult {
++  startingClass: StartingClass;
++  /** Nivel al que se llega subiendo solo lo imprescindible. */
++  level: number;
++  /** Atributos finales con esa clase. */
++  stats: Stats;
++}
++
++export function withClass(startingClass: StartingClass, minimum: Partial<Stats>): ClassResult {
++  const base = CLASS_STATS[startingClass];
++  const stats = { ...base.stats };
++  let level = base.level;
++  for (const stat of STATS) {
++    const missing = (minimum[stat] ?? 0) - stats[stat];
++    if (missing > 0) {
++      stats[stat] += missing;
++      level += missing;
++    }
++  }
++  return { startingClass, level, stats };
++}
++
++/** Todas las clases, de la que llega con menos nivel a la que necesita más. */
++export function rankClasses(minimum: Partial<Stats>): ClassResult[] {
++  return STARTING_CLASSES.map((c) => withClass(c, minimum)).sort((a, b) => a.level - b.level);
++}
++
++/** Atributos de la partida que no llegan al mínimo. Los que el usuario no ha escrito no cuentan. */
++export function missingStats(minimum: Partial<Stats>, current: Partial<Stats>): Partial<Stats> {
++  const result: Partial<Stats> = {};
++  for (const stat of STATS) {
++    const have = current[stat];
++    const need = minimum[stat] ?? 0;
++    if (have !== undefined && have < need) result[stat] = need - have;
++  }
++  return result;
++}
++
++/** Huecos de memoria que ocupan los hechizos de la build. */
++export function memorySlots(items: readonly CatalogItem[]): number {
++  return items.reduce((sum, i) => sum + (i.slots ?? 0), 0);
++}
++
++/** Etiquetas: basta una de cada tipo (O) y se exigen todos los tipos elegidos (Y). */
++export function matchesTags(item: CatalogItem, selected: readonly Tag[]): boolean {
++  const byKind = new Map<string, string[]>();
++  for (const tag of selected) byKind.set(tag.kind, [...(byKind.get(tag.kind) ?? []), tag.id]);
++  return [...byKind.values()].every((ids) => ids.some((id) => item.tags.includes(id)));
++}
++
++// --- Compartir por URL -------------------------------------------------------------------------
++
++export const EMPTY_BUILD: SavedBuild = { name: "", items: [], affinities: {}, twoHanded: false };
++
++/** Claves cortas para que el enlace no sea larguísimo. */
++const SharedBuildSchema = z.object({
++  v: z.literal(1),
++  n: z.string().max(60).catch(""),
++  i: z.array(IdSchema).max(60),
++  a: z.record(IdSchema, AffinitySchema).catch({}),
++  t: z.boolean().catch(false),
++  c: StartingClassSchema.optional().catch(undefined),
++});
++
++export function encodeBuild(build: SavedBuild): string {
++  const shared: z.infer<typeof SharedBuildSchema> = {
++    v: 1,
++    n: build.name,
++    i: build.items,
++    a: build.affinities,
++    t: build.twoHanded,
++    ...(build.startingClass ? { c: build.startingClass } : {}),
++  };
++  const bytes = new TextEncoder().encode(JSON.stringify(shared));
++  const binary = Array.from(bytes, (b) => String.fromCharCode(b)).join("");
++  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
++}
++
++/** Lee un enlace. Devuelve null si no es válido; descarta los objetos que ya no existen. */
++export function decodeBuild(text: string, knownIds: ReadonlySet<string>): SavedBuild | null {
++  try {
++    const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
++    const json = new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
++    const shared = SharedBuildSchema.parse(JSON.parse(json));
++    const items = [...new Set(shared.i)].filter((id) => knownIds.has(id));
++    return {
++      name: shared.n,
++      items,
++      affinities: Object.fromEntries(Object.entries(shared.a).filter(([id]) => items.includes(id))),
++      twoHanded: shared.t,
++      ...(shared.c ? { startingClass: shared.c } : {}),
++    };
++  } catch {
++    return null;
++  }
++}
+diff --git a/src/model/catalog.ts b/src/model/catalog.ts
+index 56f5a14..97ff754 100644
+--- a/src/model/catalog.ts
++++ b/src/model/catalog.ts
+@@ -115,6 +115,8 @@ export const GeneratedItemSchema = z.strictObject({
+   upgrade: z.enum(["smithing", "somber"]).optional(),
+   baseDamage: z.partialRecord(DamageTypeSchema, nonNegative).optional(),
+   statusBuildup: z.partialRecord(StatusEffectSchema, nonNegative).optional(),
++  /** Se lleva una en cada mano: a dos manos no suma Fuerza. */
++  paired: z.boolean().optional(),
+   /** Hechizos que potencia (sobre todo catalizadores). */
+   boosts: z.array(BoostedSpellsSchema).min(1).optional(),
+   // Hechizos
+diff --git a/src/model/save.ts b/src/model/save.ts
+index dcb738b..8296e0c 100644
+--- a/src/model/save.ts
++++ b/src/model/save.ts
+@@ -2,7 +2,7 @@ import { z } from "zod";
+ import { IdSchema, LanguageSchema, NpcStateSchema, StatSchema } from "./common";
+ import { AffinitySchema } from "./catalog";
+ 
+-export const SAVE_SCHEMA_VERSION = 1;
++export const SAVE_SCHEMA_VERSION = 2;
+ 
+ export const STARTING_CLASSES = [
+   "vagabond",
+@@ -28,8 +28,13 @@ export const PlayerSchema = z.object({
+ export type Player = z.infer<typeof PlayerSchema>;
+ 
+ export const SavedBuildSchema = z.object({
++  name: z.string().max(60),
+   items: z.array(IdSchema),
+   affinities: z.record(IdSchema, AffinitySchema),
++  /** Calcular la Fuerza como si las armas se llevaran a dos manos. */
++  twoHanded: z.boolean(),
++  /** Sin elegir, la web sugiere la que llega con menos nivel. */
++  startingClass: StartingClassSchema.optional(),
+ });
+ export type SavedBuild = z.infer<typeof SavedBuildSchema>;
+ 
+diff --git a/src/pages/BuildsPage.tsx b/src/pages/BuildsPage.tsx
+new file mode 100644
+index 0000000..e643899
+--- /dev/null
++++ b/src/pages/BuildsPage.tsx
+@@ -0,0 +1,400 @@
++import { useMemo, useState } from "react";
++import { Link, useSearchParams } from "react-router-dom";
++import {
++  EMPTY_BUILD,
++  decodeBuild,
++  encodeBuild,
++  matchesTags,
++  memorySlots,
++  minimumStats,
++  missingStats,
++  rankClasses,
++  withClass,
++} from "../builds";
++import { normalizeText } from "../catalog/filter";
++import { labelKey } from "../catalog/labels";
++import { isSpell } from "../catalog/spells";
++import { ChoiceChips } from "../components/ChoiceChips";
++import { StatList } from "../components/weapons/values";
++import { useI18n, type MessageKey } from "../i18n";
++import {
++  AFFINITIES,
++  STARTING_CLASSES,
++  STATS,
++  type Affinity,
++  type CatalogItem,
++  type PresetBuild,
++  type SavedBuild,
++  type StartingClass,
++  type TagKind,
++} from "../model";
++import { useGameData } from "../state/GameDataContext";
++import { useSave } from "../state/SaveContext";
++
++const CATEGORIES = ["all", "weapon", "shield", "catalyst", "sorcery", "incantation"] as const;
++type Category = (typeof CATEGORIES)[number];
++const TAG_KINDS: TagKind[] = ["mechanic", "theme", "stat"];
++const MAX_RESULTS = 40;
++
++export function BuildsPage() {
++  const { t, l } = useI18n();
++  const { items, builds } = useGameData();
++  const { save, update } = useSave();
++  const [params, setParams] = useSearchParams();
++  const [message, setMessage] = useState("");
++  const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
++
++  // Con ?b=… se enseña la build compartida sin tocar la guardada, hasta que se pulsa «Quedármela».
++  const code = params.get("b");
++  const shared = useMemo(() => (code ? decodeBuild(code, new Set(byId.keys())) : null), [code, byId]);
++  const build = shared ?? save.build;
++  const change = (next: Partial<SavedBuild>) => update((s) => ({ ...s, build: { ...s.build, ...next } }));
++
++  const chosen = build.items.flatMap((id) => byId.get(id) ?? []);
++  const add = (id: string) => change({ items: [...new Set([...build.items, id])] });
++  const remove = (id: string) => {
++    const affinities = { ...build.affinities };
++    delete affinities[id];
++    change({ items: build.items.filter((i) => i !== id), affinities });
++  };
++  const load = (preset: PresetBuild) => {
++    if (build.items.length > 0 && !window.confirm(t("builds.replaceConfirm"))) return;
++    change({ ...EMPTY_BUILD, startingClass: undefined, name: l(preset.name), items: preset.items });
++  };
++
++  const share = async () => {
++    const url = `${window.location.href.split("#")[0]}#/builds?b=${encodeBuild(build)}`;
++    try {
++      await navigator.clipboard.writeText(url);
++      setMessage(t("builds.copied"));
++    } catch {
++      window.prompt(t("builds.copyManually"), url);
++    }
++  };
++
++  return (
++    <section className="page builds-page" aria-labelledby="builds-title">
++      <h2 id="builds-title" className="page-title">
++        {t("nav.builds")}
++      </h2>
++      <p className="page-lead">{t("section.builds")}</p>
++
++      {code && !shared && <p role="alert">{t("builds.badLink")}</p>}
++      {shared && (
++        <div className="panel row">
++          <p>{t("builds.sharedNotice")}</p>
++          <button
++            type="button"
++            className="button-primary"
++            onClick={() => {
++              if (save.build.items.length > 0 && !window.confirm(t("builds.replaceConfirm"))) return;
++              update((s) => ({ ...s, build: shared }));
++              setParams({}, { replace: true });
++            }}
++          >
++            {t("builds.keep")}
++          </button>
++          <button type="button" onClick={() => setParams({}, { replace: true })}>
++            {t("builds.backToMine")}
++          </button>
++        </div>
++      )}
++
++      <div className="builds-layout">
++        <section className="stack" aria-labelledby="my-build">
++          <h3 id="my-build">{build.name || t("builds.mine")}</h3>
++          {!shared && (
++            <label className="field">
++              {t("builds.name")}
++              <input
++                type="text"
++                maxLength={60}
++                value={build.name}
++                onChange={(e) => change({ name: e.target.value })}
++              />
++            </label>
++          )}
++          {chosen.length === 0 ? (
++            <p className="panel muted">{t("builds.empty")}</p>
++          ) : (
++            <ul className="build-items">
++              {chosen.map((item) => (
++                <BuildItem
++                  key={item.id}
++                  item={item}
++                  affinity={build.affinities[item.id] ?? "standard"}
++                  readOnly={shared !== null}
++                  onAffinity={(a) => change({ affinities: { ...build.affinities, [item.id]: a } })}
++                  onRemove={() => remove(item.id)}
++                />
++              ))}
++            </ul>
++          )}
++          <BuildSummary build={build} items={chosen} readOnly={shared !== null} change={change} />
++          <div className="row">
++            <button type="button" disabled={chosen.length === 0} onClick={share}>
++              {t("builds.share")}
++            </button>
++            {!shared && (
++              <button
++                type="button"
++                disabled={chosen.length === 0}
++                onClick={() =>
++                  window.confirm(t("builds.clearConfirm")) &&
++                  change({ ...EMPTY_BUILD, startingClass: undefined })
++                }
++              >
++                {t("builds.clear")}
++              </button>
++            )}
++          </div>
++          <p aria-live="polite">{message}</p>
++        </section>
++
++        {!shared && (
++          <div className="stack">
++            {builds.length > 0 && (
++              <section className="stack" aria-labelledby="presets-title">
++                <h3 id="presets-title">{t("builds.presets")}</h3>
++                <ul className="cards">
++                  {builds.map((preset) => (
++                    <li key={preset.id} className="panel stack">
++                      <strong>{l(preset.name)}</strong>
++                      <p>{l(preset.description)}</p>
++                      <button type="button" onClick={() => load(preset)}>
++                        {t("builds.usePreset")}
++                      </button>
++                    </li>
++                  ))}
++                </ul>
++              </section>
++            )}
++            <ItemPicker chosen={build.items} onAdd={add} />
++          </div>
++        )}
++      </div>
++    </section>
++  );
++}
++
++/** Un objeto de la build, con el selector de afinidad y su escalado. */
++function BuildItem({
++  item,
++  affinity,
++  readOnly,
++  onAffinity,
++  onRemove,
++}: {
++  item: CatalogItem;
++  affinity: Affinity;
++  readOnly: boolean;
++  onAffinity: (affinity: Affinity) => void;
++  onRemove: () => void;
++}) {
++  const { t, n } = useI18n();
++  const name = n(item.name);
++  const scaling = item.scalingByAffinity?.[affinity] ?? item.scaling;
++  const affinities = AFFINITIES.filter((a) => item.scalingByAffinity?.[a]);
++  return (
++    <li className="build-item">
++      <div>
++        <Link to={`/${isSpell(item) ? "spells" : "weapons"}/${item.id}`}>{name}</Link>
++        <p className="muted">
++          {t("catalog.col.requirements")}: <StatList values={item.requirements} />
++        </p>
++        {scaling && (
++          <p className="muted">
++            {t("catalog.col.scaling")}: <StatList values={scaling} />
++          </p>
++        )}
++        {!isSpell(item) && !item.canInfuse && <p className="muted">{t("builds.noAffinity")}</p>}
++      </div>
++      <div className="build-item-actions">
++        {affinities.length > 0 && (
++          <label>
++            <span className="visually-hidden">{t("builds.affinityOf", { name })}</span>
++            <select
++              value={affinity}
++              disabled={readOnly}
++              onChange={(e) => onAffinity(e.target.value as Affinity)}
++            >
++              {affinities.map((a) => (
++                <option key={a} value={a}>
++                  {t(labelKey("affinity", a))}
++                </option>
++              ))}
++            </select>
++          </label>
++        )}
++        {!readOnly && (
++          <button type="button" aria-label={t("builds.removeItem", { name })} onClick={onRemove}>
++            {t("builds.remove")}
++          </button>
++        )}
++      </div>
++    </li>
++  );
++}
++
++/** Atributos mínimos, clase inicial, nivel y huecos de memoria. */
++function BuildSummary({
++  build,
++  items,
++  readOnly,
++  change,
++}: {
++  build: SavedBuild;
++  items: CatalogItem[];
++  readOnly: boolean;
++  change: (next: Partial<SavedBuild>) => void;
++}) {
++  const { t } = useI18n();
++  const { save } = useSave();
++  const minimum = minimumStats(items, build.twoHanded);
++  const best = rankClasses(minimum)[0]!;
++  const result = build.startingClass ? withClass(build.startingClass, minimum) : best;
++  const missing = missingStats(minimum, save.player.stats);
++  const slots = memorySlots(items);
++  const className = (c: StartingClass) => t(`class.${c}` as MessageKey);
++  if (items.length === 0) return null;
++
++  return (
++    <section className="panel stack" aria-labelledby="summary-title">
++      <h4 id="summary-title">{t("builds.summary")}</h4>
++      <label className="switch">
++        <input
++          type="checkbox"
++          disabled={readOnly}
++          checked={build.twoHanded}
++          onChange={(e) => change({ twoHanded: e.target.checked })}
++        />
++        <span>{t("builds.twoHanded")}</span>
++      </label>
++      <label className="field">
++        {t("builds.class")}
++        <select
++          disabled={readOnly}
++          value={build.startingClass ?? ""}
++          onChange={(e) =>
++            change({ startingClass: (e.target.value || undefined) as StartingClass | undefined })
++          }
++        >
++          <option value="">
++            {t("builds.bestClass", { name: className(best.startingClass), level: best.level })}
++          </option>
++          {STARTING_CLASSES.map((c) => (
++            <option key={c} value={c}>
++              {className(c)}
++            </option>
++          ))}
++        </select>
++      </label>
++      <p>
++        <strong>{t("builds.minLevel", { level: result.level })}</strong>
++      </p>
++      <ul className="build-stats">
++        {STATS.map((stat) => (
++          <li key={stat} className={minimum[stat] ? "is-required" : ""}>
++            <span>{t(labelKey("stat", stat))}</span>
++            <strong>{result.stats[stat]}</strong>
++          </li>
++        ))}
++      </ul>
++      {slots > 0 && <p>{t("builds.slots", { count: slots })}</p>}
++      {Object.keys(missing).length > 0 && (
++        <p>
++          {t("builds.missing")} <StatList values={missing} />
++        </p>
++      )}
++    </section>
++  );
++}
++
++/** Buscador del catálogo por nombre, categoría y etiquetas. */
++function ItemPicker({ chosen, onAdd }: { chosen: string[]; onAdd: (id: string) => void }) {
++  const { t, l, n } = useI18n();
++  const { items, tags } = useGameData();
++  const [q, setQ] = useState("");
++  const [category, setCategory] = useState<Category>("all");
++  const [tagIds, setTagIds] = useState<string[]>([]);
++
++  // Solo las etiquetas que tiene algún objeto: una sin objetos no llevaría a ningún resultado.
++  const usable = useMemo(() => {
++    const used = new Set(items.flatMap((i) => i.tags));
++    return tags.filter((tag) => TAG_KINDS.includes(tag.kind) && used.has(tag.id));
++  }, [items, tags]);
++  const needle = normalizeText(q);
++  const selected = usable.filter((tag) => tagIds.includes(tag.id));
++  const results = items
++    .filter((i) => category === "all" || i.category === category)
++    .filter((i) => matchesTags(i, selected))
++    .filter((i) => !needle || normalizeText(`${n(i.name)} ${i.name.en}`).includes(needle))
++    .sort((a, b) => n(a.name).localeCompare(n(b.name)));
++
++  return (
++    <section className="stack" aria-labelledby="picker-title">
++      <h3 id="picker-title">{t("builds.add")}</h3>
++      <input
++        type="search"
++        className="search-input"
++        aria-label={t("builds.search")}
++        placeholder={t("builds.search")}
++        value={q}
++        onChange={(e) => setQ(e.target.value)}
++      />
++      <ChoiceChips
++        legend={t("builds.category")}
++        value={category}
++        onChange={setCategory}
++        options={CATEGORIES.map((c) => ({ value: c, label: t(labelKey("category", c)) }))}
++      />
++      {TAG_KINDS.map((kind) => {
++        const list = usable.filter((tag) => tag.kind === kind);
++        if (list.length === 0) return null;
++        return (
++          <fieldset key={kind} className="filter-group">
++            <legend className="filter-label">{t(`builds.tags.${kind}` as MessageKey)}</legend>
++            <div className="chips">
++              {list.map((tag) => (
++                <label key={tag.id} className="chip">
++                  <input
++                    type="checkbox"
++                    checked={tagIds.includes(tag.id)}
++                    onChange={(e) =>
++                      setTagIds(e.target.checked ? [...tagIds, tag.id] : tagIds.filter((i) => i !== tag.id))
++                    }
++                  />
++                  <span>{l(tag.name)}</span>
++                </label>
++              ))}
++            </div>
++          </fieldset>
++        );
++      })}
++      <p className="results-count" aria-live="polite">
++        {t("builds.results", { count: results.length })}
++      </p>
++      <ul className="build-items">
++        {results.slice(0, MAX_RESULTS).map((item) => (
++          <li key={item.id} className="build-item">
++            <div>
++              <strong>{n(item.name)}</strong>
++              <p className="muted">
++                {t(labelKey("category", item.category))} · <StatList values={item.requirements} />
++              </p>
++            </div>
++            <button
++              type="button"
++              disabled={chosen.includes(item.id)}
++              aria-label={t("builds.addItem", { name: n(item.name) })}
++              onClick={() => onAdd(item.id)}
++            >
++              {t(chosen.includes(item.id) ? "builds.added" : "builds.addShort")}
++            </button>
++          </li>
++        ))}
++      </ul>
++      {results.length > MAX_RESULTS && <p className="muted">{t("map.more", { count: MAX_RESULTS })}</p>}
++    </section>
++  );
++}
+diff --git a/src/storage/migrations.ts b/src/storage/migrations.ts
+index 4bd3e6a..9c750f3 100644
+--- a/src/storage/migrations.ts
++++ b/src/storage/migrations.ts
+@@ -7,7 +7,12 @@ import { SAVE_SCHEMA_VERSION } from "../model";
+ type Migration = (save: Record<string, unknown>) => Record<string, unknown>;
+ 
+ export const migrations: Record<number, Migration> = {
+-  // 1: (save) => ({ ...save, schemaVersion: 2, nuevoCampo: valorPorDefecto }),
++  // 1 → 2: la build tiene nombre y opción «a dos manos».
++  1: (save) => ({
++    ...save,
++    schemaVersion: 2,
++    build: { name: "", twoHanded: false, ...(save.build as Record<string, unknown> | undefined) },
++  }),
+ };
+ 
+ export function migrate(raw: unknown): unknown {
+diff --git a/src/storage/save.ts b/src/storage/save.ts
+index 8a786b6..ae85cc3 100644
+--- a/src/storage/save.ts
++++ b/src/storage/save.ts
+@@ -12,7 +12,7 @@ export function createEmptySave(dataVersion: string): SaveFile {
+     player: { name: "Mi partida", level: 1, stats: {} },
+     completed: [],
+     npcStates: {},
+-    build: { items: [], affinities: {} },
++    build: { name: "", items: [], affinities: {}, twoHanded: false },
+     settings: { spoilerMode: true, language: DEFAULT_LANGUAGE },
+   };
+ }
+@@ -42,6 +42,7 @@ export function parseSave(raw: unknown, knownIds?: ReadonlySet<string>): ParseRe
+     npcStates: Object.fromEntries(Object.entries(save.npcStates).filter(([id]) => keep(id))),
+     targetEnding: save.targetEnding && keep(save.targetEnding) ? save.targetEnding : undefined,
+     build: {
++      ...save.build,
+       items: save.build.items.filter(keep),
+       affinities: Object.fromEntries(Object.entries(save.build.affinities).filter(([id]) => keep(id))),
+     },
+diff --git a/src/styles.css b/src/styles.css
+index 96f87ef..0b8087d 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -1770,3 +1770,94 @@ input[type="number"] {
+   border-color: var(--accent);
+   color: var(--accent);
+ }
++
++/* --- Builds ------------------------------------------------------------------ */
++
++.builds-layout {
++  display: grid;
++  gap: 2rem;
++  margin-top: 1rem;
++}
++
++.builds-layout > * {
++  min-width: 0;
++}
++
++.builds-page .filter-group {
++  border: 0;
++  margin: 0;
++  padding: 0;
++}
++
++/* En una columna, el flex-basis del buscador sería su altura. */
++.builds-page .search-input {
++  flex: none;
++  width: 100%;
++  max-width: none;
++}
++
++.build-items {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.build-item {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 0.5rem 1rem;
++  padding: 0.6rem 0;
++  border-bottom: 1px solid var(--border);
++}
++
++.build-item p {
++  margin: 0.15rem 0 0;
++  font-size: 0.875rem;
++}
++
++.build-item-actions {
++  display: flex;
++  gap: 0.5rem;
++}
++
++.build-stats {
++  display: grid;
++  grid-template-columns: repeat(4, 1fr);
++  gap: 0.5rem;
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.build-stats li {
++  display: flex;
++  justify-content: space-between;
++  padding: 0.3rem 0.6rem;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  color: var(--muted);
++}
++
++.build-stats .is-required {
++  border-color: var(--accent);
++  color: var(--text);
++}
++
++input[type="text"] {
++  width: 100%;
++  min-height: 2.75rem;
++  padding: 0.25rem 0.75rem;
++  border: 1px solid var(--border-strong);
++  border-radius: var(--radius);
++  background: var(--surface-2);
++  color: var(--text);
++  font: inherit;
++}
++
++@media (min-width: 64rem) {
++  .builds-layout {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++  }
++}
+diff --git a/tests/builds.test.ts b/tests/builds.test.ts
+new file mode 100644
+index 0000000..c727b28
+--- /dev/null
++++ b/tests/builds.test.ts
+@@ -0,0 +1,111 @@
++import { describe, expect, it } from "vitest";
++import { autoTags } from "../scripts/lib/auto-tags";
++import { loadCurated, loadGenerated } from "../scripts/lib/data";
++import {
++  CLASS_STATS,
++  EMPTY_BUILD,
++  decodeBuild,
++  encodeBuild,
++  matchesTags,
++  memorySlots,
++  minimumStats,
++  missingStats,
++  rankClasses,
++  withClass,
++} from "../src/builds";
++import type { CatalogItem, GeneratedItem, Tag } from "../src/model";
++
++const item = (extra: object): CatalogItem =>
++  ({
++    id: "x",
++    category: "weapon",
++    name: { en: "X" },
++    dlc: "base",
++    requirements: {},
++    tags: [],
++    ...extra,
++  }) as CatalogItem;
++
++describe("requisitos", () => {
++  const sword = item({ requirements: { str: 40, dex: 10 } });
++  const claws = item({ requirements: { str: 40 }, paired: true });
++  const spell = item({ category: "sorcery", requirements: { int: 60 }, slots: 2 });
++
++  it("el mayor de cada atributo", () => {
++    expect(minimumStats([sword, spell], false)).toEqual({ str: 40, dex: 10, int: 60 });
++  });
++  it("a dos manos basta con 27 de FUE para 40 (27 × 1,5 = 40,5); las armas en pareja no se benefician", () => {
++    expect(minimumStats([sword], true).str).toBe(27);
++    expect(minimumStats([sword, claws], true).str).toBe(40);
++  });
++  it("huecos de memoria", () => {
++    expect(memorySlots([sword, spell, spell])).toBe(4);
++  });
++  it("lo que falta, solo de los atributos que el usuario ha escrito", () => {
++    expect(missingStats({ str: 40, int: 60 }, { str: 30 })).toEqual({ str: 10 });
++  });
++});
++
++describe("clases", () => {
++  it("los atributos de cada clase cuadran con su nivel (suma − 79)", () => {
++    for (const { level, stats } of Object.values(CLASS_STATS))
++      expect(Object.values(stats).reduce((a, b) => a + b, 0) - 79).toBe(level);
++  });
++  it("sube solo lo que falta", () => {
++    expect(withClass("astrologer", { int: 60, str: 8 })).toMatchObject({
++      level: 50,
++      stats: { int: 60, str: 8 },
++    });
++  });
++  it("la mejor clase para un hechicero es el Astrólogo", () => {
++    expect(rankClasses({ int: 60 })[0]?.startingClass).toBe("astrologer");
++  });
++});
++
++it("etiquetas: O dentro de un tipo, Y entre tipos", () => {
++  const tag = (id: string, kind: Tag["kind"]) => ({ id, kind, name: { es: id, en: id } });
++  const frostInt = item({ tags: ["frost", "stat-int"] });
++  expect(matchesTags(frostInt, [tag("fire", "mechanic"), tag("frost", "mechanic")])).toBe(true);
++  expect(matchesTags(frostInt, [tag("frost", "mechanic"), tag("stat-fai", "stat")])).toBe(false);
++  expect(matchesTags(frostInt, [])).toBe(true);
++});
++
++describe("compartir", () => {
++  const build = {
++    ...EMPTY_BUILD,
++    name: "Niebla ñ ❄",
++    items: ["moonveil"],
++    affinities: {},
++    twoHanded: true,
++    startingClass: "samurai" as const,
++  };
++  it("ida y vuelta, con acentos y símbolos, y sin caracteres raros en la URL", () => {
++    const code = encodeBuild(build);
++    expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
++    expect(decodeBuild(code, new Set(["moonveil"]))).toEqual(build);
++  });
++  it("descarta objetos desconocidos y rechaza basura", () => {
++    expect(decodeBuild(encodeBuild(build), new Set())?.items).toEqual([]);
++    expect(decodeBuild("%%%", new Set())).toBeNull();
++    expect(decodeBuild(btoa("{}"), new Set())).toBeNull();
++  });
++});
++
++describe("etiquetas automáticas", () => {
++  const items = new Map(
++    Object.values(loadGenerated().data)
++      .flat()
++      .map((i): [string, GeneratedItem] => [i.id, i]),
++  );
++  it.each([
++    ["moonveil", ["magic", "bleed", "stat-int", "stat-dex"]],
++    ["lightning-spear", ["lightning", "stat-fai"]],
++  ])("%s", (id, expected) => {
++    expect(autoTags(items.get(id)!)).toEqual(expect.arrayContaining(expected));
++  });
++  it("todas existen en tags.yaml", () => {
++    const known = new Set(loadCurated().data.tags.map((t) => t.id));
++    const used = new Set([...items.values()].flatMap(autoTags));
++    expect([...used].filter((t) => !known.has(t))).toEqual([]);
++  });
++});
+diff --git a/tests/save.test.ts b/tests/save.test.ts
+index f5fb293..0894f2a 100644
+--- a/tests/save.test.ts
++++ b/tests/save.test.ts
+@@ -7,6 +7,24 @@ describe("partida guardada", () => {
+     expect(result.ok).toBe(true);
+   });
+ 
++  it("migra la versión 1: la build gana nombre y «a dos manos» sin perder nada", () => {
++    const v1 = {
++      ...createEmptySave("0.1.0"),
++      schemaVersion: 1,
++      completed: ["margit"],
++      build: { items: ["moonveil"], affinities: {} },
++    };
++    const result = parseSave(v1);
++    expect(result).toMatchObject({
++      ok: true,
++      save: {
++        schemaVersion: 2,
++        completed: ["margit"],
++        build: { name: "", items: ["moonveil"], twoHanded: false },
++      },
++    });
++  });
++
+   it("acepta el ejemplo de la documentación", () => {
+     const example = {
+       schemaVersion: 1,
