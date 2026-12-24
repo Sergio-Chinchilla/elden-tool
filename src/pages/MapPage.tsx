@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { GameMap } from "../components/map/GameMap";
 import { useMapData } from "../hooks/useMapData";
+import { useNameOf } from "../hooks/useNameOf";
+import { useProgress } from "../hooks/useProgress";
 import { useI18n, type MessageKey } from "../i18n";
 import { describePlace } from "../map/directions";
 import { LAYER_COLORS } from "../map/leaflet";
@@ -20,7 +22,6 @@ import {
 import { MAP_IDS, type MapData } from "../model";
 import { isBoss } from "../progress/bosses";
 import { useGameData } from "../state/GameDataContext";
-import { useSave } from "../state/SaveContext";
 
 /** La lista de resultados no pasa de aquí: para más, se filtra o se usa el mapa. */
 const MAX_LIST = 60;
@@ -48,12 +49,11 @@ export function MapPage() {
 function MapExplorer({ data }: { data: MapData }) {
   const { t, n, language } = useI18n();
   const { items, nodes } = useGameData();
-  const { save, update } = useSave();
+  const { progress, done: completed, toggle: toggleBoss } = useProgress();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseMapFilters(params), [params]);
   const pinKey = params.get("pin");
 
-  const completed = useMemo(() => new Set(save.completed), [save.completed]);
   const all = useMemo(
     () => buildPins(data, items, nodes.filter(isBoss), completed),
     [data, items, nodes, completed],
@@ -79,12 +79,6 @@ function MapExplorer({ data }: { data: MapData }) {
   const select = (pin: Pin) => write({ ...filters, map: pin.map }, pin.key);
   const toggleLayer = (layer: Layer, on: boolean) =>
     set({ layers: on ? [...filters.layers, layer] : filters.layers.filter((l) => l !== layer) });
-
-  const toggleBoss = (id: string, defeated: boolean) =>
-    update((s) => ({
-      ...s,
-      completed: defeated ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
-    }));
 
   return (
     <>
@@ -152,7 +146,12 @@ function MapExplorer({ data }: { data: MapData }) {
         <aside className="map-side stack">
           <div aria-live="polite">
             {selected ? (
-              <PinCard pin={selected} data={data} onDefeated={toggleBoss} />
+              <PinCard
+                pin={selected}
+                data={data}
+                deducedFrom={progress.nodes.get(selected.id)?.deducedFrom}
+                onDefeated={toggleBoss}
+              />
             ) : (
               <p className="panel muted">{t("map.hint")}</p>
             )}
@@ -189,13 +188,17 @@ function MapExplorer({ data }: { data: MapData }) {
 function PinCard({
   pin,
   data,
+  deducedFrom,
   onDefeated,
 }: {
   pin: Pin;
   data: MapData;
+  /** Si el boss está derrotado por deducción: id de aquello de lo que se deduce. */
+  deducedFrom?: string;
   onDefeated: (id: string, defeated: boolean) => void;
 }) {
   const { t, n } = useI18n();
+  const nameOf = useNameOf();
   const grace = pin.place && data.graces.find((g) => g.id === pin.place!.grace);
   const steps =
     pin.place && grace
@@ -227,11 +230,14 @@ function PinCard({
           <input
             type="checkbox"
             checked={pin.defeated}
+            // Deducido de otra cosa marcada: se cambia en «Progreso».
+            disabled={deducedFrom !== undefined}
             onChange={(e) => onDefeated(pin.id, e.target.checked)}
           />
           {t("bosses.defeated")}
         </label>
       )}
+      {deducedFrom && <p className="muted">{t("progress.deducedFrom", { name: nameOf(deducedFrom) })}</p>}
     </article>
   );
 }

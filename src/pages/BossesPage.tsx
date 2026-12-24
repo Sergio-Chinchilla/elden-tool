@@ -2,8 +2,9 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { ConditionView } from "../components/ConditionView";
+import { useNameOf } from "../hooks/useNameOf";
+import { useProgress } from "../hooks/useProgress";
 import { useI18n } from "../i18n";
-import type { Localized } from "../model";
 import {
   BOSS_SCOPES,
   DEFAULT_BOSS_FILTERS,
@@ -14,7 +15,6 @@ import {
 } from "../progress/bosses";
 import { describeCondition } from "../progress/describe";
 import { useGameData } from "../state/GameDataContext";
-import { useSave } from "../state/SaveContext";
 
 /** Lee los filtros de la URL (?q=…&scope=mandatory&hideDefeated=1). */
 function parseFilters(params: URLSearchParams): BossFilters {
@@ -36,35 +36,19 @@ function toParams(f: BossFilters): URLSearchParams {
 
 export function BossesPage() {
   const { t, l, language } = useI18n();
-  const { nodes, regions, npcs, tags } = useGameData();
-  const { save, update } = useSave();
+  const { nodes, regions } = useGameData();
+  const { progress: state, done: completed, toggle } = useProgress();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseFilters(params), [params]);
-  const completed = useMemo(() => new Set(save.completed), [save.completed]);
   const groups = useMemo(
     () => groupBosses(nodes, regions, filters, completed, language),
     [nodes, regions, filters, completed, language],
   );
   const progress = bossProgress(nodes, completed);
 
-  /** Nombre de cualquier registro por id, para las frases de requisitos. */
-  const nameOf = useMemo(() => {
-    const names = new Map<string, Localized>();
-    for (const x of [...nodes, ...npcs, ...tags]) names.set(x.id, x.name);
-    return (id: string) => {
-      const name = names.get(id);
-      return name ? l(name) : id;
-    };
-  }, [nodes, npcs, tags, l]);
+  const nameOf = useNameOf();
 
   const set = (next: Partial<BossFilters>) => setParams(toParams({ ...filters, ...next }), { replace: true });
-
-  /** Marca o desmarca un boss como derrotado (se guarda en la partida, como el resto del progreso). */
-  const toggle = (id: string, defeated: boolean) =>
-    update((s) => ({
-      ...s,
-      completed: defeated ? [...new Set([...s.completed, id])] : s.completed.filter((c) => c !== id),
-    }));
 
   return (
     <section className="page bosses-page" aria-labelledby="bosses-title">
@@ -130,6 +114,8 @@ export function BossesPage() {
                           <input
                             type="checkbox"
                             checked={defeated}
+                            // Deducido de otra cosa marcada: se cambia en «Progreso».
+                            disabled={state.nodes.get(boss.id)?.deducedFrom !== undefined}
                             onChange={(e) => toggle(boss.id, e.target.checked)}
                           />
                           <span className="visually-hidden">{t("bosses.markDefeated", { name })}</span>

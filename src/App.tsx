@@ -5,6 +5,7 @@ import { I18nProvider, translate } from "./i18n";
 import { DEFAULT_LANGUAGE } from "./model";
 import { Layout } from "./components/Layout";
 import { BossesPage } from "./pages/BossesPage";
+import { ProgressPage } from "./pages/ProgressPage";
 import { SpellPage } from "./pages/SpellPage";
 import { SpellsPage } from "./pages/SpellsPage";
 import { WeaponPage } from "./pages/WeaponPage";
@@ -21,6 +22,7 @@ const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.M
 
 /** Secciones ya implementadas; el resto muestra «En construcción». */
 const PAGES: Record<string, ReactElement> = {
+  progress: <ProgressPage />,
   bosses: <BossesPage />,
   map: (
     <Suspense fallback={null}>
