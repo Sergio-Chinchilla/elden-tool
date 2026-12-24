@@ -101,7 +101,7 @@ export function BuildsPage() {
       )}
 
       <div className="builds-layout">
-        <section className="stack" aria-labelledby="my-build">
+        <section className="stack builds-own" aria-labelledby="my-build">
           <h3 id="my-build">{build.name || t("builds.mine")}</h3>
           {!shared && (
             <label className="field">
@@ -156,11 +156,13 @@ export function BuildsPage() {
             {builds.length > 0 && (
               <section className="stack" aria-labelledby="presets-title">
                 <h3 id="presets-title">{t("builds.presets")}</h3>
-                <ul className="cards">
+                <ul className="build-items">
                   {builds.map((preset) => (
-                    <li key={preset.id} className="panel stack">
-                      <strong>{l(preset.name)}</strong>
-                      <p>{l(preset.description)}</p>
+                    <li key={preset.id} className="build-item">
+                      <div>
+                        <strong>{l(preset.name)}</strong>
+                        <p className="muted">{l(preset.description)}</p>
+                      </div>
                       <button type="button" onClick={() => load(preset)}>
                         {t("builds.usePreset")}
                       </button>

@@ -31,7 +31,7 @@ export function ItemPlaces({ item }: { item: CatalogItem }) {
 
   if (!found || !place || !grace) {
     return (
-      <section className="stack" aria-labelledby="place-title">
+      <section className="stack place-section" aria-labelledby="place-title">
         <h3 id="place-title">{t("place.title")}</h3>
         {note ?? <p className="muted">{t("place.unknown")}</p>}
       </section>
@@ -48,7 +48,7 @@ export function ItemPlaces({ item }: { item: CatalogItem }) {
   });
 
   return (
-    <section className="stack" aria-labelledby="place-title">
+    <section className="stack place-section" aria-labelledby="place-title">
       <h3 id="place-title">{t("place.title")}</h3>
       {found.places.length > 1 && (
         <ChoiceChips

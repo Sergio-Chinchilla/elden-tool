@@ -4,14 +4,19 @@ import { WEAPON_STATS } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell, spellsInGroup } from "../catalog/spells";
 import { ItemCard, ItemCardList } from "../components/ItemCard";
-import { StatList, ValuePills } from "../components/weapons/values";
+import { GradeMark, ValuePills } from "../components/weapons/values";
 import { useI18n } from "../i18n";
-import { AFFINITIES } from "../model";
+import { AFFINITIES, type Grade } from "../model";
 import { useGameData } from "../state/GameDataContext";
 
 const ItemPlaces = lazy(() =>
   import("../components/map/ItemPlaces").then((m) => ({ default: m.ItemPlaces })),
 );
+
+/** Letra de escalado o, si ese atributo no escala, una raya atenuada. */
+function GradeCell({ grade }: { grade: Grade | undefined }) {
+  return grade && grade !== "-" ? <GradeMark grade={grade} /> : <span className="faint">—</span>;
+}
 
 export function WeaponPage() {
   const { t, n, l, language } = useI18n();
@@ -53,40 +58,102 @@ export function WeaponPage() {
         </p>
       </header>
 
-      <dl className="catalog-facts">
-        <dt>{t("catalog.col.requirements")}</dt>
-        <dd>
-          <StatList values={item.requirements} />
-        </dd>
-        <dt>{t("catalog.col.scaling")}</dt>
-        <dd>
-          <StatList values={item.scaling ?? {}} />
-        </dd>
-        <dt>{t("catalog.detail.baseDamage")}</dt>
-        <dd>
-          <ValuePills group="damage" values={item.baseDamage ?? {}} />
-        </dd>
-        <dt>{t("catalog.detail.statusBuildup")}</dt>
-        <dd>
-          <ValuePills group="status" values={item.statusBuildup ?? {}} />
-        </dd>
-        {item.boosts && (
-          <>
-            <dt>{t("catalog.detail.boosts")}</dt>
-            <dd>{item.boosts.map((b) => t(labelKey("boost", b))).join(" · ")}</dd>
-          </>
-        )}
-        {itemTags.length > 0 && (
-          <>
-            <dt>{t("catalog.detail.tags")}</dt>
-            <dd>{itemTags.map((tag) => l(tag.name)).join(" · ")}</dd>
-          </>
-        )}
-      </dl>
+      <div className="weapon-sheet">
+        <div className="sheet-attrs">
+          {/* Atributos como en la pantalla de objeto del juego: una columna por atributo. */}
+          <div className="table-scroll">
+            <table className="stat-table">
+              <thead>
+                <tr>
+                  <td />
+                  {WEAPON_STATS.map((s) => (
+                    <th key={s} scope="col">
+                      {t(labelKey("stat", s))}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{t("catalog.col.requirements")}</th>
+                  {WEAPON_STATS.map((s) => (
+                    <td key={s}>{item.requirements[s] ?? <span className="faint">—</span>}</td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">{t("catalog.col.scaling")}</th>
+                  {WEAPON_STATS.map((s) => (
+                    <td key={s}>
+                      <GradeCell grade={item.scaling?.[s]} />
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-      <Suspense fallback={null}>
-        <ItemPlaces key={item.id} item={item} />
-      </Suspense>
+          <dl className="catalog-facts">
+            <dt>{t("catalog.detail.baseDamage")}</dt>
+            <dd>
+              <ValuePills group="damage" values={item.baseDamage ?? {}} />
+            </dd>
+            <dt>{t("catalog.detail.statusBuildup")}</dt>
+            <dd>
+              <ValuePills group="status" values={item.statusBuildup ?? {}} />
+            </dd>
+            {item.boosts && (
+              <>
+                <dt>{t("catalog.detail.boosts")}</dt>
+                <dd>{item.boosts.map((b) => t(labelKey("boost", b))).join(" · ")}</dd>
+              </>
+            )}
+            {itemTags.length > 0 && (
+              <>
+                <dt>{t("catalog.detail.tags")}</dt>
+                <dd>{itemTags.map((tag) => l(tag.name)).join(" · ")}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+
+        <div className="sheet-place">
+          <Suspense fallback={null}>
+            <ItemPlaces key={item.id} item={item} />
+          </Suspense>
+        </div>
+
+        {affinities.length > 0 && (
+          <section className="sheet-affinities">
+            <h3>{t("catalog.detail.scalingByAffinity")}</h3>
+            <div className="table-scroll">
+              <table className="catalog-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{t("catalog.detail.affinity")}</th>
+                    {WEAPON_STATS.map((s) => (
+                      <th key={s} scope="col">
+                        {t(labelKey("stat", s))}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {affinities.map((a) => (
+                    <tr key={a}>
+                      <th scope="row">{t(labelKey("affinity", a))}</th>
+                      {WEAPON_STATS.map((s) => (
+                        <td key={s}>
+                          <GradeCell grade={item.scalingByAffinity?.[a]?.[s]} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
 
       {item.boosts && (
         <section className="stack boosted-spells" aria-labelledby="boosted-title">
@@ -113,36 +180,6 @@ export function WeaponPage() {
               </div>
             );
           })}
-        </section>
-      )}
-
-      {affinities.length > 0 && (
-        <section>
-          <h3>{t("catalog.detail.scalingByAffinity")}</h3>
-          <div className="table-scroll">
-            <table className="catalog-table">
-              <thead>
-                <tr>
-                  <th scope="col">{t("catalog.detail.affinity")}</th>
-                  {WEAPON_STATS.map((s) => (
-                    <th key={s} scope="col">
-                      {t(labelKey("stat", s))}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {affinities.map((a) => (
-                  <tr key={a}>
-                    <th scope="row">{t(labelKey("affinity", a))}</th>
-                    {WEAPON_STATS.map((s) => (
-                      <td key={s}>{item.scalingByAffinity?.[a]?.[s] ?? "—"}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </section>
       )}
     </article>

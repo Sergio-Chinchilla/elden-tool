@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useI18n, type MessageKey } from "../i18n";
 import { APP_AUTHOR, APP_VERSION } from "../appInfo";
 import { TAKEDOWN_URL } from "../media";
@@ -13,6 +14,24 @@ const NAV: { to: string; key: MessageKey }[] = [
 
 export function Layout() {
   const { t } = useI18n();
+  const { pathname } = useLocation();
+  const navRef = useRef<HTMLUListElement>(null);
+
+  // En el móvil el menú se desplaza en horizontal: al cambiar de ruta, centra el enlace activo.
+  // Solo se mueve la lista (scrollIntoView movería también la página).
+  useEffect(() => {
+    const list = navRef.current;
+    const link = list?.querySelector("a.active");
+    if (!list || !link) return;
+    const listBox = list.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({
+      left: list.scrollLeft + linkBox.left - listBox.left - (list.clientWidth - linkBox.width) / 2,
+      behavior: still ? "auto" : "smooth",
+    });
+  }, [pathname]);
+
   return (
     <div className="layout">
       <a
@@ -37,7 +56,7 @@ export function Layout() {
           <ThemeToggle />
         </div>
         <nav aria-label={t("nav.label")}>
-          <ul className="nav">
+          <ul className="nav" ref={navRef}>
             {NAV.map(({ to, key }) => (
               <li key={to}>
                 <NavLink to={to} end={to === "/"}>

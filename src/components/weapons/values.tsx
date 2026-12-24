@@ -13,7 +13,7 @@ export function StatList({
   const parts = WEAPON_STATS.filter((s) => values[s] !== undefined).map(
     (s) => `${t(labelKey("stat", s))} ${values[s]}`,
   );
-  return <>{parts.length > 0 ? parts.join(" · ") : "—"}</>;
+  return <>{parts.length > 0 ? parts.join(" · ") : <span className="faint">—</span>}</>;
 }
 
 /**

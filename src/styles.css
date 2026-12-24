@@ -1,9 +1,11 @@
 /* Tema: oscuro y dorado por defecto; claro con <html data-theme="light"> (botón arriba a la derecha). Sin imágenes: todo es CSS. */
 :root {
   color-scheme: dark;
-  --bg: #0e0d0b;
-  --surface: #191712;
-  --surface-2: #221f18;
+  /* Al tabular o saltar a un elemento, que no quede tapado por la cabecera fija. */
+  scroll-padding-top: 8rem;
+  --bg: #0b0a08;
+  --surface: #13110d;
+  --surface-2: #1c1914;
   --text: #ece6d6;
   --muted: #a8a08c;
   --accent: #d9b95a;
@@ -13,16 +15,32 @@
   /* Bordes de controles (chips, tarjetas): al menos 3:1 contra el fondo (WCAG 1.4.11). */
   --border-strong: #857e6c;
   --glow: rgb(217 185 90 / 0.18);
-  --radius: 0.625rem;
+  --radius: 2px;
+  /* Nombres y textos en Garamond; cifras, filtros y cabeceras de tabla en la letra del sistema. */
+  --font-text: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Filetes dorados que se desvanecen en los extremos (se pintan como fondo de 1px). */
+  --line: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--accent) 45%, transparent) 12% 88%,
+    transparent
+  );
+  --line-soft: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--accent) 22%, transparent) 12% 88%,
+    transparent
+  );
+  /* La luz de lo que está al pasar por encima, con foco o elegido. */
+  --lit: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    color-mix(in srgb, var(--accent) 7%, transparent) 60%,
+    transparent
+  );
   --font-display: "Cinzel Variable", "Cinzel", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  line-height: 1.6;
   background: var(--bg);
   color: var(--text);
 }
@@ -48,9 +66,12 @@
 
 body {
   margin: 0;
-  /* Luz dorada difusa en lo alto de la página. */
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  /* Luz dorada difusa en lo alto de la página, de alto fijo para que no se estire en las listas largas. */
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow), transparent 70%) no-repeat,
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow), transparent 70%) top / 100% 40rem no-repeat,
     var(--bg);
 }
 
@@ -70,7 +91,7 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 0.25rem;
+  border-radius: var(--radius);
 }
 
 .skip-link {
@@ -148,13 +169,15 @@ a {
   gap: 0 1.25rem;
   overflow-x: auto;
   scrollbar-width: none;
+  font-family: var(--font-ui);
+  font-size: 1rem;
 }
 
 /* En pantallas estrechas el menú se desplaza: el borde derecho se difumina para indicarlo. */
 @media (max-width: 48rem) {
   .nav {
     mask-image: linear-gradient(to right, #000 85%, transparent);
-    padding-right: 2rem;
+    padding-right: 15%;
   }
 }
 
@@ -203,7 +226,7 @@ a {
 
 .footer {
   padding: 1.5rem 1rem;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
   text-align: center;
@@ -313,35 +336,41 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .card {
   display: block;
   height: 100%;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  padding: 0.9rem 1rem 1rem;
   color: var(--text);
   text-decoration: none;
-  transition:
-    transform 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
+  background: var(--line-soft) bottom / 100% 1px no-repeat;
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 8px 28px var(--glow);
+.card:hover,
+.card:focus-visible {
+  background:
+    var(--line-soft) bottom / 100% 1px no-repeat,
+    var(--lit);
 }
 
 .card-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
-  color: var(--accent);
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.card:hover .card-title,
+.card:focus-visible .card-title {
+  color: var(--accent-strong);
 }
 
 .card p {
@@ -352,9 +381,12 @@ a {
 /* ---------- Páginas ---------- */
 
 .page-title {
-  margin: 0.5rem 0 0.25rem;
+  align-self: stretch;
+  margin: 0.5rem 0 0.75rem;
+  padding-bottom: 0.75rem;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   color: var(--accent);
+  background: var(--line) bottom / 100% 1px no-repeat;
 }
 
 .page-lead {
@@ -364,7 +396,7 @@ a {
 
 .panel {
   padding: 1.25rem;
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -386,6 +418,11 @@ a {
   align-items: flex-start;
 }
 
+/* El aire entre elementos lo pone el gap: sin los márgenes propios del navegador. */
+:where(.stack) > :where(h3, h4, p) {
+  margin-block: 0;
+}
+
 .row {
   display: flex;
   gap: 0.75rem;
@@ -405,10 +442,57 @@ a {
   min-height: 2.75rem;
 }
 
-input[type="checkbox"] {
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--accent);
+/* Casilla-aro: marcar algo como hecho enciende un aro, como una gracia. Las de chips e interruptores van ocultas. */
+input[type="checkbox"]:where(:not(.chip input, .switch input)) {
+  appearance: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: radial-gradient(
+      circle,
+      var(--accent-strong) 0 28%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 45%,
+      transparent 70%
+    )
+    center / 0 0 no-repeat;
+  box-shadow: 0 0 0 0 var(--glow);
+  cursor: pointer;
+  /* Solo transiciones: así las ya marcadas no se animan al cargar la página. El halo crece y se asienta. */
+  transition:
+    border-color 0.2s var(--ease),
+    background-size 0.45s var(--ease),
+    box-shadow 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+/* El aro se enciende al pasar por él o por su fila (sobre la luz de la fila necesita el dorado para verse). */
+.node-row:hover input[type="checkbox"]:where(:not(:disabled)),
+input[type="checkbox"]:where(:not(.chip input, .switch input)):hover {
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:where(:not(.chip input, .switch input)):checked {
+  border-color: var(--accent);
+  background-size: 100% 100%;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Deducido de otra cosa marcada. */
+input[type="checkbox"]:where(:not(.chip input, .switch input)):disabled {
+  cursor: not-allowed;
+}
+
+input[type="checkbox"]:where(:not(.chip input, .switch input)):disabled:checked {
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"]:where(:not(.chip input, .switch input)) {
+    appearance: auto;
+  }
 }
 
 /* ---------- Controles ---------- */
@@ -417,47 +501,87 @@ button,
 .button,
 select {
   font: inherit;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.4;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 0.5rem 1rem;
   min-height: 2.75rem;
   cursor: pointer;
   text-decoration: none;
   transition:
-    transform 0.15s var(--ease),
     border-color 0.2s var(--ease),
     background-color 0.2s var(--ease);
 }
 
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-button:hover,
+button:hover:where(:not(:disabled)),
+button:focus-visible,
 .button:hover,
-select:hover {
+.button:focus-visible,
+.button:focus-within {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  background-image: var(--lit);
 }
 
-button:active,
-.button:active {
-  transform: translateY(1px);
+/* El input de fichero va oculto: el foco se ve en su etiqueta. */
+.button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* Flecha propia, hecha con dos gradientes. */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    right 1.05rem center,
+    right 0.7rem center,
+    left top;
+  background-size:
+    0.35rem 0.35rem,
+    0.35rem 0.35rem,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+
+select:hover,
+select:focus-visible {
+  border-color: var(--accent);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%), var(--lit);
 }
 
 .button-primary {
-  background: var(--accent);
+  background-color: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
 }
 
-.button-primary:hover {
-  background: var(--accent-strong);
+.button-primary:hover,
+.button-primary:focus-visible {
+  background-image: none;
+  background-color: var(--accent-strong);
   border-color: var(--accent-strong);
 }
 
@@ -506,11 +630,13 @@ button:active,
 }
 
 .faint {
-  color: color-mix(in srgb, var(--muted) 60%, transparent);
+  color: color-mix(in srgb, var(--muted) 90%, transparent);
 }
 
 input[type="search"] {
   font: inherit;
+  font-family: var(--font-ui);
+  font-size: 1rem;
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border-strong);
@@ -535,7 +661,7 @@ input[type="search"]:focus {
 }
 
 .link-button:hover {
-  transform: none;
+  background-image: none;
   color: var(--accent-strong);
 }
 
@@ -553,11 +679,12 @@ input[type="search"]:focus {
 
 .badge {
   display: inline-block;
-  padding: 0 0.45rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   line-height: 1.6;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--muted);
   vertical-align: middle;
 }
@@ -643,10 +770,8 @@ input[type="search"]:focus {
 
 .filter-label {
   padding: 0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -662,7 +787,7 @@ input[type="search"]:focus {
 
 .filter-hint {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
@@ -692,9 +817,9 @@ input[type="search"]:focus {
   min-height: 2.75rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface-2);
+  border-radius: var(--radius);
   color: var(--text);
+  font-family: var(--font-ui);
   font-size: 0.875rem;
   transition:
     border-color 0.15s var(--ease),
@@ -703,12 +828,14 @@ input[type="search"]:focus {
 
 .chip:hover span {
   border-color: var(--accent);
+  background-image: var(--lit);
 }
 
 .chip input:checked + span {
-  background: var(--accent);
   border-color: var(--accent);
-  color: var(--on-accent);
+  background-image: var(--lit);
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }
 
@@ -717,13 +844,19 @@ input[type="search"]:focus {
   outline-offset: 2px;
 }
 
-/* Punto de color delante de los tipos de daño y alteraciones. */
+/* Rombo de color delante de los tipos de daño y alteraciones. */
 .chip-dot span::before {
   content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
   background: var(--pill);
+  rotate: 45deg;
+}
+
+/* Capas del mapa: conservan el color de sus puntos; en claro, un contorno les da contraste. */
+:root[data-theme="light"] .chip-dot[style] span::before {
+  box-shadow: 0 0 0 1px var(--text);
 }
 
 /* Interruptor (checkbox con aspecto de botón deslizante). */
@@ -734,6 +867,7 @@ input[type="search"]:focus {
   gap: 0.6rem;
   min-height: 2.75rem;
   cursor: pointer;
+  font-family: var(--font-ui);
   font-size: 0.9rem;
 }
 
@@ -754,17 +888,18 @@ input[type="search"]:focus {
   width: 2.5rem;
   height: 1.4rem;
   margin-right: 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at 0.7rem 50%, var(--muted) 0.45rem, transparent 0.5rem), var(--surface-2);
-  transition: background 0.2s var(--ease);
+  background: linear-gradient(var(--muted), var(--muted)) 0.2rem center / 0.9rem 0.9rem no-repeat;
+  transition:
+    background-position 0.2s var(--ease),
+    background-color 0.2s var(--ease);
 }
 
 .switch input:checked + span::before {
   border-color: var(--accent);
-  background:
-    radial-gradient(circle at 1.8rem 50%, var(--on-accent) 0.45rem, transparent 0.5rem), var(--accent);
+  background: linear-gradient(var(--on-accent), var(--on-accent)) calc(100% - 0.2rem) center / 0.9rem 0.9rem
+    no-repeat var(--accent);
 }
 
 .switch input:focus-visible + span::before {
@@ -840,7 +975,7 @@ input[type="search"]:focus {
   min-width: 1.4rem;
   height: 1.4rem;
   padding: 0 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--accent);
   color: var(--on-accent);
   font-size: 0.8rem;
@@ -857,8 +992,12 @@ input[type="search"]:focus {
   justify-content: center;
   width: 100%;
   padding: 0.25rem;
-  border-radius: 0.5rem;
   font-weight: 600;
+}
+
+/* En la barra lateral, tres por fila para que cada letra mida al menos 44 px. */
+.filter-panel .chips:has(.chip-grade) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .sort-field {
@@ -866,6 +1005,7 @@ input[type="search"]:focus {
   align-items: center;
   gap: 0.5rem;
   color: var(--muted);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
 }
 
@@ -879,6 +1019,8 @@ input[type="search"]:focus {
 .results-count {
   margin: 0;
   color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -893,11 +1035,9 @@ input[type="search"]:focus {
 }
 
 .active-chip {
-  min-height: 2rem;
+  min-height: 2.75rem;
   padding: 0.15rem 0.7rem;
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: var(--accent);
   font-size: 0.85rem;
 }
 
@@ -915,36 +1055,59 @@ input[type="search"]:focus {
 /* Si la tabla no cabe, se desplaza en horizontal y aparece una sombra en el borde que tiene más contenido. */
 .table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   background:
-    linear-gradient(to right, var(--surface), transparent) left / 2rem 100% no-repeat local,
-    linear-gradient(to left, var(--surface), transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--bg) 50%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 50%, transparent) right / 2rem 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.45), transparent) left / 0.9rem 100% no-repeat
       scroll,
     radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.45), transparent) right / 0.9rem 100% no-repeat
-      scroll,
-    var(--surface);
+      scroll;
 }
 
-.weapon-table {
+.weapon-table,
+.catalog-table,
+.stat-table {
   width: 100%;
   border-collapse: collapse;
+  font-family: var(--font-ui);
   font-size: 0.95rem;
 }
 
+/* El filete se pinta en la fila entera, para que se desvanezca en los extremos de la fila y no de cada celda. */
+.weapon-table tr,
+.catalog-table tr,
+.stat-table tr {
+  background: var(--line-soft) bottom / 100% 1px no-repeat;
+}
+
+.weapon-table thead tr,
+.catalog-table thead tr,
+.stat-table thead tr {
+  background:
+    var(--line) bottom / 100% 1px no-repeat,
+    var(--bg);
+}
+
+.weapon-table thead th,
+.catalog-table thead th,
+.stat-table thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+
+.weapon-table tbody tr:hover,
+.weapon-table tbody tr:focus-within,
+.catalog-table tbody tr:hover,
+.catalog-table tbody tr:focus-within {
+  background:
+    var(--line-soft) bottom / 100% 1px no-repeat,
+    var(--lit);
+}
+
 .weapon-table thead th {
-  position: sticky;
-  top: 0;
   padding: 0.6rem 0.75rem;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   text-align: left;
-  border-bottom: 1px solid var(--border);
 }
 
 .weapon-table abbr {
@@ -954,27 +1117,29 @@ input[type="search"]:focus {
 
 .weapon-table td,
 .weapon-table tbody th {
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.75rem;
   vertical-align: middle;
   text-align: left;
   font-weight: normal;
 }
 
-.weapon-table tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.weapon-table tbody tr:hover {
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-}
-
 .cell-name a {
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-text);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
   text-decoration: none;
 }
 
-.cell-name a:hover {
+.weapon-table tbody tr:hover .cell-name a {
+  color: var(--accent-strong);
+}
+
+.cell-name a:focus-visible {
   text-decoration: underline;
 }
 
@@ -1004,47 +1169,49 @@ input[type="search"]:focus {
 }
 
 .grade {
-  display: inline-grid;
-  place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
+  display: inline-block;
+  min-width: 1rem;
   margin-left: 0.25rem;
-  border-radius: 0.3rem;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  border: 1px solid var(--border);
   color: var(--muted);
 }
 
 .grade-s,
 .grade-a {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-strong);
 }
 
 .grade-b,
 .grade-c {
-  border-color: var(--accent);
   color: var(--accent);
 }
 
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.3rem 0.8rem;
 }
 
 .pill {
   display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--pill) 55%, transparent);
-  background: color-mix(in srgb, var(--pill) 16%, transparent);
-  font-size: 0.8rem;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
   white-space: nowrap;
+}
+
+.pill::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pill);
+  rotate: 45deg;
 }
 
 .pill strong {
@@ -1068,7 +1235,7 @@ input[type="search"]:focus {
   --pill: #f0e2a8;
 }
 .pill-bleed {
-  --pill: #d1394a;
+  --pill: #e25263;
 }
 .pill-frost {
   --pill: #6fd0e8;
@@ -1089,11 +1256,41 @@ input[type="search"]:focus {
   --pill: #8a7aa0;
 }
 
-:root[data-theme="light"] .pill-holy {
-  --pill: #b8962e;
+:root[data-theme="light"] .pill-physical {
+  --pill: #756c55;
+}
+:root[data-theme="light"] .pill-magic {
+  --pill: #3966bd;
+}
+:root[data-theme="light"] .pill-fire {
+  --pill: #ac4d15;
 }
 :root[data-theme="light"] .pill-lightning {
-  --pill: #b59a10;
+  --pill: #7a6700;
+}
+:root[data-theme="light"] .pill-holy {
+  --pill: #7f6617;
+}
+:root[data-theme="light"] .pill-bleed {
+  --pill: #c02a3c;
+}
+:root[data-theme="light"] .pill-frost {
+  --pill: #17708a;
+}
+:root[data-theme="light"] .pill-poison {
+  --pill: #35761c;
+}
+:root[data-theme="light"] .pill-rot {
+  --pill: #b34f17;
+}
+:root[data-theme="light"] .pill-sleep {
+  --pill: #7a57c8;
+}
+:root[data-theme="light"] .pill-madness {
+  --pill: #945b00;
+}
+:root[data-theme="light"] .pill-death {
+  --pill: #6f5f86;
 }
 
 /* En el móvil: búsqueda arriba; debajo, «Filtres» y el orden lado a lado. */
@@ -1120,10 +1317,9 @@ input[type="search"]:focus {
   }
 }
 
-/* En el móvil cada fila es una tarjeta: nombre arriba, los cinco atributos en fila y luego daño y alteración. */
+/* En el móvil cada fila es una ficha: nombre arriba, los cinco atributos en fila y luego daño y alteración. */
 @media (max-width: 47.99rem) {
   .table-scroll {
-    border: 0;
     background: none;
   }
 
@@ -1145,10 +1341,7 @@ input[type="search"]:focus {
     grid-template-columns: repeat(5, 1fr);
     gap: 0.5rem 0.25rem;
     margin-bottom: 0.75rem;
-    padding: 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    padding: 0.75rem 0.25rem;
   }
 
   .weapon-table td,
@@ -1170,49 +1363,141 @@ input[type="search"]:focus {
   .cell-stat {
     width: auto;
     text-align: center;
-    padding: 0.35rem 0;
-    border-radius: 0.4rem;
-    background: var(--surface-2);
   }
 
   .weapon-table .cell-stat {
     text-align: center;
   }
 
-  .cell-stat::before {
+  .cell-stat::before,
+  .spell-table td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
     color: var(--muted);
+  }
+
+  /* Hechizos: nombre arriba y debajo dos columnas (tipo y requisitos, PF y espacios). */
+  .spell-table tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spell-table .cell-stat {
+    text-align: left;
+  }
+
+  .spell-table td {
+    white-space: normal;
   }
 }
 
 /* ---------- Ficha del arma ---------- */
 
-.catalog-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
 .catalog-table th,
-.catalog-table td {
+.catalog-table td,
+.stat-table th,
+.stat-table td {
   text-align: left;
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
-.catalog-table thead th {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
+.catalog-table tbody th,
+.stat-table tbody th {
+  font-weight: normal;
+}
+
+.stat-table th,
+.stat-table td {
+  padding-inline: 0.4rem;
+  text-align: center;
+}
+
+.stat-table tbody th {
+  padding-left: 0;
+  text-align: left;
+  color: var(--muted);
+}
+
+.stat-table .grade {
+  margin-left: 0;
+}
+
+/* La ficha ocupa todo el ancho; el enlace de vuelta conserva el suyo. */
+.catalog-item {
+  align-items: stretch;
+}
+
+.catalog-item > a {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Atributos y afinidades en dos columnas en pantallas anchas; «Dónde está», debajo y a todo el ancho. */
+.weapon-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.sheet-attrs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.sheet-affinities {
+  min-width: 0;
+}
+
+.sheet-affinities h3 {
+  margin-top: 0;
+}
+
+@media (min-width: 64rem) {
+  /* Con afinidades: atributos y «Dónde está» a la izquierda; la tabla larga, a la derecha. */
+  .weapon-sheet:has(.sheet-affinities) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .weapon-sheet:has(.sheet-affinities) .sheet-attrs {
+    grid-area: 1 / 1;
+  }
+
+  .weapon-sheet:has(.sheet-affinities) .sheet-place {
+    grid-area: 2 / 1;
+    min-width: 0;
+  }
+
+  .weapon-sheet:has(.sheet-affinities) .sheet-affinities {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .weapon-sheet:has(.sheet-affinities) .place {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Sin afinidades: una columna, con la tabla de atributos y los datos lado a lado. */
+  .weapon-sheet:not(:has(.sheet-affinities)) .sheet-attrs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 2.5rem;
+  }
+}
+
+.place-section {
+  align-items: stretch;
 }
 
 .catalog-facts {
   display: grid;
+  align-items: baseline;
   grid-template-columns: max-content 1fr;
   gap: 0.5rem 1rem;
   margin: 0;
@@ -1226,32 +1511,7 @@ input[type="search"]:focus {
   margin: 0;
 }
 
-/* ---------- Lista y ficha de hechizos ---------- */
-
-.catalog {
-  align-items: stretch;
-}
-
-.catalog-filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 0.75rem 1rem;
-  align-items: end;
-}
-
-.catalog-search {
-  grid-column: 1 / -1;
-}
-
-/* Listas de enlaces de una ficha (armas que potencian un hechizo). */
-.catalog-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  list-style: none;
-}
+/* ---------- Ficha de hechizos ---------- */
 
 .catalog-facts dd p {
   margin: 0;
@@ -1273,44 +1533,53 @@ input[type="search"]:focus {
 
 .item-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.25rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .item-card {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   height: 100%;
-  padding: 1rem 0.75rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  padding: 0.4rem;
   color: var(--text);
-  text-align: center;
   text-decoration: none;
-  transition:
-    transform 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
 }
 
-.item-card:hover {
-  transform: translateY(-2px);
+.item-card:hover,
+.item-card:focus-visible {
+  background: var(--lit);
+}
+
+.item-card:hover .item-card-media,
+.item-card:focus-visible .item-card-media {
   border-color: var(--accent);
-  box-shadow: 0 8px 24px var(--glow);
 }
 
+.item-card:hover .item-card-placeholder,
+.item-card:focus-visible .item-card-placeholder {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 10px var(--accent),
+    inset 0 0 8px var(--glow);
+}
+
+/* Hueco cuadrado, como una ranura del inventario, con un marco interior fino. */
 .item-card-media {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.35rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  outline: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  outline-offset: -4px;
 }
 
 .item-card-media img {
@@ -1340,13 +1609,24 @@ input[type="search"]:focus {
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
+.item-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .item-card-name {
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .item-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -1366,18 +1646,14 @@ input[type="search"]:focus {
   font-size: 1rem;
 }
 
-/* Etiqueta DLC en la esquina de la tarjeta. */
+/* Etiqueta DLC, en línea junto al dato. */
 .item-card-badge {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0 0.4rem;
+  padding: 0 0.3rem;
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 0.7rem;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.06em;
   color: var(--accent);
 }
 
@@ -1397,8 +1673,7 @@ input[type="search"]:focus {
   min-height: 2.75rem;
   padding: 0.25rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface-2);
+  border-radius: var(--radius);
   color: var(--muted);
 }
 
@@ -1406,7 +1681,7 @@ input[type="search"]:focus {
   width: 1.6rem;
   height: 1.6rem;
   padding: 0.3rem;
-  border-radius: 50%;
+  border-radius: var(--radius);
 }
 
 /* El modo actual queda resaltado en dorado. */
@@ -1424,6 +1699,15 @@ input[type="search"]:focus {
   gap: 1.25rem;
 }
 
+/* El gap de la columna se suma a los márgenes: se descuenta para dejar el mismo aire que en el resto. */
+.bosses-page > .page-title {
+  margin-bottom: -0.5rem;
+}
+
+.bosses-page > .page-lead {
+  margin-bottom: 0.25rem;
+}
+
 .bosses-progress {
   display: flex;
   flex-wrap: wrap;
@@ -1434,8 +1718,22 @@ input[type="search"]:focus {
 
 .bosses-progress progress {
   flex: 1 1 12rem;
-  height: 0.5rem;
-  accent-color: var(--accent);
+  height: 3px;
+  appearance: none;
+  border: 0;
+  background: var(--border);
+}
+
+.bosses-progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.bosses-progress progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.bosses-progress progress::-moz-progress-bar {
+  background: var(--accent);
 }
 
 .bosses-toolbar {
@@ -1452,7 +1750,7 @@ input[type="search"]:focus {
 .boss-region h3 {
   margin: 0.5rem 0 0.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--border);
+  background: var(--line-soft) right bottom / 200% 1px no-repeat;
 }
 
 .boss-zone h4 {
@@ -1462,40 +1760,39 @@ input[type="search"]:focus {
 
 .boss-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 48rem) {
+  .boss-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .boss-card {
   display: flex;
-  gap: 0.75rem;
-  padding: 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.9rem 0;
+  background: var(--line-soft) top / 100% 1px no-repeat;
 }
 
-.boss-card.is-defeated {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+.boss-card.is-defeated .boss-name {
+  color: var(--muted);
 }
 
+/* Zona pulsable de 44 px; el margen negativo centra el aro con la línea del nombre. */
 .boss-check {
+  flex: none;
   display: grid;
   place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  cursor: pointer;
-}
-
-.boss-check input {
-  width: 1.3rem;
-  height: 1.3rem;
-  margin: 0;
-  accent-color: var(--accent);
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -0.6rem;
   cursor: pointer;
 }
 
@@ -1512,7 +1809,16 @@ input[type="search"]:focus {
 }
 
 .boss-name {
-  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.boss-body > a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 2.75rem;
 }
 
 .boss-badges {
@@ -1530,7 +1836,7 @@ input[type="search"]:focus {
 .boss-requires,
 .boss-notes {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .condition ul {
@@ -1539,7 +1845,7 @@ input[type="search"]:focus {
 }
 
 .condition-mode {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
@@ -1578,6 +1884,35 @@ input[type="search"]:focus {
   min-height: 20rem;
 }
 
+/* Botones + y − de Leaflet con los colores del tema (la hoja de Leaflet se carga después: de ahí la especificidad). */
+.leaflet-container .leaflet-control-zoom.leaflet-bar {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.leaflet-container .leaflet-control-zoom.leaflet-bar a {
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  border-radius: 0;
+  border-bottom-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.leaflet-container .leaflet-control-zoom.leaflet-bar a:hover {
+  background: var(--surface-2);
+}
+
+.leaflet-container .leaflet-control-zoom.leaflet-bar a.leaflet-disabled {
+  color: var(--muted);
+}
+
+.leaflet-container .leaflet-tooltip {
+  font-family: var(--font-ui);
+}
+
 .map-side {
   min-width: 0;
 }
@@ -1603,21 +1938,28 @@ input[type="search"]:focus {
   min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
   border: 0;
-  border-bottom: 1px solid var(--border);
-  background: none;
+  background: var(--line-soft) bottom / 100% 1px no-repeat;
   color: var(--text);
-  font: inherit;
+  font-family: var(--font-text);
+  font-size: 1.1rem;
   text-align: left;
   cursor: pointer;
 }
 
 .map-list-item:hover,
 .map-list-item[aria-pressed="true"] {
-  background: var(--surface-2);
+  background:
+    var(--line-soft) bottom / 100% 1px no-repeat,
+    var(--lit);
+}
+
+.map-list-item[aria-pressed="true"] {
+  box-shadow: inset 2px 0 var(--accent);
 }
 
 .map-list-item .muted {
   margin-left: auto;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
 }
 
@@ -1633,6 +1975,23 @@ input[type="search"]:focus {
 @media (min-width: 64rem) {
   .map-layout {
     grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .game-map {
+    height: calc(100dvh - 12rem);
+  }
+
+  .map-side {
+    align-items: stretch;
+    max-height: max(20rem, calc(100dvh - 12rem));
+    overflow-y: auto;
+  }
+
+  .map-side .map-list {
+    flex-shrink: 0;
+    max-height: none;
+    overflow: visible;
   }
 }
 
@@ -1694,11 +2053,42 @@ input[type="search"]:focus {
   padding: 0;
 }
 
+/* Cerrado ocupa una sola línea. */
+.player-panel {
+  padding-block: 0;
+}
+
+.player-panel[open] {
+  padding-bottom: 1.25rem;
+}
+
 .player-panel summary {
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   cursor: pointer;
+  list-style: none;
+}
+
+.player-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Indicador de abierto/cerrado. */
+.player-panel summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s var(--ease);
+}
+
+.player-panel[open] summary::after {
+  rotate: 225deg;
 }
 
 .player-fields {
@@ -1716,6 +2106,17 @@ input[type="number"] {
   background: var(--surface-2);
   color: var(--text);
   font: inherit;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+}
+
+.progress-group h3 {
+  padding-bottom: 0.4rem;
+  background: var(--line-soft) right bottom / 200% 1px no-repeat;
+}
+
+.progress-group-head h3 {
+  flex: 1;
 }
 
 .progress-group-head {
@@ -1737,8 +2138,14 @@ input[type="number"] {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 0.75rem;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  background: var(--line-soft) bottom / 100% 1px no-repeat;
+}
+
+.node-row:hover {
+  background:
+    var(--line-soft) bottom / 100% 1px no-repeat,
+    var(--lit);
 }
 
 .node-check {
@@ -1756,8 +2163,8 @@ input[type="number"] {
 
 .node-why {
   grid-column: 1 / -1;
-  padding-left: 2rem;
-  font-size: 0.875rem;
+  padding-left: 2.25rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -1765,9 +2172,14 @@ input[type="number"] {
   margin: 0 0 0.35rem;
 }
 
-.status-completed,
-.status-available {
-  border-color: var(--accent);
+/* El estado es solo texto de color. */
+.node-status {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.node-status.status-available {
   color: var(--accent);
 }
 
@@ -1789,6 +2201,11 @@ input[type="number"] {
   padding: 0;
 }
 
+/* Listas y resumen, a todo el ancho de su columna. */
+.builds-page .stack {
+  align-items: stretch;
+}
+
 /* En una columna, el flex-basis del buscador sería su altura. */
 .builds-page .search-input {
   flex: none;
@@ -1808,13 +2225,42 @@ input[type="number"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0.5rem;
+  background: var(--line-soft) bottom / 100% 1px no-repeat;
+}
+
+.build-item:hover {
+  background:
+    var(--line-soft) bottom / 100% 1px no-repeat,
+    var(--lit);
+}
+
+.build-item > div:first-child {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.build-item > div:first-child > a,
+.build-item > div:first-child > strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.build-item > div:first-child > a {
+  min-height: 2.75rem;
+  color: var(--text);
+}
+
+.build-item:hover > div:first-child > a {
+  color: var(--accent-strong);
 }
 
 .build-item p {
   margin: 0.15rem 0 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .build-item-actions {
@@ -1834,15 +2280,25 @@ input[type="number"] {
 .build-stats li {
   display: flex;
   justify-content: space-between;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  align-items: baseline;
+  padding: 0.3rem 0.25rem;
   color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.build-stats strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text);
 }
 
 .build-stats .is-required {
-  border-color: var(--accent);
   color: var(--text);
+}
+
+.build-stats .is-required strong {
+  color: var(--accent-strong);
 }
 
 input[type="text"] {
@@ -1854,10 +2310,25 @@ input[type="text"] {
   background: var(--surface-2);
   color: var(--text);
   font: inherit;
+  font-family: var(--font-ui);
+  font-size: 1rem;
 }
 
 @media (min-width: 64rem) {
   .builds-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* La build propia queda fija al bajar, para ver el efecto de cada objeto que se añade. */
+  .builds-own {
+    position: sticky;
+    top: 7.5rem;
+    align-self: start;
+    max-height: calc(100dvh - 8.5rem);
+    overflow-y: auto;
+    /* Hueco para el contorno de foco (el desplazamiento propio lo recortaría), compensado fuera. */
+    padding: 0.35rem;
+    margin: -0.35rem;
+    scrollbar-width: thin;
   }
 }

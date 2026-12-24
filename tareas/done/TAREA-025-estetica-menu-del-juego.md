@@ -1,6 +1,6 @@
 # TAREA-025 · Estética de menú de Elden Ring
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-016
 
 ## Objetivo
@@ -95,8 +95,8 @@ Quita de `styles.css` lo que quede sin uso (compruébalo con grep en `src`). No 
 Los existentes en verde. Si cambia la salida de algún componente con test, actualizar el test sin rebajar lo que comprueba.
 
 ## Criterios de aceptación
-- [ ] Portada: el aro y su animación, idénticos.
-- [ ] Contraste AA en los dos temas (texto 4,5:1; bordes de controles 3:1).
-- [ ] Todo control mide al menos 44 px de zona pulsable y se ve el foco.
-- [ ] 390 px sin desplazamiento horizontal en ninguna sección.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Portada: el aro y su animación, idénticos.
+- [x] Contraste AA en los dos temas (texto 4,5:1; bordes de controles 3:1).
+- [x] Todo control mide al menos 44 px de zona pulsable y se ve el foco.
+- [x] 390 px sin desplazamiento horizontal en ninguna sección.
+- [x] `npm run check` y `npm run build` en verde.

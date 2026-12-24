@@ -1,24 +1,27 @@
 # yaml-language-server: $schema=../schemas/builds.schema.json
 # Builds predefinidas para empezar. Solo objetos del juego base que comparten atributos.
 - id: faith-lightning
-  name: { es: "Rayo de fe", en: "Faith Lightning" }
+  name: { ca: "Llamp de fe", es: "Rayo de fe", en: "Faith Lightning" }
   description:
+    ca: "Encanteris de llamp a distància i una alabarda, que admet afinitats de Fe, per a quan s'acosten."
     es: "Encantamientos de rayo a distancia y una alabarda, que admite afinidades de Fe, para cuando se acercan."
     en: "Ranged lightning incantations, plus a halberd (it takes Faith affinities) for when enemies get close."
   tags: [lightning, stat-fai]
   items: [gravel-stone-seal, lightning-spear, honed-bolt, electrify-armament, halberd]
 
 - id: dex-arcane-bleed
-  name: { es: "Sangrado DES/ARC", en: "DEX/ARC Bleed" }
+  name: { ca: "Sagnat DES/ARC", es: "Sangrado DES/ARC", en: "DEX/ARC Bleed" }
   description:
+    ca: "Cops ràpids que acumulen hemorràgia; l'Arcà augmenta l'acumulació."
     es: "Golpes rápidos que acumulan hemorragia; el Arcano aumenta la acumulación."
     en: "Fast hits that build up bleed; Arcane raises the buildup."
   tags: [bleed, stat-dex, stat-arc]
   items: [rivers-of-blood, reduvia, dragon-communion-seal, bloodflame-blade, swarm-of-flies]
 
 - id: ice-sorcerer
-  name: { es: "Hechicero de hielo", en: "Ice Sorcerer" }
+  name: { ca: "Fetiller de gel", es: "Hechicero de hielo", en: "Ice Sorcerer" }
   description:
+    ca: "Bruixeries que congelen i una espasa gran màgica que també acumula congelació."
     es: "Hechicerías que congelan y un espadón mágico que también acumula congelación."
     en: "Sorceries that inflict frostbite and a magic greatsword that builds it up too."
   tags: [frost, magic, stat-int]

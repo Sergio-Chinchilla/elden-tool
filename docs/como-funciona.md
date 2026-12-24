@@ -95,7 +95,7 @@ tests/                  Tests
    - `SaveProvider` (`App.tsx:37`, código en `src/state/SaveContext.tsx:21`): carga la partida. `initialSave` (`SaveContext.tsx:16-19`) lee `localStorage` con `loadFromStorage` (`src/storage/save.ts:53`) y la valida con `parseSave` (`save.ts:26`). Si no hay partida o no es válida, crea una vacía con `createEmptySave` (`save.ts:6`), con el idioma por defecto (catalán).
    - `LocalizedApp` (`App.tsx:44`) → `I18nProvider` (`App.tsx:47`, código en `src/i18n/index.tsx:16`) con el idioma de la partida. Además pone `<html lang="ca">` (`index.tsx:18`) para lectores de pantalla y buscadores.
 9. `HashRouter` + `Routes` (`App.tsx:50-63`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
-10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:51`); las de las secciones salen de la lista `SECTIONS` de `src/sections.ts` (`App.tsx:53`), la misma que usan el menú y las tarjetas de la portada. `src/components/Layout.tsx:12` pinta cabecera, menú (`NAV`, `Layout.tsx:6`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:47`), que es "aquí va la página de la ruta actual".
+10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:51`); las de las secciones salen de la lista `SECTIONS` de `src/sections.ts` (`App.tsx:53`), la misma que usan el menú y las tarjetas de la portada. `src/components/Layout.tsx:15` pinta cabecera, menú (`NAV`, `Layout.tsx:9`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:71`), que es "aquí va la página de la ruta actual".
 11. `src/pages/HomePage.tsx:6` usa `useGameData()` y pinta "Dades carregades: 5 nodes de progrés, 0 objectes" (`HomePage.tsx:18`) con `t("home.summary", { nodes, items })`.
 12. **Traducción**: `t` viene de `useI18n()` → `index.tsx:23` → `translate()` (`src/i18n/translate.ts:11`). Busca la clave en el idioma actual, si falta en catalán (`translate.ts:16`), y sustituye `{nodes}` por el número (`translate.ts:17`).
 
@@ -110,7 +110,7 @@ tests/                  Tests
 ## 7. Flujo D — Exportar e importar la partida
 
 - **Exportar**: `exportSave` (`SettingsPage.tsx:27`) convierte la partida a JSON, crea un enlace temporal y simula un clic para descargar `elden-tool-AAAA-MM-DD.json` (`exportFileName`, `save.ts:72`).
-- **Importar**: el `<input type="file">` (`SettingsPage.tsx:100`) llama a `importSave` (`SettingsPage.tsx:37`):
+- **Importar**: el `<input type="file">` (`SettingsPage.tsx:100-105`) llama a `importSave` (`SettingsPage.tsx:37`):
   1. Lee el fichero y lo interpreta como JSON (`SettingsPage.tsx:43`). Si no es JSON, muestra un error.
   2. `parseSave(raw, knownIds)` (`save.ts:26`) primero aplica las **migraciones** (`src/storage/migrations.ts:13`: si el fichero es de una versión antigua del formato, lo va convirtiendo versión a versión, `migrations.ts:17-20`) y después valida con Zod.
   3. Descarta los ids que ya no existen en los datos (`save.ts:33-36`), por ejemplo un boss renombrado, y devuelve cuántos ha descartado.
@@ -152,18 +152,18 @@ Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` 
 3. Al cambiar la URL, React vuelve a pintar `WeaponsPage`: `parseFilters` (`filter.ts:78`) lee la URL (`WeaponsPage.tsx:28`) y descarta cualquier valor desconocido.
 4. `applyFilters` (`filter.ts:163`, llamado en `WeaponsPage.tsx:29` dentro de `useMemo`) pasa cada objeto por `matchesFilters` (`filter.ts:144`). El escalado lo comprueba `matchesScaling` (`:138`) con `gradeAtLeast` (`:123`). La búsqueda de texto (`:147`) mira el nombre en el idioma actual, el inglés y el id, sin acentos ni mayúsculas.
 5. La tabla se vuelve a pintar con los resultados. Cada nombre es un `Link` a `/weapons/<id>` que guarda los filtros en `state` (`WeaponsPage.tsx:229`).
-6. `WeaponPage` (`src/pages/WeaponPage.tsx:9`) lee el `:id` con `useParams` (`:12`) y monta el enlace de vuelta con esos filtros (`:16`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:66`) traduciendo cada valor con `labelKey("boost", …)`.
+6. `WeaponPage` (`src/pages/WeaponPage.tsx:21`) lee el `:id` con `useParams` (`:24`) y monta el enlace de vuelta con esos filtros (`:28`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:104`) traduciendo cada valor con `labelKey("boost", …)`.
 
 ## 12. Flujo G — El mapa y «Dónde está»
 
-Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/build-data.ts:56` los junta en `public/data/map.<hash>.json`, aparte del resto para que solo se descarguen cuando hacen falta. El mapa lo dibuja **Leaflet**, una librería que trabaja por su cuenta, fuera de React: un `useRef` guarda el `<div>` donde pinta y varios `useEffect` le pasan los cambios.
+Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/build-data.ts:57` los junta en `public/data/map.<hash>.json`, aparte del resto para que solo se descarguen cuando hacen falta. El mapa lo dibuja **Leaflet**, una librería que trabaja por su cuenta, fuera de React: un `useRef` guarda el `<div>` donde pinta y varios `useEffect` le pasan los cambios.
 
 1. `src/App.tsx:22`: `lazy()` descarga el código del mapa solo al entrar en `#/map`.
 2. `src/pages/MapPage.tsx:31`: `useMapData()` llama a `loadMapData` (`src/data/loadMap.ts:17`), que descarga el fichero una sola vez.
 3. `MapPage.tsx:54` lee los filtros de la URL; `:58` crea los puntos con `buildPins` (`src/map/pins.ts:66`) y `:63` se queda con los visibles.
-4. `src/components/map/GameMap.tsx:33` crea el mapa; `:53` pone la imagen de fondo y `:67` dibuja los puntos.
-5. Al pulsar un punto (`GameMap.tsx:88`), `select` (`MapPage.tsx:79`) escribe `pin=…` en la URL; `GameMap.tsx:100` pone el anillo y centra el mapa.
-6. En la ficha de un arma (`src/pages/WeaponPage.tsx:88`) o hechizo (`SpellPage.tsx:62`), `ItemPlaces` busca el sitio, `describePlace` (`src/map/directions.ts:23`) escribe los pasos y `PlaceSnippet` pinta el fragmento de mapa.
+4. `src/components/map/GameMap.tsx:34` crea el mapa; `:55` pone la imagen de fondo y `:80` dibuja los puntos.
+5. Al pulsar un punto (`GameMap.tsx:88`), `select` (`MapPage.tsx:79`) escribe `pin=…` en la URL; `GameMap.tsx:104` pone el anillo y centra el mapa.
+6. En la ficha de un arma (`src/pages/WeaponPage.tsx:121`) o hechizo (`SpellPage.tsx:62`), `ItemPlaces` busca el sitio, `describePlace` (`src/map/directions.ts:23`) escribe los pasos y `PlaceSnippet` pinta el fragmento de mapa.
 
 ## 13. Flujo H — Marcar el progreso
 
@@ -178,7 +178,7 @@ La partida solo guarda lo que marcas tú. Todo lo demás se calcula cada vez.
 ## 14. Flujo I — Builds y enlace para compartir
 
 1. En `#/builds`, añadir o quitar un objeto llama a `change` (`src/pages/BuildsPage.tsx:51`), que guarda la build en la partida.
-2. `BuildsPage.tsx:253-254`: `minimumStats` (`src/builds/index.ts:53`) toma el mayor requisito de cada atributo y `rankClasses` (`:84`) calcula con qué clase se llega con menos nivel. Ejemplo: si la build pide INT 38 y el Astrólogo empieza en INT 16 a nivel 6, hay que subir 22 puntos.
+2. `BuildsPage.tsx:255-256`: `minimumStats` (`src/builds/index.ts:53`) toma el mayor requisito de cada atributo y `rankClasses` (`:84`) calcula con qué clase se llega con menos nivel. Ejemplo: si la build pide INT 38 y el Astrólogo empieza en INT 16 a nivel 6, hay que subir 22 puntos.
 3. «Compartir» (`BuildsPage.tsx:65-66`) mete la build en la URL con `encodeBuild` (`builds/index.ts:125`): JSON escrito en base64url, un alfabeto que cabe en un enlace.
 4. Al abrir el enlace, `BuildsPage.tsx:49` la lee con `decodeBuild` (`builds/index.ts:140`) y la enseña sin tocar la tuya hasta que pulses «Quedármela» (`:91`).
 

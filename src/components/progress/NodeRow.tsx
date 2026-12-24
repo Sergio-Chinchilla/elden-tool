@@ -32,7 +32,7 @@ export function NodeRow({ node, result, hidden, onToggle }: Props) {
         />
         <span>{name}</span>
       </label>
-      <span className={`badge status-${result.status}`}>
+      <span className={`node-status status-${result.status}`}>
         {t((deduced ? "progress.status.deduced" : `progress.status.${result.status}`) as MessageKey)}
       </span>
       {!hidden && (

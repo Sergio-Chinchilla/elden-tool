@@ -15,6 +15,7 @@ import {
   type DataManifest,
 } from "../src/model";
 import { autoTags } from "./lib/auto-tags";
+import { stripEditorNotes } from "./lib/editor-notes";
 import { loadCurated, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
 
 const curated = loadCurated();
@@ -63,7 +64,8 @@ mkdirSync(OUTPUT_DIR, { recursive: true });
 
 const files = {} as DataManifest["files"];
 for (const [name, list] of Object.entries(collections) as [keyof DataManifest["files"], unknown][]) {
-  const json = JSON.stringify(list);
+  // Los avisos «VERIFICAR» son para el editor: no se publican.
+  const json = JSON.stringify(stripEditorNotes(list));
   const hash = createHash("sha256").update(json).digest("hex").slice(0, 10);
   const fileName = `${name}.${hash}.json`;
   writeFileSync(join(OUTPUT_DIR, fileName), json);
