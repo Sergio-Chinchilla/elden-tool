@@ -520,7 +520,26 @@ const config = {
         ),
         dataFile("events", "Eventos del mundo", "evento", nodeFields("event", [])),
         dataFile("key-items", "Objetos clave", "objeto clave", nodeFields("key-item", [])),
-        dataFile("collectibles", "Coleccionables", "coleccionable", nodeFields("collectible", [], true)),
+        dataFile(
+          "collectibles",
+          "Coleccionables",
+          "coleccionable",
+          // Las semillas y lágrimas no están aquí: se importan (data/generated/collectibles.json).
+          nodeFields(
+            "collectible",
+            [
+              {
+                name: "amount",
+                label: "Cuántas da",
+                widget: "number",
+                value_type: "int",
+                min: 2,
+                required: false,
+              },
+            ],
+            true,
+          ),
+        ),
         dataFile(
           "quest-steps",
           "Pasos de misión",

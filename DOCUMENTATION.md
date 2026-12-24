@@ -49,6 +49,7 @@ elden-tool/
 │  │  ├─ sorceries.json
 │  │  ├─ incantations.json
 │  │  ├─ ashes-of-war.json
+│  │  ├─ collectibles.json      # Semillas y lágrimas (nodos de progreso)
 │  │  └─ calc-correct-graphs.json
 │  ├─ curated/                  # Editado a mano (YAML)
 │  │  ├─ regions.yaml
@@ -287,7 +288,87 @@ interface AvoidRule {
 
 ### 3.5 Coleccionables
 
-Semillas Doradas (30) y Lágrimas Sagradas (12) son nodos `kind: "collectible"` con la etiqueta `golden-seed` o `sacred-tear`, su zona y sus requisitos. No bloquean la historia; sirven para la ruta sugerida y el seguimiento.
+Las Semillas Doradas y las Lágrimas Sagradas son nodos `kind: "collectible"` con la etiqueta `golden-seed` o `sacred-tear`, su zona, su sitio (`place`) y, si la recogida da más de una, `amount`. No bloquean la historia; sirven para la ruta sugerida, el progreso y el mapa (capa «Mejoras»).
+
+No se escriben a mano: `npm run data:locations` (`scripts/lib/collectibles.ts`) los saca de `ItemLotParam_map`/`_enemy` (objetos 10010 y 10020) y escribe `data/generated/collectibles.json`. `loadProgress` (`scripts/lib/data.ts`) los une a `collectibles.yaml` antes de comprobar la integridad y compilar.
+
+- **Id:** `golden-seed-<lote>` / `sacred-tear-<lote>`. Cada fila tiene su bandera (`getItemFlagId`): no hay dos filas de semilla o lágrima con la misma, así que no hay recogidas duplicadas. Las filas que comparten bandera con ellas dan otros objetos en la misma recogida (recompensas de boss).
+- **Zona:** la del boss curado más cercano, corregida a mano (`ZONE_FIXES`) donde fallaba: fronteras, la academia y Farum Azula, que se dibuja encima de parte de los Picos de los gigantes.
+- **Nombre:** con la gracia más cercana; si se repite, con el rumbo y, si aun así se repite, numerado.
+
+#### Recuento
+
+| | Filas en el juego | Incluidas | Excluidas |
+| --- | --- | --- | --- |
+| Semillas Doradas | 44 (43 del mapa y 1 de enemigo) | 41 | 3 |
+| Lágrimas Sagradas | 13 | 12 | 1 |
+
+Las 41 semillas superan las 30 que hacen falta para llevar los frascos al máximo de cargas; las 12 lágrimas son justo las que hacen falta para +12. No hay filas del DLC. Tampoco está la semilla que se puede elegir como regalo inicial (no es un lote ni se recoge) y ninguna tienda las vende.
+
+| Excluido | Motivo | Estado |
+| --- | --- | --- |
+| Lote de enemigo 40 (semilla) | Sin bandera y sin ningún NPC que lo use | Descartado |
+| Lote 112200 (semilla, «Corpse - Unknown») | Sin posición en la fuente | Pendiente |
+| Lote 12015997 (semilla, Ainsel) | La fuente lo coloca encima del lote 11000990, en Leyndell: la posición no es fiable | Pendiente |
+| Lote 39200170 (lágrima, Precipicio en ruinas) | Sin posición; con las otras 12 ya salen las del juego | Pendiente |
+
+#### Incluidos
+
+| Id | Nombre | Zona | Notas |
+| --- | --- | --- | --- |
+| `golden-seed-10280` | Semilla Dorada · Cueva del Conocimiento | `limgrave-west` | Recompensa de boss: Espíritu del árbol ulcerado (Fringefolk Hero's Grave) |
+| `golden-seed-1046360100` | Semilla Dorada · Alrededores del Fuerte de Haight | `limgrave-east` |  |
+| `sacred-tear-1046380100` | Lágrima Sagrada · Tercera iglesia de Márika | `limgrave-east` |  |
+| `golden-seed-101910` | Semilla Dorada · Cabaña en Colina Tormentosa | `stormhill` | Regalo de Roderika; la fuente lo sitúa en otro mapa y se pone en la Cabaña en Colina Tormentosa (si se marcha, la semilla queda en la choza) |
+| `golden-seed-1041380100` | Semilla Dorada · al sur de Cabaña en Colina Tormentosa | `stormhill` |  |
+| `golden-seed-1044320020` | Semilla Dorada · Muralla del castillo de Morne | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1041330200` | Lágrima Sagrada · Cuarta iglesia de Márika | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1043350100` | Lágrima Sagrada · Iglesia de peregrinación | `weeping-peninsula-overworld` |  |
+| `sacred-tear-1044330100` | Lágrima Sagrada · Afueras de la aldea enfermada | `weeping-peninsula-overworld` |  |
+| `golden-seed-10000730` | Semilla Dorada · Celda recóndita | `stormveil-castle` |  |
+| `golden-seed-10001095` | Semilla Dorada · Torre de defensa | `stormveil-castle` |  |
+| `sacred-tear-1039390000` | Lágrima Sagrada · Acantilado frente al humedal | `liurnia-south` |  |
+| `golden-seed-14000990` | Semilla Dorada · Aula académica | `raya-lucaria-academy` |  |
+| `golden-seed-1035460100` | Semilla Dorada · Puente en arcos de la puerta este | `liurnia-east` |  |
+| `golden-seed-1036440300` | Semilla Dorada · Ruinas caídas del humedal | `liurnia-east` |  |
+| `golden-seed-1037500100` | Semilla Dorada · Aldea oculta en el desfiladero | `liurnia-east` |  |
+| `sacred-tear-1036490000` | Lágrima Sagrada · Iglesia de Bellum | `liurnia-east` |  |
+| `sacred-tear-1037490100` | Lágrima Sagrada · Iglesia de la Inhibición | `liurnia-east` |  |
+| `golden-seed-12010100` | Semilla Dorada · Cuenca de la cascada de Nokstella | `ainsel-river` |  |
+| `golden-seed-1035500300` | Semilla Dorada · Nivel superior de la mansión | `liurnia-west` |  |
+| `golden-seed-12020040` | Semilla Dorada · Bajo el pozo | `siofra-river` |  |
+| `golden-seed-1049370020` | Semilla Dorada · Ribera al sur del pantano de Aeonia | `caelid-south` |  |
+| `golden-seed-1050390100` | Semilla Dorada · Retaguardia de Sellia | `caelid-south` |  |
+| `golden-seed-20161` | Semilla Dorada · Catacumbas de los caídos en guerra | `caelid-south` | Recompensa de boss: Espíritu del árbol putrefacto (War-Dead Catacombs) (fila encadenada al lote 20160) |
+| `sacred-tear-1050380020` | Lágrima Sagrada · Iglesia de la Plaga | `caelid-south` |  |
+| `golden-seed-1051430020` | Semilla Dorada · Gran puente de Farum | `dragonbarrow` |  |
+| `golden-seed-1038510400` | Semilla Dorada · Colina frente al Árbol Áureo | `altus-plateau-overworld` |  |
+| `golden-seed-1039510400` | Semilla Dorada · Cruce de caminos de Altus | `altus-plateau-overworld` |  |
+| `golden-seed-1041540400` | Semilla Dorada · Desvío del camino de la iniquidad | `altus-plateau-overworld` |  |
+| `golden-seed-1042500020` | Semilla Dorada · Iglesia del Árbol Áureo pequeño | `altus-plateau-overworld` | Posición aproximada (centro de la casilla) |
+| `golden-seed-1042510400` | Semilla Dorada · Árbol fantasma del muro exterior (1) | `altus-plateau-overworld` |  |
+| `golden-seed-1042510410` | Semilla Dorada · Árbol fantasma del muro exterior (2) | `altus-plateau-overworld` |  |
+| `golden-seed-1042540400` | Semilla Dorada · Aldea del molinar | `altus-plateau-overworld` |  |
+| `golden-seed-1043520400` | Semilla Dorada · al sur de Muro exterior del campo de batalla (1) | `altus-plateau-overworld` |  |
+| `golden-seed-1043520410` | Semilla Dorada · al sur de Muro exterior del campo de batalla (2) | `altus-plateau-overworld` |  |
+| `sacred-tear-1039520400` | Lágrima Sagrada · Puente de la iniquidad | `altus-plateau-overworld` |  |
+| `sacred-tear-1040510400` | Lágrima Sagrada · Cruce de caminos de Altus | `altus-plateau-overworld` |  |
+| `golden-seed-1036540400` | Semilla Dorada · Camino de la iniquidad | `mt-gelmir` |  |
+| `golden-seed-1037530400` | Semilla Dorada · Hechicero primigenio Azur | `mt-gelmir` |  |
+| `golden-seed-11000990` | Semilla Dorada · Muralla oeste de la capital | `leyndell-royal-capital` |  |
+| `golden-seed-11001193` | Semilla Dorada · Mirador de la avenida | `leyndell-royal-capital` | Se pierde al quemar la capital |
+| `golden-seed-1049520800` | Semilla Dorada · Gran elevador de Rold | `forbidden-lands` |  |
+| `golden-seed-1052530800` | Semilla Dorada · Pie de la forja | `mountaintops-of-the-giants` |  |
+| `golden-seed-1052570800` | Semilla Dorada · Mirador de las ruinas de Valdeneva | `mountaintops-of-the-giants` |  |
+| `golden-seed-20180` | Semilla Dorada · Catacumbas de los Picos de los gigantes | `mountaintops-of-the-giants` | Recompensa de boss: Espíritu del árbol ulcerado (Giants' Mountaintop Catacombs) |
+| `sacred-tear-1051530800` | Lágrima Sagrada · Iglesia del Reposo | `mountaintops-of-the-giants` |  |
+| `sacred-tear-1054550800` | Lágrima Sagrada · Primera iglesia de Márika | `mountaintops-of-the-giants` |  |
+| `golden-seed-1048570800` | Semilla Dorada · Ordina, ciudad litúrgica | `consecrated-snowfield` |  |
+| `golden-seed-1049550800` | Semilla Dorada · Campo sacroníveo | `consecrated-snowfield` |  |
+| `golden-seed-12050010` | Semilla Dorada · Desfiladero hacia el templo | `mohgwyn-palace` | La fuente da dos posiciones (~130 m); se usa la primera |
+| `golden-seed-15001200` | Semilla Dorada · Sala de oración | `miquellas-haligtree` |  |
+| `golden-seed-13000980` | Semilla Dorada · Lateral del Gran Puente | `crumbling-farum-azula` |  |
+| `golden-seed-13000990` | Semilla Dorada · Altar del Templo del Dragón | `crumbling-farum-azula` |  |
 
 ### 3.6 Catálogo de objetos (builds)
 

@@ -1375,6 +1375,12 @@ collections:
                   - items.*.name.es
                   - items.*.id
                 required: true
+              - name: amount
+                label: Cuántas da
+                widget: number
+                value_type: int
+                min: 2
+                required: false
               - *a6
               - *a7
               - name: implies

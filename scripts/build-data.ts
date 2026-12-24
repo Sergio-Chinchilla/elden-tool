@@ -16,9 +16,9 @@ import {
 } from "../src/model";
 import { autoTags } from "./lib/auto-tags";
 import { stripEditorNotes } from "./lib/editor-notes";
-import { loadCurated, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
+import { loadProgress, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
 
-const curated = loadCurated();
+const curated = loadProgress();
 const generated = loadGenerated();
 const map = loadMap();
 const errors = [

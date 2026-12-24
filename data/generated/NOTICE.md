@@ -29,6 +29,10 @@ cenizas (`takesAsh`) es `EquipParamWeapon.gemMountType = 2`. Nombres: `GemName.f
 del DLC, en inglés de Smithbox). No se ha podido confirmar que Spinning Weapon se pueda poner en
 báculos, así que `canMountWep_Staff` no se importa.
 
+`collectibles.json` (41 Semillas Doradas y 12 Lágrimas Sagradas) sale de los mismos lotes y posiciones
+que las ubicaciones; la zona se calcula con los bosses de `data/curated`. Recuento y exclusiones en
+`DOCUMENTATION.md` §3.5.
+
 `graces.json`, `boss-markers.json`, `item-locations.json` y `map-tiles.json` se generan con
 `npm run data:locations` y `npm run data:tiles` a partir de
 https://github.com/EthanShoeDev/elden-ring-compass (commit 43ea226), combinado con los parámetros y

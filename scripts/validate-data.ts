@@ -5,10 +5,10 @@
 import { existsSync } from "node:fs";
 import { checkReachability } from "../src/engine/reachability";
 import { checkIntegrity, checkMapIntegrity, progressNodes } from "../src/model";
-import { loadCurated, loadGenerated, loadMap } from "./lib/data";
+import { loadProgress, loadGenerated, loadMap } from "./lib/data";
 import { collectImageUses } from "./lib/game-images";
 
-const curated = loadCurated();
+const curated = loadProgress();
 const generated = loadGenerated();
 const map = loadMap();
 const loadErrors = [...curated.errors, ...generated.errors, ...map.errors];

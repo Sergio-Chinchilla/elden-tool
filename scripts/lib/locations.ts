@@ -260,9 +260,12 @@ const MAX_PLACES = 6;
 const SAME_PLACE = 200;
 const SOURCE_ORDER: PlaceSource[] = ["pickup", "reward", "remembrance", "shop", "drop"];
 
-interface Spot extends MapPosition {
+export interface Spot extends MapPosition {
   dungeon?: string;
 }
+
+/** Gracia de referencia de un punto, con la distancia y el rumbo desde ella. */
+export type WithGrace = (p: Spot) => Pick<ItemPlace, "grace" | "distance" | "direction"> | undefined;
 
 export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
   const project = createProject(src.conv);
@@ -305,7 +308,7 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
   }
 
   /** Gracia de referencia: dentro de una mazmorra, la suya; fuera, la más cercana al aire libre. */
-  const withGrace = (p: Spot): Pick<ItemPlace, "grace" | "distance" | "direction"> | undefined => {
+  const withGrace: WithGrace = (p) => {
     const sameMap = graces.filter((g) => g.map === p.map);
     const preferred = sameMap.filter((g) => graceDungeon.get(g.id) === p.dungeon);
     const candidates = preferred.length > 0 ? preferred : sameMap;
@@ -474,5 +477,7 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
     bossMarkers: [...bosses.values()].sort(byId),
     locations,
     unknownSellers: [...unknownSellers].sort(),
+    locate,
+    withGrace,
   };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadCurated } from "../scripts/lib/data";
+import { loadProgress } from "../scripts/lib/data";
 import { planMark } from "../src/engine/mark";
 import { checkReachability, simulate } from "../src/engine/reachability";
 import { progressNodes, type Ending, type ProgressNode } from "../src/model";
@@ -86,7 +86,7 @@ describe("endingStatuses", () => {
   });
 
   it("con los datos reales siempre hay un próximo paso hasta completar cada final", () => {
-    const data = loadCurated().data;
+    const data = loadProgress().data;
     const list = progressNodes(data);
     for (const end of data.endings) {
       const check = (completed: readonly string[], level: number) => {
@@ -149,7 +149,7 @@ describe("finales y spoilers", () => {
 
 describe("checkReachability", () => {
   it("da por buenos los datos reales: a todo se llega y los seis finales se completan", () => {
-    const data = loadCurated().data;
+    const data = loadProgress().data;
     expect(data.endings).toHaveLength(6);
     expect(checkReachability(progressNodes(data), data.npcs, data.endings)).toEqual([]);
   });

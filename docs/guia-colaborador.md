@@ -85,7 +85,7 @@ El editor puede mostrar algunos botones en inglés (`Add` = añadir, `Save` = gu
 | **Bosses** | Jefes, con dónde están, si son obligatorios y si dan Recuerdo | Margit, Godrick |
 | **Eventos del mundo** | Cosas que cambian el mundo | Quemar el Árbol Áureo, Festival de Radahn |
 | **Objetos clave** | Objetos importantes para avanzar | Gran Runa de Godrick, Medallón de Dectus |
-| **Coleccionables** | Cosas que se recogen en un sitio concreto | Semillas Doradas, Lágrimas Sagradas |
+| **Coleccionables** | Cosas que se recogen en un sitio concreto | Las Semillas Doradas y las Lágrimas Sagradas se importan solas: no las añadas |
 | **Pasos de misión** | Cada cosa que hay que hacer en la misión de un NPC | "Hablar con Ranni en la Torre de Ranni" |
 | **NPC** | Personajes con misión, y la lista ordenada de sus pasos | Ranni, Blaidd |
 | **Finales** | Los finales del juego, qué hacer y qué evitar | La Era de las Estrellas |

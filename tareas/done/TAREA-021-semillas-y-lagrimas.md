@@ -1,6 +1,6 @@
 # TAREA-021 · Semillas Doradas y Lágrimas Sagradas
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-011, TAREA-017
 
 ## Objetivo
@@ -18,5 +18,5 @@ Las Semillas Doradas y las Lágrimas Sagradas del juego base se pueden marcar en
 
 ## Criterios de aceptación
 
-- [ ] El recuento está explicado en la documentación.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] El recuento está explicado en la documentación.
+- [x] `npm run check` y `npm run build` en verde.

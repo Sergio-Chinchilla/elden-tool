@@ -1,6 +1,6 @@
 /**
  * Importa las ubicaciones del mapa: gracias, bosses y dónde se consigue cada objeto del catálogo.
- * Escribe data/generated/graces.json, boss-markers.json e item-locations.json.
+ * Escribe data/generated/graces.json, boss-markers.json, item-locations.json y collectibles.json.
  *
  * Uso: npm run data:locations  (después de data:import, porque cruza con el catálogo)
  *   - Posiciones: elden-ring-compass, que las extrae de los ficheros del juego.
@@ -10,10 +10,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { BossMarkerSchema, GraceSchema, ItemLocationsSchema } from "../src/model";
+import { BossMarkerSchema, CollectibleSchema, GraceSchema, ItemLocationsSchema } from "../src/model";
 import { parseCsv } from "./lib/csv";
-import { GENERATED_DIR, ROOT, loadGenerated } from "./lib/data";
-import { convertLocations, parseCompassList } from "./lib/locations";
+import { convertCollectibles } from "./lib/collectibles";
+import { GENERATED_DIR, ROOT, loadCurated, loadGenerated } from "./lib/data";
+import { convertLocations, parseCompassList, type RawPlacement } from "./lib/locations";
 import type { Fmg } from "./lib/names";
 
 const COMPASS_COMMIT = "43ea2265e0fc4afdbba4443eb3c21d2eec8c0556";
@@ -75,15 +76,19 @@ async function main() {
   const [en, es] = await Promise.all([texts("engus"), texts("spaes")]);
   const pair = (table: string) => ({ en: en(table), es: es(table) });
 
+  const placements = await compass<RawPlacement>("placements");
+  const mapLots = await params("ItemLotParam_map");
+  const enemyLots = await params("ItemLotParam_enemy");
+
   const result = convertLocations(
     {
-      placements: await compass("placements"),
+      placements,
       markers: await compass("markers"),
       graces: await compass("graces"),
       bosses: await compass("bosses"),
       conv: await compass("world-map-legacy-conv"),
-      mapLots: await params("ItemLotParam_map"),
-      enemyLots: await params("ItemLotParam_enemy"),
+      mapLots,
+      enemyLots,
       shops: await params("ShopLineupParam"),
       npcs: await params("NpcParam"),
       weaponNames: namesById(await params("EquipParamWeapon")),
@@ -94,6 +99,22 @@ async function main() {
     },
     items,
   );
+
+  // Semillas y lágrimas: nodos de progreso, con la zona sacada de los datos curados.
+  const curated = loadCurated();
+  if (curated.errors.length > 0) throw new Error("data/curated no es válido: ejecuta npm run data:validate");
+  const seeds = convertCollectibles({
+    mapLots,
+    enemyLots,
+    placements,
+    locate: result.locate,
+    withGrace: result.withGrace,
+    graces: result.graces,
+    markers: result.bossMarkers,
+    bosses: curated.data.bosses,
+    zones: curated.data.zones,
+  });
+  z.array(CollectibleSchema).parse(seeds.collectibles);
 
   // Validar antes de escribir: si algo no cumple el esquema, no se toca data/generated.
   z.array(GraceSchema).parse(result.graces);
@@ -108,6 +129,7 @@ async function main() {
   write("graces", result.graces);
   write("boss-markers", result.bossMarkers);
   write("item-locations", result.locations);
+  write("collectibles", seeds.collectibles);
 
   const located = new Set(result.locations.map((l) => l.id));
   console.log(`✔ ${result.graces.length} gracias y ${result.bossMarkers.length} bosses con posición`);
@@ -117,6 +139,10 @@ async function main() {
     console.log(`✔ ${dlc}: ${all.length - missing.length} de ${all.length} objetos con ubicación`);
     if (missing.length > 0) console.log(`  sin ubicación: ${missing.map((i) => i.name.en).join(", ")}`);
   }
+  console.log(
+    `✔ ${seeds.collectibles.length} semillas y lágrimas (${seeds.excluded.length} lotes excluidos)`,
+  );
+  if (seeds.unknown.length > 0) console.log(`  lotes sin posición: ${seeds.unknown.join(", ")}`);
   if (result.unknownSellers.length > 0) {
     console.log(`  vendedores sin posición: ${result.unknownSellers.join(", ")}`);
   }

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { loadCurated } from "../scripts/lib/data";
+import { loadProgress } from "../scripts/lib/data";
 import { closeImplications, computeProgress, type PlayerState } from "../src/engine";
 import { planMark } from "../src/engine/mark";
 import { progressNodes, type Condition, type ProgressNode } from "../src/model";
 import { groupByRegion } from "../src/progress/groups";
 
-const data = loadCurated().data;
+const data = loadProgress().data;
 const nodes = progressNodes(data);
 const player: PlayerState = { completed: [], npcStates: {}, level: 1 };
 const plan = (id: string, chosen: string[] = [], completed: string[] = []) =>

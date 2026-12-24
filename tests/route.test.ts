@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadCurated } from "../scripts/lib/data";
+import { loadProgress } from "../scripts/lib/data";
 import { computeProgress } from "../src/engine";
 import { progressNodes, type ProgressNode } from "../src/model";
 import { MAX_LOCKED, levelGap, suggestRoute } from "../src/progress/route";
@@ -60,7 +60,7 @@ describe("suggestRoute", () => {
   });
 
   it("partida vacía empieza por limgrave-west", () => {
-    const data = loadCurated().data;
+    const data = loadProgress().data;
     const all = progressNodes(data);
     const progress = computeProgress(all, data.npcs, { completed: [], npcStates: {}, level: 1 });
     expect(suggestRoute(all, progress, 1).zones[0]!.zone.id).toBe("limgrave-west");

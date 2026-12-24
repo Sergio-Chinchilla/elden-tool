@@ -1,11 +1,20 @@
 /**
  * Qué puntos se ven en el mapa según los filtros. Funciones puras, sin React ni Leaflet.
  */
-import type { Boss, CatalogItem, ItemName, ItemPlace, MapData, MapId, PlaceSource } from "../model";
+import type {
+  Boss,
+  CatalogItem,
+  Collectible,
+  ItemName,
+  ItemPlace,
+  MapData,
+  MapId,
+  PlaceSource,
+} from "../model";
 import { MAP_IDS } from "../model";
 
 /** Capas que se pueden encender y apagar. */
-export const LAYERS = ["weapon", "shield", "catalyst", "spell", "ash", "boss", "grace"] as const;
+export const LAYERS = ["weapon", "shield", "catalyst", "spell", "ash", "upgrade", "boss", "grace"] as const;
 export type Layer = (typeof LAYERS)[number];
 
 export interface MapFilters {
@@ -39,15 +48,18 @@ export interface Pin {
   place?: ItemPlace;
   source?: PlaceSource;
   defeated?: boolean;
+  /** Semillas y lágrimas: ya recogida. */
+  collected?: boolean;
   /** Oculto por el modo sin spoilers: id que hay que revelar para ver el nombre. */
   hidden?: string;
 }
 
-/** Cambia por «???» el nombre de los pines de boss ocultos. `spoilerOf` dice qué id los oculta. */
+/** Cambia por «???» el nombre de los pines de progreso ocultos. `spoilerOf` dice qué id los oculta. */
 export function maskPins(pins: Pin[], spoilerOf: (pin: Pin) => string | undefined): Pin[] {
   return pins.map((pin) => {
     // Las gracias también: algunas se llaman como el boss que tienen al lado.
-    const hidden = pin.layer === "boss" || pin.layer === "grace" ? spoilerOf(pin) : undefined;
+    const progress = pin.layer === "boss" || pin.layer === "grace" || pin.layer === "upgrade";
+    const hidden = progress ? spoilerOf(pin) : undefined;
     return hidden ? { ...pin, name: { en: "???" }, hidden } : pin;
   });
 }
@@ -81,6 +93,7 @@ export function buildPins(
   items: CatalogItem[],
   bosses: Boss[],
   completed: ReadonlySet<string>,
+  collectibles: Collectible[] = [],
 ): Pin[] {
   const itemById = new Map(items.map((i) => [i.id, i]));
   const bossByMarker = new Map(bosses.filter((b) => b.marker).map((b) => [b.marker!, b]));
@@ -99,6 +112,12 @@ export function buildPins(
       y: m.y,
       ...(boss ? { defeated: completed.has(boss.id) } : {}),
     });
+  }
+  for (const { id, name, place } of collectibles) {
+    if (!place) continue;
+    const { map, x, y, source } = place;
+    const collected = completed.has(id);
+    pins.push({ key: id, layer: "upgrade", id, name, map, x, y, place, source, collected });
   }
   for (const { id, places } of data.itemLocations) {
     const item = itemById.get(id);
@@ -125,7 +144,7 @@ export function buildPins(
 export function matchesPin(pin: Pin, f: MapFilters): boolean {
   if (!f.layers.includes(pin.layer)) return false;
   if (!f.drops && pin.source === "drop") return false;
-  if (f.hideDefeated && pin.defeated) return false;
+  if (f.hideDefeated && (pin.defeated || pin.collected)) return false;
   if (f.q) {
     const q = normalize(f.q);
     // Lo oculto no se encuentra por su nombre ni por su id.

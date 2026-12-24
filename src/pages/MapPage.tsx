@@ -61,8 +61,9 @@ function MapExplorer({ data }: { data: MapData }) {
 
   const all = useMemo(() => {
     const bosses = nodes.filter(isBoss);
-    const curated = new Set(bosses.map((b) => b.id));
-    return maskPins(buildPins(data, items, bosses, completed), (pin) =>
+    const collectibles = nodes.filter((node) => node.kind === "collectible");
+    const curated = new Set([...bosses, ...collectibles].map((node) => node.id));
+    return maskPins(buildPins(data, items, bosses, completed, collectibles), (pin) =>
       curated.has(pin.id) ? (isHidden(pin.id) ? pin.id : undefined) : hiddenByName(pin.name.en),
     );
   }, [data, items, nodes, completed, isHidden, hiddenByName]);
@@ -137,7 +138,7 @@ function MapExplorer({ data }: { data: MapData }) {
             checked={filters.hideDefeated}
             onChange={(e) => set({ hideDefeated: e.target.checked })}
           />
-          <span>{t("bosses.hideDefeated")}</span>
+          <span>{t("map.hideDone")}</span>
         </label>
       </div>
 
@@ -232,7 +233,7 @@ function PinCard({
         </ol>
       )}
       {toReveal && <RevealButton ids={[toReveal]} />}
-      {pin.place && (
+      {pin.place && pin.layer !== "upgrade" && (
         <Link className="button" to={`/${section}/${pin.id}`}>
           {t("map.openItem")}
         </Link>
@@ -247,6 +248,17 @@ function PinCard({
             onChange={(e) => onDefeated(pin.id, e.target.checked)}
           />
           {t("bosses.defeated")}
+        </label>
+      )}
+      {pin.collected !== undefined && (
+        <label className="field-inline field">
+          <input
+            type="checkbox"
+            checked={pin.collected}
+            disabled={deducedFrom !== undefined}
+            onChange={(e) => onDefeated(pin.id, e.target.checked)}
+          />
+          {t("map.collected")}
         </label>
       )}
       {deducedFrom && <p className="muted">{t("progress.deducedFrom", { name: nameOf(deducedFrom) })}</p>}

@@ -597,6 +597,107 @@
       "kind": {
         "type": "string",
         "const": "collectible"
+      },
+      "place": {
+        "type": "object",
+        "properties": {
+          "map": {
+            "type": "string",
+            "enum": [
+              "surface",
+              "underground",
+              "shadow"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10496
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10496
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "pickup",
+              "reward",
+              "remembrance",
+              "shop",
+              "drop"
+            ]
+          },
+          "chance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "who": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ca": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "approx": {
+            "type": "boolean"
+          },
+          "indoors": {
+            "type": "boolean"
+          },
+          "grace": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "distance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "n",
+              "ne",
+              "e",
+              "se",
+              "s",
+              "sw",
+              "w",
+              "nw"
+            ]
+          }
+        },
+        "required": [
+          "map",
+          "x",
+          "y",
+          "source",
+          "grace",
+          "distance",
+          "direction"
+        ],
+        "additionalProperties": false
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 9007199254740991
       }
     },
     "required": [

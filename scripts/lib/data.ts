@@ -4,6 +4,7 @@ import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import {
   CURATED_COLLECTIONS,
+  CollectibleSchema,
   GENERATED_COLLECTIONS,
   type CuratedCollectionName,
   type CuratedData,
@@ -77,6 +78,20 @@ export function loadCurated(dir = CURATED_DIR): LoadResult<CuratedData> {
     data[name] = loadList(file, raw, schema, errors);
   }
   return { data: data as CuratedData, errors };
+}
+
+/**
+ * Los datos curados más los coleccionables importados (data/generated/collectibles.json, salida de
+ * import-locations): para la integridad y la web son nodos de progreso como los demás.
+ */
+export function loadProgress(dir = CURATED_DIR, generatedDir = GENERATED_DIR): LoadResult<CuratedData> {
+  const curated = loadCurated(dir);
+  const file = "generated/collectibles.json";
+  const path = join(generatedDir, "collectibles.json");
+  const raw: unknown = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
+  const imported = loadList(file, raw, CollectibleSchema, curated.errors);
+  curated.data.collectibles = [...curated.data.collectibles, ...imported];
+  return curated;
 }
 
 /** Lee data/generated/*.json (salida de scripts/import-catalog.ts). */

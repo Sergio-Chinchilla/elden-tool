@@ -232,3 +232,9 @@ Las dos pantallas no guardan nada: calculan a partir de la partida cada vez que 
 3. `#/ashes/<id>` → `AshPage`: datos, «Dónde está» (`ItemPlaces`) y los tipos de arma.
 4. En la ficha de un arma, el enlace «Cendres de guerra compatibles» abre la lista ya filtrada por su tipo.
 5. En Builds, cada arma compatible tiene un desplegable. `setAsh` (`src/pages/BuildsPage.tsx`) guarda la ceniza y propone su afinidad.
+
+## 19. Flujo N — Semillas y lágrimas
+
+1. `npm run data:locations`: `convertCollectibles` (`scripts/lib/collectibles.ts`) busca los lotes que dan una semilla o una lágrima, les pone posición, gracia y zona, y escribe `data/generated/collectibles.json`.
+2. `npm run data:build`: `loadProgress` (`scripts/lib/data.ts`) los junta con los nodos escritos a mano; a partir de aquí son nodos como los demás (Progreso, Ruta, guardado).
+3. `#/map`: `buildPins` (`src/map/pins.ts`) crea los puntos de la capa «Millores»; la tarjeta permite marcarlos como recogidos.

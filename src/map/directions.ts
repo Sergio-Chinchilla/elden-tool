@@ -11,7 +11,7 @@ export interface Instruction {
 }
 
 /** Por debajo de esto no tiene sentido dar un rumbo. */
-const NEXT_TO = 25;
+export const NEXT_TO = 25;
 
 export interface PlaceTexts {
   graceName: string;

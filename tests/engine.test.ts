@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadCurated } from "../scripts/lib/data";
+import { loadProgress } from "../scripts/lib/data";
 import { computeProgress, isSpoiler, reachedTier, type PlayerState } from "../src/engine";
 import { progressNodes, type Condition, type Npc, type ProgressNode } from "../src/model";
 
@@ -156,7 +156,7 @@ describe("modo sin spoilers", () => {
 });
 
 describe("datos reales", () => {
-  const { data } = loadCurated();
+  const { data } = loadProgress();
   it("la Gran Runa de Godrick deduce a Godrick, el castillo y a Margit", () => {
     const { nodes: r } = computeProgress(progressNodes(data), data.npcs, {
       completed: ["godricks-great-rune"],

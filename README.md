@@ -101,7 +101,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 | Catálogo de armas, escudos, hechizos y cenizas de guerra | ✅ Hecho |
 | Lista de bosses | ✅ Hecha: todo el juego base, con filtros por región, nivel y estado |
 | Mapa interactivo y «Dónde está» en cada ficha | ✅ Hecho |
-| Progreso | 🟡 Hecho; faltan datos de eventos, coleccionables y regiones |
+| Progreso | 🟡 Hecho; semillas y lágrimas incluidas; faltan datos de eventos y regiones |
 | Constructor de builds | ✅ Hecho |
 | Guardar, exportar e importar la partida | ✅ Hecho |
 | Ruta sugerida y «Se pierden» | ✅ Hecho, con aviso al marcar algo que cierra otra cosa |
