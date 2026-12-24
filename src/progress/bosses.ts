@@ -37,8 +37,16 @@ export function isBoss(node: ProgressNode): node is Boss {
   return node.kind === "boss";
 }
 
-export function matchesBoss(boss: Boss, f: BossFilters, completed: ReadonlySet<string>, language: Language) {
+export function matchesBoss(
+  boss: Boss,
+  f: BossFilters,
+  completed: ReadonlySet<string>,
+  language: Language,
+  hidden = false,
+) {
   if (f.q) {
+    // Un boss oculto por el modo sin spoilers no se puede encontrar por su nombre (ni por su id).
+    if (hidden) return false;
     const haystack = normalize(`${localize(boss.name, language)} ${boss.name.en} ${boss.id}`);
     if (!haystack.includes(normalize(f.q))) return false;
   }
@@ -58,6 +66,7 @@ export function groupBosses(
   f: BossFilters,
   completed: ReadonlySet<string>,
   language: Language,
+  isHidden: (id: string) => boolean = () => false,
 ): RegionGroup[] {
   const zones = new Map(nodes.filter((n): n is Zone => n.kind === "zone").map((z) => [z.id, z]));
   const regionById = new Map(regions.map((r) => [r.id, r]));
@@ -67,7 +76,7 @@ export function groupBosses(
 
   const byRegion = new Map<string, Map<string, Boss[]>>();
   for (const boss of nodes.filter(isBoss)) {
-    if (!matchesBoss(boss, f, completed, language)) continue;
+    if (!matchesBoss(boss, f, completed, language, isHidden(boss.id))) continue;
     const zone = zones.get(boss.zone ?? "");
     const regionId = boss.region ?? zone?.region ?? "";
     const zoneMap = byRegion.get(regionId) ?? new Map<string, Boss[]>();

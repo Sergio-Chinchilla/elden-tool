@@ -3,8 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { ConditionView } from "../components/ConditionView";
 import { GameImage } from "../components/GameImage";
-import { useNameOf } from "../hooks/useNameOf";
 import { useProgress } from "../hooks/useProgress";
+import { useSpoilers } from "../hooks/useSpoilers";
 import { useI18n } from "../i18n";
 import {
   BOSS_SCOPES,
@@ -14,9 +14,9 @@ import {
   type BossFilters,
   type BossScope,
 } from "../progress/bosses";
-import { describeCondition } from "../progress/describe";
 import { useGameData } from "../state/GameDataContext";
 import { useMark } from "../state/MarkContext";
+import { RevealButton } from "../components/RevealButton";
 
 /** Lee los filtros de la URL (?q=…&scope=mandatory&hideDefeated=1). */
 function parseFilters(params: URLSearchParams): BossFilters {
@@ -43,13 +43,12 @@ export function BossesPage() {
   const { requestToggle } = useMark();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseFilters(params), [params]);
+  const { isHidden, nameOf } = useSpoilers();
   const groups = useMemo(
-    () => groupBosses(nodes, regions, filters, completed, language),
-    [nodes, regions, filters, completed, language],
+    () => groupBosses(nodes, regions, filters, completed, language, isHidden),
+    [nodes, regions, filters, completed, language, isHidden],
   );
   const progress = bossProgress(nodes, completed);
-
-  const nameOf = useNameOf();
 
   const set = (next: Partial<BossFilters>) => setParams(toParams({ ...filters, ...next }), { replace: true });
 
@@ -99,7 +98,7 @@ export function BossesPage() {
             {zones.map(({ zone, bosses }) => (
               <section key={zone?.id ?? "?"} className="boss-zone">
                 <h4>
-                  {zone ? l(zone.name) : t("bosses.noZone")}
+                  {zone ? nameOf(zone.id) : t("bosses.noZone")}
                   {zone && (
                     <span className="muted">
                       {" · "}
@@ -110,7 +109,8 @@ export function BossesPage() {
                 <ul className="boss-list">
                   {bosses.map((boss) => {
                     const defeated = completed.has(boss.id);
-                    const name = l(boss.name);
+                    const hidden = isHidden(boss.id);
+                    const name = nameOf(boss.id);
                     return (
                       <li key={boss.id} className={`boss-card${defeated ? " is-defeated" : ""}`}>
                         <label className="boss-check">
@@ -126,7 +126,9 @@ export function BossesPage() {
                         <div className="boss-body">
                           <div className="boss-head">
                             <strong className="boss-name">{name}</strong>
-                            {name !== boss.name.en && <span className="muted">{boss.name.en}</span>}
+                            {!hidden && name !== boss.name.en && (
+                              <span className="muted">{boss.name.en}</span>
+                            )}
                           </div>
                           <p className="boss-badges">
                             <span className="badge">
@@ -142,20 +144,21 @@ export function BossesPage() {
                             {boss.dlc === "sote" && <span className="badge">{t("catalog.dlcBadge")}</span>}
                             {defeated && <span className="badge badge-accent">{t("bosses.defeated")}</span>}
                           </p>
-                          {boss.requires && (
+                          {hidden && <RevealButton ids={[boss.id]} />}
+                          {!hidden && boss.requires && (
                             <div className="boss-requires">
                               <span className="muted">{t("bosses.requires")}</span>
-                              <ConditionView condition={describeCondition(boss.requires, nameOf)} />
+                              <ConditionView condition={boss.requires} />
                             </div>
                           )}
-                          {boss.notes && <p className="boss-notes">{l(boss.notes)}</p>}
-                          {boss.wikiUrl && (
+                          {!hidden && boss.notes && <p className="boss-notes">{l(boss.notes)}</p>}
+                          {!hidden && boss.wikiUrl && (
                             <a href={boss.wikiUrl} target="_blank" rel="noreferrer">
                               {t("bosses.wiki")}
                             </a>
                           )}
                         </div>
-                        <GameImage image={boss.image} className="game-slot-md" />
+                        <GameImage image={hidden ? undefined : boss.image} className="game-slot-md" />
                       </li>
                     );
                   })}

@@ -3,8 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { GameMap } from "../components/map/GameMap";
 import { useMapData } from "../hooks/useMapData";
-import { useNameOf } from "../hooks/useNameOf";
 import { useProgress } from "../hooks/useProgress";
+import { useSpoilers } from "../hooks/useSpoilers";
 import { useI18n, type MessageKey } from "../i18n";
 import { describePlace } from "../map/directions";
 import { LAYER_COLORS } from "../map/leaflet";
@@ -13,6 +13,7 @@ import {
   buildPins,
   countByMap,
   mapFiltersToParams,
+  maskPins,
   matchesPin,
   parseMapFilters,
   type Layer,
@@ -23,6 +24,7 @@ import { MAP_IDS, type MapData } from "../model";
 import { isBoss } from "../progress/bosses";
 import { useGameData } from "../state/GameDataContext";
 import { useMark } from "../state/MarkContext";
+import { RevealButton } from "../components/RevealButton";
 
 /** La lista de resultados no pasa de aquí: para más, se filtra o se usa el mapa. */
 const MAX_LIST = 60;
@@ -52,14 +54,18 @@ function MapExplorer({ data }: { data: MapData }) {
   const { items, nodes } = useGameData();
   const { progress, done: completed } = useProgress();
   const { requestToggle } = useMark();
+  const { isHidden, hiddenByName } = useSpoilers();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseMapFilters(params), [params]);
   const pinKey = params.get("pin");
 
-  const all = useMemo(
-    () => buildPins(data, items, nodes.filter(isBoss), completed),
-    [data, items, nodes, completed],
-  );
+  const all = useMemo(() => {
+    const bosses = nodes.filter(isBoss);
+    const curated = new Set(bosses.map((b) => b.id));
+    return maskPins(buildPins(data, items, bosses, completed), (pin) =>
+      curated.has(pin.id) ? (isHidden(pin.id) ? pin.id : undefined) : hiddenByName(pin.name.en),
+    );
+  }, [data, items, nodes, completed, isHidden, hiddenByName]);
   const counts = useMemo(() => countByMap(all, filters), [all, filters]);
   const selected = useMemo(() => all.find((p) => p.key === pinKey), [all, pinKey]);
   const visible = useMemo(
@@ -200,14 +206,17 @@ function PinCard({
   onDefeated: (id: string, defeated: boolean) => void;
 }) {
   const { t, n } = useI18n();
-  const nameOf = useNameOf();
+  const { nameOf, hiddenByName } = useSpoilers();
+  // Quién da el objeto puede ser un boss o NPC que todavía no se quiere ver.
+  const hiddenWho = pin.place?.who && hiddenByName(pin.place.who.en);
+  const toReveal = pin.hidden ?? hiddenWho;
   const grace = pin.place && data.graces.find((g) => g.id === pin.place!.grace);
   const steps =
     pin.place && grace
       ? describePlace(pin.place, {
           graceName: n(grace.name),
           directionName: t(`direction.${pin.place.direction}` as MessageKey),
-          whoName: pin.place.who && n(pin.place.who),
+          whoName: hiddenWho ? "???" : pin.place.who && n(pin.place.who),
         })
       : [];
   const section = pin.layer === "spell" ? "spells" : "weapons";
@@ -222,6 +231,7 @@ function PinCard({
           ))}
         </ol>
       )}
+      {toReveal && <RevealButton ids={[toReveal]} />}
       {pin.place && (
         <Link className="button" to={`/${section}/${pin.id}`}>
           {t("map.openItem")}

@@ -528,7 +528,7 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/settings` | Idioma (catalán, español, inglés), modo sin spoilers, exportar/importar |
 
 - Diseño *mobile first*, tema oscuro y claro, accesible (contraste AA, navegación por teclado).
-- **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???".
+- **Modo sin spoilers**: los nodos `locked` con `spoilerTier` mayor que el progreso actual se muestran como "???", igual que los NPC de nivel superior sin ningún paso hecho (y sus pasos). Lo mismo en Progreso, Bosses, Mapa, «Dónde está» y el aviso de requisitos (`src/progress/spoilers.ts`), con un botón para revelar; lo revelado no se guarda. Las gracias y los objetos no tienen nivel de spoiler y no se ocultan.
 - Imágenes del juego: solo desde `public/media/game/`, con el interruptor `GAME_IMAGES_ENABLED`. Iconos de interfaz propios o de una librería libre.
 - Los vídeos se enlazan, no se incrustan, para no cargar YouTube por defecto.
 

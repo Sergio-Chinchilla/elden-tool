@@ -104,7 +104,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 | Constructor de builds | 🟡 Hecho; faltan las cenizas de guerra |
 | Guardar, exportar e importar la partida | ✅ Hecho |
 | Ruta sugerida, «Se pierden» y guía de finales | ⬜ Pendiente |
-| Modo sin spoilers | 🟡 Solo en «Progreso» |
+| Modo sin spoilers | ✅ |
 
 ## Hoja de ruta
 

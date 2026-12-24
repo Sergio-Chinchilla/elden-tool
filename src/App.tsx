@@ -18,6 +18,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { GameDataContext } from "./state/GameDataContext";
 import { MarkProvider } from "./state/MarkContext";
 import { SaveProvider, useSave } from "./state/SaveContext";
+import { SpoilerProvider } from "./state/SpoilerContext";
 
 /** El mapa lleva Leaflet: se descarga solo al entrar en él. */
 const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.MapPage })));
@@ -71,28 +72,30 @@ function LocalizedApp() {
   const { save } = useSave();
   return (
     <I18nProvider language={save.settings.language}>
-      <MarkProvider>
-        <HashRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<HomePage />} />
-              {SECTIONS.map(({ path, titleKey, descriptionKey }) => (
-                <Route
-                  key={path}
-                  path={path}
-                  element={
-                    PAGES[path] ?? <PlaceholderPage titleKey={titleKey} descriptionKey={descriptionKey} />
-                  }
-                />
-              ))}
-              <Route path="weapons/:id" element={<WeaponPage />} />
-              <Route path="spells/:id" element={<SpellPage />} />
-              <Route path="settings" element={<SettingsPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Route>
-          </Routes>
-        </HashRouter>
-      </MarkProvider>
+      <SpoilerProvider>
+        <MarkProvider>
+          <HashRouter>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<HomePage />} />
+                {SECTIONS.map(({ path, titleKey, descriptionKey }) => (
+                  <Route
+                    key={path}
+                    path={path}
+                    element={
+                      PAGES[path] ?? <PlaceholderPage titleKey={titleKey} descriptionKey={descriptionKey} />
+                    }
+                  />
+                ))}
+                <Route path="weapons/:id" element={<WeaponPage />} />
+                <Route path="spells/:id" element={<SpellPage />} />
+                <Route path="settings" element={<SettingsPage />} />
+                <Route path="*" element={<HomePage />} />
+              </Route>
+            </Routes>
+          </HashRouter>
+        </MarkProvider>
+      </SpoilerProvider>
     </I18nProvider>
   );
 }

@@ -4,8 +4,8 @@ import { ChoiceChips } from "../components/ChoiceChips";
 import { CollapsibleGroup } from "../components/progress/CollapsibleGroup";
 import { NodeRow } from "../components/progress/NodeRow";
 import { PlayerPanel } from "../components/progress/PlayerPanel";
-import { isSpoiler } from "../engine";
 import { useProgress } from "../hooks/useProgress";
+import { useSpoilers } from "../hooks/useSpoilers";
 import { useI18n, type MessageKey } from "../i18n";
 import { NPC_STATES, type NpcState } from "../model";
 import {
@@ -20,7 +20,7 @@ import {
 import { readOpen, writeOpen } from "../progress/openGroups";
 import { useGameData } from "../state/GameDataContext";
 import { useMark } from "../state/MarkContext";
-import { useSave } from "../state/SaveContext";
+import { RevealButton } from "../components/RevealButton";
 
 const oneOf = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
   values.find((v) => v === value) ?? fallback;
@@ -28,8 +28,8 @@ const oneOf = <T extends string>(values: readonly T[], value: string | null, fal
 export function ProgressPage() {
   const { t, l } = useI18n();
   const { nodes, regions, npcs } = useGameData();
-  const { save } = useSave();
-  const { progress, tier, setNpcState } = useProgress();
+  const { isHidden, nameOf } = useSpoilers();
+  const { progress, setNpcState } = useProgress();
   const { requestToggle } = useMark();
   const [params, setParams] = useSearchParams();
   const tab = oneOf<ProgressTab>(PROGRESS_TABS, params.get("tab"), "zone");
@@ -42,15 +42,8 @@ export function ProgressPage() {
     () => groupByRegion(nodes, regions, progress, tab, status),
     [nodes, regions, progress, tab, status],
   );
-  const hidden = (id: string) => save.settings.spoilerMode && isSpoiler(byId.get(id)!, progress, tier);
   const row = (id: string) => (
-    <NodeRow
-      key={id}
-      node={byId.get(id)!}
-      result={progress.nodes.get(id)!}
-      hidden={hidden(id)}
-      onToggle={requestToggle}
-    />
+    <NodeRow key={id} node={byId.get(id)!} result={progress.nodes.get(id)!} onToggle={requestToggle} />
   );
   const visible = (id: string) => status === "all" || progress.nodes.get(id)?.status === status;
   const quests = npcs.filter((npc) => npc.questSteps.some(visible));
@@ -121,15 +114,16 @@ export function ProgressPage() {
             return (
               <CollapsibleGroup
                 key={npc.id}
-                title={l(npc.name)}
+                title={nameOf(npc.id)}
                 done={count.done}
                 total={count.total}
                 note={state === "alive" ? undefined : t(`progress.npc.${state}` as MessageKey)}
                 open={isOpen(npc.id)}
                 onChange={(open) => setOpen([npc.id], open)}
               >
+                {isHidden(npc.id) && <RevealButton ids={[npc.id]} />}
                 <label className="field-inline field npc-state">
-                  <span className="visually-hidden">{t("progress.npcState", { name: l(npc.name) })}</span>
+                  <span className="visually-hidden">{t("progress.npcState", { name: nameOf(npc.id) })}</span>
                   <select value={state} onChange={(e) => setNpcState(npc.id, e.target.value as NpcState)}>
                     {NPC_STATES.map((s) => (
                       <option key={s} value={s}>

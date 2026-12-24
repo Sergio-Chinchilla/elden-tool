@@ -409,5 +409,7 @@
   "mark.acceptOne": "Marca només aquest",
   "mark.cancel": "Cancel·la",
   "progress.expandAll": "Desplega-ho tot",
-  "progress.collapseAll": "Plega-ho tot"
+  "progress.collapseAll": "Plega-ho tot",
+  "spoiler.show": "Mostra",
+  "spoiler.showNames": "Mostra els noms"
 }

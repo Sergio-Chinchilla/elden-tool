@@ -409,5 +409,7 @@
   "mark.acceptOne": "Tick only this one",
   "mark.cancel": "Cancel",
   "progress.expandAll": "Expand all",
-  "progress.collapseAll": "Collapse all"
+  "progress.collapseAll": "Collapse all",
+  "spoiler.show": "Show",
+  "spoiler.showNames": "Show the names"
 }

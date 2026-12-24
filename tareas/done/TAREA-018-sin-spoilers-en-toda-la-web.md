@@ -1,6 +1,6 @@
 # TAREA-018 · Sin spoilers en toda la web
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-014, TAREA-027
 
 ## Objetivo
@@ -27,6 +27,6 @@ Función pura que decide lo oculto (nodo, NPC, revelado, modo apagado) y la bús
 
 ## Criterios de aceptación
 
-- [ ] Con el modo encendido y una partida vacía, ningún nombre con `spoilerTier` mayor que 0 aparece en Bosses, Mapa, Progreso ni en el aviso (tampoco en atributos `aria-label` o `title`).
-- [ ] Con el modo apagado no cambia nada respecto a antes.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Con el modo encendido y una partida vacía, ningún nombre bloqueado con `spoilerTier` mayor que el alcanzado aparece en Bosses, Mapa, Progreso ni en el aviso (tampoco en atributos `aria-label` o `title`).
+- [x] Con el modo apagado no cambia nada respecto a antes.
+- [x] `npm run check` y `npm run build` en verde.

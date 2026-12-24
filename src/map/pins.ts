@@ -39,6 +39,17 @@ export interface Pin {
   place?: ItemPlace;
   source?: PlaceSource;
   defeated?: boolean;
+  /** Oculto por el modo sin spoilers: id que hay que revelar para ver el nombre. */
+  hidden?: string;
+}
+
+/** Cambia por «???» el nombre de los pines de boss ocultos. `spoilerOf` dice qué id los oculta. */
+export function maskPins(pins: Pin[], spoilerOf: (pin: Pin) => string | undefined): Pin[] {
+  return pins.map((pin) => {
+    // Las gracias también: algunas se llaman como el boss que tienen al lado.
+    const hidden = pin.layer === "boss" || pin.layer === "grace" ? spoilerOf(pin) : undefined;
+    return hidden ? { ...pin, name: { en: "???" }, hidden } : pin;
+  });
 }
 
 export function layerOf(item: CatalogItem): Layer | undefined {
@@ -115,7 +126,8 @@ export function matchesPin(pin: Pin, f: MapFilters): boolean {
   if (f.hideDefeated && pin.defeated) return false;
   if (f.q) {
     const q = normalize(f.q);
-    const texts = [pin.name.en, pin.name.es ?? "", pin.name.ca ?? "", pin.id];
+    // Lo oculto no se encuentra por su nombre ni por su id.
+    const texts = pin.hidden ? [] : [pin.name.en, pin.name.es ?? "", pin.name.ca ?? "", pin.id];
     if (!texts.some((t) => normalize(t).includes(q))) return false;
   }
   return true;

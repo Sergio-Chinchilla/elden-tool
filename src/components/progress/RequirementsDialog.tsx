@@ -1,11 +1,8 @@
 import { useEffect, useRef } from "react";
-import { isSpoiler } from "../../engine";
 import type { MarkPlan } from "../../engine/mark";
-import { useNameOf } from "../../hooks/useNameOf";
-import { useProgress } from "../../hooks/useProgress";
+import { useSpoilers } from "../../hooks/useSpoilers";
 import { useI18n } from "../../i18n";
-import { useGameData } from "../../state/GameDataContext";
-import { useSave } from "../../state/SaveContext";
+import { RevealButton } from "../RevealButton";
 
 interface Props {
   /** Nodo que se quiere marcar; undefined si no hay nada pendiente. */
@@ -20,10 +17,7 @@ interface Props {
 /** Aviso antes de marcar algo que arrastra otros nodos. <dialog> nativo: atrapa el foco y Escape lo cierra. */
 export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCancel }: Props) {
   const { t } = useI18n();
-  const { nodes } = useGameData();
-  const { save } = useSave();
-  const { progress, tier } = useProgress();
-  const nameOf = useNameOf();
+  const { isHidden, nameOf: name } = useSpoilers();
   const ref = useRef<HTMLDialogElement>(null);
   const open = plan !== null;
 
@@ -35,10 +29,12 @@ export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCan
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const name = (nodeId: string) => {
-    const node = nodes.find((n) => n.id === nodeId);
-    return node && save.settings.spoilerMode && isSpoiler(node, progress, tier) ? "???" : nameOf(nodeId);
-  };
+  // Todo lo que nombra el aviso: nadie debería aceptar una lista a ciegas.
+  const listed =
+    plan && id
+      ? [id, ...plan.added, ...plan.choices.flatMap((c) => [c.node, ...c.options.flatMap((o) => o.ids)])]
+      : [];
+  const hidden = listed.filter(isHidden);
   const alone = plan !== null && plan.added.length === 0 && plan.mark.length === 1;
 
   return (
@@ -47,6 +43,11 @@ export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCan
         <>
           <div className="mark-body">
             <h3 id="mark-title">{name(id)}</h3>
+            {hidden.length > 0 && (
+              <div>
+                <RevealButton ids={hidden} all />
+              </div>
+            )}
             {plan.choices.map((choice) => (
               <div key={choice.key}>
                 <fieldset>

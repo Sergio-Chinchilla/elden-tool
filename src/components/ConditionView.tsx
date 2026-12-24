@@ -1,11 +1,19 @@
+import { useSpoilers } from "../hooks/useSpoilers";
 import { useI18n } from "../i18n";
-import { isGroup, type DescribedCondition } from "../progress/describe";
+import type { Condition } from "../model";
+import { describeCondition, isGroup, type DescribedCondition } from "../progress/describe";
 
 /**
  * Muestra una condición como lista: «Cal complir-les totes» / «N'hi ha prou amb una»
  * y debajo cada comprobación («Margit derrotat»). Los subgrupos se anidan.
+ * Los nombres que el modo sin spoilers oculta salen como «???».
  */
-export function ConditionView({ condition }: { condition: DescribedCondition }) {
+export function ConditionView({ condition }: { condition: Condition }) {
+  const { nameOf } = useSpoilers();
+  return <ConditionList condition={describeCondition(condition, nameOf)} />;
+}
+
+function ConditionList({ condition }: { condition: DescribedCondition }) {
   const { t } = useI18n();
   return (
     <div className="condition">
@@ -14,7 +22,7 @@ export function ConditionView({ condition }: { condition: DescribedCondition }) 
       )}
       <ul>
         {condition.items.map((item, i) => (
-          <li key={i}>{isGroup(item) ? <ConditionView condition={item} /> : t(item.key, item.params)}</li>
+          <li key={i}>{isGroup(item) ? <ConditionList condition={item} /> : t(item.key, item.params)}</li>
         ))}
       </ul>
     </div>
