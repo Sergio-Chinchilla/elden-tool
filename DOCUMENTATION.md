@@ -398,7 +398,8 @@ El motor devuelve también el **motivo** (`explain`): qué parte de la condició
 
 ### 4.4 Ruta sugerida y próximos bosses
 
-- **Ruta:** zonas `available` ordenadas por distancia entre el nivel del jugador y `recommendedLevel`, priorizando las que contienen bosses obligatorios o coleccionables pendientes.
+- **Ruta:** zonas `available` (más las ya alcanzadas con algo pendiente) ordenadas por distancia entre el nivel del jugador y `recommendedLevel`, priorizando las que contienen bosses obligatorios o coleccionables pendientes (`src/progress/route.ts`).
+- **Se pierden:** cada comprobación de `lostIf`/`failsIf` es un desencadenante; las de un grupo `all` van juntas (`src/progress/missables.ts`). `planMark` avisa de lo que se perdería (`loses`).
 - **Próximos bosses:** bosses `available`, con filtros (obligatorio, región, nivel, estado).
 
 ### 4.5 Guía de finales

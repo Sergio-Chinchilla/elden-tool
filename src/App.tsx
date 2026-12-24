@@ -12,6 +12,8 @@ import { WeaponPage } from "./pages/WeaponPage";
 import { WeaponsPage } from "./pages/WeaponsPage";
 import { BuildsPage } from "./pages/BuildsPage";
 import { HomePage } from "./pages/HomePage";
+import { MissablesPage } from "./pages/MissablesPage";
+import { RoutePage } from "./pages/RoutePage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { SECTIONS } from "./sections";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -26,7 +28,9 @@ const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.M
 /** Secciones ya implementadas; el resto muestra «En construcción». */
 const PAGES: Record<string, ReactElement> = {
   progress: <ProgressPage />,
+  route: <RoutePage />,
   bosses: <BossesPage />,
+  missables: <MissablesPage />,
   map: (
     <Suspense fallback={null}>
       <MapPage />

@@ -9,10 +9,12 @@ interface Props {
   node: ProgressNode;
   result: NodeResult;
   onToggle: (id: string, done: boolean) => void;
+  /** Texto de la casilla en lugar del nombre; el nombre queda en su aria-label. */
+  label?: string;
 }
 
 /** Una línea de «Progreso»: casilla, nombre, estado y el motivo si está bloqueado o perdido. */
-export function NodeRow({ node, result, onToggle }: Props) {
+export function NodeRow({ node, result, onToggle, label }: Props) {
   const { t, l } = useI18n();
   const { isHidden, nameOf } = useSpoilers();
   const hidden = isHidden(node.id);
@@ -28,8 +30,9 @@ export function NodeRow({ node, result, onToggle }: Props) {
           // Lo deducido no se puede desmarcar aquí: hay que desmarcar aquello de lo que se deduce.
           disabled={deduced}
           onChange={(e) => onToggle(node.id, e.target.checked)}
+          aria-label={label && `${label}: ${name}`}
         />
-        <span>{name}</span>
+        <span>{label ?? name}</span>
       </label>
       <span className={`node-status status-${result.status}`}>
         {t((deduced ? "progress.status.deduced" : `progress.status.${result.status}`) as MessageKey)}

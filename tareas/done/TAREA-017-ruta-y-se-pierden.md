@@ -1,6 +1,6 @@
 # TAREA-017 · Ruta y «Es perden»
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-018, TAREA-023
 
 ## Objetivo
@@ -25,6 +25,6 @@ Orden de la ruta en varios niveles, zona sin nada pendiente, bloqueadas con moti
 
 ## Criterios de aceptación
 
-- [ ] Partida vacía: la ruta empieza por Necrolimbo Oeste.
-- [ ] Ninguna de las dos secciones dice ya «En construcción».
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Partida vacía: la ruta empieza por Necrolimbo Oeste.
+- [x] Ninguna de las dos secciones dice ya «En construcción».
+- [x] `npm run check` y `npm run build` en verde.

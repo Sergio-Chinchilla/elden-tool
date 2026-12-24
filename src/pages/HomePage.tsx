@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HomeSummary } from "../components/HomeSummary";
 import { useI18n } from "../i18n";
 import { SECTIONS } from "../sections";
 import { useGameData } from "../state/GameDataContext";
@@ -26,6 +27,8 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+
+      <HomeSummary />
 
       <section aria-labelledby="sections-title">
         <h2 id="sections-title" className="section-title">

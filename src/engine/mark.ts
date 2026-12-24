@@ -3,7 +3,7 @@
  * Código puro: no cambia la partida, solo lo calcula (lo pinta RequirementsDialog).
  */
 import { requiredIds, type Condition, type Npc, type ProgressNode } from "../model";
-import { conditionHolds, evaluate, type PlayerState } from ".";
+import { computeProgress, conditionHolds, evaluate, type PlayerState } from ".";
 
 export interface MarkOption {
   key: string;
@@ -23,6 +23,8 @@ export interface MarkPlan {
   /** Nodos que quedarían completados de rebote (sin el marcado ni lo elegido). */
   added: string[];
   choices: MarkChoice[];
+  /** Nodos pendientes que dejarían de poder hacerse. */
+  loses: string[];
   /** Ids que hay que guardar: el marcado y los de las opciones elegidas. */
   mark: string[];
   needsConfirm: boolean;
@@ -80,11 +82,18 @@ export function planMark(
     for (const x of extra) mark.add(x);
   }
 
-  const final = evaluate(nodes, npcs, { ...player, completed: [...player.completed, ...mark] }).done;
+  const after = { ...player, completed: [...player.completed, ...mark] };
+  const final = evaluate(nodes, npcs, after).done;
   const added = [...final.keys()].filter((n) => !before.has(n) && !mark.has(n));
+  const was = computeProgress(nodes, npcs, player).nodes;
+  const loses = [...computeProgress(nodes, npcs, after).nodes]
+    .filter(([n, r]) => r.status === "lost" && ["available", "locked"].includes(was.get(n)!.status))
+    .map(([n]) => n);
   const own = requiredIds(byId.get(id)?.requires);
   // Que solo se deduzca la zona donde está (la de un boss, por ejemplo) no merece un aviso.
   const needsConfirm =
-    choices.length > 0 || added.some((n) => own.includes(n) || byId.get(n)!.kind !== "zone");
-  return { added, choices, mark: [...mark], needsConfirm };
+    choices.length > 0 ||
+    loses.length > 0 ||
+    added.some((n) => own.includes(n) || byId.get(n)!.kind !== "zone");
+  return { added, choices, loses, mark: [...mark], needsConfirm };
 }
