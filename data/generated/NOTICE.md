@@ -23,6 +23,12 @@ requisitos, PF, huecos y familia (`groups`, por `subCategory1/2`). Nombres: `Goo
 (inglés y español del juego base; los del DLC, en inglés de Smithbox). La lista coincide con las
 categorías Sorceries (84) e Incantations (129) de eldenring.wiki.gg.
 
+`ashes-of-war.json` (116 cenizas de guerra) sale de `EquipParamGem.csv` y `SwordArtsParam.csv` (mismo
+commit 14f0744): afinidad (`defaultWepAttr`), PF y tipos de arma (`canMountWep_*`). Qué armas admiten
+cenizas (`takesAsh`) es `EquipParamWeapon.gemMountType = 2`. Nombres: `GemName.fmg` (juego base; los
+del DLC, en inglés de Smithbox). No se ha podido confirmar que Spinning Weapon se pueda poner en
+báculos, así que `canMountWep_Staff` no se importa.
+
 `graces.json`, `boss-markers.json`, `item-locations.json` y `map-tiles.json` se generan con
 `npm run data:locations` y `npm run data:tiles` a partir de
 https://github.com/EthanShoeDev/elden-ring-compass (commit 43ea226), combinado con los parámetros y

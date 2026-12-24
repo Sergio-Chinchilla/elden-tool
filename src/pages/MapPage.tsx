@@ -219,7 +219,7 @@ function PinCard({
           whoName: hiddenWho ? "???" : pin.place.who && n(pin.place.who),
         })
       : [];
-  const section = pin.layer === "spell" ? "spells" : "weapons";
+  const section = pin.layer === "spell" ? "spells" : pin.layer === "ash" ? "ashes" : "weapons";
   return (
     <article className="panel stack">
       <h3 className="map-card-title">{n(pin.name)}</h3>

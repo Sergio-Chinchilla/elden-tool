@@ -13,6 +13,12 @@ export const migrations: Record<number, Migration> = {
     schemaVersion: 2,
     build: { name: "", twoHanded: false, ...(save.build as Record<string, unknown> | undefined) },
   }),
+  // 2 → 3: cada arma de la build puede llevar una ceniza de guerra.
+  2: (save) => ({
+    ...save,
+    schemaVersion: 3,
+    build: { ashes: {}, ...(save.build as Record<string, unknown> | undefined) },
+  }),
 };
 
 export function migrate(raw: unknown): unknown {

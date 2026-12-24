@@ -4,6 +4,8 @@ import { loadGameData, type GameData } from "./data/load";
 import { I18nProvider, translate } from "./i18n";
 import { DEFAULT_LANGUAGE } from "./model";
 import { Layout } from "./components/Layout";
+import { AshPage } from "./pages/AshPage";
+import { AshesPage } from "./pages/AshesPage";
 import { BossesPage } from "./pages/BossesPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { SpellPage } from "./pages/SpellPage";
@@ -40,6 +42,7 @@ const PAGES: Record<string, ReactElement> = {
   ),
   weapons: <WeaponsPage />,
   spells: <SpellsPage />,
+  ashes: <AshesPage />,
   builds: <BuildsPage />,
 };
 
@@ -95,6 +98,7 @@ function LocalizedApp() {
                 ))}
                 <Route path="weapons/:id" element={<WeaponPage />} />
                 <Route path="spells/:id" element={<SpellPage />} />
+                <Route path="ashes/:id" element={<AshPage />} />
                 <Route path="settings" element={<SettingsPage />} />
                 <Route path="*" element={<HomePage />} />
               </Route>

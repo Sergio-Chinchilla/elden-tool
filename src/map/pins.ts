@@ -5,7 +5,7 @@ import type { Boss, CatalogItem, ItemName, ItemPlace, MapData, MapId, PlaceSourc
 import { MAP_IDS } from "../model";
 
 /** Capas que se pueden encender y apagar. */
-export const LAYERS = ["weapon", "shield", "catalyst", "spell", "boss", "grace"] as const;
+export const LAYERS = ["weapon", "shield", "catalyst", "spell", "ash", "boss", "grace"] as const;
 export type Layer = (typeof LAYERS)[number];
 
 export interface MapFilters {
@@ -61,6 +61,8 @@ export function layerOf(item: CatalogItem): Layer | undefined {
     case "sorcery":
     case "incantation":
       return "spell";
+    case "ash-of-war":
+      return "ash";
     default:
       return undefined;
   }

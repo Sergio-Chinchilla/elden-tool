@@ -1,6 +1,6 @@
 # TAREA-019 · Cenizas de guerra
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-015, TAREA-013
 
 ## Objetivo
@@ -22,5 +22,5 @@ Conversor, compatibilidad arma–ceniza, migración, enlace antiguo y nuevo, y u
 
 ## Criterios de aceptación
 
-- [ ] Ningún id del catálogo cambia ni choca (si coincide con otro, sufijo `-ash-of-war`).
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Ningún id del catálogo cambia ni choca (si coincide con otro, sufijo `-ash-of-war`).
+- [x] `npm run check` y `npm run build` en verde.

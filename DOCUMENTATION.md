@@ -43,7 +43,7 @@ elden-tool/
 ├─ .github/ISSUE_TEMPLATE/      # Formulario de petición de retirada de contenido
 ├─ .claude/                     # Equipo de agentes (sección 12)
 ├─ data/
-│  ├─ generated/                # Armas y escudos importados (no se edita a mano)
+│  ├─ generated/                # Catálogo y mapa importados (no se edita a mano)
 │  │  ├─ weapons.json
 │  │  ├─ shields.json
 │  │  ├─ sorceries.json
@@ -314,10 +314,14 @@ interface CatalogItem {
   baseDamage?: Partial<Record<"physical" | "magic" | "fire" | "lightning" | "holy", number>>;
   statusBuildup?: Partial<Record<"bleed" | "frost" | "poison" | "rot" | "sleep" | "madness" | "death", number>>;
   boosts?: BoostedSpells[];                 // hechizos que potencia: "full-moon-sorcery"…
-  // Hechizos
+  // Hechizos (fpCost también en las cenizas de guerra)
   groups?: BoostedSpells[];                 // familia: la potencian las armas con ese valor en boosts
   fpCost?: number;
   slots?: number;
+  // Cenizas de guerra
+  affinity?: Affinity;                      // la que propone la ceniza
+  mountsOn?: string[];                      // subtypes de arma en los que se puede poner
+  takesAsh?: boolean;                       // en armas y escudos: admiten ceniza
   // Datos curados
   tags: Id[];
   acquisition: Acquisition;
@@ -353,6 +357,8 @@ El nombre de los objetos usa `ItemName`: el inglés es obligatorio (la fuente so
 `boosts` dice qué familia de hechizos potencia un catalizador (p. ej. el Cetro regio cariano, la hechicería de la luna llena). Sale de `EquipParamWeapon` (columnas `spEffectMsgId0-2`, que eligen la línea de «efecto» del menú del juego) y lo cruza `scripts/lib/boosts.ts`; los textos están en `data/i18n` con la clave `catalog.boost.<valor>`. En español son los del juego (`WeaponEffect.fmg`), salvo los 4 del DLC, que el volcado no trae: están traducidos a mano y hay que verificarlos. La acumulación de alteraciones no se repite aquí: ya está en `statusBuildup`.
 
 Hechicerías y encantamientos (`sorceries.json`, `incantations.json`) salen de `EquipParamGoods` + `Magic` (`scripts/lib/spells.ts`). `groups` es la familia del hechizo según `Magic.subCategory1/2`; la tabla subcategoría → familia (`GROUP_BY_SUBCATEGORY` en `scripts/lib/boosts.ts`) sale de la cadena del juego arma → `residentSpEffectId` → `SpEffectParam.magicSubCategoryChange1`. Un arma potencia un hechizo si comparten valor entre `boosts` y `groups` (`src/catalog/spells.ts`): la ficha del arma lista los hechizos debajo de cada efecto y la del hechizo, las armas que lo potencian. Si el id de un hechizo coincide con el de un arma, se le añade el tipo (`beast-claw-incantation`).
+
+Las cenizas de guerra (`ashes-of-war.json`) salen de `EquipParamGem` + `SwordArtsParam` (`scripts/lib/ashes.ts`). Un arma admite una ceniza si `takesAsh` (`EquipParamWeapon.gemMountType = 2`: quedan fuera las somber y algunas de forja normal con habilidad fija) y su `subtype` está en `mountsOn` (`canMount` en `src/catalog/ashes.ts`). Las armas en pareja y los arcos admiten ceniza aunque no cambien de afinidad. `fpCost` es el coste de L2; en posturas y disparos (L2 = 0), el del ataque que la sigue. El nombre va sin el prefijo «Ash of War:» y, si el id ya existe, lleva el sufijo `-ash-of-war`.
 
 Las etiquetas *progress* (`great-rune`, `remembrance`, `golden-seed`…) solo se usan en nodos de progresión; las demás, solo en el catálogo. Etiquetas *mechanic* se pueden derivar en parte automáticamente (daño elemental y acumulación de estados de los datos generados). Las *theme* se asignan siempre a mano.
 
@@ -453,7 +459,7 @@ Se implementa la fórmula del juego con los parámetros de la fuente de datos ge
 
 ### 5.5 Compartir
 
-La build se serializa (nombre, ids, afinidades, clase y «a dos manos») en JSON con claves cortas, codificado en base64url, en la URL: `/#/builds?b=…`.
+La build se serializa (nombre, ids, afinidades, cenizas de guerra, clase y «a dos manos») en JSON con claves cortas, codificado en base64url, en la URL: `/#/builds?b=…`.
 
 ---
 
@@ -463,7 +469,7 @@ La build se serializa (nombre, ids, afinidades, clase y «a dos manos») en JSON
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "app": "elden-tool",
   "dataVersion": "1.0.0",
   "updatedAt": "2026-11-19T15:00:00+01:00",
@@ -476,7 +482,7 @@ La build se serializa (nombre, ids, afinidades, clase y «a dos manos») en JSON
   "completed": ["margit", "godrick", "rennala", "erdtree-burned"],
   "npcStates": { "ranni": "alive", "fia": "quest-failed" },
   "targetEnding": "age-of-stars",
-  "build": { "name": "", "items": ["meteorite-staff", "rock-sling"], "affinities": {}, "twoHanded": false },
+  "build": { "name": "", "items": ["meteorite-staff", "rock-sling"], "affinities": {}, "ashes": {}, "twoHanded": false },
   "settings": { "spoilerMode": true, "language": "ca" }
 }
 ```
@@ -499,7 +505,7 @@ Solo se guardan los nodos marcados por el usuario; los deducidos se recalculan a
 ## 7. Fuentes de datos y pipeline
 
 1. `npm run data:import` descarga el fichero de Elden Ring Weapon Calculator fijado a un commit (copia en `data/raw/`).
-2. `scripts/import-catalog.ts` lo convierte con `scripts/lib/regulation.ts`, añade los nombres oficiales en español (`scripts/lib/names.ts`) y los hechizos que potencia cada catalizador (`scripts/lib/boosts.ts`), lo valida y escribe `data/generated/weapons.json` y `shields.json`. Hechizos y cenizas de guerra: fuente pendiente.
+2. `scripts/import-catalog.ts` lo convierte con `scripts/lib/regulation.ts`, añade los nombres oficiales en español (`scripts/lib/names.ts`) y los hechizos que potencia cada catalizador (`scripts/lib/boosts.ts`), lo valida y escribe `data/generated/weapons.json` y `shields.json`. Los hechizos (`scripts/lib/spells.ts`) y las cenizas de guerra (`scripts/lib/ashes.ts`) salen de los parámetros del juego.
 3. Los datos curados se escriben a mano en `data/curated/*.yaml`, usando como referencia la [Elden Ring Wiki de wiki.gg](https://eldenring.wiki.gg/) (CC BY-SA 4.0). Los textos se redactan con palabras propias y se enlaza a la fuente.
 4. `scripts/build-data.ts` une ambas partes y escribe `public/data/*.json` (un fichero por colección, minificado, con hash en el nombre para la caché) y `public/data/manifest.json`, que indica la versión de datos y el nombre de cada fichero. Colecciones: `regions`, `nodes` (todos los nodos de progresión), `npcs`, `endings`, `tags`, `items` (catálogo ya unido) y `builds`.
 5. `scripts/validate-data.ts` valida todo (sección 4.6).
@@ -525,6 +531,8 @@ Volumen estimado para la v1: ~60 zonas y subzonas, ~40 bosses principales (más 
 | `/#/weapons/<id>` | Ficha de un arma con escalado por afinidad, efectos y los hechizos que potencia |
 | `/#/spells` | Hechicerías y encantamientos (búsqueda y tipo en la URL) |
 | `/#/spells/<id>` | Ficha de un hechizo con las armas que lo potencian |
+| `/#/ashes` | Cenizas de guerra (búsqueda, afinidad y tipo de arma en la URL) |
+| `/#/ashes/<id>` | Ficha de una ceniza: dónde está y en qué tipos de arma se pone |
 | `/#/builds` | Constructor de builds |
 | `/#/settings` | Idioma (catalán, español, inglés), modo sin spoilers, exportar/importar |
 

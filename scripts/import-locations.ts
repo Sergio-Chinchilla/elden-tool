@@ -60,17 +60,17 @@ async function texts(lang: string): Promise<(table: string) => Fmg> {
 
 /**
  * Nombres ingleses de armas y hechizos por id del juego. Salen de EquipParam* porque incluye el DLC
- * (los textos del juego que usamos, no). Los hechizos llevan un prefijo: "[Sorcery] Comet" → "Comet".
+ * (los textos del juego que usamos, no). Los hechizos y las cenizas llevan un prefijo: "[Sorcery] Comet" → "Comet".
  */
 const namesById = (rows: Record<string, string>[]): Fmg =>
   Object.fromEntries(
-    rows.map((r) => [r.ID ?? "", (r.Name ?? "").replace(/^\[(Sorcery|Incantation)\]\s*/, "")]),
+    rows.map((r) => [r.ID ?? "", (r.Name ?? "").replace(/^(\[(Sorcery|Incantation)\]|Ash of War:)\s*/, "")]),
   );
 
 async function main() {
   const { data, errors } = loadGenerated();
   if (errors.length > 0) throw new Error("data/generated no es válido: ejecuta npm run data:validate");
-  const items = [...data.weapons, ...data.shields, ...data.sorceries, ...data.incantations];
+  const items = Object.values(data).flat();
 
   const [en, es] = await Promise.all([texts("engus"), texts("spaes")]);
   const pair = (table: string) => ({ en: en(table), es: es(table) });
@@ -88,6 +88,7 @@ async function main() {
       npcs: await params("NpcParam"),
       weaponNames: namesById(await params("EquipParamWeapon")),
       goodsNames: namesById(await params("EquipParamGoods")),
+      gemNames: namesById(await params("EquipParamGem")),
       npcNames: pair("NpcName.fmg"),
       placeNames: pair("PlaceName.fmg"),
     },

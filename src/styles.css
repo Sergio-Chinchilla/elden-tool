@@ -1396,6 +1396,24 @@ input[type="search"]:focus {
   }
 }
 
+/* ---------- Cenizas de guerra ---------- */
+
+.ash-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* En el móvil, la lista de tipos de arma ocupa toda la fila. */
+@media (max-width: 47.99rem) {
+  .spell-table .cell-wide {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- Ficha del arma ---------- */
 
 .catalog-table th,
@@ -2744,7 +2762,15 @@ p.node-why {
 
 .build-item-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Los desplegables (afinidad, ceniza) no pueden ser más anchos que la fila. */
+.build-item-actions label,
+.build-item-actions select {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .build-stats {
@@ -2809,5 +2835,17 @@ input[type="text"] {
     padding: 0.35rem;
     margin: -0.35rem;
     scrollbar-width: thin;
+  }
+}
+
+/* Móvil: los desplegables de la barra comparten fila en vez de apilarse a medio ancho. */
+@media (max-width: 47.99rem) {
+  .catalog-toolbar > label.filter-group {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+
+  .catalog-toolbar > label.filter-group select {
+    width: 100%;
   }
 }

@@ -11,6 +11,7 @@ import {
   rankClasses,
   withClass,
 } from "../builds";
+import { ashesFor, isAsh } from "../catalog/ashes";
 import { normalizeText } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell } from "../catalog/spells";
@@ -55,7 +56,21 @@ export function BuildsPage() {
   const remove = (id: string) => {
     const affinities = { ...build.affinities };
     delete affinities[id];
-    change({ items: build.items.filter((i) => i !== id), affinities });
+    const ashes = { ...build.ashes };
+    delete ashes[id];
+    change({ items: build.items.filter((i) => i !== id), affinities, ashes });
+  };
+  /** Pone o quita la ceniza de un arma. Al ponerla se propone su afinidad (luego se puede cambiar). */
+  const setAsh = (weapon: CatalogItem, ashId: string) => {
+    const ashes = { ...build.ashes };
+    if (ashId) ashes[weapon.id] = ashId;
+    else delete ashes[weapon.id];
+    const affinity = byId.get(ashId)?.affinity;
+    const proposed = affinity && weapon.scalingByAffinity?.[affinity] ? affinity : undefined;
+    change({
+      ashes,
+      ...(proposed ? { affinities: { ...build.affinities, [weapon.id]: proposed } } : {}),
+    });
   };
   const load = (preset: PresetBuild) => {
     if (build.items.length > 0 && !window.confirm(t("builds.replaceConfirm"))) return;
@@ -125,6 +140,8 @@ export function BuildsPage() {
                   affinity={build.affinities[item.id] ?? "standard"}
                   readOnly={shared !== null}
                   onAffinity={(a) => change({ affinities: { ...build.affinities, [item.id]: a } })}
+                  ash={build.ashes[item.id] ?? ""}
+                  onAsh={(ash) => setAsh(item, ash)}
                   onRemove={() => remove(item.id)}
                 />
               ))}
@@ -185,16 +202,25 @@ function BuildItem({
   affinity,
   readOnly,
   onAffinity,
+  ash,
+  onAsh,
   onRemove,
 }: {
   item: CatalogItem;
   affinity: Affinity;
   readOnly: boolean;
   onAffinity: (affinity: Affinity) => void;
+  /** Id de la ceniza puesta, o "" si no lleva. */
+  ash: string;
+  onAsh: (ash: string) => void;
   onRemove: () => void;
 }) {
-  const { t, n } = useI18n();
+  const { t, n, language } = useI18n();
+  const { items } = useGameData();
   const name = n(item.name);
+  // Solo las compatibles: una ceniza que no lo sea (enlace manipulado) se ve como «ninguna».
+  const options = ashesFor(item, items, language);
+  const mounted = options.find((a) => a.id === ash);
   const scaling = item.scalingByAffinity?.[affinity] ?? item.scaling;
   const affinities = AFFINITIES.filter((a) => item.scalingByAffinity?.[a]);
   return (
@@ -210,6 +236,7 @@ function BuildItem({
           </p>
         )}
         {!isSpell(item) && !item.canInfuse && <p className="muted">{t("builds.noAffinity")}</p>}
+        {mounted && <Link to={`/ashes/${mounted.id}`}>{n(mounted.name)}</Link>}
       </div>
       <div className="build-item-actions">
         {affinities.length > 0 && (
@@ -223,6 +250,19 @@ function BuildItem({
               {affinities.map((a) => (
                 <option key={a} value={a}>
                   {t(labelKey("affinity", a))}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {options.length > 0 && (
+          <label>
+            <span className="visually-hidden">{t("builds.ashOf", { name })}</span>
+            <select value={mounted?.id ?? ""} disabled={readOnly} onChange={(e) => onAsh(e.target.value)}>
+              <option value="">{t("builds.noAsh")}</option>
+              {options.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {n(a.name)}
                 </option>
               ))}
             </select>
@@ -327,7 +367,9 @@ function ItemPicker({ chosen, onAdd }: { chosen: string[]; onAdd: (id: string) =
   }, [items, tags]);
   const needle = normalizeText(q);
   const selected = usable.filter((tag) => tagIds.includes(tag.id));
+  // Las cenizas no se añaden sueltas: se eligen en cada arma de la build.
   const results = items
+    .filter((i) => !isAsh(i))
     .filter((i) => category === "all" || i.category === category)
     .filter((i) => matchesTags(i, selected))
     .filter((i) => !needle || normalizeText(`${n(i.name)} ${i.name.en}`).includes(needle))

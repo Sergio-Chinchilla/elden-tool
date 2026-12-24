@@ -76,6 +76,10 @@
     "label": "Aliento podrido · Rotten Breath (encantamiento)"
   },
   {
+    "id": "barrage",
+    "label": "Aluvión · Barrage (ceniza de guerra)"
+  },
+  {
     "id": "crystal-barrage",
     "label": "Aluvión de cristales · Crystal Barrage (hechizo)"
   },
@@ -90,6 +94,10 @@
   {
     "id": "multilayered-ring-of-light",
     "label": "Anillo de luz en capas · Multilayered Ring of Light (encantamiento, DLC)"
+  },
+  {
+    "id": "sacred-ring-of-light",
+    "label": "Anillo de luz sagrado · Sacred Ring of Light (ceniza de guerra)"
   },
   {
     "id": "rings-of-spectral-light",
@@ -244,6 +252,14 @@
     "label": "Arde, ¡oh, llama! · Burn, O Flame! (encantamiento)"
   },
   {
+    "id": "lightning-ram",
+    "label": "Ariete fulgurante · Lightning Ram (ceniza de guerra)"
+  },
+  {
+    "id": "spinning-weapon",
+    "label": "Arma giratoria · Spinning Weapon (ceniza de guerra)"
+  },
+  {
     "id": "scholars-armament",
     "label": "Armamento de erudito · Scholar's Armament (hechizo)"
   },
@@ -256,12 +272,20 @@
     "label": "Artes marciales de hojaseca · Dryleaf Arts (arma, DLC)"
   },
   {
+    "id": "aspects-of-the-crucible-wings",
+    "label": "Aspects of the Crucible: Wings (ceniza de guerra, DLC)"
+  },
+  {
     "id": "lightning-strike",
     "label": "Ataque fulgurante · Lightning Strike (encantamiento)"
   },
   {
     "id": "ancient-dragons-lightning-strike",
     "label": "Ataque fulgurante de dragón antiguo · Ancient Dragons' Lightning Strike (encantamiento)"
+  },
+  {
+    "id": "storm-assault",
+    "label": "Ataque tormentoso · Storm Assault (ceniza de guerra)"
   },
   {
     "id": "howl-of-shabriri",
@@ -310,6 +334,10 @@
   {
     "id": "heavy-crossbow",
     "label": "Ballesta pesada · Heavy Crossbow (arma)"
+  },
+  {
+    "id": "thopss-barrier-ash-of-war",
+    "label": "Barrera de Thops · Thops's Barrier (ceniza de guerra)"
   },
   {
     "id": "thopss-barrier",
@@ -416,6 +444,14 @@
     "label": "Bendición del dracorrayo · Dragonbolt Blessing (encantamiento)"
   },
   {
+    "id": "blind-spot",
+    "label": "Blind Spot (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "blinkbolt",
+    "label": "Blinkbolt (ceniza de guerra, DLC)"
+  },
+  {
     "id": "iron-ball",
     "label": "Bola de hierro · Iron Ball (arma)"
   },
@@ -504,8 +540,28 @@
     "label": "Características del crisol: Florecer · Aspects of the Crucible: Bloom (encantamiento, DLC)"
   },
   {
+    "id": "charge-forth",
+    "label": "Carga al frente · Charge Forth (ceniza de guerra)"
+  },
+  {
+    "id": "prelates-charge",
+    "label": "Carga de prelado · Prelate's Charge (ceniza de guerra)"
+  },
+  {
+    "id": "carian-sovereignty",
+    "label": "Carian Sovereignty (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "giant-hunt",
+    "label": "Caza del gigante · Giant Hunt (ceniza de guerra)"
+  },
+  {
     "id": "serpent-hunter",
     "label": "Cazador de serpientes · Serpent-Hunter (arma)"
+  },
+  {
+    "id": "white-shadows-lure",
+    "label": "Cebo de la sombra blanca · White Shadow's Lure (ceniza de guerra)"
   },
   {
     "id": "shadow-bait",
@@ -572,8 +628,16 @@
     "label": "Colmillo de sabueso · Bloodhound's Fang (arma)"
   },
   {
+    "id": "piercing-fang",
+    "label": "Colmillo perforador · Piercing Fang (ceniza de guerra)"
+  },
+  {
     "id": "venomous-fang",
     "label": "Colmillo ponzoñoso · Venomous Fang (arma)"
+  },
+  {
+    "id": "square-off",
+    "label": "Combate · Square Off (ceniza de guerra)"
   },
   {
     "id": "comet",
@@ -598,6 +662,14 @@
   {
     "id": "bestial-constitution",
     "label": "Constitución de bestia · Bestial Constitution (encantamiento)"
+  },
+  {
+    "id": "carian-retaliation-ash-of-war",
+    "label": "Contraataque cariano · Carian Retaliation (ceniza de guerra)"
+  },
+  {
+    "id": "vacuum-slice",
+    "label": "Corte de vacío · Vacuum Slice (ceniza de guerra)"
   },
   {
     "id": "celebrants-skull",
@@ -638,6 +710,14 @@
   {
     "id": "envoys-long-horn",
     "label": "Cuerno largo de emisario · Envoy's Long Horn (arma)"
+  },
+  {
+    "id": "ground-slam",
+    "label": "Culada · Ground Slam (ceniza de guerra)"
+  },
+  {
+    "id": "golden-slam",
+    "label": "Culada áurea · Golden Slam (ceniza de guerra)"
   },
   {
     "id": "heal",
@@ -700,6 +780,14 @@
     "label": "Dandpatta cifrada · Cipher Pata (arma)"
   },
   {
+    "id": "sword-dance",
+    "label": "Danza de espadas · Sword Dance (ceniza de guerra)"
+  },
+  {
+    "id": "through-and-through",
+    "label": "De punta en el blanco · Through and Through (ceniza de guerra)"
+  },
+  {
     "id": "ringed-finger",
     "label": "Dedo anillado · Ringed Finger (arma)"
   },
@@ -714,6 +802,10 @@
   {
     "id": "miriams-vanishing",
     "label": "Desaparición de Miriam · Miriam's Vanishing (hechizo, DLC)"
+  },
+  {
+    "id": "unsheathe",
+    "label": "Desenvainar · Unsheathe (ceniza de guerra)"
   },
   {
     "id": "rock-blaster",
@@ -740,12 +832,32 @@
     "label": "Destral de lengua bífida · Forked-Tongue Hatchet (arma, DLC)"
   },
   {
+    "id": "determination",
+    "label": "Determinación · Determination (ceniza de guerra)"
+  },
+  {
     "id": "discus-of-light",
     "label": "Disco de luz · Discus of Light (encantamiento)"
   },
   {
     "id": "magma-shot",
     "label": "Disparo de magma · Magma Shot (hechizo)"
+  },
+  {
+    "id": "sky-shot",
+    "label": "Disparo en picado · Sky Shot (ceniza de guerra)"
+  },
+  {
+    "id": "enchanted-shot",
+    "label": "Disparo encantado · Enchanted Shot (ceniza de guerra)"
+  },
+  {
+    "id": "mighty-shot",
+    "label": "Disparo poderoso · Mighty Shot (ceniza de guerra)"
+  },
+  {
+    "id": "divine-beast-frost-stomp",
+    "label": "Divine Beast Frost Stomp (ceniza de guerra, DLC)"
   },
   {
     "id": "lorettas-mastery",
@@ -768,12 +880,32 @@
     "label": "Dragón injertado · Grafted Dragon (arma)"
   },
   {
+    "id": "dryleaf-whirlwind",
+    "label": "Dryleaf Whirlwind (ceniza de guerra, DLC)"
+  },
+  {
     "id": "electrify-armament",
     "label": "Electrificar armamento · Electrify Armament (encantamiento)"
   },
   {
     "id": "electrocharge",
     "label": "Electrocarga · Electrocharge (encantamiento, DLC)"
+  },
+  {
+    "id": "parry",
+    "label": "Elusión · Parry (ceniza de guerra)"
+  },
+  {
+    "id": "golden-parry",
+    "label": "Elusión dorada · Golden Parry (ceniza de guerra)"
+  },
+  {
+    "id": "impaling-thrust",
+    "label": "Embestida empaladora · Impaling Thrust (ceniza de guerra)"
+  },
+  {
+    "id": "repeating-thrust",
+    "label": "Embestida reiterada · Repeating Thrust (ceniza de guerra)"
   },
   {
     "id": "rejection",
@@ -790,6 +922,10 @@
   {
     "id": "golden-epitaph",
     "label": "Epitafio dorado · Golden Epitaph (arma)"
+  },
+  {
+    "id": "eruption",
+    "label": "Erupción · Eruption (ceniza de guerra)"
   },
   {
     "id": "heater-shield",
@@ -818,6 +954,10 @@
   {
     "id": "smoldering-shield",
     "label": "Escudo ardiente · Smoldering Shield (escudo)"
+  },
+  {
+    "id": "barricade-shield",
+    "label": "Escudo barricada · Barricade Shield (ceniza de guerra)"
   },
   {
     "id": "blue-white-wooden-shield",
@@ -1300,6 +1440,10 @@
     "label": "Espadón bifurcado · Forked Greatsword (arma)"
   },
   {
+    "id": "carian-greatsword-ash-of-war",
+    "label": "Espadón cariano · Carian Greatsword (ceniza de guerra)"
+  },
+  {
     "id": "knights-greatsword",
     "label": "Espadón de caballero · Knight's Greatsword (arma)"
   },
@@ -1492,6 +1636,10 @@
     "label": "Euporia (arma, DLC)"
   },
   {
+    "id": "glintblade-phalanx-ash-of-war",
+    "label": "Falange de hojas refulg. · Glintblade Phalanx (ceniza de guerra)"
+  },
+  {
     "id": "falx",
     "label": "Falx (arma, DLC)"
   },
@@ -1512,8 +1660,20 @@
     "label": "Filo semicircular · Ripple Blade (arma)"
   },
   {
+    "id": "blood-blade",
+    "label": "Filosanguino · Blood Blade (ceniza de guerra)"
+  },
+  {
     "id": "fire-knights-shortsword",
     "label": "Fire Knight's Shortsword (arma, DLC)"
+  },
+  {
+    "id": "flame-skewer",
+    "label": "Flame Skewer (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "flame-spear",
+    "label": "Flame Spear (ceniza de guerra, DLC)"
   },
   {
     "id": "shadow-sunflower-blossom",
@@ -1580,6 +1740,10 @@
     "label": "Garra de la bestia Gurranq · Gurranq's Beast Claw (encantamiento)"
   },
   {
+    "id": "lions-claw",
+    "label": "Garra de león · Lion's Claw (ceniza de guerra)"
+  },
+  {
     "id": "red-bears-claw",
     "label": "Garra de Oso Rojo · Red Bear's Claw (arma, DLC)"
   },
@@ -1624,8 +1788,32 @@
     "label": "Garrote grande · Large Club (arma)"
   },
   {
+    "id": "ghostflame-call",
+    "label": "Ghostflame Call (ceniza de guerra, DLC)"
+  },
+  {
     "id": "whirl-o-flame",
     "label": "Gira, ¡oh, llama! · Whirl, O Flame! (encantamiento)"
+  },
+  {
+    "id": "shield-bash",
+    "label": "Golpe de escudo · Shield Bash (ceniza de guerra)"
+  },
+  {
+    "id": "prayerful-strike",
+    "label": "Golpe devoto · Prayerful Strike (ceniza de guerra)"
+  },
+  {
+    "id": "flaming-strike",
+    "label": "Golpe llameante · Flaming Strike (ceniza de guerra)"
+  },
+  {
+    "id": "spinning-strikes",
+    "label": "Golpes giratorios · Spinning Strikes (ceniza de guerra)"
+  },
+  {
+    "id": "wild-strikes",
+    "label": "Golpes salvajes · Wild Strikes (ceniza de guerra)"
   },
   {
     "id": "great-oracular-bubble",
@@ -1712,6 +1900,14 @@
     "label": "Gran maza · Great Mace (arma)"
   },
   {
+    "id": "gravitas",
+    "label": "Gravitas (ceniza de guerra)"
+  },
+  {
+    "id": "war-cry",
+    "label": "Grito de guerra · War Cry (ceniza de guerra)"
+  },
+  {
     "id": "grossmesser",
     "label": "Grosse messer · Grossmesser (arma)"
   },
@@ -1734,6 +1930,10 @@
   {
     "id": "grave-scythe",
     "label": "Guadaña sepulcral · Grave Scythe (arma)"
+  },
+  {
+    "id": "glintstone-pebble-ash-of-war",
+    "label": "Guijarro de piedras refulgentes · Glintstone Pebble (ceniza de guerra)"
   },
   {
     "id": "glintstone-pebble",
@@ -1936,8 +2136,20 @@
     "label": "Hoja refulgente mágica · Magic Glintblade (hechizo)"
   },
   {
+    "id": "cragblade",
+    "label": "Hoja rocosa · Cragblade (ceniza de guerra)"
+  },
+  {
     "id": "dragon-kings-cragblade",
     "label": "Hoja rocosa del rey dragón · Dragon King's Cragblade (arma)"
+  },
+  {
+    "id": "sacred-blade",
+    "label": "Hoja sagrada · Sacred Blade (ceniza de guerra)"
+  },
+  {
+    "id": "storm-blade",
+    "label": "Hoja tormentosa · Storm Blade (ceniza de guerra)"
   },
   {
     "id": "blades-of-stone",
@@ -1964,8 +2176,24 @@
     "label": "Hueso agarrante · Clinging Bone (arma)"
   },
   {
+    "id": "igons-drake-hunt",
+    "label": "Igon's Drake Hunt (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "shield-crash",
+    "label": "Impacto de escudo · Shield Crash (ceniza de guerra)"
+  },
+  {
+    "id": "endure",
+    "label": "Indómito · Endure (ceniza de guerra)"
+  },
+  {
     "id": "tibias-summons",
     "label": "Invocaciones tibiales · Tibia's Summons (hechizo)"
+  },
+  {
+    "id": "stormcaller",
+    "label": "Invocador de tormentas · Stormcaller (ceniza de guerra)"
   },
   {
     "id": "wrath-from-afar",
@@ -1978,6 +2206,18 @@
   {
     "id": "wrath-of-gold",
     "label": "Ira dorada · Wrath of Gold (encantamiento)"
+  },
+  {
+    "id": "spectral-lance",
+    "label": "Jabalina espectral · Spectral Lance (ceniza de guerra)"
+  },
+  {
+    "id": "vow-of-the-indomitable",
+    "label": "Juramento del indómito · Vow of the Indomitable (ceniza de guerra)"
+  },
+  {
+    "id": "golden-vow-ash-of-war",
+    "label": "Juramento dorado · Golden Vow (ceniza de guerra)"
   },
   {
     "id": "golden-vow",
@@ -1998,6 +2238,10 @@
   {
     "id": "midras-flame-of-frenzy",
     "label": "La llama frenética de Midra · Midra's Flame of Frenzy (encantamiento, DLC)"
+  },
+  {
+    "id": "bloody-slash",
+    "label": "Laceración · Bloody Slash (ceniza de guerra)"
   },
   {
     "id": "spear",
@@ -2080,6 +2324,10 @@
     "label": "Lanza fulgurante helada · Frozen Lightning Spear (encantamiento)"
   },
   {
+    "id": "ice-spear",
+    "label": "Lanza helada · Ice Spear (ceniza de guerra)"
+  },
+  {
     "id": "cleanrot-spear",
     "label": "Lanza imputrescible · Cleanrot Spear (arma)"
   },
@@ -2148,6 +2396,10 @@
     "label": "Llama de Agheel · Agheel's Flame (encantamiento)"
   },
   {
+    "id": "flame-of-the-redmanes",
+    "label": "Llama de los Melena Roja · Flame of the Redmanes (ceniza de guerra)"
+  },
+  {
     "id": "flame-of-the-fell-god",
     "label": "Llama del dios caído · Flame of the Fell God (encantamiento)"
   },
@@ -2194,6 +2446,10 @@
   {
     "id": "founding-rain-of-stars",
     "label": "Lluvia de estrellas de Goliath · Founding Rain of Stars (hechizo)"
+  },
+  {
+    "id": "rain-of-arrows",
+    "label": "Lluvia de flechas · Rain of Arrows (ceniza de guerra)"
   },
   {
     "id": "rain-of-fire",
@@ -2258,6 +2514,10 @@
   {
     "id": "roiling-magma",
     "label": "Magma lodoso · Roiling Magma (hechizo)"
+  },
+  {
+    "id": "carian-grandeur",
+    "label": "Majestuosidad cariana · Carian Grandeur (ceniza de guerra)"
   },
   {
     "id": "zweihander",
@@ -2392,6 +2652,10 @@
     "label": "Misil gravitatorio · Gravitational Missile (hechizo, DLC)"
   },
   {
+    "id": "storm-wall",
+    "label": "Muro tormentoso · Storm Wall (ceniza de guerra)"
+  },
+  {
     "id": "nagakiba",
     "label": "Nagakiba (arma)"
   },
@@ -2412,6 +2676,10 @@
     "label": "Niebla de Fia · Fia's Mist (hechizo)"
   },
   {
+    "id": "chilling-mist",
+    "label": "Niebla escalofriante · Chilling Mist (ceniza de guerra)"
+  },
+  {
     "id": "freezing-mist",
     "label": "Niebla glacial · Freezing Mist (hechizo)"
   },
@@ -2420,8 +2688,24 @@
     "label": "Niebla venenosa · Poison Mist (encantamiento)"
   },
   {
+    "id": "poisonous-mist",
+    "label": "Niebla venenosa · Poisonous Mist (ceniza de guerra)"
+  },
+  {
+    "id": "waves-of-darkness",
+    "label": "Olas de oscuridad · Waves of Darkness (ceniza de guerra)"
+  },
+  {
     "id": "messmers-orb",
     "label": "Orbe de Messmer · Messmer's Orb (encantamiento, DLC)"
+  },
+  {
+    "id": "shared-order",
+    "label": "Orden común · Shared Order (ceniza de guerra)"
+  },
+  {
+    "id": "sacred-order",
+    "label": "Orden sagrada · Sacred Order (ceniza de guerra)"
   },
   {
     "id": "darkness",
@@ -2432,12 +2716,28 @@
     "label": "Oscuridad eterna · Eternal Darkness (hechizo)"
   },
   {
+    "id": "overhead-stance",
+    "label": "Overhead Stance (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "palm-blast",
+    "label": "Palm Blast (ceniza de guerra, DLC)"
+  },
+  {
     "id": "partisan",
     "label": "Partesana · Partisan (arma)"
   },
   {
+    "id": "bloodhounds-step",
+    "label": "Paso del sabueso · Bloodhound's Step (ceniza de guerra)"
+  },
+  {
     "id": "pata",
     "label": "Pata (arma, DLC)"
+  },
+  {
+    "id": "kick",
+    "label": "Patada · Kick (ceniza de guerra)"
   },
   {
     "id": "danes-footwork",
@@ -2488,8 +2788,28 @@
     "label": "Piedra refulgente de Smarag · Smarag's Glintstone Breath (encantamiento)"
   },
   {
+    "id": "piercing-throw",
+    "label": "Piercing Throw (ceniza de guerra, DLC)"
+  },
+  {
     "id": "pickaxe",
     "label": "Piqueta · Pickaxe (arma)"
+  },
+  {
+    "id": "hoarfrost-stomp",
+    "label": "Pisotón escarchado · Hoarfrost Stomp (ceniza de guerra)"
+  },
+  {
+    "id": "storm-stomp",
+    "label": "Pisotón tormentoso · Storm Stomp (ceniza de guerra)"
+  },
+  {
+    "id": "stamp-sweep",
+    "label": "Pisotón y barrido · Stamp (Sweep) (ceniza de guerra)"
+  },
+  {
+    "id": "stamp-upward-cut",
+    "label": "Pisotón y tajo vertical · Stamp (Upward Cut) (ceniza de guerra)"
   },
   {
     "id": "ants-skull-plate",
@@ -2540,6 +2860,10 @@
     "label": "Puño estrellado · Star Fist (arma)"
   },
   {
+    "id": "lifesteal-fist",
+    "label": "Puño robavida · Lifesteal Fist (ceniza de guerra)"
+  },
+  {
     "id": "ekzykess-decay",
     "label": "Putrefacción de Ekzykes · Ekzykes's Decay (encantamiento)"
   },
@@ -2548,12 +2872,28 @@
     "label": "Putrescence Cleaver (arma, DLC)"
   },
   {
+    "id": "quickstep",
+    "label": "Quiebro · Quickstep (ceniza de guerra)"
+  },
+  {
     "id": "fallingstar-beast-jaw",
     "label": "Quijada de Bestia de la Estrella fugaz · Fallingstar Beast Jaw (arma)"
   },
   {
+    "id": "raging-beast",
+    "label": "Raging Beast (ceniza de guerra, DLC)"
+  },
+  {
     "id": "varres-bouquet",
     "label": "Ramo de Varré · Varré's Bouquet (arma)"
+  },
+  {
+    "id": "raptor-of-the-mists",
+    "label": "Rapaz de la neblina · Raptor of the Mists (ceniza de guerra)"
+  },
+  {
+    "id": "thunderbolt",
+    "label": "Rayo · Thunderbolt (ceniza de guerra)"
   },
   {
     "id": "bolt-of-gransax",
@@ -2596,6 +2936,10 @@
     "label": "Represalia de los Caria · Carian Retaliation (hechizo)"
   },
   {
+    "id": "royal-knights-resolve",
+    "label": "Resolución de caballero real · Royal Knight's Resolve (ceniza de guerra)"
+  },
+  {
     "id": "rivers-of-blood",
     "label": "Ríos de sangre · Rivers of Blood (arma)"
   },
@@ -2606,6 +2950,10 @@
   {
     "id": "black-flame-ritual",
     "label": "Ritual de la llama negra · Black Flame Ritual (encantamiento)"
+  },
+  {
+    "id": "rolling-sparks",
+    "label": "Rolling Sparks (ceniza de guerra, DLC)"
   },
   {
     "id": "shatter-earth",
@@ -2628,12 +2976,48 @@
     "label": "Rueda de Ghiza · Ghiza's Wheel (arma)"
   },
   {
+    "id": "barbaric-roar",
+    "label": "Rugido bárbaro · Barbaric Roar (ceniza de guerra)"
+  },
+  {
+    "id": "beasts-roar",
+    "label": "Rugido de bestia · Beast's Roar (ceniza de guerra)"
+  },
+  {
     "id": "greyolls-roar",
     "label": "Rugido de Greyoll · Greyoll's Roar (encantamiento)"
   },
   {
     "id": "roar-of-rugalea",
     "label": "Rugido de Rugalea · Roar of Rugalea (encantamiento, DLC)"
+  },
+  {
+    "id": "trolls-roar",
+    "label": "Rugido de trol · Troll's Roar (ceniza de guerra)"
+  },
+  {
+    "id": "braggarts-roar",
+    "label": "Rugido jactancioso · Braggart's Roar (ceniza de guerra)"
+  },
+  {
+    "id": "earthshaker",
+    "label": "Sacudida · Earthshaker (ceniza de guerra)"
+  },
+  {
+    "id": "hoarah-louxs-earthshaker",
+    "label": "Sacudida de Hoarah Loux · Hoarah Loux's Earthshaker (ceniza de guerra)"
+  },
+  {
+    "id": "savage-claws",
+    "label": "Savage Claws (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "savage-lions-claw",
+    "label": "Savage Lion's Claw (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "scattershot-throw",
+    "label": "Scattershot Throw (ceniza de guerra, DLC)"
   },
   {
     "id": "fire-knights-seal",
@@ -2684,12 +3068,20 @@
     "label": "Sello Marca de Garra · Clawmark Seal (catalizador)"
   },
   {
+    "id": "seppuku",
+    "label": "Seppuku (ceniza de guerra)"
+  },
+  {
     "id": "fire-serpent",
     "label": "Serpiente de fuego · Fire Serpent (encantamiento, DLC)"
   },
   {
     "id": "shamshir",
     "label": "Shamsir · Shamshir (arma)"
+  },
+  {
+    "id": "shield-strike",
+    "label": "Shield Strike (ceniza de guerra, DLC)"
   },
   {
     "id": "shotel",
@@ -2704,16 +3096,60 @@
     "label": "Shotel del eclipse · Eclipse Shotel (arma)"
   },
   {
+    "id": "shriek-of-sorrow",
+    "label": "Shriek of Sorrow (ceniza de guerra, DLC)"
+  },
+  {
     "id": "vulgar-militia-saw",
     "label": "Sierra de carne de cañón · Vulgar Militia Saw (arma)"
+  },
+  {
+    "id": "no-skill",
+    "label": "Sin habilidad · No Skill (ceniza de guerra)"
+  },
+  {
+    "id": "spinning-gravity-thrust",
+    "label": "Spinning Gravity Thrust (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "holy-ground",
+    "label": "Suelo sagrado · Holy Ground (ceniza de guerra)"
   },
   {
     "id": "surge-o-flame",
     "label": "Surge, ¡oh, llama! · Surge, O Flame! (encantamiento)"
   },
   {
+    "id": "swift-slash",
+    "label": "Swift Slash (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "lorettas-slash",
+    "label": "Tajo de Loretta · Loretta's Slash (ceniza de guerra)"
+  },
+  {
+    "id": "double-slash",
+    "label": "Tajo doble · Double Slash (ceniza de guerra)"
+  },
+  {
+    "id": "phantom-slash",
+    "label": "Tajo fantasma · Phantom Slash (ceniza de guerra)"
+  },
+  {
+    "id": "lightning-slash",
+    "label": "Tajo fulgurante · Lightning Slash (ceniza de guerra)"
+  },
+  {
+    "id": "spinning-slash",
+    "label": "Tajo giratorio · Spinning Slash (ceniza de guerra)"
+  },
+  {
     "id": "beastmans-jar-shield",
     "label": "Tarroescudo de hombre bestia · Beastman's Jar-Shield (escudo)"
+  },
+  {
+    "id": "assassins-gambit",
+    "label": "Técnica de asesino · Assassin's Gambit (ceniza de guerra)"
   },
   {
     "id": "terra-magica",
@@ -2722,6 +3158,14 @@
   {
     "id": "land-of-shadow",
     "label": "Territorios de sombras · Land of Shadow (encantamiento, DLC)"
+  },
+  {
+    "id": "the-poison-flower-blooms-twice",
+    "label": "The Poison Flower Blooms Twice (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "golden-land",
+    "label": "Tierra Dorada · Golden Land (ceniza de guerra)"
   },
   {
     "id": "bayles-tyranny",
@@ -2736,12 +3180,20 @@
     "label": "Tornado de bestia divina · Divine Beast Tornado (encantamiento, DLC)"
   },
   {
+    "id": "black-flame-tornado",
+    "label": "Tornado de la llama negra · Black Flame Tornado (ceniza de guerra)"
+  },
+  {
     "id": "crystal-torrent",
     "label": "Torrente de cristal · Crystal Torrent (hechizo)"
   },
   {
     "id": "giants-red-braid",
     "label": "Trenza roja de gigante · Giant's Red Braid (arma)"
+  },
+  {
+    "id": "blood-tax",
+    "label": "Tributo de sangre · Blood Tax (ceniza de guerra)"
   },
   {
     "id": "bloodfiends-fork",
@@ -2788,8 +3240,20 @@
     "label": "Vórtice de putrefacción · Vortex of Putrescence (hechizo, DLC)"
   },
   {
+    "id": "poison-moth-flight",
+    "label": "Vuelo de polilla venenosa · Poison Moth Flight (ceniza de guerra)"
+  },
+  {
     "id": "wakizashi",
     "label": "Wakizashi (arma)"
+  },
+  {
+    "id": "wall-of-sparks",
+    "label": "Wall of Sparks (ceniza de guerra, DLC)"
+  },
+  {
+    "id": "wing-stance",
+    "label": "Wing Stance (ceniza de guerra, DLC)"
   },
   {
     "id": "briars-of-punishment",

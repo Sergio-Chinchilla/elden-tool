@@ -2,7 +2,7 @@ import { z } from "zod";
 import { IdSchema, LanguageSchema, NpcStateSchema, StatSchema } from "./common";
 import { AffinitySchema } from "./catalog";
 
-export const SAVE_SCHEMA_VERSION = 2;
+export const SAVE_SCHEMA_VERSION = 3;
 
 export const STARTING_CLASSES = [
   "vagabond",
@@ -31,6 +31,8 @@ export const SavedBuildSchema = z.object({
   name: z.string().max(60),
   items: z.array(IdSchema),
   affinities: z.record(IdSchema, AffinitySchema),
+  /** Ceniza de guerra puesta en cada arma: id del arma → id de la ceniza. */
+  ashes: z.record(IdSchema, IdSchema),
   /** Calcular la Fuerza como si las armas se llevaran a dos manos. */
   twoHanded: z.boolean(),
   /** Sin elegir, la web sugiere la que llega con menos nivel. */

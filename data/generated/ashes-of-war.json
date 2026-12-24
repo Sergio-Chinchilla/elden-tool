@@ -1,0 +1,3114 @@
+[
+  {
+    "id": "aspects-of-the-crucible-wings",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Aspects of the Crucible: Wings"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 22,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "assassins-gambit",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Assassin's Gambit",
+      "es": "Técnica de asesino"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 5,
+    "affinity": "occult",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "throwing-blade",
+      "light-greatsword"
+    ]
+  },
+  {
+    "id": "barbaric-roar",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Barbaric Roar",
+      "es": "Rugido bárbaro"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "heavy",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "colossal-weapon",
+      "hand-to-hand",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "barrage",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Barrage",
+      "es": "Aluvión"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 2,
+    "affinity": "standard",
+    "mountsOn": [
+      "light-bow"
+    ]
+  },
+  {
+    "id": "barricade-shield",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Barricade Shield",
+      "es": "Escudo barricada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 12,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "beasts-roar",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Beast's Roar",
+      "es": "Rugido de bestia"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "black-flame-tornado",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Black Flame Tornado",
+      "es": "Tornado de la llama negra"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 30,
+    "affinity": "flame-art",
+    "mountsOn": [
+      "twinblade",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper"
+    ]
+  },
+  {
+    "id": "blind-spot",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Blind Spot"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "keen",
+    "mountsOn": [
+      "backhand-blade"
+    ]
+  },
+  {
+    "id": "blinkbolt",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Blinkbolt"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "lightning",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "blood-blade",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Blood Blade",
+      "es": "Filosanguino"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 3,
+    "affinity": "blood",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "curved-sword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword"
+    ]
+  },
+  {
+    "id": "blood-tax",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Blood Tax",
+      "es": "Tributo de sangre"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "blood",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "bloodhounds-step",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Bloodhound's Step",
+      "es": "Paso del sabueso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 5,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "bloody-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Bloody Slash",
+      "es": "Laceración"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "blood",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "braggarts-roar",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Braggart's Roar",
+      "es": "Rugido jactancioso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "heavy",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "colossal-weapon",
+      "hand-to-hand",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "carian-grandeur",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Carian Grandeur",
+      "es": "Majestuosidad cariana"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 26,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "carian-greatsword-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Carian Greatsword",
+      "es": "Espadón cariano"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "carian-retaliation-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Carian Retaliation",
+      "es": "Contraataque cariano"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "magic",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield"
+    ]
+  },
+  {
+    "id": "carian-sovereignty",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Carian Sovereignty"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 30,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "charge-forth",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Charge Forth",
+      "es": "Carga al frente"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "quality",
+    "mountsOn": [
+      "twinblade",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "chilling-mist",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Chilling Mist",
+      "es": "Niebla escalofriante"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "cold",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "colossal-weapon",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "cragblade",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Cragblade",
+      "es": "Hoja rocosa"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "heavy",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "determination",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Determination",
+      "es": "Determinación"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "quality",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "divine-beast-frost-stomp",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Divine Beast Frost Stomp"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 18,
+    "affinity": "cold",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "double-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Double Slash",
+      "es": "Tajo doble"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "halberd",
+      "reaper",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "dryleaf-whirlwind",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Dryleaf Whirlwind"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "standard",
+    "mountsOn": [
+      "hand-to-hand"
+    ]
+  },
+  {
+    "id": "earthshaker",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Earthshaker",
+      "es": "Sacudida"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "heavy",
+    "mountsOn": [
+      "colossal-sword",
+      "greataxe",
+      "great-hammer",
+      "great-spear",
+      "colossal-weapon"
+    ]
+  },
+  {
+    "id": "enchanted-shot",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Enchanted Shot",
+      "es": "Disparo encantado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "standard",
+    "mountsOn": [
+      "light-bow",
+      "bow"
+    ]
+  },
+  {
+    "id": "endure",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Endure",
+      "es": "Indómito"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "heavy",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "eruption",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Eruption",
+      "es": "Erupción"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "fire",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "curved-greatsword",
+      "heavy-thrusting-sword",
+      "greataxe",
+      "great-hammer",
+      "colossal-weapon",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "flame-of-the-redmanes",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Flame of the Redmanes",
+      "es": "Llama de los Melena Roja"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "fire",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "flame-skewer",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Flame Skewer"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 18,
+    "affinity": "flame-art",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "flame-spear",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Flame Spear"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 19,
+    "affinity": "flame-art",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "flaming-strike",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Flaming Strike",
+      "es": "Golpe llameante"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 4,
+    "affinity": "fire",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "ghostflame-call",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Ghostflame Call"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 15,
+    "affinity": "cold",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "giant-hunt",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Giant Hunt",
+      "es": "Caza del gigante"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "quality",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "twinblade",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "glintblade-phalanx-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Glintblade Phalanx",
+      "es": "Falange de hojas refulg."
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "glintstone-pebble-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Glintstone Pebble",
+      "es": "Guijarro de piedras refulgentes"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "golden-land",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Golden Land",
+      "es": "Tierra Dorada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "sacred",
+    "mountsOn": [
+      "colossal-sword",
+      "greataxe",
+      "great-hammer",
+      "great-spear",
+      "colossal-weapon"
+    ]
+  },
+  {
+    "id": "golden-parry",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Golden Parry",
+      "es": "Elusión dorada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 4,
+    "affinity": "sacred",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield"
+    ]
+  },
+  {
+    "id": "golden-slam",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Golden Slam",
+      "es": "Culada áurea"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 22,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "golden-vow-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Golden Vow",
+      "es": "Juramento dorado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 40,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "gravitas",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Gravitas",
+      "es": "Gravitas"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 13,
+    "affinity": "magic",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "ground-slam",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Ground Slam",
+      "es": "Culada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "heavy",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "hoarah-louxs-earthshaker",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Hoarah Loux's Earthshaker",
+      "es": "Sacudida de Hoarah Loux"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "heavy",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "hoarfrost-stomp",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Hoarfrost Stomp",
+      "es": "Pisotón escarchado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "cold",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "holy-ground",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Holy Ground",
+      "es": "Suelo sagrado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 30,
+    "affinity": "sacred",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "ice-spear",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Ice Spear",
+      "es": "Lanza helada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 15,
+    "affinity": "cold",
+    "mountsOn": [
+      "twinblade",
+      "spear",
+      "great-spear",
+      "halberd"
+    ]
+  },
+  {
+    "id": "igons-drake-hunt",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Igon's Drake Hunt"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 13,
+    "affinity": "standard",
+    "mountsOn": [
+      "greatbow"
+    ]
+  },
+  {
+    "id": "impaling-thrust",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Impaling Thrust",
+      "es": "Embestida empaladora"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "claw",
+      "thrusting-shield",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "kick",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Kick",
+      "es": "Patada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "heavy",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "lifesteal-fist",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Lifesteal Fist",
+      "es": "Puño robavida"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "occult",
+    "mountsOn": [
+      "fist",
+      "claw",
+      "hand-to-hand",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "lightning-ram",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Lightning Ram",
+      "es": "Ariete fulgurante"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 5,
+    "affinity": "lightning",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "lightning-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Lightning Slash",
+      "es": "Tajo fulgurante"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "lightning",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "lions-claw",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Lion's Claw",
+      "es": "Garra de león"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "heavy",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "lorettas-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Loretta's Slash",
+      "es": "Tajo de Loretta"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "magic",
+    "mountsOn": [
+      "twinblade",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper"
+    ]
+  },
+  {
+    "id": "mighty-shot",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Mighty Shot",
+      "es": "Disparo poderoso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "standard",
+    "mountsOn": [
+      "light-bow",
+      "bow"
+    ]
+  },
+  {
+    "id": "no-skill",
+    "category": "ash-of-war",
+    "name": {
+      "en": "No Skill",
+      "es": "Sin habilidad"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "torch",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "overhead-stance",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Overhead Stance"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "keen",
+    "mountsOn": [
+      "great-katana"
+    ]
+  },
+  {
+    "id": "palm-blast",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Palm Blast"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "standard",
+    "mountsOn": [
+      "hand-to-hand"
+    ]
+  },
+  {
+    "id": "parry",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Parry",
+      "es": "Elusión"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "standard",
+    "mountsOn": [
+      "dagger",
+      "curved-sword",
+      "thrusting-sword",
+      "fist",
+      "claw",
+      "small-shield",
+      "medium-shield",
+      "throwing-blade"
+    ]
+  },
+  {
+    "id": "phantom-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Phantom Slash",
+      "es": "Tajo fantasma"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "quality",
+    "mountsOn": [
+      "twinblade",
+      "spear",
+      "halberd",
+      "reaper"
+    ]
+  },
+  {
+    "id": "piercing-fang",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Piercing Fang",
+      "es": "Colmillo perforador"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "keen",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "piercing-throw",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Piercing Throw"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "keen",
+    "mountsOn": [
+      "throwing-blade"
+    ]
+  },
+  {
+    "id": "poison-moth-flight",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Poison Moth Flight",
+      "es": "Vuelo de polilla venenosa"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 7,
+    "affinity": "poison",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "curved-sword",
+      "katana",
+      "thrusting-sword",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword"
+    ]
+  },
+  {
+    "id": "poisonous-mist",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Poisonous Mist",
+      "es": "Niebla venenosa"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "poison",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "colossal-weapon",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "prayerful-strike",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Prayerful Strike",
+      "es": "Golpe devoto"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "sacred",
+    "mountsOn": [
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon"
+    ]
+  },
+  {
+    "id": "prelates-charge",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Prelate's Charge",
+      "es": "Carga de prelado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 7,
+    "affinity": "flame-art",
+    "mountsOn": [
+      "greataxe",
+      "great-hammer",
+      "colossal-weapon"
+    ]
+  },
+  {
+    "id": "quickstep",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Quickstep",
+      "es": "Quiebro"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 3,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "raging-beast",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Raging Beast"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 7,
+    "affinity": "keen",
+    "mountsOn": [
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "rain-of-arrows",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Rain of Arrows",
+      "es": "Lluvia de flechas"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "standard",
+    "mountsOn": [
+      "light-bow",
+      "bow",
+      "greatbow"
+    ]
+  },
+  {
+    "id": "raptor-of-the-mists",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Raptor of the Mists",
+      "es": "Rapaz de la neblina"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "repeating-thrust",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Repeating Thrust",
+      "es": "Embestida reiterada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 7,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "rolling-sparks",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Rolling Sparks"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "standard",
+    "mountsOn": [
+      "perfume-bottle"
+    ]
+  },
+  {
+    "id": "royal-knights-resolve",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Royal Knight's Resolve",
+      "es": "Resolución de caballero real"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 15,
+    "affinity": "quality",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "sacred-blade",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Sacred Blade",
+      "es": "Hoja sagrada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 19,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "colossal-weapon",
+      "thrusting-shield",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "sacred-order",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Sacred Order",
+      "es": "Orden sagrada"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 18,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "sacred-ring-of-light",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Sacred Ring of Light",
+      "es": "Anillo de luz sagrado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "sacred",
+    "mountsOn": [
+      "spear",
+      "halberd",
+      "reaper"
+    ]
+  },
+  {
+    "id": "savage-claws",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Savage Claws"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 13,
+    "affinity": "keen",
+    "mountsOn": [
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "savage-lions-claw",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Savage Lion's Claw"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "heavy",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "scattershot-throw",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Scattershot Throw"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 11,
+    "affinity": "keen",
+    "mountsOn": [
+      "throwing-blade"
+    ]
+  },
+  {
+    "id": "seppuku",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Seppuku",
+      "es": "Seppuku"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 4,
+    "affinity": "blood",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "shared-order",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Shared Order",
+      "es": "Orden común"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "sacred",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "thrusting-shield",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "shield-bash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Shield Bash",
+      "es": "Golpe de escudo"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "shield-crash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Shield Crash",
+      "es": "Impacto de escudo"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 12,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "shield-strike",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Shield Strike"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "shriek-of-sorrow",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Shriek of Sorrow"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 19,
+    "affinity": "occult",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "sky-shot",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Sky Shot",
+      "es": "Disparo en picado"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 3,
+    "affinity": "standard",
+    "mountsOn": [
+      "light-bow",
+      "bow"
+    ]
+  },
+  {
+    "id": "spectral-lance",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Spectral Lance",
+      "es": "Jabalina espectral"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "occult",
+    "mountsOn": [
+      "spear",
+      "great-spear",
+      "halberd"
+    ]
+  },
+  {
+    "id": "spinning-gravity-thrust",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Spinning Gravity Thrust"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 26,
+    "affinity": "heavy",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "curved-greatsword",
+      "heavy-thrusting-sword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "spinning-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Spinning Slash",
+      "es": "Tajo giratorio"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "spinning-strikes",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Spinning Strikes",
+      "es": "Golpes giratorios"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 2,
+    "affinity": "quality",
+    "mountsOn": [
+      "spear",
+      "halberd",
+      "reaper"
+    ]
+  },
+  {
+    "id": "spinning-weapon",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Spinning Weapon",
+      "es": "Arma giratoria"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 12,
+    "affinity": "magic",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "curved-sword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "axe",
+      "hammer",
+      "flail",
+      "spear",
+      "halberd",
+      "reaper",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "square-off",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Square Off",
+      "es": "Combate"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "quality",
+    "mountsOn": [
+      "straight-sword"
+    ]
+  },
+  {
+    "id": "stamp-sweep",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Stamp (Sweep)",
+      "es": "Pisotón y barrido"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 5,
+    "affinity": "heavy",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "curved-greatsword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "stamp-upward-cut",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Stamp (Upward Cut)",
+      "es": "Pisotón y tajo vertical"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 5,
+    "affinity": "heavy",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "curved-greatsword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "colossal-weapon",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "storm-assault",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Storm Assault",
+      "es": "Ataque tormentoso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 22,
+    "affinity": "quality",
+    "mountsOn": [
+      "twinblade",
+      "heavy-thrusting-sword",
+      "spear",
+      "great-spear",
+      "halberd",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "storm-blade",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Storm Blade",
+      "es": "Hoja tormentosa"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "quality",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "storm-stomp",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Storm Stomp",
+      "es": "Pisotón tormentoso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "quality",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "perfume-bottle",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "storm-wall",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Storm Wall",
+      "es": "Muro tormentoso"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "standard",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield"
+    ]
+  },
+  {
+    "id": "stormcaller",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Stormcaller",
+      "es": "Invocador de tormentas"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "quality",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "swift-slash",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Swift Slash"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "keen",
+    "mountsOn": [
+      "backhand-blade"
+    ]
+  },
+  {
+    "id": "sword-dance",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Sword Dance",
+      "es": "Danza de espadas"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 6,
+    "affinity": "keen",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "spear",
+      "halberd",
+      "reaper",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "the-poison-flower-blooms-twice",
+    "category": "ash-of-war",
+    "name": {
+      "en": "The Poison Flower Blooms Twice"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "poison",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "thopss-barrier-ash-of-war",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Thops's Barrier",
+      "es": "Barrera de Thops"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 0,
+    "affinity": "magic",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield"
+    ]
+  },
+  {
+    "id": "through-and-through",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Through and Through",
+      "es": "De punta en el blanco"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 9,
+    "affinity": "standard",
+    "mountsOn": [
+      "greatbow"
+    ]
+  },
+  {
+    "id": "thunderbolt",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Thunderbolt",
+      "es": "Rayo"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "lightning",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "trolls-roar",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Troll's Roar",
+      "es": "Rugido de trol"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 22,
+    "affinity": "heavy",
+    "mountsOn": [
+      "greatsword",
+      "colossal-sword",
+      "curved-greatsword",
+      "heavy-thrusting-sword",
+      "greataxe",
+      "great-hammer",
+      "colossal-weapon",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "unsheathe",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Unsheathe",
+      "es": "Desenvainar"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 10,
+    "affinity": "keen",
+    "mountsOn": [
+      "katana"
+    ]
+  },
+  {
+    "id": "vacuum-slice",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Vacuum Slice",
+      "es": "Corte de vacío"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 14,
+    "affinity": "quality",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "throwing-blade",
+      "light-greatsword",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "vow-of-the-indomitable",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Vow of the Indomitable",
+      "es": "Juramento del indómito"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 20,
+    "affinity": "sacred",
+    "mountsOn": [
+      "small-shield",
+      "medium-shield",
+      "greatshield",
+      "thrusting-shield"
+    ]
+  },
+  {
+    "id": "wall-of-sparks",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Wall of Sparks"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "standard",
+    "mountsOn": [
+      "perfume-bottle"
+    ]
+  },
+  {
+    "id": "war-cry",
+    "category": "ash-of-war",
+    "name": {
+      "en": "War Cry",
+      "es": "Grito de guerra"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "heavy",
+    "mountsOn": [
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "colossal-weapon",
+      "hand-to-hand",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "waves-of-darkness",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Waves of Darkness",
+      "es": "Olas de oscuridad"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 16,
+    "affinity": "magic",
+    "mountsOn": [
+      "colossal-sword",
+      "greataxe",
+      "great-hammer",
+      "great-spear",
+      "colossal-weapon"
+    ]
+  },
+  {
+    "id": "white-shadows-lure",
+    "category": "ash-of-war",
+    "name": {
+      "en": "White Shadow's Lure",
+      "es": "Cebo de la sombra blanca"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 15,
+    "affinity": "occult",
+    "mountsOn": [
+      "dagger",
+      "straight-sword",
+      "greatsword",
+      "colossal-sword",
+      "curved-sword",
+      "curved-greatsword",
+      "katana",
+      "twinblade",
+      "thrusting-sword",
+      "heavy-thrusting-sword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "spear",
+      "great-spear",
+      "halberd",
+      "reaper",
+      "fist",
+      "claw",
+      "whip",
+      "colossal-weapon",
+      "hand-to-hand",
+      "thrusting-shield",
+      "throwing-blade",
+      "backhand-blade",
+      "light-greatsword",
+      "great-katana",
+      "beast-claw"
+    ]
+  },
+  {
+    "id": "wild-strikes",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Wild Strikes",
+      "es": "Golpes salvajes"
+    },
+    "dlc": "base",
+    "requirements": {},
+    "fpCost": 2,
+    "affinity": "heavy",
+    "mountsOn": [
+      "greatsword",
+      "curved-sword",
+      "curved-greatsword",
+      "axe",
+      "greataxe",
+      "hammer",
+      "great-hammer",
+      "flail",
+      "great-katana"
+    ]
+  },
+  {
+    "id": "wing-stance",
+    "category": "ash-of-war",
+    "name": {
+      "en": "Wing Stance"
+    },
+    "dlc": "sote",
+    "requirements": {},
+    "fpCost": 8,
+    "affinity": "quality",
+    "mountsOn": [
+      "light-greatsword"
+    ]
+  }
+]

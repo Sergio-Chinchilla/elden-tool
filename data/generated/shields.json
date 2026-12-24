@@ -70,7 +70,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 78
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ants-skull-plate",
@@ -167,7 +168,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 81
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beast-crest-heater-shield",
@@ -240,7 +242,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "beastmans-jar-shield",
@@ -313,7 +316,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 71
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "black-leather-shield",
@@ -386,7 +390,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 75
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "black-steel-greatshield",
@@ -459,7 +464,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 119
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "blue-crest-heater-shield",
@@ -532,7 +538,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "blue-gold-kite-shield",
@@ -605,7 +612,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 80
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "blue-white-wooden-shield",
@@ -678,7 +686,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 72
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "brass-shield",
@@ -751,7 +760,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 84
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "briar-greatshield",
@@ -827,7 +837,8 @@
     },
     "statusBuildup": {
       "bleed": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "buckler",
@@ -909,7 +920,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 68
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "candletree-wooden-shield",
@@ -982,7 +994,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 76
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "carian-knights-shield",
@@ -1070,7 +1083,8 @@
     "baseDamage": {
       "physical": 63,
       "magic": 40
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "carian-thrusting-shield",
@@ -1167,7 +1181,8 @@
     "baseDamage": {
       "physical": 122,
       "magic": 36
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "coil-shield",
@@ -1265,7 +1280,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 111
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "crucible-hornshield",
@@ -1359,7 +1375,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 110
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "distinguished-greatshield",
@@ -1432,7 +1449,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 112
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dragon-towershield",
@@ -1505,7 +1523,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "dragonclaw-shield",
@@ -1612,7 +1631,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 125
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "eclipse-crest-greatshield",
@@ -1685,7 +1705,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 110
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "eclipse-crest-heater-shield",
@@ -1758,7 +1779,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "erdtree-greatshield",
@@ -1858,7 +1880,8 @@
     },
     "statusBuildup": {
       "madness": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "flame-crest-wooden-shield",
@@ -1931,7 +1954,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 76
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gilded-greatshield",
@@ -2004,7 +2028,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 115
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "gilded-iron-shield",
@@ -2077,7 +2102,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 74
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "golden-beast-crest-shield",
@@ -2150,7 +2176,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 104
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "golden-greatshield",
@@ -2223,7 +2250,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 113
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "golden-lion-shield",
@@ -2317,7 +2345,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 81
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "haligtree-crest-greatshield",
@@ -2390,7 +2419,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 116
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "hawk-crest-wooden-shield",
@@ -2463,7 +2493,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 76
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "heater-shield",
@@ -2536,7 +2567,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "horse-crest-wooden-shield",
@@ -2609,7 +2641,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 76
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ice-crest-shield",
@@ -2682,7 +2715,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 74
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "icon-shield",
@@ -2776,7 +2810,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "inverted-hawk-towershield",
@@ -2849,7 +2884,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 111
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "iron-roundshield",
@@ -2922,7 +2958,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 74
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "jellyfish-shield",
@@ -3017,7 +3054,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 78
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "large-leather-shield",
@@ -3090,7 +3128,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 75
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "lordsworns-shield",
@@ -3163,7 +3202,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 99
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "man-serpents-shield",
@@ -3236,7 +3276,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "manor-towershield",
@@ -3309,7 +3350,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 111
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "marred-leather-shield",
@@ -3385,7 +3427,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "marred-wooden-shield",
@@ -3461,7 +3504,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "messmer-soldier-shield",
@@ -3534,7 +3578,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 80
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "one-eyed-shield",
@@ -3628,7 +3673,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 67
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "pillory-shield",
@@ -3701,7 +3747,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 71
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "red-crest-heater-shield",
@@ -3774,7 +3821,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 77
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "red-thorn-roundshield",
@@ -3847,7 +3895,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "redmane-greatshield",
@@ -3920,7 +3969,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 108
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rickety-shield",
@@ -3993,7 +4043,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "rift-shield",
@@ -4066,7 +4117,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "ritual-thrusting-shield",
@@ -4149,7 +4201,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 135
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "riveted-wooden-shield",
@@ -4222,7 +4275,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 72
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "round-shield",
@@ -4295,7 +4349,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 76
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "scorpion-kite-shield",
@@ -4368,7 +4423,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 78
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "scripture-wooden-shield",
@@ -4441,7 +4497,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "serpent-crest-shield",
@@ -4514,7 +4571,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 82
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "shield-of-night",
@@ -4613,7 +4671,8 @@
     },
     "statusBuildup": {
       "bleed": 50
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "silver-grooved-shield",
@@ -4687,7 +4746,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 61
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "silver-mirrorshield",
@@ -4840,7 +4900,8 @@
     },
     "statusBuildup": {
       "bleed": 70
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "spiralhorn-shield",
@@ -4917,7 +4978,8 @@
     },
     "statusBuildup": {
       "bleed": 45
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "sun-realm-shield",
@@ -4990,7 +5052,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 74
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "twinbird-kite-shield",
@@ -5063,7 +5126,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 78
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "verdigris-greatshield",
@@ -5178,7 +5242,8 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 82
-    }
+    },
+    "takesAsh": true
   },
   {
     "id": "wooden-greatshield",
@@ -5251,6 +5316,7 @@
     "upgrade": "smithing",
     "baseDamage": {
       "physical": 95
-    }
+    },
+    "takesAsh": true
   }
 ]

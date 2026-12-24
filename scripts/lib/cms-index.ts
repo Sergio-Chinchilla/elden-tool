@@ -17,6 +17,7 @@ const CATEGORY_LABELS: Partial<Record<ItemCategory, string>> = {
   shield: "escudo",
   sorcery: "hechizo",
   incantation: "encantamiento",
+  "ash-of-war": "ceniza de guerra",
 };
 
 export function buildCatalogIndex(items: GeneratedItem[]): CatalogIndexEntry[] {

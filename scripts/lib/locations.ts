@@ -79,6 +79,7 @@ export interface LocationSources {
   npcs: Record<string, string>[];
   weaponNames: Fmg;
   goodsNames: Fmg;
+  gemNames: Fmg;
   npcNames: { en: Fmg; es: Fmg };
   placeNames: { en: Fmg; es: Fmg };
 }
@@ -176,6 +177,8 @@ export function officialName(en: string, tables: { en: Fmg; es: Fmg }[]): ItemNa
 /** Vendedor en ShopLineupParam ("[Vendedor - detalle] Objeto") → nombre del NPC en el mapa. */
 const SELLERS: Record<string, string> = {
   "Gatekeeper Gostoc": "Gatekeeper Gostoc",
+  "Knight Bernahl": "Knight Bernahl",
+  "Sorcerer Rogier": "Sorcerer Rogier",
   "Sorceress Sellen": "Sorceress Sellen",
   Patches: "Patches",
   "D Hunter of The Dead": "D, Hunter of the Dead",
@@ -241,6 +244,16 @@ const LOT_FIXES: Record<number, { mapId: string; x: number; z: number }> = {
 // --- Conversión ------------------------------------------------------------------------------------
 
 const LOT_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+const LOT_KINDS: Record<number, "goods" | "weapon" | "ash" | undefined> = {
+  1: "goods",
+  2: "weapon",
+  5: "ash",
+};
+const SHOP_KINDS: Record<string, "goods" | "weapon" | "ash" | undefined> = {
+  "0": "weapon",
+  "3": "goods",
+  "4": "ash",
+};
 /** Más de esto no ayuda: son enemigos comunes repartidos por todo el mapa. */
 const MAX_PLACES = 6;
 /** Dos enemigos iguales a menos de esta distancia cuentan como el mismo sitio. */
@@ -310,10 +323,15 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
 
   // Objetos del catálogo por nombre inglés (las armas y los hechizos van en tablas distintas).
   const isSpell = (i: GeneratedItem) => i.category === "sorcery" || i.category === "incantation";
-  const armByName = new Map(items.filter((i) => !isSpell(i)).map((i) => [plain(i.name.en), i.id]));
+  const isAsh = (i: GeneratedItem) => i.category === "ash-of-war";
+  const armByName = new Map(
+    items.filter((i) => !isSpell(i) && !isAsh(i)).map((i) => [plain(i.name.en), i.id]),
+  );
+  const ashByName = new Map(items.filter(isAsh).map((i) => [plain(i.name.en), i.id]));
   const spellByName = new Map(items.filter(isSpell).map((i) => [plain(i.name.en), i.id]));
   /** itemId del juego → id del catálogo. Las variantes por afinidad suman 100…1200 al id del arma. */
-  const catalogId = (kind: "weapon" | "goods", gameId: number): string | undefined => {
+  const catalogId = (kind: "weapon" | "goods" | "ash", gameId: number): string | undefined => {
+    if (kind === "ash") return ashByName.get(plain(src.gemNames[gameId] ?? ""));
     if (kind === "goods") return spellByName.get(plain(src.goodsNames[gameId] ?? ""));
     const base = src.weaponNames[gameId - (gameId % 10000)];
     return armByName.get(plain(base ?? ""));
@@ -366,7 +384,12 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
     if (!p) continue;
     const drop = pl.source === "enemy";
     const table = drop ? lotTables.enemy : lotTables.map;
-    const kind = pl.itemType === "weapon" || pl.itemType === "goods" ? pl.itemType : undefined;
+    const kind =
+      pl.itemType === "ash-of-war"
+        ? "ash"
+        : pl.itemType === "weapon" || pl.itemType === "goods"
+          ? pl.itemType
+          : undefined;
     const approx = x === 0 && z === 0;
     const who = drop ? enemyName(pl.npcParamId) : undefined;
     const extra = { ...(who ? { who } : {}), ...(approx ? { approx } : {}) };
@@ -381,13 +404,14 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
       const total = LOT_SLOTS.reduce((sum, n) => sum + Number(row[`lotItemBasePoint0${n}`]), 0);
       for (const n of LOT_SLOTS) {
         const points = Number(row[`lotItemBasePoint0${n}`]);
-        // Categoría del lote: 1 = objetos (incluye hechizos), 2 = armas.
+        // Categoría del lote: 1 = objetos (incluye hechizos), 2 = armas, 5 = cenizas de guerra.
         const category = Number(row[`lotItemCategory0${n}`]);
         const gameId = Number(row[`lotItemId0${n}`]);
-        if (!points || !gameId || (category !== 1 && category !== 2)) continue;
+        const lotKind = LOT_KINDS[category];
+        if (!points || !gameId || !lotKind) continue;
         const chance = Math.round((points / total) * 1000) / 1000;
         if (chance <= 0) continue;
-        add(catalogId(category === 2 ? "weapon" : "goods", gameId), p, sourceOf(chance), {
+        add(catalogId(lotKind, gameId), p, sourceOf(chance), {
           ...extra,
           ...chanceOf(chance),
         });
@@ -405,8 +429,8 @@ export function convertLocations(src: LocationSources, items: GeneratedItem[]) {
   const unknownSellers = new Set<string>();
   for (const row of src.shops) {
     const label = /^\[(.*?)\]/.exec(row.Name ?? "")?.[1]?.trim();
-    // equipType: 0 = arma, 3 = objeto (incluye hechizos).
-    const kind = row.equipType === "0" ? "weapon" : row.equipType === "3" ? "goods" : undefined;
+    // equipType: 0 = arma, 3 = objeto (incluye hechizos), 4 = ceniza de guerra.
+    const kind = SHOP_KINDS[row.equipType ?? ""];
     const itemId = kind && catalogId(kind, Number(row.equipId));
     if (!label || !itemId) continue;
 

@@ -52,6 +52,7 @@ export const LAYER_COLORS: Record<string, string> = {
   shield: "#6fb7ff",
   catalyst: "#c79bff",
   spell: "#5fe0c0",
+  ash: "#b8e05f",
   boss: "#ff3d5a",
   grace: "#ffe27a",
 };

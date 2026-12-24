@@ -84,6 +84,22 @@ describe("compartir", () => {
     expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(decodeBuild(code, new Set(["moonveil"]))).toEqual(build);
   });
+  it("lleva las cenizas de guerra y descarta las de armas que no van en la build", () => {
+    const withAsh = { ...build, ashes: { moonveil: "kick", claymore: "kick" } };
+    const decoded = decodeBuild(encodeBuild(withAsh), new Set(["moonveil", "claymore", "kick"]));
+    expect(decoded?.ashes).toEqual({ moonveil: "kick" });
+  });
+  it("sigue abriendo un enlace anterior a las cenizas", () => {
+    // {"v":1,"n":"Vieja","i":["moonveil"],"a":{},"t":false}: tal como lo generaba la web antes.
+    const old = btoa('{"v":1,"n":"Vieja","i":["moonveil"],"a":{},"t":false}').replace(/=+$/, "");
+    expect(decodeBuild(old, new Set(["moonveil"]))).toEqual({
+      name: "Vieja",
+      items: ["moonveil"],
+      affinities: {},
+      ashes: {},
+      twoHanded: false,
+    });
+  });
   it("descarta objetos desconocidos y rechaza basura", () => {
     expect(decodeBuild(encodeBuild(build), new Set())?.items).toEqual([]);
     expect(decodeBuild("%%%", new Set())).toBeNull();

@@ -65,6 +65,7 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
   - *Temáticas*: por ejemplo, el Chapitel de Helphen como "Muerte" (llama fantasmal) aunque su efecto sea congelación.
   - *De tipo y atributo*: espada recta, catalizador, FUE, DES, INT, FE, ARC…
 - Combina etiquetas para builds **mixtas** (por ejemplo, Muerte + Hielo) y añade lo que quieras a tu build.
+- A cada arma de la build que lo admita se le puede poner una **ceniza de guerra** compatible.
 - Para cada arma o hechizo:
   - **Cómo conseguirlo**, con enlace a un vídeo y a la wiki.
   - **Atributos necesarios**.
@@ -75,9 +76,9 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 
 ### 7. Mapa interactivo
 
-- Los tres mapas del juego (superficie, subsuelo y Reino de las Sombras) con **armas, escudos, catalizadores, hechizos, bosses y lugares de gracia**.
+- Los tres mapas del juego (superficie, subsuelo y Reino de las Sombras) con **armas, escudos, catalizadores, hechizos, cenizas de guerra, bosses y lugares de gracia**.
 - **Filtros** para ver solo lo que buscas (solo armas, solo bosses, solo gracias…) y buscador por nombre.
-- En la ficha de cada arma o hechizo, un **fragmento del mapa** con el objeto y la gracia más cercana, e instrucciones para llegar.
+- En la ficha de cada arma, hechizo o ceniza de guerra, un **fragmento del mapa** con el objeto y la gracia más cercana, e instrucciones para llegar.
 
 ### 8. Guardar y cargar tu partida
 
@@ -97,11 +98,11 @@ Finales del juego base: Era de la Fractura, Era de las Estrellas, Era del Orden 
 
 | Función | Estado |
 | --- | --- |
-| Catálogo de armas, escudos y hechizos | ✅ Hecho |
+| Catálogo de armas, escudos, hechizos y cenizas de guerra | ✅ Hecho |
 | Lista de bosses | ✅ Hecha: todo el juego base, con filtros por región, nivel y estado |
 | Mapa interactivo y «Dónde está» en cada ficha | ✅ Hecho |
 | Progreso | 🟡 Hecho; faltan datos de eventos, coleccionables y regiones |
-| Constructor de builds | 🟡 Hecho; faltan las cenizas de guerra |
+| Constructor de builds | ✅ Hecho |
 | Guardar, exportar e importar la partida | ✅ Hecho |
 | Ruta sugerida y «Se pierden» | ✅ Hecho, con aviso al marcar algo que cierra otra cosa |
 | Guía de finales | ✅ Hecha: los seis finales del juego base, validados jugando los datos |

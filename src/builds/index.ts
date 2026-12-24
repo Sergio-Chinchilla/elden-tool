@@ -110,7 +110,7 @@ export function matchesTags(item: CatalogItem, selected: readonly Tag[]): boolea
 
 // --- Compartir por URL -------------------------------------------------------------------------
 
-export const EMPTY_BUILD: SavedBuild = { name: "", items: [], affinities: {}, twoHanded: false };
+export const EMPTY_BUILD: SavedBuild = { name: "", items: [], affinities: {}, ashes: {}, twoHanded: false };
 
 /** Claves cortas para que el enlace no sea larguísimo. */
 const SharedBuildSchema = z.object({
@@ -119,16 +119,19 @@ const SharedBuildSchema = z.object({
   i: z.array(IdSchema).max(60),
   a: z.record(IdSchema, AffinitySchema).catch({}),
   t: z.boolean().catch(false),
+  /** Cenizas de guerra (arma → ceniza). Los enlaces antiguos no la llevan. */
+  s: z.record(IdSchema, IdSchema).catch({}),
   c: StartingClassSchema.optional().catch(undefined),
 });
 
 export function encodeBuild(build: SavedBuild): string {
-  const shared: z.infer<typeof SharedBuildSchema> = {
+  const shared: Omit<z.infer<typeof SharedBuildSchema>, "s"> & { s?: SavedBuild["ashes"] } = {
     v: 1,
     n: build.name,
     i: build.items,
     a: build.affinities,
     t: build.twoHanded,
+    ...(Object.keys(build.ashes).length > 0 ? { s: build.ashes } : {}),
     ...(build.startingClass ? { c: build.startingClass } : {}),
   };
   const bytes = new TextEncoder().encode(JSON.stringify(shared));
@@ -147,6 +150,9 @@ export function decodeBuild(text: string, knownIds: ReadonlySet<string>): SavedB
       name: shared.n,
       items,
       affinities: Object.fromEntries(Object.entries(shared.a).filter(([id]) => items.includes(id))),
+      ashes: Object.fromEntries(
+        Object.entries(shared.s).filter(([weapon, ash]) => items.includes(weapon) && knownIds.has(ash)),
+      ),
       twoHanded: shared.t,
       ...(shared.c ? { startingClass: shared.c } : {}),
     };

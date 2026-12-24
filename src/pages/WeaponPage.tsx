@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { ashesFor, isAsh } from "../catalog/ashes";
 import { WEAPON_STATS } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell, spellsInGroup } from "../catalog/spells";
@@ -28,7 +29,7 @@ export function WeaponPage() {
   const from = (location.state as { from?: string } | null)?.from;
   const backTo = from ? `/weapons?${from}` : "/weapons";
 
-  const item = items.find((i) => i.id === id && !isSpell(i));
+  const item = items.find((i) => i.id === id && !isSpell(i) && !isAsh(i));
   if (!item) {
     return (
       <section className="stack">
@@ -41,6 +42,7 @@ export function WeaponPage() {
   const name = n(item.name);
   const affinities = AFFINITIES.filter((a) => item.scalingByAffinity?.[a]);
   const itemTags = tags.filter((tag) => item.tags.includes(tag.id));
+  const takesSomeAsh = ashesFor(item, items, language).length > 0;
 
   return (
     <article className="stack catalog-item">
@@ -59,6 +61,13 @@ export function WeaponPage() {
             <span className="badge">{t(labelKey("upgrade", item.upgrade ?? "none"))}</span>
             {item.canInfuse && <span className="badge">{t("catalog.detail.infusable")}</span>}
           </p>
+          {takesSomeAsh && (
+            <p>
+              <Link className="button" to={`/ashes?type=${item.subtype}`}>
+                {t("catalog.detail.compatibleAshes")}
+              </Link>
+            </p>
+          )}
         </div>
       </header>
 

@@ -13,6 +13,7 @@ import {
   type ActiveFilterKey,
   type CatalogFilters,
 } from "../catalog/filter";
+import { isAsh } from "../catalog/ashes";
 import { labelKey } from "../catalog/labels";
 import { isSpell } from "../catalog/spells";
 import { FilterDialog } from "../components/FilterDialog";
@@ -28,8 +29,8 @@ const WIDE = "(min-width: 72rem)";
 export function WeaponsPage() {
   const { t, language } = useI18n();
   const { items: allItems } = useGameData();
-  // Esta sección es solo de armas, escudos y catalizadores: los hechizos tienen la suya.
-  const items = useMemo(() => allItems.filter((i) => !isSpell(i)), [allItems]);
+  // Esta sección es solo de armas, escudos y catalizadores: hechizos y cenizas tienen la suya.
+  const items = useMemo(() => allItems.filter((i) => !isSpell(i) && !isAsh(i)), [allItems]);
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseFilters(params), [params]);
   const results = useMemo(() => applyFilters(items, filters, language), [items, filters, language]);

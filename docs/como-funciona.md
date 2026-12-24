@@ -51,7 +51,7 @@ Solo lo que aparece en este proyecto.
 
 ```
 data/curated/*.yaml     Datos escritos a mano (bosses, zonas…)        ← los editas tú o el editor visual
-data/generated/*.json   Armas, escudos, hechizos y datos del mapa (scripts de importación)
+data/generated/*.json   Armas, escudos, hechizos, cenizas y datos del mapa (scripts de importación)
 data/i18n/*.json        Textos de la interfaz en ca / es / en
 data/schemas/           JSON Schema generados (autocompletado en VS Code)
 scripts/                Programas que se ejecutan en tu ordenador (no en la web)
@@ -224,3 +224,11 @@ Las dos pantallas no guardan nada: calculan a partir de la partida cada vez que 
 3. Para el elegido, `endingRisks` (`src/progress/endings.ts:57`) junta las reglas `avoid` que ya se pueden incumplir y lo que puede hacer perder un paso pendiente.
 4. Al marcar algo, `planMark` recibe el final elegido: si aceptar lo bloquea (`src/engine/endings.ts`), el aviso lo dice.
 5. `npm run data:validate` juega los datos (`checkReachability`, `src/engine/reachability.ts:94`): desde una partida vacía se llega a todo y los seis finales se completan.
+
+## 19. Flujo N — Cenizas de guerra
+
+1. `npm run data:import`: `convertAshes` (`scripts/lib/ashes.ts`) lee las tablas del juego y escribe `data/generated/ashes-of-war.json`; `addTakesAsh` marca las armas que admiten cenizas.
+2. `#/ashes` → `AshesPage` (`src/pages/AshesPage.tsx`): lee los filtros de la URL y llama a `filterAshes` (`src/catalog/ashes.ts`).
+3. `#/ashes/<id>` → `AshPage`: datos, «Dónde está» (`ItemPlaces`) y los tipos de arma.
+4. En la ficha de un arma, el enlace «Cendres de guerra compatibles» abre la lista ya filtrada por su tipo.
+5. En Builds, cada arma compatible tiene un desplegable. `setAsh` (`src/pages/BuildsPage.tsx`) guarda la ceniza y propone su afinidad.
