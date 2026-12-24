@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { WEAPON_STATS } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
@@ -7,6 +8,10 @@ import { StatList, ValuePills } from "../components/weapons/values";
 import { useI18n } from "../i18n";
 import { AFFINITIES } from "../model";
 import { useGameData } from "../state/GameDataContext";
+
+const ItemPlaces = lazy(() =>
+  import("../components/map/ItemPlaces").then((m) => ({ default: m.ItemPlaces })),
+);
 
 export function WeaponPage() {
   const { t, n, l, language } = useI18n();
@@ -77,13 +82,11 @@ export function WeaponPage() {
             <dd>{itemTags.map((tag) => l(tag.name)).join(" · ")}</dd>
           </>
         )}
-        {item.acquisition && (
-          <>
-            <dt>{t("catalog.detail.howToGet")}</dt>
-            <dd>{l(item.acquisition.description)}</dd>
-          </>
-        )}
       </dl>
+
+      <Suspense fallback={null}>
+        <ItemPlaces key={item.id} item={item} />
+      </Suspense>
 
       {item.boosts && (
         <section className="stack boosted-spells" aria-labelledby="boosted-title">

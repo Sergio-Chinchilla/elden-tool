@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { labelKey } from "../catalog/labels";
 import { boostersOf, isSpell } from "../catalog/spells";
@@ -5,6 +6,10 @@ import { ItemCard, ItemCardList } from "../components/ItemCard";
 import { StatList } from "../components/weapons/values";
 import { useI18n } from "../i18n";
 import { useGameData } from "../state/GameDataContext";
+
+const ItemPlaces = lazy(() =>
+  import("../components/map/ItemPlaces").then((m) => ({ default: m.ItemPlaces })),
+);
 
 export function SpellPage() {
   const { t, n } = useI18n();
@@ -52,6 +57,10 @@ export function SpellPage() {
         <dt>{t("catalog.col.slots")}</dt>
         <dd>{spell.slots}</dd>
       </dl>
+
+      <Suspense fallback={null}>
+        <ItemPlaces key={spell.id} item={spell} />
+      </Suspense>
 
       {boosters.length > 0 && (
         <section className="stack boosted-spells" aria-labelledby="boosters-title">

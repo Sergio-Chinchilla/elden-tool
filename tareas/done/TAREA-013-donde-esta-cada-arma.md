@@ -1,6 +1,6 @@
 # TAREA-013 · Fragmento de mapa e instrucciones en la ficha de cada arma
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-012.
 
 ## Objetivo
