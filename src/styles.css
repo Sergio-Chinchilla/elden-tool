@@ -565,11 +565,11 @@ input[type="search"]:focus {
 /* ---------- Armas: estructura ---------- */
 
 /* La página de armas usa más ancho que el resto para que quepan la barra lateral y la tabla. */
-.content:has(.catalog-page) {
+.content:has(.catalog-page, .map-page) {
   max-width: 82rem;
 }
 
-.layout:has(.catalog-page) .header > * {
+.layout:has(.catalog-page, .map-page) .header > * {
   max-width: 80rem;
 }
 
@@ -1541,4 +1541,143 @@ input[type="search"]:focus {
 .condition-mode {
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* --- Mapa ------------------------------------------------------------------ */
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.map-toolbar .filter-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.map-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+/* isolation: los controles de Leaflet (z-index 1000) no tapan la cabecera ni las ventanas. */
+.game-map.leaflet-container,
+.place-map.leaflet-container {
+  isolation: isolate;
+  background: #14130f;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.game-map {
+  height: 65vh;
+  min-height: 20rem;
+}
+
+.map-side {
+  min-width: 0;
+}
+
+.map-card-title {
+  margin: 0;
+  color: var(--accent);
+}
+
+.map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.map-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-list-item:hover,
+.map-list-item[aria-pressed="true"] {
+  background: var(--surface-2);
+}
+
+.map-list-item .muted {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.map-dot {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid #14110b;
+  border-radius: 50%;
+  background: var(--pill);
+}
+
+@media (min-width: 64rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+/* Fragmento de mapa en la ficha de un objeto. */
+.place {
+  display: grid;
+  gap: 1rem;
+}
+
+.place-map {
+  height: 20rem;
+}
+
+.place-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.place-steps li + li {
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 48rem) {
+  .place {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.leaflet-tooltip.map-label {
+  max-width: 11rem;
+  padding: 0.15rem 0.45rem;
+  border: 0;
+  background: rgb(14 13 11 / 0.88);
+  color: #fff;
+  font:
+    600 0.8rem/1.25 system-ui,
+    sans-serif;
+  white-space: normal;
+  width: max-content;
+}
+
+.leaflet-tooltip.map-label-grace {
+  color: #ffe27a;
+}
+
+.leaflet-tooltip.map-label::before {
+  display: none;
 }

@@ -1,6 +1,6 @@
 # TAREA-012 · Mapa interactivo con filtros
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-011.
 
 ## Objetivo

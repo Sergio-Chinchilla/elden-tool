@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactElement } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { loadGameData, type GameData } from "./data/load";
 import { I18nProvider, translate } from "./i18n";
@@ -16,9 +16,17 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { GameDataContext } from "./state/GameDataContext";
 import { SaveProvider, useSave } from "./state/SaveContext";
 
+/** El mapa lleva Leaflet: se descarga solo al entrar en él. */
+const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.MapPage })));
+
 /** Secciones ya implementadas; el resto muestra «En construcción». */
 const PAGES: Record<string, ReactElement> = {
   bosses: <BossesPage />,
+  map: (
+    <Suspense fallback={null}>
+      <MapPage />
+    </Suspense>
+  ),
   weapons: <WeaponsPage />,
   spells: <SpellsPage />,
 };
