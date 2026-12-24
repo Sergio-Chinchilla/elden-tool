@@ -42,7 +42,7 @@ npm run format         # Prettier
 - Si cambias `src/model`, ejecuta `npm run data:schemas` y `npm run cms:config`, y añade el campo nuevo al editor en `scripts/build-cms-config.ts` (la CI falla si `data/schemas` o `public/admin/config.yml` no están al día).
 - Si cambias el formato de la partida guardada, sube `SAVE_SCHEMA_VERSION` y añade la migración en `src/storage/migrations.ts`.
 - Todo texto visible va en `data/i18n/ca.json`, `es.json` y `en.json` (el compilador y un test avisan si falta una clave). Los nombres del juego usan la traducción oficial en `es` y `en`; `ca` es opcional y, si falta, se muestra el español (el juego no tiene traducción oficial al catalán).
-- Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Un requisito simple (modo `all` con una sola comprobación positiva) ya se da por hecho al completar el nodo: no lo repitas en `implies`.
+- Condiciones: siempre `{ mode, conditions: [...] }` con comprobaciones tipadas (`type: boss | zone | event | item | quest-step | npc | count | level | group`); ver DOCUMENTATION §3.1. Los requisitos obligatorios (modo `all`, también en subgrupos `all`; o `any` con un solo elemento) ya se dan por hechos al completar el nodo: no los repitas en `implies`.
 - Etiquetas `progress` solo en nodos de progresión; `mechanic`/`theme`/`type`/`stat` solo en el catálogo.
 - No inventes datos del juego. Si un dato no es seguro, márcalo para verificar. Fuentes: Elden Ring Weapon Calculator (datos generados), los textos y parámetros del juego que cita `scripts/import-catalog.ts`, y eldenring.wiki.gg (redactado con palabras propias). Nunca Fextralife.
 - Imágenes del juego: solo en `public/media/game/` y siempre detrás de `GAME_IMAGES_ENABLED` (`src/media.ts`), para poder retirarlas de golpe (LICENSE-IMAGES.md). Sin música. Vídeos enlazados, no incrustados.
@@ -50,6 +50,11 @@ npm run format         # Prettier
 - Interfaz mobile first y accesible (contraste AA, teclado, `aria-live` para mensajes).
 - **Comprobar en el navegador**: todo cambio visible se prueba con la skill `playwright-cli` contra `npm run dev` (flujo principal, móvil a 390 px y escritorio, consola sin errores) antes de darlo por terminado.
 - **Revisar el diseño**: todo cambio de interfaz se revisa con las skills de diseño (`taste-skill:design-taste-frontend`, y `design:design-critique` o `design:accessibility-review` según el caso), respetando el tema y las reglas de este fichero (textos en i18n).
+
+## Grafo del código (graphify)
+
+- Antes de explorar el código, consulta el grafo de `graphify-out/`: `graphify query "<pregunta>"`, `graphify def|callers|callees <nombre>` o `graphify outline <fichero>`. Después, lee solo las líneas que señale. Si no existe, genéralo.
+- Después de cambiar código, regenéralo: `GRAPHIFY_BACKEND=none graphify update .` (en local, sin coste de API). `graphify-out/` no se sube a git.
 
 ## Explicaciones para el usuario
 
