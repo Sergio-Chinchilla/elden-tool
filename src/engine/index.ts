@@ -125,11 +125,7 @@ function part(condition: Condition, facts: Facts, met: boolean): Condition {
 const placeOf = (node: ProgressNode) => node.zone ?? (node.kind === "zone" ? node.parent : undefined);
 
 /** true si todavía no se puede entrar en la zona: le faltan requisitos a ella o a la que la contiene. */
-function zoneLocked(
-  id: string | undefined,
-  nodes: ReadonlyMap<string, ProgressNode>,
-  facts: Facts,
-): boolean {
+function zoneLocked(id: string | undefined, nodes: ReadonlyMap<string, ProgressNode>, facts: Facts): boolean {
   const zone = id === undefined ? undefined : nodes.get(id);
   if (!zone || facts.isDone(zone.id)) return false;
   if (zone.requires && !conditionHolds(zone.requires, facts)) return true;
