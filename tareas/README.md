@@ -42,7 +42,7 @@ Al terminar, Claude Code debe dar la **explicación para principiantes** y la **
 | TAREA-016 · Nombres y documentación | Nombres oficiales en español y README al día | 015 |
 | TAREA-025 · Estética de menú del juego | Tarjetas, tablas, casillas y fichas con el aspecto de los menús de Elden Ring | 016 |
 
-Las tareas 001 a 016 están hechas (en `done/`).
+Las tareas 001 a 016 y la 025 están hechas (en `done/`).
 
 ## Código de referencia
 
