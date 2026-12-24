@@ -22,6 +22,7 @@ import {
 import { MAP_IDS, type MapData } from "../model";
 import { isBoss } from "../progress/bosses";
 import { useGameData } from "../state/GameDataContext";
+import { useMark } from "../state/MarkContext";
 
 /** La lista de resultados no pasa de aquí: para más, se filtra o se usa el mapa. */
 const MAX_LIST = 60;
@@ -49,7 +50,8 @@ export function MapPage() {
 function MapExplorer({ data }: { data: MapData }) {
   const { t, n, language } = useI18n();
   const { items, nodes } = useGameData();
-  const { progress, done: completed, toggle: toggleBoss } = useProgress();
+  const { progress, done: completed } = useProgress();
+  const { requestToggle } = useMark();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseMapFilters(params), [params]);
   const pinKey = params.get("pin");
@@ -150,7 +152,7 @@ function MapExplorer({ data }: { data: MapData }) {
                 pin={selected}
                 data={data}
                 deducedFrom={progress.nodes.get(selected.id)?.deducedFrom}
-                onDefeated={toggleBoss}
+                onDefeated={requestToggle}
               />
             ) : (
               <p className="panel muted">{t("map.hint")}</p>

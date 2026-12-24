@@ -12,6 +12,19 @@ export type StatusFilter = (typeof STATUS_FILTERS)[number];
 export interface NodeGroup {
   region: Region | undefined;
   nodes: ProgressNode[];
+  /** Recuento del grupo entero, sin aplicar el filtro de estado. */
+  count: GroupCount;
+}
+
+export interface GroupCount {
+  done: number;
+  total: number;
+  available: number;
+}
+
+export function countIds(ids: readonly string[], progress: Progress): GroupCount {
+  const is = (status: NodeStatus) => ids.filter((id) => progress.nodes.get(id)?.status === status).length;
+  return { total: ids.length, done: is("completed"), available: is("available") };
 }
 
 /** Región de un nodo: la suya o la de su zona. */
@@ -33,19 +46,28 @@ export function groupByRegion(
   const groups = new Map<string | undefined, ProgressNode[]>();
   for (const node of nodes) {
     if (node.kind !== tab) continue;
-    if (status !== "all" && progress.nodes.get(node.id)?.status !== status) continue;
     const region = regionOf(node, byId);
     groups.set(region, [...(groups.get(region) ?? []), node]);
   }
   const regionById = new Map(regions.map((r) => [r.id, r]));
+  const visible = (n: ProgressNode) => status === "all" || progress.nodes.get(n.id)?.status === status;
   return [...groups.entries()]
-    .map(([id, list]) => ({ region: id ? regionById.get(id) : undefined, nodes: list }))
+    .map(([id, list]) => ({
+      region: id ? regionById.get(id) : undefined,
+      nodes: list.filter(visible),
+      count: countIds(
+        list.map((n) => n.id),
+        progress,
+      ),
+    }))
+    .filter((group) => group.nodes.length > 0)
     .sort((a, b) => (a.region?.order ?? 999) - (b.region?.order ?? 999));
 }
 
 /** Completados y total de un tipo de nodo. */
 export function countDone(nodes: readonly ProgressNode[], progress: Progress, kind: NodeKind) {
-  const list = nodes.filter((n) => n.kind === kind);
-  const is = (status: NodeStatus) => list.filter((n) => progress.nodes.get(n.id)?.status === status).length;
-  return { total: list.length, done: is("completed"), available: is("available") };
+  return countIds(
+    nodes.filter((n) => n.kind === kind).map((n) => n.id),
+    progress,
+  );
 }

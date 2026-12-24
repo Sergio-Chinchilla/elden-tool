@@ -5,7 +5,7 @@
  * Salida: qué está hecho, qué se deduce, qué está disponible, bloqueado o perdido, y por qué.
  */
 import {
-  simpleRequirement,
+  requiredIds,
   type Check,
   type Condition,
   type Npc,
@@ -41,8 +41,8 @@ export interface Progress {
  * Cierre de implicaciones: a partir de lo marcado, todo lo que se da por hecho.
  * Devuelve cada nodo completado con el nodo del que se deduce (undefined = marcado a mano).
  *
- * De un nodo completado se deducen: sus `implies`, su requisito simple (una única comprobación
- * positiva) y la zona donde está, con sus zonas contenedoras.
+ * De un nodo completado se deducen: sus `implies`, todos sus requisitos obligatorios (`requiredIds`)
+ * y la zona donde está, con sus zonas contenedoras.
  */
 export function closeImplications(
   nodes: ReadonlyMap<string, ProgressNode>,
@@ -60,7 +60,7 @@ export function closeImplications(
     const node = nodes.get(id)!;
     const implied = [
       ...(node.implies ?? []),
-      simpleRequirement(node.requires),
+      ...requiredIds(node.requires),
       node.zone,
       node.kind === "zone" ? node.parent : undefined,
     ];
@@ -73,7 +73,7 @@ export function closeImplications(
   return done;
 }
 
-interface Facts {
+export interface Facts {
   isDone: (id: string) => boolean;
   npcState: (id: string) => NpcState;
   countTag: (tag: string) => number;
@@ -121,11 +121,8 @@ function part(condition: Condition, facts: Facts, met: boolean): Condition {
   };
 }
 
-export function computeProgress(
-  nodeList: readonly ProgressNode[],
-  npcList: readonly Npc[],
-  player: PlayerState,
-): Progress {
+/** Lo completado, el estado de cada NPC y los hechos contra los que se comprueban las condiciones. */
+export function evaluate(nodeList: readonly ProgressNode[], npcList: readonly Npc[], player: PlayerState) {
   const nodes = new Map(nodeList.map((n) => [n.id, n]));
   const done = closeImplications(nodes, player.completed);
 
@@ -153,7 +150,15 @@ export function computeProgress(
     npcs.set(npc.id, saved && saved !== "alive" ? saved : deduced);
   }
   const facts: Facts = { ...baseFacts, npcState: (id) => npcs.get(id) ?? "alive" };
+  return { done, npcs, facts };
+}
 
+export function computeProgress(
+  nodeList: readonly ProgressNode[],
+  npcList: readonly Npc[],
+  player: PlayerState,
+): Progress {
+  const { done, npcs, facts } = evaluate(nodeList, npcList, player);
   const results = new Map<string, NodeResult>();
   for (const node of nodeList) {
     if (done.has(node.id)) {

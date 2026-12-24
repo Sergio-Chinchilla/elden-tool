@@ -402,5 +402,12 @@
   "class.samurai": "Samurai",
   "class.prisoner": "Prisoner",
   "class.confessor": "Confessor",
-  "class.wretch": "Wretch"
+  "class.wretch": "Wretch",
+  "mark.also": "If you tick it, these will also be ticked:",
+  "mark.choose": "“{name}” only needs one of these. Which ones have you completed?",
+  "mark.acceptAll": "Tick everything",
+  "mark.acceptOne": "Tick only this one",
+  "mark.cancel": "Cancel",
+  "progress.expandAll": "Expand all",
+  "progress.collapseAll": "Collapse all"
 }

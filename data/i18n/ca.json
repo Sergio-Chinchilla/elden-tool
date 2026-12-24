@@ -402,5 +402,12 @@
   "class.samurai": "Samurai",
   "class.prisoner": "Presoner",
   "class.confessor": "Confessor",
-  "class.wretch": "Miserable"
+  "class.wretch": "Miserable",
+  "mark.also": "Si el marques, també es marcarà:",
+  "mark.choose": "Per a «{name}» n'hi ha prou amb un d'aquests. Quins has completat?",
+  "mark.acceptAll": "Marca-ho tot",
+  "mark.acceptOne": "Marca només aquest",
+  "mark.cancel": "Cancel·la",
+  "progress.expandAll": "Desplega-ho tot",
+  "progress.collapseAll": "Plega-ho tot"
 }

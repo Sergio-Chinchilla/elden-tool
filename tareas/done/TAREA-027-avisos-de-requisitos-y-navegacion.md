@@ -1,6 +1,6 @@
 # TAREA-027 · Avisos de requisitos, secciones plegables y menú quieto
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-014, TAREA-025
 
 ## Objetivo
@@ -70,10 +70,10 @@ Los datos de `data/curated`, el formato de la partida guardada y plegar otras p�
 
 ## Criterios de aceptación
 
-- [ ] La marca, el primer enlace y el botón de tema no cambian de posición entre las 11 secciones a 1300 y 1920 px.
-- [ ] Mesa Redonda pregunta; cancelar no cambia nada; aceptar marca lo elegido.
-- [ ] Funciona igual desde Progreso, Bosses y Mapa, con teclado y a 390 px.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] La marca, el primer enlace y el botón de tema no cambian de posición entre las 11 secciones a 1300 y 1920 px.
+- [x] Mesa Redonda pregunta; cancelar no cambia nada; aceptar marca lo elegido.
+- [x] Funciona igual desde Progreso, Bosses y Mapa, con teclado y a 390 px.
+- [x] `npm run check` y `npm run build` en verde.
 
 ## Explicación esperada
 

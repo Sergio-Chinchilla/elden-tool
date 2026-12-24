@@ -383,7 +383,7 @@ Código en `src/engine/`, sin dependencias de React, totalmente cubierto por tes
 
 ### 4.2 Cierre de implicaciones
 
-Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y los **requisitos simples** (un `requires` en modo `all` con una sola comprobación positiva, como "boss derrotado" o "evento ocurrido") hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. También se deduce la zona donde está el nodo (y su zona contenedora). Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen.
+Antes de evaluar nada, se calcula el conjunto **efectivo** de nodos completados recorriendo `implies` y **todos los requisitos obligatorios** (`requiredIds`: en modo `all`, cada comprobación positiva, también las de subgrupos `all`; en modo `any`, solo si hay un único elemento) hasta un punto fijo. Así, marcar `maliketh` añade `erdtree-burned`, `fire-giant`, etc. También se deduce la zona donde está el nodo (y su zona contenedora). Los nodos deducidos se muestran en la interfaz como "deducido" para que el usuario sepa de dónde salen. Antes de marcar algo que arrastra otros nodos, o que tiene un grupo `any` sin cumplir, la web pregunta (`src/engine/mark.ts`, `planMark`).
 
 ### 4.3 Estado de cada nodo
 

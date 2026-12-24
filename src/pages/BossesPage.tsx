@@ -16,6 +16,7 @@ import {
 } from "../progress/bosses";
 import { describeCondition } from "../progress/describe";
 import { useGameData } from "../state/GameDataContext";
+import { useMark } from "../state/MarkContext";
 
 /** Lee los filtros de la URL (?q=…&scope=mandatory&hideDefeated=1). */
 function parseFilters(params: URLSearchParams): BossFilters {
@@ -38,7 +39,8 @@ function toParams(f: BossFilters): URLSearchParams {
 export function BossesPage() {
   const { t, l, language } = useI18n();
   const { nodes, regions } = useGameData();
-  const { progress: state, done: completed, toggle } = useProgress();
+  const { progress: state, done: completed } = useProgress();
+  const { requestToggle } = useMark();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseFilters(params), [params]);
   const groups = useMemo(
@@ -117,7 +119,7 @@ export function BossesPage() {
                             checked={defeated}
                             // Deducido de otra cosa marcada: se cambia en «Progreso».
                             disabled={state.nodes.get(boss.id)?.deducedFrom !== undefined}
-                            onChange={(e) => toggle(boss.id, e.target.checked)}
+                            onChange={(e) => requestToggle(boss.id, e.target.checked)}
                           />
                           <span className="visually-hidden">{t("bosses.markDefeated", { name })}</span>
                         </label>

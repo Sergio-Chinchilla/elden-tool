@@ -173,14 +173,15 @@ export function collectConditionRefs(condition: Condition | undefined): Conditio
 }
 
 /**
- * Si la condición es "un único nodo completado" (modo `all` con una sola comprobación positiva),
- * devuelve su id. Se usa para deducir: si el usuario marca un nodo, su requisito simple también
- * se da por hecho (marcar la Gran Runa de Godrick implica haber derrotado a Godrick).
+ * Ids que la condición exige siempre: con modo `all`, los de sus comprobaciones positivas y sus
+ * subgrupos; con modo `any`, solo si tiene un único elemento. Se usa para deducir: si el usuario
+ * marca un nodo, todos sus requisitos obligatorios se dan por hechos.
  */
-export function simpleRequirement(condition: Condition | undefined): string | null {
-  if (!condition || condition.mode !== "all" || condition.conditions.length !== 1) return null;
-  const [only] = condition.conditions;
-  if (!only || only.type === "group") return null;
-  const ref = checkRef(only);
-  return ref && ref.positive ? ref.id : null;
+export function requiredIds(condition: Condition | undefined): string[] {
+  if (!condition || (condition.mode === "any" && condition.conditions.length > 1)) return [];
+  return condition.conditions.flatMap((item) => {
+    if (item.type === "group") return requiredIds(item);
+    const ref = checkRef(item);
+    return ref && ref.positive ? [ref.id] : [];
+  });
 }

@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
+import { CollapsibleGroup } from "../components/progress/CollapsibleGroup";
 import { NodeRow } from "../components/progress/NodeRow";
 import { PlayerPanel } from "../components/progress/PlayerPanel";
 import { isSpoiler } from "../engine";
@@ -11,11 +12,14 @@ import {
   PROGRESS_TABS,
   STATUS_FILTERS,
   countDone,
+  countIds,
   groupByRegion,
   type ProgressTab,
   type StatusFilter,
 } from "../progress/groups";
+import { readOpen, writeOpen } from "../progress/openGroups";
 import { useGameData } from "../state/GameDataContext";
+import { useMark } from "../state/MarkContext";
 import { useSave } from "../state/SaveContext";
 
 const oneOf = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
@@ -25,7 +29,8 @@ export function ProgressPage() {
   const { t, l } = useI18n();
   const { nodes, regions, npcs } = useGameData();
   const { save } = useSave();
-  const { progress, tier, toggle, setNpcState } = useProgress();
+  const { progress, tier, setNpcState } = useProgress();
+  const { requestToggle } = useMark();
   const [params, setParams] = useSearchParams();
   const tab = oneOf<ProgressTab>(PROGRESS_TABS, params.get("tab"), "zone");
   const status = oneOf<StatusFilter>(STATUS_FILTERS, params.get("status"), "all");
@@ -44,12 +49,35 @@ export function ProgressPage() {
       node={byId.get(id)!}
       result={progress.nodes.get(id)!}
       hidden={hidden(id)}
-      onToggle={toggle}
+      onToggle={requestToggle}
     />
   );
   const visible = (id: string) => status === "all" || progress.nodes.get(id)?.status === status;
   const quests = npcs.filter((npc) => npc.questSteps.some(visible));
   const empty = tab === "quest-step" ? quests.length === 0 : groups.length === 0;
+
+  // Primer grupo con algo disponible: se fija al entrar en la pestaña, para que al marcar no se cierre
+  // solo el grupo en el que se está trabajando.
+  const findFirst = () => {
+    if (tab === "quest-step") return npcs.find((npc) => countIds(npc.questSteps, progress).available > 0)?.id;
+    const found = groupByRegion(nodes, regions, progress, tab, "all").find((g) => g.count.available > 0);
+    return found && (found.region?.id ?? "?");
+  };
+  const [first, setFirst] = useState(() => ({ tab, id: findFirst() }));
+  if (first.tab !== tab) setFirst({ tab, id: findFirst() });
+
+  // Lo que se ha abierto o cerrado. Con un filtro de estado no se lee ni se guarda el recuerdo.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  const stateKey = (group: string) => `${tab}:${status}:${group}`;
+  const isOpen = (group: string) =>
+    toggled[stateKey(group)] ?? (status !== "all" || (readOpen(tab, group) ?? group === first.id));
+  const setOpen = (ids: string[], open: boolean) => {
+    if (status === "all") ids.forEach((group) => writeOpen(tab, group, open));
+    setToggled((t) => ({ ...t, ...Object.fromEntries(ids.map((group) => [stateKey(group), open])) }));
+  };
+  const groupIds =
+    tab === "quest-step" ? quests.map((npc) => npc.id) : groups.map((g) => g.region?.id ?? "?");
+  const allOpen = groupIds.every(isOpen);
 
   return (
     <section className="page progress-page" aria-labelledby="progress-title">
@@ -78,34 +106,57 @@ export function ProgressPage() {
 
       {empty && <p className="panel muted">{t("progress.empty")}</p>}
 
+      {!empty && (
+        <div className="groups-toolbar">
+          <button type="button" onClick={() => setOpen(groupIds, !allOpen)}>
+            {t(allOpen ? "progress.collapseAll" : "progress.expandAll")}
+          </button>
+        </div>
+      )}
+
       {tab === "quest-step"
         ? quests.map((npc) => {
             const state = progress.npcs.get(npc.id) ?? "alive";
+            const count = countIds(npc.questSteps, progress);
             return (
-              <section key={npc.id} className="progress-group">
-                <div className="progress-group-head">
-                  <h3>{l(npc.name)}</h3>
-                  <label className="field-inline field">
-                    <span className="visually-hidden">{t("progress.npcState", { name: l(npc.name) })}</span>
-                    <select value={state} onChange={(e) => setNpcState(npc.id, e.target.value as NpcState)}>
-                      {NPC_STATES.map((s) => (
-                        <option key={s} value={s}>
-                          {t(`progress.npc.${s}` as MessageKey)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
+              <CollapsibleGroup
+                key={npc.id}
+                title={l(npc.name)}
+                done={count.done}
+                total={count.total}
+                note={state === "alive" ? undefined : t(`progress.npc.${state}` as MessageKey)}
+                open={isOpen(npc.id)}
+                onChange={(open) => setOpen([npc.id], open)}
+              >
+                <label className="field-inline field npc-state">
+                  <span className="visually-hidden">{t("progress.npcState", { name: l(npc.name) })}</span>
+                  <select value={state} onChange={(e) => setNpcState(npc.id, e.target.value as NpcState)}>
+                    {NPC_STATES.map((s) => (
+                      <option key={s} value={s}>
+                        {t(`progress.npc.${s}` as MessageKey)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <ol className="node-list">{npc.questSteps.filter(visible).map(row)}</ol>
-              </section>
+              </CollapsibleGroup>
             );
           })
-        : groups.map(({ region, nodes: list }) => (
-            <section key={region?.id ?? "?"} className="progress-group">
-              <h3>{region ? l(region.name) : t("bosses.noRegion")}</h3>
-              <ul className="node-list">{list.map((n) => row(n.id))}</ul>
-            </section>
-          ))}
+        : groups.map(({ region, nodes: list, count }) => {
+            const id = region?.id ?? "?";
+            return (
+              <CollapsibleGroup
+                key={`${tab}:${id}`}
+                title={region ? l(region.name) : t("bosses.noRegion")}
+                done={count.done}
+                total={count.total}
+                open={isOpen(id)}
+                onChange={(open) => setOpen([id], open)}
+              >
+                <ul className="node-list">{list.map((n) => row(n.id))}</ul>
+              </CollapsibleGroup>
+            );
+          })}
     </section>
   );
 }

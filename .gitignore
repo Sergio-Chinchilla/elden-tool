@@ -20,3 +20,5 @@ Thumbs.db
 .claude/work
 .playwright-cli
 Claude_outputs
+# Grafo del código de graphify: se regenera con `graphify update .`
+graphify-out

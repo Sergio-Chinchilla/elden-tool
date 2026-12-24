@@ -8,7 +8,7 @@ import {
   ProgressNodeSchema,
   ZoneSchema,
   collectConditionRefs,
-  simpleRequirement,
+  requiredIds,
 } from "../src/model";
 
 describe("IdSchema", () => {
@@ -81,14 +81,46 @@ describe("ConditionSchema", () => {
       { kind: "tag", id: "great-rune", positive: false },
     ]);
   });
+});
 
-  it("detecta los requisitos simples", () => {
-    const boss = { type: "boss", boss: "godrick", state: "defeated" } as const;
-    expect(simpleRequirement({ mode: "all", conditions: [boss] })).toBe("godrick");
-    expect(simpleRequirement({ mode: "any", conditions: [boss] })).toBeNull();
-    expect(simpleRequirement({ mode: "all", conditions: [{ ...boss, state: "alive" }] })).toBeNull();
-    expect(simpleRequirement({ mode: "all", conditions: [boss, { type: "level", gte: 5 }] })).toBeNull();
-    expect(simpleRequirement(undefined)).toBeNull();
+describe("requiredIds", () => {
+  const boss = { type: "boss", boss: "godrick", state: "defeated" } as const;
+  const zone = { type: "zone", zone: "castle", state: "reached" } as const;
+  const event = { type: "event", event: "burned", state: "happened" } as const;
+
+  it("modo all: uno o varios", () => {
+    expect(requiredIds({ mode: "all", conditions: [boss] })).toEqual(["godrick"]);
+    expect(requiredIds({ mode: "all", conditions: [boss, zone] })).toEqual(["godrick", "castle"]);
+  });
+
+  it("subgrupos: los all se recorren; los any solo si tienen un elemento", () => {
+    const group = { type: "group", mode: "all", conditions: [zone, event] } as const;
+    expect(requiredIds({ mode: "all", conditions: [boss, { ...group, conditions: [zone, event] }] })).toEqual(
+      ["godrick", "castle", "burned"],
+    );
+    expect(
+      requiredIds({
+        mode: "all",
+        conditions: [boss, { type: "group", mode: "any", conditions: [zone, event] }],
+      }),
+    ).toEqual(["godrick"]);
+    expect(requiredIds({ mode: "any", conditions: [boss] })).toEqual(["godrick"]);
+    expect(requiredIds({ mode: "any", conditions: [boss, zone] })).toEqual([]);
+  });
+
+  it("no cuenta las negativas, los NPC ni el nivel", () => {
+    expect(
+      requiredIds({
+        mode: "all",
+        conditions: [
+          { ...boss, state: "alive" },
+          { type: "npc", npc: "irina", state: "dead" },
+          { type: "level", gte: 5 },
+          zone,
+        ],
+      }),
+    ).toEqual(["castle"]);
+    expect(requiredIds(undefined)).toEqual([]);
   });
 });
 

@@ -60,6 +60,11 @@
   color-scheme: light;
 }
 
+/* La barra de desplazamiento tiene siempre su hueco: al aparecer no mueve nada. */
+html {
+  scrollbar-gutter: stable;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -129,7 +134,7 @@ a {
 
 /* Mismo ancho que el contenido, para que los bordes coincidan. */
 .header > * {
-  max-width: 62rem;
+  max-width: 80rem;
   margin-inline: auto;
 }
 
@@ -219,7 +224,7 @@ a {
 .content {
   flex: 1;
   width: 100%;
-  max-width: 64rem;
+  max-width: 82rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
@@ -392,6 +397,14 @@ a {
 .page-lead {
   margin: 0 0 1.5rem;
   color: var(--muted);
+}
+
+/* Los textos corridos no pasan de un ancho cómodo de leer. */
+.page-lead,
+.boss-notes,
+.node-why,
+.place-note {
+  max-width: 70ch;
 }
 
 .panel {
@@ -691,15 +704,6 @@ input[type="search"]:focus {
 
 /* ---------- Armas: estructura ---------- */
 
-/* La página de armas usa más ancho que el resto para que quepan la barra lateral y la tabla. */
-.content:has(.catalog-page, .map-page) {
-  max-width: 82rem;
-}
-
-.layout:has(.catalog-page, .map-page) .header > * {
-  max-width: 80rem;
-}
-
 .catalog-header .page-lead {
   max-width: 60ch;
 }
@@ -956,7 +960,8 @@ input[type="search"]:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  align-items: center;
+  /* Por abajo: un grupo de chips lleva su etiqueta encima y centrado descuadraba el buscador. */
+  align-items: flex-end;
 }
 
 .search-input {
@@ -2154,21 +2159,146 @@ input[type="number"] {
   font-size: 1rem;
 }
 
-.progress-group h3 {
-  padding-bottom: 0.4rem;
+.groups-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.progress-group summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
   background: var(--line-soft) right bottom / 200% 1px no-repeat;
+  cursor: pointer;
+  list-style: none;
 }
 
-.progress-group-head h3 {
+.progress-group summary:hover,
+.progress-group summary:focus-visible {
+  background:
+    var(--line-soft) right bottom / 200% 1px no-repeat,
+    var(--lit);
+}
+
+.progress-group summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha: a la derecha cerrado, hacia abajo abierto. */
+.progress-group summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  rotate: -45deg;
+  transition: rotate 0.2s var(--ease);
+}
+
+.progress-group[open] summary::before {
+  rotate: 45deg;
+}
+
+.progress-group summary h3 {
   flex: 1;
+  margin: 0;
 }
 
-.progress-group-head {
+.group-meta {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.npc-state {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Aviso de requisitos ---------- */
+
+.mark-dialog {
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  max-height: min(85dvh, 40rem);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.mark-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 0.2s var(--ease);
+}
+
+.mark-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Se desplaza el contenido; los botones quedan siempre a la vista. */
+.mark-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+.mark-body h3,
+.mark-body p {
+  margin: 0;
+}
+
+.mark-body > * + *:not(:empty) {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  background: var(--line-soft) top / 100% 1px no-repeat;
+}
+
+.mark-body fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.mark-body legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+.mark-body ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.mark-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--line-soft) top / 100% 1px no-repeat;
+}
+
+/* En el móvil, pegada abajo y a todo el ancho. */
+@media (max-width: 47.99rem) {
+  .mark-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .node-list {
