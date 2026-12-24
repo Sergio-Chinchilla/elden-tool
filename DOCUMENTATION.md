@@ -404,16 +404,16 @@ El motor devuelve también el **motivo** (`explain`): qué parte de la condició
 
 ### 4.5 Guía de finales
 
-Para el final elegido:
+Para el final elegido (`src/progress/endings.ts`):
 
-1. Si `blockedIf` se cumple → **bloqueado**, con el motivo.
+1. Si `blockedIf` se cumple o alguno de sus pasos se ha perdido → **bloqueado**, con el motivo. Está **hecho** con todos los pasos completados y no bloqueado; como los bosses finales son comunes, además tiene que ser el elegido o tener hechos sus pasos propios.
 2. **Pasos pendientes**: los `steps` no completados. Se destacan los "próximos" (`available` ya, o a una sola condición de estarlo).
 3. **Riesgos**: las `avoid` cuya `condition` es alcanzable ahora (sus requisitos están cumplidos) y cuyo `before` aún no está hecho. Se ordenan por cercanía.
 4. Los `lostIf` de los pasos pendientes también se muestran como riesgos ("si quemas el Árbol antes de este paso, pierdes la misión").
 
 ### 4.6 Validaciones del grafo (CI)
 
-`validate-data.ts` falla el build si:
+`validate-data.ts` (las dos últimas, en `src/engine/reachability.ts`) falla el build si:
 
 - Una condición referencia un `id` inexistente.
 - Hay ciclos en `requires` o en `implies` (se revisan por separado: "A implica B" y "B requiere A" es legítimo; en `requires` solo cuentan las comprobaciones positivas).

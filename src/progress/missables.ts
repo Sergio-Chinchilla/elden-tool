@@ -2,7 +2,14 @@
  * «Se pierden»: lo que tiene `lostIf` y los pasos de los NPC con `failsIf`, agrupado por lo que lo
  * desencadena. Funciones puras.
  */
-import { computeProgress, conditionHolds, evaluate, type PlayerState, type Progress } from "../engine";
+import {
+  closeImplications,
+  computeProgress,
+  conditionHolds,
+  evaluate,
+  type PlayerState,
+  type Progress,
+} from "../engine";
 import type { Check, Condition, Npc, ProgressNode } from "../model";
 
 /** Comprobaciones que, juntas, hacen perder algo. */
@@ -30,7 +37,7 @@ export function triggers(condition: Condition): Trigger[] {
 }
 
 /** Nodo que hay que completar para que se cumpla; undefined si no depende de completar uno. */
-function target(check: Check): string | undefined {
+export function target(check: Check): string | undefined {
   if (check.type === "boss") return check.state === "defeated" ? check.boss : undefined;
   if (check.type === "zone") return check.state === "reached" ? check.zone : undefined;
   if (check.type === "event") return check.state === "happened" ? check.event : undefined;
@@ -41,9 +48,15 @@ function target(check: Check): string | undefined {
 
 /**
  * Si el desencadenante todavía puede llegar a cumplirse: "now" (lo que falta está disponible),
- * "later" o undefined (ya no puede). Matar a un NPC, subir de nivel o juntar objetos es "later".
+ * "later" o undefined (ya no puede). Matar a un NPC, subir de nivel o juntar objetos es "later";
+ * con `npcAnytime`, matar o enfadar a un NPC cuenta como "now".
  */
-function when(checks: Trigger, holds: (check: Check) => boolean, progress: Progress) {
+export function when(
+  checks: Trigger,
+  holds: (check: Check) => boolean,
+  progress: Progress,
+  npcAnytime = false,
+) {
   let now = true;
   for (const check of checks) {
     if (holds(check)) continue;
@@ -53,7 +66,8 @@ function when(checks: Trigger, holds: (check: Check) => boolean, progress: Progr
       if (status === "lost" || status === "completed") return undefined;
       if (status !== "available") now = false;
     } else if (check.type === "count" || check.type === "level") now = false;
-    else if (check.type === "npc" && check.state !== "alive") now = false;
+    else if (check.type === "npc" && check.state !== "alive")
+      now = now && npcAnytime && (check.state === "dead" || check.state === "hostile");
     else return undefined; // «Todavía no» algo que ya ha pasado.
   }
   return now ? "now" : "later";
@@ -68,6 +82,13 @@ export function findMissables(
   const { facts } = evaluate(nodes, npcs, player);
   const holds = (check: Check) => conditionHolds({ mode: "all", conditions: [check] }, facts);
   const npcById = new Map(npcs.map((n) => [n.id, n]));
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  /** Todo lo que hay que haber hecho para que se cumpla un desencadenante. */
+  const needs = (checks: Trigger) =>
+    closeImplications(
+      byId,
+      checks.flatMap((c) => target(c) ?? []),
+    );
   const lists = {
     atRisk: new Map<string, Loss>(),
     later: new Map<string, Loss>(),
@@ -99,6 +120,8 @@ export function findMissables(
     for (const checks of all) {
       // Si ya se cumple y aun así no está perdido, manda lo que ha dicho el usuario del NPC.
       if (checks.every(holds)) continue;
+      // Si para que pase hay que haber hecho antes este nodo, no se puede perder así.
+      if (needs(checks).has(node.id)) continue;
       const time = when(checks, holds, progress);
       if (time) add(time === "now" ? "atRisk" : "later", checks, node.id);
     }

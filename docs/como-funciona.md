@@ -85,17 +85,17 @@ tests/                  Tests
 
 1. El navegador pide `index.html`: un `<div id="root">` vacío y un `<script src="/src/main.tsx">`.
 2. `src/main.tsx:6` — `createRoot(document.getElementById("root")!).render(<App />)`: React toma el control de ese `div` y pinta el componente `App`.
-3. `src/App.tsx:45` — `App` empieza con el estado `{ status: "loading" }`, y `App.tsx:57-63` pinta "Carregant dades…".
-4. `App.tsx:48-55` — un efecto (solo una vez, por el `[]`) llama a `loadGameData()`.
+3. `src/App.tsx:49` — `App` empieza con el estado `{ status: "loading" }`, y `App.tsx:60-66` pinta "Carregant dades…".
+4. `App.tsx:51-58` — un efecto (solo una vez, por el `[]`) llama a `loadGameData()`.
 5. `src/data/load.ts:40` — `loadGameData` descarga `manifest.json` (`load.ts:41`). La dirección sale de `load.ts:31`: `BASE_URL` (`/elden-tool/`) + `data/`.
 6. `load.ts:43-51` — con el manifiesto descarga **a la vez** (`Promise.all`) las siete colecciones, y **valida cada una con Zod** (`fetchJson`, `load.ts:33`). Si el servidor devolviera algo con otra forma, fallaría aquí en vez de romper la interfaz más tarde.
-7. `load.ts:52` devuelve todo junto. De vuelta en `App.tsx:50`, el estado pasa a `{ status: "ready", data }` y React vuelve a pintar `App`.
+7. `load.ts:52` devuelve todo junto. De vuelta en `App.tsx:53`, el estado pasa a `{ status: "ready", data }` y React vuelve a pintar `App`.
 8. Ahora `App` pinta tres "envoltorios" de contexto, uno dentro de otro:
-   - `GameDataContext.Provider` (`App.tsx:67`): pone los datos del juego al alcance de toda la app (`useGameData()`).
-   - `SaveProvider` (`App.tsx:68`, código en `src/state/SaveContext.tsx:21`): carga la partida. `initialSave` (`SaveContext.tsx:16-19`) lee `localStorage` con `loadFromStorage` (`src/storage/save.ts:53`) y la valida con `parseSave` (`save.ts:26`). Si no hay partida o no es válida, crea una vacía con `createEmptySave` (`save.ts:6`), con el idioma por defecto (catalán).
-   - `LocalizedApp` (`App.tsx:75`) → `I18nProvider` (`App.tsx:78`, código en `src/i18n/index.tsx:16`) con el idioma de la partida. Además pone `<html lang="ca">` (`index.tsx:18`) para lectores de pantalla y buscadores.
-9. `HashRouter` + `Routes` (`App.tsx:81-100`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
-10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:83`); las de las secciones salen de la lista `SECTIONS` de `src/sections.ts` (`App.tsx:85`), la misma que usan el menú y las tarjetas de la portada. `src/components/Layout.tsx:15` pinta cabecera, menú (`NAV`, `Layout.tsx:9`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:83`), que es "aquí va la página de la ruta actual".
+   - `GameDataContext.Provider` (`App.tsx:69`): pone los datos del juego al alcance de toda la app (`useGameData()`).
+   - `SaveProvider` (`App.tsx:70`, código en `src/state/SaveContext.tsx:21`): carga la partida. `initialSave` (`SaveContext.tsx:16-19`) lee `localStorage` con `loadFromStorage` (`src/storage/save.ts:53`) y la valida con `parseSave` (`save.ts:26`). Si no hay partida o no es válida, crea una vacía con `createEmptySave` (`save.ts:6`), con el idioma por defecto (catalán).
+   - `LocalizedApp` (`App.tsx:77`) → `I18nProvider` (`App.tsx:80`, código en `src/i18n/index.tsx:16`) con el idioma de la partida. Además pone `<html lang="ca">` (`index.tsx:18`) para lectores de pantalla y buscadores.
+9. `HashRouter` + `Routes` (`App.tsx:83-102`) deciden qué página pintar según lo que hay detrás de `#` en la dirección: `#/settings` → `SettingsPage`; sin nada → `HomePage`. Se usa `#` porque GitHub Pages no sabe redirigir rutas de una aplicación de una sola página.
+10. Todas las rutas están dentro de `<Route element={<Layout />}>` (`App.tsx:85`); las de las secciones salen de la lista `SECTIONS` de `src/sections.ts` (`App.tsx:87`), la misma que usan el menú y las tarjetas de la portada. `src/components/Layout.tsx:15` pinta cabecera, menú (`NAV`, `Layout.tsx:9`, con `NavLink`, que marca la página activa) y pie, y en medio `<Outlet />` (`Layout.tsx:83`), que es "aquí va la página de la ruta actual".
 11. `src/pages/HomePage.tsx:7` usa `useGameData()` y pinta "Dades carregades: 5 nodes de progrés, 0 objectes" (`HomePage.tsx:19`) con `t("home.summary", { nodes, items })`.
 12. **Traducción**: `t` viene de `useI18n()` → `index.tsx:23` → `translate()` (`src/i18n/translate.ts:11`). Busca la clave en el idioma actual, si falta en catalán (`translate.ts:16`), y sustituye `{nodes}` por el número (`translate.ts:17`).
 
@@ -158,7 +158,7 @@ Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` 
 
 Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/build-data.ts:57` los junta en `public/data/map.<hash>.json`, aparte del resto para que solo se descarguen cuando hacen falta. El mapa lo dibuja **Leaflet**, una librería que trabaja por su cuenta, fuera de React: un `useRef` guarda el `<div>` donde pinta y varios `useEffect` le pasan los cambios.
 
-1. `src/App.tsx:25`: `lazy()` descarga el código del mapa solo al entrar en `#/map`.
+1. `src/App.tsx:27`: `lazy()` descarga el código del mapa solo al entrar en `#/map`.
 2. `src/pages/MapPage.tsx:33`: `useMapData()` llama a `loadMapData` (`src/data/loadMap.ts:17`), que descarga el fichero una sola vez.
 3. `MapPage.tsx:58` lee los filtros de la URL; `:64` crea los puntos con `buildPins` (`src/map/pins.ts:76`) y `:70` se queda con los visibles.
 4. `src/components/map/GameMap.tsx:34` crea el mapa; `:55` pone la imagen de fondo y `:80` dibuja los puntos.
@@ -169,11 +169,11 @@ Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/bui
 
 La partida solo guarda lo que marcas tú. Todo lo demás se calcula cada vez.
 
-1. En `#/progress`, el `onChange` de una casilla (`src/components/progress/NodeRow.tsx:29`) llama a `requestToggle` (`src/state/MarkContext.tsx:24`). Si no hay nada que preguntar (flujo J), este llama a `toggle` (`src/hooks/useProgress.ts:24`), que cambia la lista `completed` de la partida.
+1. En `#/progress`, el `onChange` de una casilla (`src/components/progress/NodeRow.tsx:32`) llama a `requestToggle` (`src/state/MarkContext.tsx:25`). Si no hay nada que preguntar (flujo J), este llama a `toggle` (`src/hooks/useProgress.ts:24`), que cambia la lista `completed` de la partida.
 2. `useProgress.ts:15` vuelve a ejecutar `computeProgress` (`src/engine/index.ts:156`). `useMemo` significa «recalcula solo si cambian estos datos».
 3. `closeImplications` (`engine/index.ts:47`) deduce en cadena: la Gran Runa de Godrick implica a Godrick, este el castillo, el castillo a Margit y Margit a Colina Tormentosa.
 4. Cada nodo queda como hecho, disponible, bloqueado o perdido, con el motivo. Bosses y Mapa usan el mismo cálculo, así que coinciden.
-5. Con el modo sin spoilers, `hiddenIds` (`src/progress/spoilers.ts:9`, que usa `isSpoiler`, `engine/index.ts:197`) decide qué nombres salen como «???» (flujo K).
+5. Con el modo sin spoilers, `hiddenIds` (`src/progress/spoilers.ts:9`, que usa `isSpoiler`, `engine/index.ts:228`) decide qué nombres salen como «???» (flujo K).
 
 ## 14. Flujo I — Builds y enlace para compartir
 
@@ -190,11 +190,11 @@ El cálculo está en una función pura (`planMark`): recibe datos y devuelve un 
 
 Ejemplo: marcar «Llegar a la Fortaleza de la Mesa Redonda».
 
-1. La casilla (`src/components/progress/NodeRow.tsx:29`) llama a `requestToggle(id, true)` (`src/state/MarkContext.tsx:24`). Como la partida no ha cambiado, la casilla sigue sin marcar.
-2. `MarkContext.tsx:25` llama a `planMark` (`src/engine/mark.ts:31`). La mesa pide «basta con uno» (Margit, Liurnia Sur o Caelid Sur) y ninguno está hecho: sale un `choice` con tres opciones y `needsConfirm` es verdadero. Se guarda como pendiente con `setPending`.
-3. `RequirementsDialog` recibe el plan y abre el `<dialog>` (`src/components/progress/RequirementsDialog.tsx:20`).
-4. Si eliges Margit, `onChoose` (`RequirementsDialog.tsx:71`) guarda la opción y `MarkContext.tsx:22` recalcula el plan: ahora `mark` lleva la mesa y Margit, y `added` su zona.
-5. Aceptar llama a `accept` (`MarkContext.tsx:29`), que añade `plan.mark` a `completed` (`:31`). Lo demás se deduce con `closeImplications` (`src/engine/index.ts:47`, que usa `requiredIds`, `src/model/condition.ts:180`).
+1. La casilla (`src/components/progress/NodeRow.tsx:32`) llama a `requestToggle(id, true)` (`src/state/MarkContext.tsx:25`). Como la partida no ha cambiado, la casilla sigue sin marcar.
+2. `MarkContext.tsx:26` llama a `planMark` (`src/engine/mark.ts:36`). La mesa pide «basta con uno» (Margit, Liurnia Sur o Caelid Sur) y ninguno está hecho: sale un `choice` con tres opciones y `needsConfirm` es verdadero. Se guarda como pendiente con `setPending`.
+3. `RequirementsDialog` recibe el plan y abre el `<dialog>` (`src/components/progress/RequirementsDialog.tsx:22`).
+4. Si eliges Margit, `onChoose` (`RequirementsDialog.tsx:73`) guarda la opción y `MarkContext.tsx:23` recalcula el plan: ahora `mark` lleva la mesa y Margit, y `added` su zona.
+5. Aceptar llama a `accept` (`MarkContext.tsx:30`), que añade `plan.mark` a `completed` (`:32`). Lo demás se deduce con `closeImplications` (`src/engine/index.ts:47`, que usa `requiredIds`, `src/model/condition.ts:180`).
 6. A los 400 ms la partida se guarda (`src/state/SaveContext.tsx:32` → `saveToStorage`, `src/storage/save.ts:64`).
 
 Cancelar o pulsar Escape solo borra lo pendiente: la partida no cambia.
@@ -203,16 +203,24 @@ Cancelar o pulsar Escape solo borra lo pendiente: la partida no cambia.
 
 Todas las pantallas preguntan lo mismo a un único sitio, así que ocultan lo mismo.
 
-1. `SpoilerProvider` (`src/state/SpoilerContext.tsx:17`) llama a `hiddenIds` (`src/progress/spoilers.ts:9`): con el modo activado, junta los nodos bloqueados de un nivel superior al alcanzado (`isSpoiler`, `src/engine/index.ts:197`) y los NPC de nivel superior sin ningún paso hecho, con sus pasos; y quita lo revelado.
+1. `SpoilerProvider` (`src/state/SpoilerContext.tsx:17`) llama a `hiddenIds` (`src/progress/spoilers.ts:9`): con el modo activado, junta los nodos bloqueados de un nivel superior al alcanzado (`isSpoiler`, `src/engine/index.ts:228`) los NPC de nivel superior sin ningún paso hecho, con sus pasos, y los finales; y quita lo revelado.
 2. Progreso, Bosses, Mapa, `ConditionView` y el aviso usan `useSpoilers()` (`src/hooks/useSpoilers.ts`): `isHidden`, `nameOf` (devuelve «???» para lo oculto) y `reveal`.
-3. Los datos del mapa traen nombres sin nivel de spoiler (quién da un objeto, marcadores de boss): `hiddenByName` (`src/progress/spoilers.ts:41`) los relaciona por el nombre en inglés.
-4. «Mostra» llama a `reveal` (`SpoilerContext.tsx:25`). Lo revelado se queda en memoria: no se guarda en la partida y se olvida al recargar.
+3. Los datos del mapa traen nombres sin nivel de spoiler (quién da un objeto, marcadores de boss): `hiddenByName` (`src/progress/spoilers.ts:43`) los relaciona por el nombre en inglés.
+4. «Mostra» llama a `reveal` (`SpoilerContext.tsx:29`). Lo revelado se queda en memoria: no se guarda en la partida y se olvida al recargar.
 
 ## 17. Flujo L — Ruta y «Se pierden»
 
 Las dos pantallas no guardan nada: calculan a partir de la partida cada vez que cambia.
 
 1. `RoutePage` llama a `suggestRoute` (`src/progress/route.ts:36`) con los nodos, el progreso y tu nivel. Devuelve las zonas abiertas con algo pendiente, ordenadas, y las 5 próximas bloqueadas. La página (`src/pages/RoutePage.tsx:102`) destaca la primera y pliega las demás.
-2. `MissablesPage` llama a `findMissables` (`src/pages/MissablesPage.tsx:20`, definida en `src/progress/missables.ts:62`): separa lo que tiene `lostIf` o depende de un NPC con `failsIf` en «en riesgo», «más adelante» y «ya perdido», agrupado por lo que lo provoca.
-3. Al marcar algo desde cualquier pantalla, `planMark` (`src/engine/mark.ts:89`) compara el antes y el después: lo que pasaría a perdido va en `loses`, y el aviso pide confirmación (`mark.ts:94`).
-4. En la portada, `HomeSummary` (`src/components/HomeSummary.tsx:13`) resume lo mismo, solo si has marcado algo.
+2. `MissablesPage` llama a `findMissables` (`src/pages/MissablesPage.tsx:15`, definida en `src/progress/missables.ts:69`): separa lo que tiene `lostIf` o depende de un NPC con `failsIf` en «en riesgo», «más adelante» y «ya perdido», agrupado por lo que lo provoca.
+3. Al marcar algo desde cualquier pantalla, `planMark` (`src/engine/mark.ts:98`) compara el antes y el después: lo que pasaría a perdido va en `loses`, y el aviso pide confirmación (`mark.ts:103`).
+4. En la portada, `HomeSummary` (`src/components/HomeSummary.tsx:14`) resume lo mismo, solo si has marcado algo.
+
+## 18. Flujo M — Finales
+
+1. `EndingsPage` llama a `endingStatuses` (`src/pages/EndingsPage.tsx:30`, definida en `src/progress/endings.ts:18`): para cada final dice si es posible, está bloqueado o hecho, y qué pasos faltan.
+2. Elegir una tarjeta guarda `targetEnding` en la partida y revela su nombre.
+3. Para el elegido, `endingRisks` (`src/progress/endings.ts:57`) junta las reglas `avoid` que ya se pueden incumplir y lo que puede hacer perder un paso pendiente.
+4. Al marcar algo, `planMark` recibe el final elegido: si aceptar lo bloquea (`src/engine/endings.ts`), el aviso lo dice.
+5. `npm run data:validate` juega los datos (`checkReachability`, `src/engine/reachability.ts:94`): desde una partida vacía se llega a todo y los seis finales se completan.

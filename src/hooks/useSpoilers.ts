@@ -7,6 +7,8 @@ export interface Spoilers {
   nameOf: (id: string) => string;
   /** Para nombres sueltos de los datos del mapa: id del registro oculto que se llama así, si lo hay. */
   hiddenByName: (englishName: string) => string | undefined;
+  /** Cuántos nodos completados tienen esa etiqueta (para «2 Grandes Runas»). */
+  countOf: (tag: string) => number;
   /** Enseña esos nombres hasta que se recargue la web (no se guarda en la partida). */
   reveal: (...ids: string[]) => void;
 }

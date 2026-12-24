@@ -2,8 +2,9 @@
  * Qué pasaría al marcar un nodo: qué se daría por hecho y qué hay que preguntar antes.
  * Código puro: no cambia la partida, solo lo calcula (lo pinta RequirementsDialog).
  */
-import { requiredIds, type Condition, type Npc, type ProgressNode } from "../model";
+import { requiredIds, type Condition, type Ending, type Npc, type ProgressNode } from "../model";
 import { computeProgress, conditionHolds, evaluate, type PlayerState } from ".";
+import { endingBlock } from "./endings";
 
 export interface MarkOption {
   key: string;
@@ -25,6 +26,8 @@ export interface MarkPlan {
   choices: MarkChoice[];
   /** Nodos pendientes que dejarían de poder hacerse. */
   loses: string[];
+  /** El final elegido pasaría a estar bloqueado. */
+  blocksEnding: boolean;
   /** Ids que hay que guardar: el marcado y los de las opciones elegidas. */
   mark: string[];
   needsConfirm: boolean;
@@ -36,6 +39,7 @@ export function planMark(
   nodes: readonly ProgressNode[],
   npcs: readonly Npc[],
   player: PlayerState,
+  target?: Ending,
 ): MarkPlan {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const picked = new Set(chosen);
@@ -85,8 +89,13 @@ export function planMark(
   const after = { ...player, completed: [...player.completed, ...mark] };
   const final = evaluate(nodes, npcs, after).done;
   const added = [...final.keys()].filter((n) => !before.has(n) && !mark.has(n));
-  const was = computeProgress(nodes, npcs, player).nodes;
-  const loses = [...computeProgress(nodes, npcs, after).nodes]
+  const earlier = computeProgress(nodes, npcs, player);
+  const later = computeProgress(nodes, npcs, after);
+  const was = earlier.nodes;
+  const blocked = (progress: typeof earlier, state: PlayerState) =>
+    target !== undefined && endingBlock(target, progress, evaluate(nodes, npcs, state).facts) !== undefined;
+  const blocksEnding = !blocked(earlier, player) && blocked(later, after);
+  const loses = [...later.nodes]
     .filter(([n, r]) => r.status === "lost" && ["available", "locked"].includes(was.get(n)!.status))
     .map(([n]) => n);
   const own = requiredIds(byId.get(id)?.requires);
@@ -94,6 +103,7 @@ export function planMark(
   const needsConfirm =
     choices.length > 0 ||
     loses.length > 0 ||
+    blocksEnding ||
     added.some((n) => own.includes(n) || byId.get(n)!.kind !== "zone");
-  return { added, choices, loses, mark: [...mark], needsConfirm };
+  return { added, choices, loses, blocksEnding, mark: [...mark], needsConfirm };
 }

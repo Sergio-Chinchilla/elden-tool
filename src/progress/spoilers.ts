@@ -1,9 +1,9 @@
 /** Modo sin spoilers: qué se oculta. Funciones puras, para que todas las pantallas oculten lo mismo. */
 import { isSpoiler, reachedTier, type Progress } from "../engine";
-import type { Localized, Npc, ProgressNode } from "../model";
+import type { Ending, Localized, Npc, ProgressNode } from "../model";
 
 /**
- * Ids (de nodos y NPC) cuyo nombre no se enseña. Un NPC se oculta si su nivel supera el alcanzado y
+ * Ids (de nodos, NPC y finales) cuyo nombre no se enseña. Un NPC se oculta si su nivel supera el alcanzado y
  * no tiene ningún paso completado; con él se ocultan sus pasos.
  */
 export function hiddenIds(
@@ -12,6 +12,7 @@ export function hiddenIds(
   progress: Progress,
   revealed: ReadonlySet<string>,
   enabled: boolean,
+  endings: readonly Ending[] = [],
 ): Set<string> {
   const hidden = new Set<string>();
   if (!enabled) return hidden;
@@ -29,6 +30,7 @@ export function hiddenIds(
     if (isSpoiler(node, progress, tier) || (node.kind === "quest-step" && npcHidden.has(node.npc)))
       hidden.add(node.id);
   for (const id of npcHidden) hidden.add(id);
+  for (const ending of endings) if (ending.spoilerTier > tier) hidden.add(ending.id);
   for (const id of revealed) hidden.delete(id);
   return hidden;
 }

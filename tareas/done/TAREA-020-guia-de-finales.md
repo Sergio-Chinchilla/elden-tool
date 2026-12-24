@@ -1,6 +1,6 @@
 # TAREA-020 · Guía de finales
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-022, TAREA-017
 
 ## Objetivo
@@ -18,5 +18,5 @@ Elegir un final y ver qué hay que hacer, qué hay que evitar y si ya está bloq
 
 ## Criterios de aceptación
 
-- [ ] Los seis finales superan la simulación.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Los seis finales superan la simulación.
+- [x] `npm run check` y `npm run build` en verde.

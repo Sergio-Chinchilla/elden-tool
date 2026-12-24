@@ -11,6 +11,7 @@ import { SpellsPage } from "./pages/SpellsPage";
 import { WeaponPage } from "./pages/WeaponPage";
 import { WeaponsPage } from "./pages/WeaponsPage";
 import { BuildsPage } from "./pages/BuildsPage";
+import { EndingsPage } from "./pages/EndingsPage";
 import { HomePage } from "./pages/HomePage";
 import { MissablesPage } from "./pages/MissablesPage";
 import { RoutePage } from "./pages/RoutePage";
@@ -30,6 +31,7 @@ const PAGES: Record<string, ReactElement> = {
   progress: <ProgressPage />,
   route: <RoutePage />,
   bosses: <BossesPage />,
+  endings: <EndingsPage />,
   missables: <MissablesPage />,
   map: (
     <Suspense fallback={null}>

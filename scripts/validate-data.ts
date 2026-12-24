@@ -3,7 +3,8 @@
  * Sale con código 1 si hay cualquier problema (lo usa la CI).
  */
 import { existsSync } from "node:fs";
-import { checkIntegrity, checkMapIntegrity } from "../src/model";
+import { checkReachability } from "../src/engine/reachability";
+import { checkIntegrity, checkMapIntegrity, progressNodes } from "../src/model";
 import { loadCurated, loadGenerated, loadMap } from "./lib/data";
 import { collectImageUses } from "./lib/game-images";
 
@@ -25,6 +26,14 @@ const issues = [
 if (issues.length > 0) {
   console.error(`✖ ${issues.length} problema(s) de integridad:\n`);
   for (const i of issues) console.error(`  ${i.collection} [${i.id}]  ${i.message}`);
+  process.exit(1);
+}
+
+// Con las referencias ya comprobadas, se juega: a todo se llega y los finales se pueden completar.
+const unplayable = checkReachability(progressNodes(curated.data), curated.data.npcs, curated.data.endings);
+if (unplayable.length > 0) {
+  console.error(`✖ ${unplayable.length} problema(s) al jugar los datos:\n`);
+  for (const i of unplayable) console.error(`  ${i.collection} [${i.id}]  ${i.message}`);
   process.exit(1);
 }
 

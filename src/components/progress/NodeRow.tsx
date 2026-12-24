@@ -11,10 +11,12 @@ interface Props {
   onToggle: (id: string, done: boolean) => void;
   /** Texto de la casilla en lugar del nombre; el nombre queda en su aria-label. */
   label?: string;
+  /** Línea extra bajo el nombre («Per a: …»). */
+  note?: string;
 }
 
 /** Una línea de «Progreso»: casilla, nombre, estado y el motivo si está bloqueado o perdido. */
-export function NodeRow({ node, result, onToggle, label }: Props) {
+export function NodeRow({ node, result, onToggle, label, note }: Props) {
   const { t, l } = useI18n();
   const { isHidden, nameOf } = useSpoilers();
   const hidden = isHidden(node.id);
@@ -37,6 +39,7 @@ export function NodeRow({ node, result, onToggle, label }: Props) {
       <span className={`node-status status-${result.status}`}>
         {t((deduced ? "progress.status.deduced" : `progress.status.${result.status}`) as MessageKey)}
       </span>
+      {note && <p className="node-why">{note}</p>}
       {hidden ? (
         <div className="node-why">
           <RevealButton ids={[node.id]} />

@@ -10,6 +10,8 @@ interface Props {
   /** Nodo que se quiere marcar; undefined si no hay nada pendiente. */
   id: string | undefined;
   plan: MarkPlan | null;
+  /** Final elegido. */
+  ending: string | undefined;
   chosen: string[];
   onChoose: (chosen: string[]) => void;
   onAccept: () => void;
@@ -17,7 +19,7 @@ interface Props {
 }
 
 /** Aviso antes de marcar algo que arrastra otros nodos. <dialog> nativo: atrapa el foco y Escape lo cierra. */
-export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCancel }: Props) {
+export function RequirementsDialog({ id, plan, ending, chosen, onChoose, onAccept, onCancel }: Props) {
   const { t } = useI18n();
   const { isHidden, nameOf: name } = useSpoilers();
   const { nodes } = useGameData();
@@ -82,6 +84,11 @@ export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCan
               </div>
             ))}
             <div aria-live="polite">
+              {plan.blocksEnding && ending && (
+                <p className="mark-loses">
+                  <strong>{t("mark.blocksEnding", { name: name(ending) })}</strong>
+                </p>
+              )}
               {plan.loses.length > 0 && (
                 <div className="mark-loses">
                   <p>{t("mark.loses")}</p>
@@ -109,7 +116,7 @@ export function RequirementsDialog({ id, plan, chosen, onChoose, onAccept, onCan
                 !alone
                   ? "mark.acceptAll"
                   : // Solo hay pérdidas: no hay un «todo» frente al que marcar «solo este».
-                    plan.loses.length > 0 && plan.choices.length === 0
+                    (plan.loses.length > 0 || plan.blocksEnding) && plan.choices.length === 0
                     ? "mark.acceptAnyway"
                     : "mark.acceptOne",
               )}
