@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { ConditionView } from "../components/ConditionView";
+import { GameImage } from "../components/GameImage";
 import { useNameOf } from "../hooks/useNameOf";
 import { useProgress } from "../hooks/useProgress";
 import { useI18n } from "../i18n";
@@ -152,6 +153,7 @@ export function BossesPage() {
                             </a>
                           )}
                         </div>
+                        <GameImage image={boss.image} className="game-slot-md" />
                       </li>
                     );
                   })}

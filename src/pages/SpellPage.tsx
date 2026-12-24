@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { labelKey } from "../catalog/labels";
 import { boostersOf, isSpell } from "../catalog/spells";
+import { GameImage } from "../components/GameImage";
 import { ItemCard, ItemCardList } from "../components/ItemCard";
 import { StatList } from "../components/weapons/values";
 import { useI18n } from "../i18n";
@@ -36,15 +37,18 @@ export function SpellPage() {
   return (
     <article className="stack catalog-item">
       <Link to={backTo}>← {t("catalog.backToSpells")}</Link>
-      <header>
-        <h2 className="page-title">{name}</h2>
-        {name !== spell.name.en && (
-          <p className="muted">{t("catalog.detail.englishName", { name: spell.name.en })}</p>
-        )}
-        <p className="row">
-          <span className="badge">{t(labelKey("category", spell.category))}</span>
-          <span className="badge">{t(labelKey("dlc", spell.dlc))}</span>
-        </p>
+      <header className="sheet-head">
+        <GameImage image={spell.image} className="game-slot-lg" />
+        <div>
+          <h2 className="page-title">{name}</h2>
+          {name !== spell.name.en && (
+            <p className="muted">{t("catalog.detail.englishName", { name: spell.name.en })}</p>
+          )}
+          <p className="row">
+            <span className="badge">{t(labelKey("category", spell.category))}</span>
+            <span className="badge">{t(labelKey("dlc", spell.dlc))}</span>
+          </p>
+        </div>
       </header>
 
       <dl className="catalog-facts">
@@ -71,6 +75,7 @@ export function SpellPage() {
                 key={w.id}
                 to={`/weapons/${w.id}`}
                 name={n(w.name)}
+                image={w.image}
                 badge={w.dlc === "sote" ? t("catalog.dlcBadge") : undefined}
                 meta={w.subtype ? t(labelKey("subtype", w.subtype)) : undefined}
               />

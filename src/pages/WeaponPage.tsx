@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { WEAPON_STATS } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell, spellsInGroup } from "../catalog/spells";
+import { GameImage } from "../components/GameImage";
 import { ItemCard, ItemCardList } from "../components/ItemCard";
 import { GradeMark, ValuePills } from "../components/weapons/values";
 import { useI18n } from "../i18n";
@@ -44,18 +45,21 @@ export function WeaponPage() {
   return (
     <article className="stack catalog-item">
       <Link to={backTo}>← {t("catalog.back")}</Link>
-      <header>
-        <h2 className="page-title">{name}</h2>
-        {name !== item.name.en && (
-          <p className="muted">{t("catalog.detail.englishName", { name: item.name.en })}</p>
-        )}
-        <p className="row">
-          <span className="badge">{t(labelKey("category", item.category))}</span>
-          {item.subtype && <span className="badge">{t(labelKey("subtype", item.subtype))}</span>}
-          <span className="badge">{t(labelKey("dlc", item.dlc))}</span>
-          <span className="badge">{t(labelKey("upgrade", item.upgrade ?? "none"))}</span>
-          {item.canInfuse && <span className="badge">{t("catalog.detail.infusable")}</span>}
-        </p>
+      <header className="sheet-head">
+        <GameImage image={item.image} className="game-slot-lg" />
+        <div>
+          <h2 className="page-title">{name}</h2>
+          {name !== item.name.en && (
+            <p className="muted">{t("catalog.detail.englishName", { name: item.name.en })}</p>
+          )}
+          <p className="row">
+            <span className="badge">{t(labelKey("category", item.category))}</span>
+            {item.subtype && <span className="badge">{t(labelKey("subtype", item.subtype))}</span>}
+            <span className="badge">{t(labelKey("dlc", item.dlc))}</span>
+            <span className="badge">{t(labelKey("upgrade", item.upgrade ?? "none"))}</span>
+            {item.canInfuse && <span className="badge">{t("catalog.detail.infusable")}</span>}
+          </p>
+        </div>
       </header>
 
       <div className="weapon-sheet">
@@ -172,6 +176,7 @@ export function WeaponPage() {
                       key={spell.id}
                       to={`/spells/${spell.id}`}
                       name={n(spell.name)}
+                      image={spell.image}
                       badge={spell.dlc === "sote" ? t("catalog.dlcBadge") : undefined}
                       meta={t("catalog.card.fp", { fp: spell.fpCost ?? 0 })}
                     />

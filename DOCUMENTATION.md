@@ -88,7 +88,7 @@ elden-tool/
 │  ├─ i18n/
 │  ├─ pages/                    # Progreso, Ruta, Bosses, Finales, Armas, Hechizos, Builds, Ajustes
 │  ├─ hooks/                    # Hooks de React reutilizables (useMediaQuery)
-│  └─ components/               # Layout, GameImage (imagen del juego con interruptor), ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
+│  └─ components/               # Layout, GameImage (hueco con la foto del juego o el aro, con interruptor), ChoiceChips, ItemCard; weapons/ = filtros, tabla y piezas de Armes
 ├─ public/media/game/           # Únicas imágenes del juego (retirables de golpe)
 ├─ public/data/                 # JSON compilado que descarga la web (no se edita)
 ├─ tests/

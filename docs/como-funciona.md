@@ -152,7 +152,7 @@ Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` 
 3. Al cambiar la URL, React vuelve a pintar `WeaponsPage`: `parseFilters` (`filter.ts:78`) lee la URL (`WeaponsPage.tsx:28`) y descarta cualquier valor desconocido.
 4. `applyFilters` (`filter.ts:163`, llamado en `WeaponsPage.tsx:29` dentro de `useMemo`) pasa cada objeto por `matchesFilters` (`filter.ts:144`). El escalado lo comprueba `matchesScaling` (`:138`) con `gradeAtLeast` (`:123`). La búsqueda de texto (`:147`) mira el nombre en el idioma actual, el inglés y el id, sin acentos ni mayúsculas.
 5. La tabla se vuelve a pintar con los resultados. Cada nombre es un `Link` a `/weapons/<id>` que guarda los filtros en `state` (`WeaponsPage.tsx:229`).
-6. `WeaponPage` (`src/pages/WeaponPage.tsx:21`) lee el `:id` con `useParams` (`:24`) y monta el enlace de vuelta con esos filtros (`:28`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:104`) traduciendo cada valor con `labelKey("boost", …)`.
+6. `WeaponPage` (`src/pages/WeaponPage.tsx:22`) lee el `:id` con `useParams` (`:25`) y monta el enlace de vuelta con esos filtros (`:29`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:108`) traduciendo cada valor con `labelKey("boost", …)`.
 
 ## 12. Flujo G — El mapa y «Dónde está»
 
@@ -163,7 +163,7 @@ Los datos salen de `npm run data:locations` y `npm run data:tiles`. `scripts/bui
 3. `MapPage.tsx:54` lee los filtros de la URL; `:58` crea los puntos con `buildPins` (`src/map/pins.ts:66`) y `:63` se queda con los visibles.
 4. `src/components/map/GameMap.tsx:34` crea el mapa; `:55` pone la imagen de fondo y `:80` dibuja los puntos.
 5. Al pulsar un punto (`GameMap.tsx:88`), `select` (`MapPage.tsx:79`) escribe `pin=…` en la URL; `GameMap.tsx:104` pone el anillo y centra el mapa.
-6. En la ficha de un arma (`src/pages/WeaponPage.tsx:121`) o hechizo (`SpellPage.tsx:62`), `ItemPlaces` busca el sitio, `describePlace` (`src/map/directions.ts:23`) escribe los pasos y `PlaceSnippet` pinta el fragmento de mapa.
+6. En la ficha de un arma (`src/pages/WeaponPage.tsx:125`) o hechizo (`SpellPage.tsx:66`), `ItemPlaces` busca el sitio, `describePlace` (`src/map/directions.ts:23`) escribe los pasos y `PlaceSnippet` pinta el fragmento de mapa.
 
 ## 13. Flujo H — Marcar el progreso
 
