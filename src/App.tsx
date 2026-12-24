@@ -10,6 +10,7 @@ import { SpellPage } from "./pages/SpellPage";
 import { SpellsPage } from "./pages/SpellsPage";
 import { WeaponPage } from "./pages/WeaponPage";
 import { WeaponsPage } from "./pages/WeaponsPage";
+import { BuildsPage } from "./pages/BuildsPage";
 import { HomePage } from "./pages/HomePage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { SECTIONS } from "./sections";
@@ -31,6 +32,7 @@ const PAGES: Record<string, ReactElement> = {
   ),
   weapons: <WeaponsPage />,
   spells: <SpellsPage />,
+  builds: <BuildsPage />,
 };
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; data: GameData };

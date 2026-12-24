@@ -115,6 +115,8 @@ export const GeneratedItemSchema = z.strictObject({
   upgrade: z.enum(["smithing", "somber"]).optional(),
   baseDamage: z.partialRecord(DamageTypeSchema, nonNegative).optional(),
   statusBuildup: z.partialRecord(StatusEffectSchema, nonNegative).optional(),
+  /** Se lleva una en cada mano: a dos manos no suma Fuerza. */
+  paired: z.boolean().optional(),
   /** Hechizos que potencia (sobre todo catalizadores). */
   boosts: z.array(BoostedSpellsSchema).min(1).optional(),
   // Hechizos

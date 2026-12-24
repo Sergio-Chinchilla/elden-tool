@@ -7,6 +7,24 @@ describe("partida guardada", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("migra la versión 1: la build gana nombre y «a dos manos» sin perder nada", () => {
+    const v1 = {
+      ...createEmptySave("0.1.0"),
+      schemaVersion: 1,
+      completed: ["margit"],
+      build: { items: ["moonveil"], affinities: {} },
+    };
+    const result = parseSave(v1);
+    expect(result).toMatchObject({
+      ok: true,
+      save: {
+        schemaVersion: 2,
+        completed: ["margit"],
+        build: { name: "", items: ["moonveil"], twoHanded: false },
+      },
+    });
+  });
+
   it("acepta el ejemplo de la documentación", () => {
     const example = {
       schemaVersion: 1,

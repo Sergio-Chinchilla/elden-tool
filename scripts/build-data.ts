@@ -14,6 +14,7 @@ import {
   type CatalogItem,
   type DataManifest,
 } from "../src/model";
+import { autoTags } from "./lib/auto-tags";
 import { loadCurated, loadGenerated, loadMap, OUTPUT_DIR, ROOT } from "./lib/data";
 
 const curated = loadCurated();
@@ -39,7 +40,8 @@ const items: CatalogItem[] = Object.values(generated.data)
   .flat()
   .map((item) => {
     const extra = extras.get(item.id);
-    return { ...item, tags: extra?.tags ?? [], acquisition: extra?.acquisition, image: extra?.image };
+    const tags = [...new Set([...autoTags(item), ...(extra?.tags ?? [])])];
+    return { ...item, tags, acquisition: extra?.acquisition, image: extra?.image };
   });
 
 const collections = {

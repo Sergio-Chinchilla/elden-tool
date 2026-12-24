@@ -194,6 +194,9 @@
           "minimum": 0
         }
       },
+      "paired": {
+        "type": "boolean"
+      },
       "boosts": {
         "minItems": 1,
         "type": "array",

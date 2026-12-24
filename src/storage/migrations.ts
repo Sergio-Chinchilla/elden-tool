@@ -7,7 +7,12 @@ import { SAVE_SCHEMA_VERSION } from "../model";
 type Migration = (save: Record<string, unknown>) => Record<string, unknown>;
 
 export const migrations: Record<number, Migration> = {
-  // 1: (save) => ({ ...save, schemaVersion: 2, nuevoCampo: valorPorDefecto }),
+  // 1 → 2: la build tiene nombre y opción «a dos manos».
+  1: (save) => ({
+    ...save,
+    schemaVersion: 2,
+    build: { name: "", twoHanded: false, ...(save.build as Record<string, unknown> | undefined) },
+  }),
 };
 
 export function migrate(raw: unknown): unknown {

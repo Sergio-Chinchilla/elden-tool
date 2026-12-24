@@ -1770,3 +1770,94 @@ input[type="number"] {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* --- Builds ------------------------------------------------------------------ */
+
+.builds-layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.builds-layout > * {
+  min-width: 0;
+}
+
+.builds-page .filter-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* En una columna, el flex-basis del buscador sería su altura. */
+.builds-page .search-input {
+  flex: none;
+  width: 100%;
+  max-width: none;
+}
+
+.build-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.build-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.build-item p {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+}
+
+.build-item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.build-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.build-stats li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.build-stats .is-required {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+@media (min-width: 64rem) {
+  .builds-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

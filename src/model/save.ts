@@ -2,7 +2,7 @@ import { z } from "zod";
 import { IdSchema, LanguageSchema, NpcStateSchema, StatSchema } from "./common";
 import { AffinitySchema } from "./catalog";
 
-export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
 
 export const STARTING_CLASSES = [
   "vagabond",
@@ -28,8 +28,13 @@ export const PlayerSchema = z.object({
 export type Player = z.infer<typeof PlayerSchema>;
 
 export const SavedBuildSchema = z.object({
+  name: z.string().max(60),
   items: z.array(IdSchema),
   affinities: z.record(IdSchema, AffinitySchema),
+  /** Calcular la Fuerza como si las armas se llevaran a dos manos. */
+  twoHanded: z.boolean(),
+  /** Sin elegir, la web sugiere la que llega con menos nivel. */
+  startingClass: StartingClassSchema.optional(),
 });
 export type SavedBuild = z.infer<typeof SavedBuildSchema>;
 

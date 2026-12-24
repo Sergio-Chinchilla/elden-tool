@@ -1,6 +1,6 @@
 # TAREA-015 · Constructor de builds
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-014 (usa los atributos del personaje).
 
 ## Objetivo

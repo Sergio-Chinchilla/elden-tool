@@ -25,6 +25,7 @@ export interface RegulationWeapon {
   reinforceTypeId: number;
   sorceryTool?: boolean;
   incantationTool?: boolean;
+  paired?: boolean;
   dlc?: boolean;
 }
 
@@ -182,6 +183,8 @@ export function convertRegulation(data: RegulationJson): {
       scaling: scalingOf(base, data.scalingTiers),
       canInfuse: base.affinityId === 0 && others.length > 0,
     };
+
+    if (base.paired) item.paired = true;
 
     if (item.canInfuse) {
       const byAffinity: Partial<Record<Affinity, Partial<Record<Stat, Grade>>>> = {};

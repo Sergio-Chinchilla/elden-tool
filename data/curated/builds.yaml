@@ -1,2 +1,25 @@
 # yaml-language-server: $schema=../schemas/builds.schema.json
-[]
+# Builds predefinidas para empezar. Solo objetos del juego base que comparten atributos.
+- id: faith-lightning
+  name: { es: "Rayo de fe", en: "Faith Lightning" }
+  description:
+    es: "Encantamientos de rayo a distancia y una alabarda, que admite afinidades de Fe, para cuando se acercan."
+    en: "Ranged lightning incantations, plus a halberd (it takes Faith affinities) for when enemies get close."
+  tags: [lightning, stat-fai]
+  items: [gravel-stone-seal, lightning-spear, honed-bolt, electrify-armament, halberd]
+
+- id: dex-arcane-bleed
+  name: { es: "Sangrado DES/ARC", en: "DEX/ARC Bleed" }
+  description:
+    es: "Golpes rápidos que acumulan hemorragia; el Arcano aumenta la acumulación."
+    en: "Fast hits that build up bleed; Arcane raises the buildup."
+  tags: [bleed, stat-dex, stat-arc]
+  items: [rivers-of-blood, reduvia, dragon-communion-seal, bloodflame-blade, swarm-of-flies]
+
+- id: ice-sorcerer
+  name: { es: "Hechicero de hielo", en: "Ice Sorcerer" }
+  description:
+    es: "Hechicerías que congelan y un espadón mágico que también acumula congelación."
+    en: "Sorceries that inflict frostbite and a magic greatsword that builds it up too."
+  tags: [frost, magic, stat-int]
+  items: [academy-glintstone-staff, dark-moon-greatsword, glintstone-icecrag, freezing-mist, adulas-moonblade]

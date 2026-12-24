@@ -389,6 +389,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -1025,6 +1026,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -1831,6 +1833,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -2366,6 +2369,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -3086,6 +3090,7 @@
       "int": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "magic": 112
@@ -3133,6 +3138,7 @@
       "fai": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "holy": 85
@@ -3181,6 +3187,7 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 79,
@@ -3499,6 +3506,7 @@
       "arc": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 80,
@@ -3982,6 +3990,7 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 108
@@ -4256,6 +4265,7 @@
       "dex": "B"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 88
@@ -4279,6 +4289,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -4392,6 +4403,7 @@
       "arc": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 98
@@ -4446,6 +4458,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 101,
@@ -4855,6 +4868,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -5651,6 +5665,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 107
@@ -5944,6 +5959,7 @@
       "dex": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "fire": 118
@@ -6477,6 +6493,7 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "fire": 112
@@ -7789,6 +7806,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "C",
@@ -8025,6 +8043,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 89,
@@ -8983,6 +9002,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 127,
@@ -9009,6 +9029,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 127,
@@ -9779,6 +9800,7 @@
       "dex": "C"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -9918,6 +9940,7 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 108
@@ -10214,6 +10237,7 @@
       "dex": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -10675,6 +10699,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -11114,6 +11139,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "smithing",
     "baseDamage": {
       "lightning": 118
@@ -11817,6 +11843,7 @@
       "fai": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 53,
@@ -13654,6 +13681,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 101
@@ -13842,6 +13870,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -14175,6 +14204,7 @@
       "arc": "C"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 76
@@ -14637,6 +14667,7 @@
       "dex": "C"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -14723,6 +14754,7 @@
       "dex": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 104
@@ -14916,6 +14948,7 @@
       "fai": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 103,
@@ -14961,6 +14994,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -16811,6 +16845,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -16920,6 +16955,7 @@
       "fai": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "E",
@@ -17372,6 +17408,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -17865,6 +17902,7 @@
       "dex": "E"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -17982,6 +18020,7 @@
       "int": "E"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 129,
@@ -18479,6 +18518,7 @@
       "int": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 70,
@@ -19218,6 +19258,7 @@
       "dex": "D"
     },
     "canInfuse": true,
+    "paired": true,
     "scalingByAffinity": {
       "standard": {
         "str": "D",
@@ -19304,6 +19345,7 @@
       "dex": "D"
     },
     "canInfuse": false,
+    "paired": true,
     "upgrade": "somber",
     "baseDamage": {
       "physical": 83,
