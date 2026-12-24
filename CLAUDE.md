@@ -13,6 +13,7 @@ npm run data:locations # importa gracias, bosses y ubicaciones de objetos
 npm run data:tiles     # descarga las casillas del mapa (una vez)
 npm run data:build     # compila data/ → public/data
 npm run check          # lint + typecheck + data:validate + tests (debe quedar en verde)
+npm run test:e2e       # tests en el navegador (la CI los ejecuta aparte)
 npm run format         # Prettier
 ```
 
