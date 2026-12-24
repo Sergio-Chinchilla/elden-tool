@@ -1,6 +1,6 @@
 # TAREA-023 · Filtros de Bosses
 
-Estado: pendiente
+Estado: hecha (2026-12-24)
 Depende de: TAREA-018
 
 ## Objetivo
@@ -21,5 +21,5 @@ Cruce de rangos de nivel, cada estado, región, combinación y lectura de la URL
 
 ## Criterios de aceptación
 
-- [ ] Los controles quedan alineados y miden 44 px como mínimo; sin desbordes a 320 px.
-- [ ] `npm run check` y `npm run build` en verde.
+- [x] Los controles quedan alineados y miden 44 px como mínimo; sin desbordes a 320 px.
+- [x] `npm run check` y `npm run build` en verde.

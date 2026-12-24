@@ -147,11 +147,11 @@ Explicado en detalle en la respuesta del 5 de diciembre y en `DOCUMENTATION.md` 
 
 ## 11. Flujo F — Filtrar las armas
 
-1. El usuario elige «INT» en el desplegable de escalado: `onChange` llama a `set("stat", "int")` (`src/pages/WeaponsPage.tsx:84`, definida en `:36`).
+1. El usuario elige «INT» en el desplegable de escalado: `onChange` llama a `set("stat", "int")` (`set` se pasa a los filtros en `src/pages/WeaponsPage.tsx:79` y está definida en `:42`).
 2. `set` construye los filtros nuevos y `filtersToParams` (`src/catalog/filter.ts:97`) los convierte en `?stat=int`, solo con lo que no es el valor por defecto. `setParams(…, { replace: true })` cambia la URL sin llenar el historial.
-3. Al cambiar la URL, React vuelve a pintar `WeaponsPage`: `parseFilters` (`filter.ts:78`) lee la URL (`WeaponsPage.tsx:28`) y descarta cualquier valor desconocido.
-4. `applyFilters` (`filter.ts:163`, llamado en `WeaponsPage.tsx:29` dentro de `useMemo`) pasa cada objeto por `matchesFilters` (`filter.ts:144`). El escalado lo comprueba `matchesScaling` (`:138`) con `gradeAtLeast` (`:123`). La búsqueda de texto (`:147`) mira el nombre en el idioma actual, el inglés y el id, sin acentos ni mayúsculas.
-5. La tabla se vuelve a pintar con los resultados. Cada nombre es un `Link` a `/weapons/<id>` que guarda los filtros en `state` (`WeaponsPage.tsx:229`).
+3. Al cambiar la URL, React vuelve a pintar `WeaponsPage`: `parseFilters` (`filter.ts:78`) lee la URL (`WeaponsPage.tsx:34`) y descarta cualquier valor desconocido.
+4. `applyFilters` (`filter.ts:163`, llamado en `WeaponsPage.tsx:35` dentro de `useMemo`) pasa cada objeto por `matchesFilters` (`filter.ts:144`). El escalado lo comprueba `matchesScaling` (`:138`) con `gradeAtLeast` (`:123`). La búsqueda de texto (`:147`) mira el nombre en el idioma actual, el inglés y el id, sin acentos ni mayúsculas.
+5. La tabla se vuelve a pintar con los resultados. Cada nombre es un `Link` a `/weapons/<id>` que guarda los filtros en `state` (`WeaponsPage.tsx:181`).
 6. `WeaponPage` (`src/pages/WeaponPage.tsx:22`) lee el `:id` con `useParams` (`:25`) y monta el enlace de vuelta con esos filtros (`:29`). Si el arma tiene `boosts`, los muestra en «Efectes» (`:108`) traduciendo cada valor con `labelKey("boost", …)`.
 
 ## 12. Flujo G — El mapa y «Dónde está»

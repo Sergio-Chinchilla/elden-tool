@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   SORTS,
@@ -15,6 +15,7 @@ import {
 } from "../catalog/filter";
 import { labelKey } from "../catalog/labels";
 import { isSpell } from "../catalog/spells";
+import { FilterDialog } from "../components/FilterDialog";
 import { WeaponFilters } from "../components/weapons/WeaponFilters";
 import { WeaponResults } from "../components/weapons/WeaponResults";
 import { useMediaQuery } from "../hooks/useMediaQuery";
@@ -41,15 +42,8 @@ export function WeaponsPage() {
   const set = <K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) =>
     replace({ ...filters, [key]: value });
 
-  // Ventana de filtros (solo en pantallas estrechas). <dialog> nativo: atrapa el foco y se cierra con Escape.
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  // Ventana de filtros (solo en pantallas estrechas).
   const [dialogOpen, setDialogOpen] = useState(false);
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (dialogOpen && !wide && !dialog.open) dialog.showModal();
-    if ((!dialogOpen || wide) && dialog.open) dialog.close();
-  }, [dialogOpen, wide]);
 
   /** Texto del chip de un filtro activo: «INT B o millor», «Màgic»… */
   const chipLabel = (key: ActiveFilterKey): string => {
@@ -190,31 +184,14 @@ export function WeaponsPage() {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        className="filter-dialog"
-        aria-labelledby="filters-dialog-title"
+      <FilterDialog
+        open={dialogOpen && !wide}
         onClose={() => setDialogOpen(false)}
+        clear={clearAll}
+        showLabel={t("catalog.showResults", { count: results.length })}
       >
-        {!wide && dialogOpen && (
-          <>
-            <div className="filter-panel-head">
-              <h3 id="filters-dialog-title">{t("catalog.filters")}</h3>
-              {clearAll}
-              <button type="button" className="icon-button" onClick={() => setDialogOpen(false)}>
-                <span aria-hidden="true">✕</span>
-                <span className="visually-hidden">{t("catalog.close")}</span>
-              </button>
-            </div>
-            {panel}
-            <div className="filter-dialog-foot">
-              <button type="button" className="button-primary" onClick={() => setDialogOpen(false)}>
-                {t("catalog.showResults", { count: results.length })}
-              </button>
-            </div>
-          </>
-        )}
-      </dialog>
+        {panel}
+      </FilterDialog>
     </section>
   );
 }

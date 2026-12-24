@@ -1791,12 +1791,6 @@ input[type="search"]:focus {
   flex: 1 1 16rem;
 }
 
-.boss-region h3 {
-  margin: 0.5rem 0 0.75rem;
-  padding-bottom: 0.4rem;
-  background: var(--line-soft) right bottom / 200% 1px no-repeat;
-}
-
 .boss-zone h4 {
   margin: 0.75rem 0 0.5rem;
   font-size: 1rem;
@@ -1827,6 +1821,31 @@ input[type="search"]:focus {
 
 .boss-card.is-defeated .boss-name {
   color: var(--muted);
+}
+
+.boss-card.is-lost .boss-name {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.bosses-page .expand-all {
+  margin-left: auto;
+}
+
+/* Dos campos de nivel y el botón «El meu nivell». */
+/* Como .field: la etiqueta queda a la misma altura que la de los desplegables. */
+legend.filter-label {
+  margin-bottom: 0.25rem;
+}
+
+.level-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.level-range input[type="number"] {
+  width: 6rem;
 }
 
 /* Zona pulsable de 44 px; el margen negativo centra el aro con la línea del nombre. */

@@ -411,5 +411,13 @@
   "progress.expandAll": "Expand all",
   "progress.collapseAll": "Collapse all",
   "spoiler.show": "Show",
-  "spoiler.showNames": "Show the names"
+  "spoiler.showNames": "Show the names",
+  "bosses.status.pending": "Pending",
+  "bosses.region": "Region",
+  "bosses.allRegions": "All regions",
+  "bosses.levelFilter": "Recommended level",
+  "bosses.levelMin": "Minimum",
+  "bosses.levelMax": "Maximum",
+  "bosses.myLevel": "My level",
+  "bosses.results": "{count} of {total} bosses"
 }

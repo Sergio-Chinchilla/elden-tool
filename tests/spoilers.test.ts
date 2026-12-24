@@ -58,7 +58,7 @@ describe("la búsqueda no filtra spoilers", () => {
         nodes,
         [] as Region[],
         { ...DEFAULT_BOSS_FILTERS, q: "godrick" },
-        new Set(),
+        progress(),
         "es",
         isHidden,
       );

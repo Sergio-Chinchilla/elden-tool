@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChoiceChips } from "../components/ChoiceChips";
 import { CollapsibleGroup } from "../components/progress/CollapsibleGroup";
 import { NodeRow } from "../components/progress/NodeRow";
 import { PlayerPanel } from "../components/progress/PlayerPanel";
+import { useOpenGroups } from "../hooks/useOpenGroups";
 import { useProgress } from "../hooks/useProgress";
 import { useSpoilers } from "../hooks/useSpoilers";
 import { useI18n, type MessageKey } from "../i18n";
@@ -17,7 +18,6 @@ import {
   type ProgressTab,
   type StatusFilter,
 } from "../progress/groups";
-import { readOpen, writeOpen } from "../progress/openGroups";
 import { useGameData } from "../state/GameDataContext";
 import { useMark } from "../state/MarkContext";
 import { RevealButton } from "../components/RevealButton";
@@ -49,25 +49,12 @@ export function ProgressPage() {
   const quests = npcs.filter((npc) => npc.questSteps.some(visible));
   const empty = tab === "quest-step" ? quests.length === 0 : groups.length === 0;
 
-  // Primer grupo con algo disponible: se fija al entrar en la pestaña, para que al marcar no se cierre
-  // solo el grupo en el que se está trabajando.
   const findFirst = () => {
     if (tab === "quest-step") return npcs.find((npc) => countIds(npc.questSteps, progress).available > 0)?.id;
     const found = groupByRegion(nodes, regions, progress, tab, "all").find((g) => g.count.available > 0);
     return found && (found.region?.id ?? "?");
   };
-  const [first, setFirst] = useState(() => ({ tab, id: findFirst() }));
-  if (first.tab !== tab) setFirst({ tab, id: findFirst() });
-
-  // Lo que se ha abierto o cerrado. Con un filtro de estado no se lee ni se guarda el recuerdo.
-  const [toggled, setToggled] = useState<Record<string, boolean>>({});
-  const stateKey = (group: string) => `${tab}:${status}:${group}`;
-  const isOpen = (group: string) =>
-    toggled[stateKey(group)] ?? (status !== "all" || (readOpen(tab, group) ?? group === first.id));
-  const setOpen = (ids: string[], open: boolean) => {
-    if (status === "all") ids.forEach((group) => writeOpen(tab, group, open));
-    setToggled((t) => ({ ...t, ...Object.fromEntries(ids.map((group) => [stateKey(group), open])) }));
-  };
+  const { isOpen, setOpen } = useOpenGroups(tab, status === "all" ? "" : status, findFirst);
   const groupIds =
     tab === "quest-step" ? quests.map((npc) => npc.id) : groups.map((g) => g.region?.id ?? "?");
   const allOpen = groupIds.every(isOpen);

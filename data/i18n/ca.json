@@ -411,5 +411,13 @@
   "progress.expandAll": "Desplega-ho tot",
   "progress.collapseAll": "Plega-ho tot",
   "spoiler.show": "Mostra",
-  "spoiler.showNames": "Mostra els noms"
+  "spoiler.showNames": "Mostra els noms",
+  "bosses.status.pending": "Pendents",
+  "bosses.region": "Regió",
+  "bosses.allRegions": "Totes les regions",
+  "bosses.levelFilter": "Nivell recomanat",
+  "bosses.levelMin": "Mínim",
+  "bosses.levelMax": "Màxim",
+  "bosses.myLevel": "El meu nivell",
+  "bosses.results": "{count} de {total} bosses"
 }
